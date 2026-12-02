@@ -49,3 +49,10 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 - Six historical section modules individually compiled and integrated as separate roots: 465 jobs, exit 0, 91.88 seconds incremental.
 - 129 theorem/lemma occurrences, including repeated historical declarations. Name coverage comparison reported no missing names; statement equivalence is not yet established.
 - Finite enumeration, distance and carrier recovery certificates may depend on native_decide generated axioms. No kernel-only claim is made for these certificates.
+
+## Niemeier aggregate identity recovery
+
+- Recovered SignalY/NiemeierIdentity.lean and imported it into SignalY.lean. Both original statements retained; inverse proof closed by reflexivity and Gram equality proved by decide.
+- Individual compilation exit 0 (30.52 seconds); integrated build 467 jobs, exit 0 (129.31 seconds).
+- all_inverse_rows uses propext, Classical.choice, Quot.sound; all_gram_rows uses propext. Neither reports native_decide axioms or sorryAx.
+- Existing gram24_elimination uses native_decide; formal Bareiss-to-determinant correspondence remains open in this audit.
