@@ -43,3 +43,9 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 - 20 theorem/lemma declarations. No flagged error or sorryAx lines in build log.
 - Five finite enumeration certificates use native_decide and depend on generated native computation axioms; they are not kernel-only certificates.
 - The predecessor and extension theorems are axiom-independent. Separate roots preserve overlapping historical definitions.
+
+## Section 882-915 recovery checkpoints
+
+- Six historical section modules individually compiled and integrated as separate roots: 465 jobs, exit 0, 91.88 seconds incremental.
+- 129 theorem/lemma occurrences, including repeated historical declarations. Name coverage comparison reported no missing names; statement equivalence is not yet established.
+- Finite enumeration, distance and carrier recovery certificates may depend on native_decide generated axioms. No kernel-only claim is made for these certificates.
