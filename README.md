@@ -719,6 +719,10 @@ Composition preservation is also instantiated for packed naturals, encoded eleme
 
 ### Verification
 
+The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies preservation of the exact stage, carrier transport and compressed transport definitions. It is imported by [Verify.lean](Verify.lean).
+
+Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). The independent clean baseline build is a separate obligation.
+
 Current combined local checkpoint: **392 Lean build jobs completed successfully; 126 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). These results do not certify all manuscript claims or implementation equivalence.
 
 Reproduce the Rust library regression with `cargo test --manifest-path rust/Cargo.toml --lib`.
@@ -795,7 +799,7 @@ The default Lake targets are the core and external Lean libraries; `Audit.lean` 
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Formal structure |
 | [`publications/`](publications/) | Manuscript and accompanying material |
 | [`lakefile.toml`](lakefile.toml) | Build configuration |
-| [`archive/`](archive/) | Historical material |
+| [Historical Birdie repository](https://github.com/birdiewildesings-web/1) | Original source and historical material |
 
 </details>
 
