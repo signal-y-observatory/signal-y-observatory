@@ -61,3 +61,8 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 ### Niemeier pivot and original Gram recovery
 
 `SignalY/NiemeierPivotRecovery.lean` certifies the two unit pivots, 22 scaled pivots, required zero entries, and equality of the explicit Gram matrix with the original gram24 construction. Both certificates use native_decide. Integrated default build: 469 jobs, exit 0. These certificates do not establish general determinant or Bareiss correctness.
+
+
+### Niemeier ordered pivot recovery
+
+SignalY/NiemeierPivotOrder.lean verifies coordinate completeness, upper triangular zero entries, exact diagonal and pivot product 3^22 using native_decide. Default build: 471 jobs, exit 0. Determinant invariance and the determinant binding remain separate obligations.
