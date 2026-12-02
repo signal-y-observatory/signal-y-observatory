@@ -56,3 +56,8 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 - Individual compilation exit 0 (30.52 seconds); integrated build 467 jobs, exit 0 (129.31 seconds).
 - all_inverse_rows uses propext, Classical.choice, Quot.sound; all_gram_rows uses propext. Neither reports native_decide axioms or sorryAx.
 - Existing gram24_elimination uses native_decide; formal Bareiss-to-determinant correspondence remains open in this audit.
+
+
+### Niemeier pivot and original Gram recovery
+
+`SignalY/NiemeierPivotRecovery.lean` certifies the two unit pivots, 22 scaled pivots, required zero entries, and equality of the explicit Gram matrix with the original gram24 construction. Both certificates use native_decide. Integrated default build: 469 jobs, exit 0. These certificates do not establish general determinant or Bareiss correctness.

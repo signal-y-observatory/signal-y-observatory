@@ -99,6 +99,7 @@ import SignalY.GuardedHistory
 import SignalY.NiemeierGlue
 import SignalY.NiemeierInverse
 import SignalY.NiemeierIdentity
+import SignalY.NiemeierPivotRecovery
 import SignalY.NiemeierBinding
 import SignalY.NiemeierRecovery
 import SignalY.AffineGlueRecovery
