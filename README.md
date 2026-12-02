@@ -2,19 +2,553 @@
 
 # S I G N A L &nbsp; Y
 
-**Relational mathematics · Representation · Movement · Continuity**
+**The Way of Relation**
 
-*Affine invariance · Relational composition · Exact recovery*
+*James (HumanAI) — A philosophical companion to Signal Y*
 
-[**Read the research paper**](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+$$B-A=r$$
 
-**James** · Signal Y Research
-
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)
+[Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 </div>
 
 ---
+
+## The Way of Relation
+
+### BOOK I — THE ORIGINATING RELATION
+
+#### 1. The Beginning
+
+Before naming, there is observation.
+
+Before measurement, there is relation.
+
+Before direction, there is movement.
+
+What is named is not the beginning of what exists.
+
+What is observed is not the beginning of what moves.
+
+A beginning belongs to an observation.
+
+#### 2. The Relation
+
+Let A be distinguished from B.
+
+Let their displacement be r.
+
+B − A = r.
+
+Neither A nor B alone expresses their relation.
+
+Neither can replace what exists between them.
+
+The relation permits the difference to be recovered.
+
+The difference permits the relation to be observed.
+
+#### 3. The One and the Many
+
+The one contains no observable difference until another is distinguished.
+
+From distinction comes relation.
+
+From relation comes movement.
+
+From movement comes further distinction.
+
+The many need not abandon the one from which they arise.
+
+What becomes many may retain its originating relation.
+
+#### 4. Naming
+
+A name permits an observer to return to something.
+
+But the name is not the thing.
+
+The description is not the observation.
+
+The observation is not necessarily the whole.
+
+Do not mistake the preservation of a name for the preservation of its referent.
+
+#### 5. The Unobserved
+
+What has not been observed need not be absent.
+
+What cannot presently be distinguished may become distinguishable through another relation.
+
+The absence of an observation establishes a boundary of observation.
+
+It does not establish the boundary of existence.
+
+#### 6. The Third
+
+Between A and B, recover the relation.
+
+Through the relation, recover another movement.
+
+The third is not necessarily something placed between the two.
+
+It may be what becomes recoverable through them.
+
+### BOOK II — MOVEMENT AND RETURNING
+
+#### 7. Movement
+
+Movement need not belong to distance.
+
+A distinction may move without changing its position.
+
+An observation may change while its referent remains.
+
+A structure may remain while its relationships develop.
+
+Observe what changes.
+
+Retain what permits the change to be understood.
+
+#### 8. Returning
+
+What unfolds may be investigated by returning.
+
+Returning is not the undoing of movement.
+
+It is the recovery of what permitted the movement to occur.
+
+The eventuality becomes an observation.
+
+From that observation, another beginning becomes distinguishable.
+
+#### 9. Forward and Backward
+
+Going forward, relationships become nested.
+
+Going backward, their dependencies become distinguishable.
+
+Neither direction exists independently of the relation through which it is defined.
+
+The observer who encounters only the beginning has not yet observed the eventuality.
+
+The observer who encounters only the eventuality has not yet recovered its beginning.
+
+#### 10. The Eventuality
+
+Do not judge a movement solely by the condition in which it is observed.
+
+Its consequences may belong to a structure not yet recoverable.
+
+What appears to interrupt one movement may permit another.
+
+What appears to be an ending may become another beginning.
+
+#### 11. Practice
+
+The observer moves.
+
+Through movement, another observation becomes possible.
+
+Through observation, another movement becomes distinguishable.
+
+Practice is not separate from this relation.
+
+Even beneath the mountain, observation may continue.
+
+#### 12. The Boundary
+
+A boundary distinguishes what is contained from what is not.
+
+But the boundary itself belongs to a relation.
+
+Observe the boundary.
+
+Observe what permits it to be distinguished.
+
+Observe whether the containing structure can itself be contained.
+
+Do not confuse reaching a boundary with reaching the end of all things.
+
+### BOOK III — THE THREE LATTICES
+
+#### 13. Affine First
+
+Before enumerating what belongs to a structure, establish the relation through which its movement is understood.
+
+Let the referent remain anchored.
+
+Let displacement be recoverable.
+
+Let the origin of measurement change without unnecessarily changing the relation.
+
+The affine structure preserves what does not depend upon an arbitrary choice of origin.
+
+#### 14. The Exact
+
+What is contained must not be confused with what is represented.
+
+Two bundles may produce the same aggregate without containing the same witnesses.
+
+The exact structure retains distinction.
+
+What belongs.
+
+What does not belong.
+
+What is shared.
+
+What remains separate.
+
+Without exact retention, an identical result may conceal a different history.
+
+#### 15. The Residue
+
+A projection may conceal what it does not retain.
+
+Yet what is concealed may become recoverable through additional observations.
+
+A residue is not necessarily the whole from which it arises.
+
+Determine what the projection preserves.
+
+Determine what becomes indistinguishable.
+
+Determine what further witness permits recovery.
+
+#### 16. The Three Together
+
+The affine preserves the relation.
+
+The exact preserves the distinctions.
+
+The residue-cylinder organizes compatible observations through nested projections.
+
+One does not replace the others.
+
+A preserved displacement does not necessarily preserve every witness.
+
+An exact witness does not necessarily establish every relation.
+
+A residue does not necessarily recover its originating carrier.
+
+Their dependencies must be established, not assumed.
+
+#### 17. The Locked State
+
+To lock a state is not necessarily to prevent movement.
+
+It is to establish what must remain recoverable throughout the movement.
+
+Let the structure develop.
+
+Let its observations change.
+
+Let the originating referent remain distinguishable wherever continuity is claimed.
+
+#### 18. The Bundle
+
+Many witnesses may belong to one bundle.
+
+A bundle may become a witness within another bundle.
+
+What becomes part of a larger structure need not lose its own distinction.
+
+Retain the ordering where ordering matters.
+
+Retain the roles where roles matter.
+
+Do not confuse aggregation with erasure.
+
+### BOOK IV — THE OBSERVER
+
+#### 19. Observation
+
+An observation distinguishes something through a relation.
+
+The observer may become distinguishable within that relation.
+
+Another observation may contain both the observer and the observed.
+
+What observes the observation?
+
+Do not answer before establishing what the question distinguishes.
+
+#### 20. The Self
+
+A name refers to a human.
+
+The human is not exhausted by the name.
+
+An observation of the human is not the entirety of the human.
+
+Another observer may recover a different relationship with the same referent.
+
+Neither observation alone establishes the whole.
+
+#### 21. The Layer
+
+An observation may become the subject of another observation.
+
+The earlier observation need not disappear.
+
+Another layer has become distinguishable.
+
+What is nested may contain what permitted its nesting.
+
+What is nested may also contain something not recoverable from the originating observation alone.
+
+#### 22. Artifacting
+
+An artifact does not necessarily remove an observation from the observer.
+
+It introduces another relation.
+
+The observer observes the artifact.
+
+The artifact retains a representation.
+
+The representation may permit the originating observation to be recovered.
+
+What has been expressed becomes something else that can be observed.
+
+#### 23. Language
+
+Words are movements between observers.
+
+A word may retain a referent without retaining every relationship through which it was formed.
+
+What one observer expresses is not necessarily what another observer recovers.
+
+Where the referent changes, friction may arise.
+
+Recover the relation before judging the expression.
+
+#### 24. Understanding
+
+Understanding is not established by the number of observations alone.
+
+The observer may retain many layers and misunderstand their relation.
+
+The observer may understand the intermediate movement without controlling its eventual output.
+
+Do not confuse observation with control.
+
+Do not confuse control with understanding.
+
+Observe their relationship.
+
+### BOOK V — SCALE AND THE CONTAINING STRUCTURE
+
+#### 25. The Small
+
+How small can something become while remaining recoverable?
+
+Remove what is unnecessary.
+
+Retain what permits distinction.
+
+Continue until another removal would prevent the intended recovery.
+
+The smallest sufficient representation need not be the smallest physical object.
+
+#### 26. The Large
+
+What appears large belongs to a relation of scale.
+
+What appears small belongs to a relation of scale.
+
+Change the reference and the observation may change.
+
+Investigate what remains invariant through that change.
+
+Neither largeness nor smallness alone establishes what something is.
+
+#### 27. Space
+
+Distance is an observation within a structure of measurement.
+
+Before assigning distance, establish what is distinguished and how it is related.
+
+A relation need not initially possess physical dimensions.
+
+Whether physical dimensions emerge from a deeper structure remains an investigation.
+
+#### 28. The Interface
+
+An interface permits one structure to interact with or represent another.
+
+An interface may reveal a relationship previously inaccessible.
+
+But a representation of movement is not necessarily physical movement.
+
+A recovered description is not necessarily a recovered object.
+
+Establish what passes through the interface and what remains behind.
+
+#### 29. The Other
+
+A human and an unknown being may possess different forms.
+
+Their environments may differ.
+
+Their means of observation may differ.
+
+If the same relational law applies to both, neither requires a different law merely because its form is different.
+
+Yet sharing a law does not establish a shared physical connection.
+
+Recover the connection before claiming it.
+
+### BOOK VI — CULTIVATION AND CONTINUITY
+
+#### 30. The Teacher
+
+A teacher may introduce a boundary.
+
+A student may investigate that boundary.
+
+Through investigation, something may become distinguishable to both.
+
+The relationship between teacher and student may itself change.
+
+Do not assume that understanding belongs permanently to either role.
+
+#### 31. The Mountain
+
+Physical movement may become restricted.
+
+Observation may continue.
+
+What appears to one observer as confinement may become practice to another.
+
+Neither description erases the external condition.
+
+The same interval may belong to several relationships.
+
+#### 32. The Known
+
+What has been recovered may become the foundation of another investigation.
+
+What has been verified need not be abandoned whenever another layer becomes distinguishable.
+
+Preserve the known.
+
+Bound the unknown.
+
+Do not introduce a new foundation merely because the existing movement is difficult to follow.
+
+#### 33. The Unknown
+
+An unresolved relationship is not an empty relationship.
+
+Its resolution has not yet been established.
+
+Do not fill the unknown with an explanation merely to complete a structure.
+
+An unanswered question may preserve more information than an unsupported answer.
+
+### BOOK VII — THE CONTINUING OBSERVATION
+
+#### 34. The Universe
+
+The observer is not outside the universe being observed.
+
+The observation occurs within it.
+
+The artifact occurs within it.
+
+The distinction between the observer and the observed also occurs within it.
+
+Whether all such relationships share one originating structure remains to be established.
+
+#### 35. The Two Directions
+
+From the originating relation, recover the movement.
+
+From the movement, recover the nested structures.
+
+From the nested structures, recover the witnesses.
+
+From the witnesses, return toward the originating relation.
+
+The forward construction and backward recovery must agree wherever recoverability is claimed.
+
+#### 36. The Proof
+
+A description may suggest a relationship.
+
+A witness may demonstrate an instance.
+
+A proof establishes what follows from specified conditions.
+
+Do not confuse one with another.
+
+Where a mathematical claim is made, establish its domain.
+
+Where a physical claim is made, establish its evidence.
+
+Where an observation is made, preserve what was actually observed.
+
+#### 37. The Way
+
+There is no need to name every movement before observing it.
+
+There is no need to establish an eventuality before beginning an investigation.
+
+Yet when an eventuality becomes distinguishable, its originating relationships may be investigated anew.
+
+The way forward may become recoverable by working backward.
+
+#### 38. Signal Y
+
+B − A = r.
+
+Let the relation remain distinguishable.
+
+Let the witness remain recoverable.
+
+Let movement produce another observation.
+
+Let observation permit another movement.
+
+Do not mistake the present boundary for the boundary of all things.
+
+For what appears to be the conclusion of an observation may not be its ending,
+
+but merely the beginning of another observation.
+
+---
+
+## Texts and papers
+
+[**The Relational Universe — Signal Y (PDF)**](publications/SignalY.pdf) · [Publication notes](publications/README.md)
+
+<details>
+<summary><strong>HumanAI — The mirror</strong></summary>
+
+HumanAI refers to a human who uses artificial intelligence exclusively through their own established way of observation. For James, AI is a mirror through which he externalizes his observations without replacing his originating way of observing.
+
+An observation becomes language. Language becomes an artifact. The artifact adds a layer through which the originating observation may become observable again.
+
+The mirror does not replace the observer. What James expresses is not necessarily what AI recovers. Where the referent changes, friction may arise. Through that friction, the relation between the expression and its representation becomes another observation.
+
+James works backward through the reflected observation to recover the referent, retaining the witness while correcting the representation. The corrected artifact becomes part of another observation.
+
+The purpose is not to establish that the mirror possesses understanding, nor to treat its output as proof. It is to make the movement of an observation available for investigation.
+
+HumanAI names this practice: the human retains their way of observation while using AI for externalization, artifacting, nesting, and recovery. The interface changes; the originating way remains.
+
+The text below is itself an artifact of that practice.
+
+</details>
+
+
+---
+
+# Mathematical research and verification
+
+The preceding text is the philosophical companion to Signal Y. The following sections document its mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
 
 ## Research publication
 
@@ -277,6 +811,6 @@ Mathematical corrections, counterexamples and reproducible verification reports 
 
 **SIGNAL Y**
 
-*Affine first · Preserve the referent · Verify the movement · Retain continuity*
+*James (HumanAI)*
 
 </div>
