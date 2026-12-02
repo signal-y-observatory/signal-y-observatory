@@ -30,3 +30,9 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 - Ten local Lean audit modules recovered from the Observatory candidate workspace and included in StandaloneVerification.
 - Incremental default build: 437 jobs, exit 0; no flagged error or sorryAx lines in build log.
 - 36 theorem/lemma declarations by source inventory; Rust correspondence remains a separate obligation.
+
+## Ternary rule recovery
+
+- Three local ternary audit modules migrated; legacy Connected imports replaced with canonical Coordinates imports.
+- Default incremental build: 443 jobs, exit 0; no flagged error or sorryAx lines.
+- 17 theorem/lemma declarations, including both finite rule index roundtrips and exact meet preservation.
