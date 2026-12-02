@@ -16,3 +16,11 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 - Result: 394 jobs, exit 0; existing dependencies reused.
 - Axioms: exactStage_preserved (propext); carrier_transport_preserved (none); compressed_transport_preserved (propext, Quot.sound).
 - Independent clean baseline and Lean/Rust equivalence remain separate obligations.
+
+## Independent baseline and expanded coverage
+
+- Independent baseline 7df415dd7be1b5cb6af549711d9e2c809cb23ecb: clean checkout, 395 jobs, exit 0, 831.72 seconds.
+- Eleven standalone Lean files individually compiled, all exit 0.
+- Default lake build now includes StandaloneVerification alongside Verify.
+- Expanded incremental build: 417 jobs, exit 0; all tracked Lean files have compiled artifacts.
+- This does not establish every manuscript claim or Rust equivalence.
