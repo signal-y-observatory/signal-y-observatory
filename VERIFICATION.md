@@ -66,3 +66,7 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 ### Niemeier ordered pivot recovery
 
 SignalY/NiemeierPivotOrder.lean verifies coordinate completeness, upper triangular zero entries, exact diagonal and pivot product 3^22 using native_decide. Default build: 471 jobs, exit 0. Determinant invariance and the determinant binding remain separate obligations.
+
+### Optional structural determinant verification
+
+The optional verification/mathlib lane proves determinant one for the original gram24 over rationals via coordinate permutation, triangular pivots, four E6 blocks and affine Gram reconstruction. Canonical cached build exit 0 (27.14 seconds); seven native computation certificates, no sorryAx. General Bareiss correctness and full three-lattice dependency remain open. See [verification instructions](verification/mathlib/README.md).
