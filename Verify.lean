@@ -1,6 +1,7 @@
 import SignalY
 import SignalYExternal
 import Audit
+import SignalY.MigrationEquivalence
 
 -- Single public verification entry point.
 -- Importing a module checks its declarations on a clean build.
