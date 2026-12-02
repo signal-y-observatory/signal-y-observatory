@@ -36,3 +36,10 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 - Three local ternary audit modules migrated; legacy Connected imports replaced with canonical Coordinates imports.
 - Default incremental build: 443 jobs, exit 0; no flagged error or sorryAx lines.
 - 17 theorem/lemma declarations, including both finite rule index roundtrips and exact meet preservation.
+
+## Aggregate and extension interval recovery
+
+- Five local modules individually compiled and integrated into default verification: 453 jobs, exit 0.
+- 20 theorem/lemma declarations. No flagged error or sorryAx lines in build log.
+- Five finite enumeration certificates use native_decide and depend on generated native computation axioms; they are not kernel-only certificates.
+- The predecessor and extension theorems are axiom-independent. Separate roots preserve overlapping historical definitions.
