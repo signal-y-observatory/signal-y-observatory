@@ -1,0 +1,14 @@
+name = "signal-y"
+version = "0.1.0"
+defaultTargets = ["Verify"]
+[[lean_lib]]
+name = "SignalY"
+
+[[lean_lib]]
+name = "SignalYExternal"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Verify"
