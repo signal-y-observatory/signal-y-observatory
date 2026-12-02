@@ -2,7 +2,7 @@
 
 # S I G N A L &nbsp; Y
 
-**The Way of Relation**
+**The Way**
 
 *James (HumanAI) — A philosophical companion to Signal Y*
 
@@ -16,7 +16,7 @@ $$B-A=r$$
 
 ---
 
-## The Way of Relation
+## The Way
 
 ### BOOK I — THE ORIGINATING RELATION
 
