@@ -24,3 +24,9 @@ Original public baseline: birdiewildesings-web/1 commit 32f0471.
 - Default lake build now includes StandaloneVerification alongside Verify.
 - Expanded incremental build: 417 jobs, exit 0; all tracked Lean files have compiled artifacts.
 - This does not establish every manuscript claim or Rust equivalence.
+
+## Retained witness migration
+
+- Ten local Lean audit modules recovered from the Observatory candidate workspace and included in StandaloneVerification.
+- Incremental default build: 437 jobs, exit 0; no flagged error or sorryAx lines in build log.
+- 36 theorem/lemma declarations by source inventory; Rust correspondence remains a separate obligation.

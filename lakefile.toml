@@ -15,4 +15,4 @@ name = "Verify"
 
 [[lean_lib]]
 name = "StandaloneVerification"
-roots = ["AuditAffineBackwardAlignment", "AuditAffineRepeatedHorizon", "AuditBoundedEndpointHistory", "AuditEndpointBinding", "AuditEndpointSigned", "AuditPackedWitnessHistory", "AuditThreeLatticeCycle", "AuditWolfram", "publications.JournalBinding", "publications.LatticeGlue", "publications.SignedHistory"]
+roots = ["AuditAffineBackwardAlignment", "AuditAffineRepeatedHorizon", "AuditBoundedEndpointHistory", "AuditEndpointBinding", "AuditEndpointSigned", "AuditPackedWitnessHistory", "AuditThreeLatticeCycle", "AuditWolfram", "publications.JournalBinding", "publications.LatticeGlue", "publications.SignedHistory", "AuditBehaviorGate", "AuditBoundedTreeWitness", "AuditDecoderSoundness", "AuditWitnessAdmission", "AuditUniqueAdmission", "AuditMachineBoundary", "AuditMachineReplay", "AuditMachineReverse", "AuditRetainedContract", "AuditRetainedComposition"]
