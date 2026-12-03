@@ -3547,3 +3547,5 @@ mod affine_history_bridge_tests {
         assert!(t.recover_projection_witness(&vec![1],&vec![2]).is_none());
     }
 }
+
+pub mod affine_movement;

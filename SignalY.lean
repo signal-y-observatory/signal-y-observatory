@@ -171,3 +171,5 @@ import SignalY.Solution
 import SignalY.Spec
 import SignalY.Tetracode
 import SignalY.NiemeierGlueBinding
+
+import SignalY.AffineTranslationMovement
