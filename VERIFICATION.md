@@ -142,3 +142,7 @@ AuditHistoricalAxioms consolidates 247 unique historical axiom queries from Veri
 ## CP-R18: Historical affine definitional equivalence
 
 Compared against Birdie commit 31c0a63a8f034391b4c7f93b712d62d0c2e87ed9. MigrationEquivalence now proves affine_third_preserved, affine_closed_preserved and affine_hull_preserved by rfl, with no axiom dependencies. All six migration equivalence receipts returned in 3.97 seconds, exit zero; incremental default build passed. This certifies these definitions, not every historical theorem statement.
+
+## CP-R18: Connected decomposition and lattice source identity
+
+Birdie 31c0a63a8f034391b4c7f93b712d62d0c2e87ed9 Connected.lean and the ordered Domain, Recovery, Coordinates, Projection, Movement, Tetracode, Elements modules have 198 normalized substantive lines each, ordinal identical after removing import/open directives and blank lines and trimming trailing whitespace. This preserves source bodies, not a separate elaborated-expression comparison. ResidueCylinder, ExactSubset and CylinderConnection have identical historical/current Git blob IDs. Historical axiom coverage and current build receipts remain separate evidence.
