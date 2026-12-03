@@ -92,3 +92,7 @@ Nine additional binding theorems across core and Mathlib lanes (32 audited total
 ### CP-SY-AUD-004.68 / 004.68.3 - independent baseline and structural Golay reduction
 
 Independent detached worktree at `15405dc675080a8ad79aa4857088b310b283ac89`: clean `lake build Verify StandaloneVerification`, 475 jobs, exit 0 (736.27 s); `cargo test --locked --lib`, 128 passed, 0 failed, 1 ignored. R8 PDF blob identity verified. Revised `SignalY/Leech.lean` replaces the 4096-by-4096 native pair certificate with binary prefix induction from the existing 4096-by-12 basis certificate. Original theorem statement retained. Standalone module exit 0 (7.96 s); local incremental aggregate 475 jobs, exit 0 (87.83 s). These timings are different scopes and not a controlled speedup benchmark. Axiom reports retain the native basis certificate; no sorryAx reported. Unrelated concurrent lakefile/audit changes excluded from this commit; independent clean verification applies to the baseline, not the revised commit.
+
+### CP-R11: Checked endpoint recovery
+
+Recovered AuditCheckedEndpointSpec from the local workspace. Explicit Option constructor disjointness avoids reduction timeout while preserving the original statement. Standalone exit 0 (3.67 s); default incremental build exit 0 (477 jobs, 3.96 s). Standard axioms only for checked_endpoint_spec. Deprecated if_pos warning retained. All 176 local core/external module files accounted for; historical standalone name coverage is not statement equivalence.
