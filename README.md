@@ -10,7 +10,7 @@ $$B-A=r$$
 
 [Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Rust tests](https://img.shields.io/badge/Rust-126%20passed-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-323-B59A55?style=flat-square)
+![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Rust tests](https://img.shields.io/badge/Rust-126%20passed-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R7-B59A55?style=flat-square)
 
 </div>
 
