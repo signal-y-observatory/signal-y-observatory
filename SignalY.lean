@@ -179,3 +179,4 @@ import SignalY.AffineStageGrowth
 import SignalY.AffineHorizon
 
 import SignalY.AffineWitnessTree
+import SignalY.NiemeierEliminationTrace
