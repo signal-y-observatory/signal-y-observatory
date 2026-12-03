@@ -173,3 +173,5 @@ import SignalY.Tetracode
 import SignalY.NiemeierGlueBinding
 
 import SignalY.AffineTranslationMovement
+
+import SignalY.AffineStageGrowth
