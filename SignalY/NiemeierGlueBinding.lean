@@ -195,4 +195,16 @@ namespace SignalY.NiemeierGlue
   · rintro ⟨a,b,r,_,_,h⟩
     exact (exactCarrier_synth x).mpr ⟨a,b,r,h⟩
 #print axioms normalized_carrier_iff
+ def normalizedCoeff (a b : Int) (r : Fin 4 → Fin 6 → Int) (k : Nat) : Int := if k = 0 then a else if k = 6 then b else r (Fin.ofNat 4 (k/6)) (Fin.ofNat 6 (k%6))
+ theorem normalizedCoeff_pivots (a b : Int) (r : Fin 4 → Fin 6 → Int) : normalizedCoeff a b r 0 = a ∧ normalizedCoeff a b r 6 = b := by simp [normalizedCoeff]
+ theorem normalizedCoeff_other (a b : Int) (r : Fin 4 → Fin 6 → Int) (k : Nat) (h0 : k ≠ 0) (h6 : k ≠ 6) : normalizedCoeff a b r k = r (Fin.ofNat 4 (k/6)) (Fin.ofNat 6 (k%6)) := by simp [normalizedCoeff,h0,h6]
+#print axioms normalizedCoeff_pivots
+#print axioms normalizedCoeff_other
+ theorem normalized_matrix_term (a b : Int) (r : Fin 4 → Fin 6 → Int) (k j : Nat) (hk : k < 24) (hj : j < 24) (h0 : k ≠ 0) (h6 : k ≠ 6) : normalizedCoeff a b r k * entry rows k j = if k = j then 3 * r (Fin.ofNat 4 (k/6)) (Fin.ofNat 6 (k%6)) else 0 := by
+  rw [nonpivot_row k j hk hj h0 h6, normalizedCoeff_other a b r k h0 h6]
+  split <;> simp [Int.mul_comm]
+#print axioms normalized_matrix_term
+ theorem normalized_matrix_pivot_terms (a b : Int) (r : Fin 4 → Fin 6 → Int) (j : Nat) : normalizedCoeff a b r 0 * entry rows 0 j + normalizedCoeff a b r 6 * entry rows 6 j = a * entry rows 0 j + b * entry rows 6 j := by
+  rw [(normalizedCoeff_pivots a b r).1, (normalizedCoeff_pivots a b r).2]
+#print axioms normalized_matrix_pivot_terms
 end SignalY.NiemeierGlue

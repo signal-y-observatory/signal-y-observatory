@@ -83,3 +83,8 @@ Five additional audited theorems: `nonpivot_row`, `matrix_row_residue`, `rowSynt
 ### Chapter 3 translation periodicity and growth (CP-SY-AUD-004.60-67)
 
 Native source: SignalY/AffineTranslationMovement.lean; Rust: rust/src/affine_movement.rs. 31 theorem declarations (including private helpers) compiled; inspected axiom reports use propext, Quot.sound and Classical.choice, without sorryAx. Local incremental Verify and StandaloneVerification: 475 jobs, successful; includes unrelated local Niemeier changes, not an independent verification of this public commit. Rust library regression: 128 passed, 0 failed, 1 ignored, exit 0 (61.00 s). Targeted exhaustive coverage: 7,381 originating pairs, 66,429 horizons and 323,847 prefix projection cases. R8: 353 pages, 348 original non-cover pages matched at reduced render resolution, 1,103 link destinations checked, 476 bookmarks. General characteristic formalization and formal Rust-Lean equivalence remain open.
+
+
+### CP-R10: Matrix carrier and determinant binding
+
+Nine additional binding theorems across core and Mathlib lanes (32 audited total). Exact normalized carrier is equivalent to synthesis by the original integer matrix. Shared rational conversion and Gram determinant transfer verified, exit 0, 22.20 s. Existing seven native determinant certificates retained; no sorryAx. This binds the constructions to the same matrix, not a claim that determinant algebra requires all three lattices. General Bareiss correctness remains open.
