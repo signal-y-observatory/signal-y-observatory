@@ -1,3 +1,5 @@
+import SignalY.CrossAffine
+import SignalY.AffineGrowth
 import SignalY.ThreeLatticeSequence
 import SignalY.RelationalTransport
 import SignalY.CompressedTransport
@@ -10,4 +12,10 @@ namespace SignalY.MigrationEquivalence
 #print axioms carrier_transport_preserved
 #print axioms compressed_transport_preserved
 
+ theorem affine_third_preserved (a b : Tracework.Affine.P) : Tracework.AffineGrowth.third a b = Tracework.Affine.third a b := by rfl
+ theorem affine_closed_preserved (s : Tracework.Affine.P → Prop) : Tracework.AffineGrowth.Closed s = Tracework.Affine.Closed s := by rfl
+ theorem affine_hull_preserved (s : Tracework.Affine.P → Prop) : Tracework.AffineGrowth.Hull s = Tracework.Affine.Hull s := by rfl
+#print axioms affine_third_preserved
+#print axioms affine_closed_preserved
+#print axioms affine_hull_preserved
 end SignalY.MigrationEquivalence

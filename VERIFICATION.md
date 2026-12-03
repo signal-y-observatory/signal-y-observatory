@@ -138,3 +138,7 @@ Native modules: SignalY/AffineHorizon.lean, SignalY/AffineWitnessTree.lean and A
 ## CP-R17: Historical axiom coverage
 
 AuditHistoricalAxioms consolidates 247 unique historical axiom queries from VerifyAxioms and AuditGeneralMovementNeutral. All 247 returned receipts, standalone exit zero in 3.85 seconds; no sorryAx or native_decide reported in this audit. Registered in StandaloneVerification; incremental default build passed. Four API discovery probes excluded because they contain no mathematical declarations. Reference resolution is not historical statement equivalence.
+
+## CP-R18: Historical affine definitional equivalence
+
+Compared against Birdie commit 31c0a63a8f034391b4c7f93b712d62d0c2e87ed9. MigrationEquivalence now proves affine_third_preserved, affine_closed_preserved and affine_hull_preserved by rfl, with no axiom dependencies. All six migration equivalence receipts returned in 3.97 seconds, exit zero; incremental default build passed. This certifies these definitions, not every historical theorem statement.
