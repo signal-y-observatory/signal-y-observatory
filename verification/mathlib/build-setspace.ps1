@@ -75,6 +75,8 @@ $modules = @(
     'SetspaceMasterFiberBundle'
     'SetspaceMasterInfinite'
     'SetspaceMasterComplete'
+    'SetspaceResidueBinding'
+    'SetspaceResidueComplete'
 )
 if ($CheckOnly) { $modules; exit 0 }
 foreach ($n in $modules) {
