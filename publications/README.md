@@ -4,7 +4,7 @@
 
 *Working Draft · Under Active Development*
 
-The linked PDF is a preliminary working draft, subject to revision as mathematical development and formal verification progress. Current manuscript: **Cumulative Recovery 406-R10 (367 pages)**. This is a partial archival recovery of Draft 406, including the Chapter 3 occurrence, periodicity, affine growth, ordered witness trees, exact saturation and nested residue threshold constructions. Independent event identities for duplicate occurrences and formal Rust-Lean equivalence are not claimed.
+The linked PDF is a preliminary working draft, subject to revision as mathematical development and formal verification progress. Current manuscript: **Cumulative Recovery 406-R11 (379 pages)**. This is a partial archival recovery of Draft 406, including the Chapter 3 occurrence, periodicity, affine growth, ordered witness trees, exact saturation and nested residue threshold constructions, plus ternary behavior, the affine determinant bridge and the complete Setspace master identity in its verified convergence domain. Independent event identities for duplicate occurrences and formal Rust-Lean equivalence are not claimed.
 
 Formal definitions and proofs are maintained in [SignalY](../SignalY/) and [Audit.lean](../Audit.lean). Supporting Lean sources remain in this directory. Superseded manuscripts remain recoverable through Git history.
 
