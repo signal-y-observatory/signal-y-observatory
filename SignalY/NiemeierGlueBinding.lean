@@ -153,4 +153,46 @@ namespace SignalY.NiemeierGlue
   apply propext
   exact ⟨SignalY.RecursiveAffine.least glueWordCarrier glueWordCarrier glue_word_closed (fun _ h => h) w, SignalY.RecursiveAffine.extensive glueWordCarrier w⟩
 #print axioms glue_hull_identity
+ theorem nonpivot_row (i j : Nat) (hi : i < 24) (hj : j < 24) (h0 : i ≠ 0) (h6 : i ≠ 6) : entry rows i j = if i = j then 3 else 0 := by
+  simp [entry, rows, unit, hi, hj, h0, h6]
+#print axioms nonpivot_row
+ theorem matrix_row_residue (i j : Nat) (hi : i < 24) (hj : j < 24) (h0 : i ≠ 0) (h6 : i ≠ 6) : entry rows i j % 3 = 0 := by
+  rw [nonpivot_row i j hi hj h0 h6]
+  split <;> decide
+#print axioms matrix_row_residue
+ theorem rowSynth_residue (a b : Int) (r : Fin 4 → Fin 6 → Int) (i : Fin 4) (j : Fin 6) : rowSynth a b r i j % 3 = SignalY.GlueAB.glue a b i.val j.val % 3 := by
+  rw [rowSynth_binding]
+  unfold SignalY.GlueAB.synth
+  omega
+#print axioms rowSynth_residue
+ theorem normalized_span (x : Fin 4 → Fin 6 → Int) (h : exactCarrier x) : ∃ a b : Int, ∃ r : Fin 4 → Fin 6 → Int, r 0 0 = 0 ∧ r 1 0 = 0 ∧ ∀ i j, rowSynth a b r i j = x i j := by
+  obtain ⟨a,b,h⟩ := h
+  let y : Nat → Nat → Int := fun i j => x (Fin.ofNat 4 i) (Fin.ofNat 6 j)
+  have hp : ∀ i j : Nat, i < 4 → j < 6 → y i j % 3 = SignalY.GlueAB.glue a b i j % 3 := by
+    intro i j hi hj
+    simpa [y, Fin.ofNat, Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj] using h (⟨i,hi⟩ : Fin 4) (⟨j,hj⟩ : Fin 6)
+  have ha := hp 0 0 (by decide) (by decide)
+  have hb := hp 1 0 (by decide) (by decide)
+  rw [SignalY.GlueAB.pivot_a] at ha
+  rw [SignalY.GlueAB.pivot_b] at hb
+  refine ⟨y 0 0,y 1 0,fun i j => (x i j - SignalY.GlueAB.glue (y 0 0) (y 1 0) i.val j.val)/3,?_,?_,?_⟩
+  · simp [SignalY.GlueAB.pivot_a, y]
+  · simp [SignalY.GlueAB.pivot_b, y]
+  · intro i j
+    rw [rowSynth_binding]
+    unfold SignalY.GlueAB.synth
+    dsimp only
+    have hh := h i j
+    have hg : SignalY.GlueAB.glue (y 0 0) (y 1 0) i.val j.val % 3 = SignalY.GlueAB.glue a b i.val j.val % 3 := by
+      unfold SignalY.GlueAB.glue
+      by_cases h0 : i.val = 0 <;> by_cases h1 : i.val = 1 <;> by_cases h2 : i.val = 2 <;> simp [h0,h1,h2,Int.mul_emod,Int.add_emod,ha,hb]
+    have hc := SignalY.GlueAB.coordinate_recovery _ _ (hh.trans hg.symm)
+    omega
+#print axioms normalized_span
+ theorem normalized_carrier_iff (x : Fin 4 → Fin 6 → Int) : exactCarrier x ↔ ∃ a b : Int, ∃ r : Fin 4 → Fin 6 → Int, r 0 0 = 0 ∧ r 1 0 = 0 ∧ ∀ i j, rowSynth a b r i j = x i j := by
+  constructor
+  · exact normalized_span x
+  · rintro ⟨a,b,r,_,_,h⟩
+    exact (exactCarrier_synth x).mpr ⟨a,b,r,h⟩
+#print axioms normalized_carrier_iff
 end SignalY.NiemeierGlue

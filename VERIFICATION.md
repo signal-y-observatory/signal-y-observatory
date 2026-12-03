@@ -77,3 +77,6 @@ The optional verification/mathlib lane proves determinant one for the original g
 ### Niemeier affine carrier closure (CP-R08)
 
 Five additional theorems in `SignalY/NiemeierGlueBinding.lean`: `glue_third`, `residueWord_coords`, `residueWord_third`, `glue_word_closed`, `glue_hull_identity`. The original glue carrier is closed under affine movement and equals its affine hull. All five use only propext and Quot.sound. Integrated build: 473 jobs, exit 0, 67.02 s. This closes the affine closure obligation recorded in CP-R07; determinant dependency binding and general Bareiss correctness remain open.
+### Niemeier normalized exact carrier (CP-R09.2–6)
+
+Five additional audited theorems: `nonpivot_row`, `matrix_row_residue`, `rowSynth_residue`, `normalized_span`, `normalized_carrier_iff`. All 24 original rows have symbolic descriptions; normalized synthesis is equivalent to exact carrier admission, with uniqueness supplied by `rowSynth_independent`. Integrated build: 473 jobs, exit 0, 62.28 s. Explicit full matrix multiplication binding and combined determinant dependency remain open. No new native computation axioms or sorryAx.
