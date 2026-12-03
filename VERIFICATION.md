@@ -118,3 +118,7 @@ Native modules: SignalY/AffineStageGrowth.lean (13 declarations, including priva
 ## CP-R15: Windows verification infrastructure
 
 Ten recovered Rust executables build successfully. Trusted-local smoke intake and Lean check exited 0; theorem indexing retained REVIEW, and the affine-priority route unit test passed. Dependency refresh recovered 2439 edges and 23 indexed routes from advance_locked. See [verification tools](rust/VERIFICATION-TOOLS.md). Runtime receipts are local; these checks do not establish formal Rust semantics or cross-platform compatibility.
+
+## CP-R16: Setspace analytical source recovery
+
+Recovered 69 original analytical Lean modules into verification/mathlib, with 69/69 SHA-256 source matches and successful sequential compilation of every module. Inspected 176 printed theorem axiom receipts (standard Lean axioms only). The dependency chain includes trace, multiplicity, field, Gram, spectral, boundary and master infinite constructions. The PowerShell build registration covers all 69 modules. This is source recovery and compilation evidence, not a proof of manuscript-wide equivalence or a fresh-install reproduction. Minor linter warnings remain.
