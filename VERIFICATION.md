@@ -101,3 +101,8 @@ Recovered AuditCheckedEndpointSpec from the local workspace. Explicit Option con
 ### CP-R12: Rust mathematical source recovery
 
 Recovered affine_occurrence, affine_ternary_rule and affine_witness_admission without replacing affine_movement. Targeted regression: 52 passed, 0 failed. Full cargo test: 140 passed, 0 failed, 1 ignored (ternary_multi_published_count), exit 0, 51.96 s test runtime. Existing Lean admission and ternary rule contracts identified; full implementation correspondence, occurrence and orbit formal coverage remain open. Ten executable utilities excluded pending classification.
+
+
+### CP-R13: Original ternary and occurrence proof recovery
+
+Recovered 29 ternary and 12 occurrence Lean modules, byte-identical to the local candidate sources (41 SHA256 matches). Registered all in StandaloneVerification. Default lake build: 559 jobs, exit 0, 40.18 s process runtime. Recovered printed axiom receipts contain no sorryAx or native_decide flags; existing native certificates elsewhere remain. Formal counterparts for Rust occurrence and orbit operations are present; machine-integer implementation equivalence and independent duplicate identity remain separate obligations.
