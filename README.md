@@ -10,7 +10,7 @@ $$B-A=r$$
 
 [Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Lean build](https://img.shields.io/badge/Lean%20build-473%20jobs%20passed-444444?style=flat-square) ![Rust regression checkpoint](https://img.shields.io/badge/Rust%20regression-128%20passed%20%7C%201%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R8-B59A55?style=flat-square)
+![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Lean build](https://img.shields.io/badge/Lean%20build-475%20jobs%20passed-444444?style=flat-square) ![Rust regression checkpoint](https://img.shields.io/badge/Rust%20regression-128%20passed%20%7C%201%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R8-B59A55?style=flat-square)
 
 </div>
 
@@ -723,7 +723,7 @@ The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies 
 
 Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). The independent clean baseline build is a separate obligation.
 
-Current combined local checkpoint: **475 Lean build jobs completed successfully (local incremental build including unrelated local work); 128 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). These results do not certify all manuscript claims or implementation equivalence.
+Independent R8 baseline (`15405dc675080a8ad79aa4857088b310b283ac89`): 475 Lean build jobs completed successfully (clean worktree, 736.27 s); Rust library regression 128 passed, 1 ignored, 0 failed. Current combined local checkpoint: **475 Lean build jobs completed successfully (local incremental build including unrelated local work); 128 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). These results do not certify all manuscript claims or implementation equivalence.
 
 Reproduce the Rust library regression with `cargo test --manifest-path rust/Cargo.toml --lib`.
 

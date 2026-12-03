@@ -403,10 +403,66 @@ theorem lower_coordinate_sum (a b : Fin 24 → Int) (m n : Int)
 #print axioms lower_coordinate_sum
 end SignalY.Leech
 namespace SignalY.Leech
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 0 in
-theorem binary_add_certificate : messages.all (fun u => messages.all (fun v =>
-    encode24 (u ^^^ v) == (encode24 u ^^^ encode24 v))) = true := by native_decide
+theorem basisStep_exact (m i : Nat) (hm : m < 4096) (hi : i < 12) :
+    encode24 (m ^^^ 2^i) = encode24 m ^^^ encode24 (2^i) := by
+  have h := List.all_eq_true.mp (List.all_eq_true.mp golay_basis_closure m (by simpa [messages] using hm)) i (by simpa using hi)
+  exact beq_iff_eq.mp h
+theorem binary_prefix_step (v k : Nat) :
+    v % 2^(k+1) = if v.testBit k then (v % 2^k) ^^^ 2^k else v % 2^k := by
+  apply Nat.eq_of_testBit_eq
+  intro i
+  by_cases h : v.testBit k
+  · rw [ite_eq_left h, Nat.testBit_xor, Nat.testBit_two_pow]
+    simp only [Nat.testBit_mod_two_pow]
+    by_cases e : i = k
+    · subst i; simp [h]
+    · have hlt : (i < k+1) = (i < k) := propext (by omega)
+      simp [hlt, Ne.symm e]
+  · rw [ite_eq_right h]
+    simp only [Nat.testBit_mod_two_pow]
+    by_cases e : i = k
+    · subst i; simp [Bool.eq_false_iff.mpr h]
+    · have hlt : (i < k+1) = (i < k) := propext (by omega)
+      simp [hlt]
+#print axioms binary_prefix_step
+
+theorem golay_prefix_linear (u v k : Nat) (hu : u < 4096) (hk : k ≤ 12) :
+    encode24 (u ^^^ (v % 2^k)) = encode24 u ^^^ encode24 (v % 2^k) := by
+  induction k with
+  | zero => rw [Nat.pow_zero, Nat.mod_one, Nat.xor_zero, zero_code, Nat.xor_zero]
+  | succ k ih =>
+    have hkl : k < 12 := by omega
+    have hpow : 2^k < 4096 := by
+      change 2^k < 2^12
+      exact Nat.pow_lt_pow_right (by decide) hkl
+    have hp : v % 2^k < 4096 :=
+      Nat.lt_trans (Nat.mod_lt _ (Nat.two_pow_pos k)) hpow
+    have hq : u ^^^ (v % 2^k) < 4096 :=
+      Nat.xor_lt_two_pow (n := 12) hu hp
+    rw [binary_prefix_step]
+    split
+    · rw [← Nat.xor_assoc, basisStep_exact _ _ hq hkl,
+        basisStep_exact _ _ hp hkl, ih (by omega), Nat.xor_assoc]
+    · exact ih (by omega)
+theorem golay_linear_from_basis (u v : Nat) (hu : u < 4096) (hv : v < 4096) :
+    encode24 (u ^^^ v) = encode24 u ^^^ encode24 v := by
+  have h := golay_prefix_linear u v 12 hu (by decide)
+  have hm : v % 2^12 = v := Nat.mod_eq_of_lt hv
+  rw [hm] at h
+  exact h
+theorem binary_add_certificate :
+    messages.all (fun u => messages.all (fun v =>
+      encode24 (u ^^^ v) == (encode24 u ^^^ encode24 v))) = true := by
+  apply List.all_eq_true.mpr
+  intro u hu
+  apply List.all_eq_true.mpr
+  intro v hv
+  apply beq_iff_eq.mpr
+  exact golay_linear_from_basis u v (by simpa [messages] using hu) (by simpa [messages] using hv)
+#print axioms basisStep_exact
+#print axioms golay_prefix_linear
+#print axioms golay_linear_from_basis
+#print axioms binary_add_certificate
 theorem golay_add (a b : Nat) (ha : GolayMember a) (hb : GolayMember b) :
     GolayMember (a ^^^ b) := by
   obtain ⟨u,hu,rfl⟩ := ha

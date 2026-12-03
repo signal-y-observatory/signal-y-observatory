@@ -88,3 +88,7 @@ Native source: SignalY/AffineTranslationMovement.lean; Rust: rust/src/affine_mov
 ### CP-R10: Matrix carrier and determinant binding
 
 Nine additional binding theorems across core and Mathlib lanes (32 audited total). Exact normalized carrier is equivalent to synthesis by the original integer matrix. Shared rational conversion and Gram determinant transfer verified, exit 0, 22.20 s. Existing seven native determinant certificates retained; no sorryAx. This binds the constructions to the same matrix, not a claim that determinant algebra requires all three lattices. General Bareiss correctness remains open.
+
+### CP-SY-AUD-004.68 / 004.68.3 - independent baseline and structural Golay reduction
+
+Independent detached worktree at `15405dc675080a8ad79aa4857088b310b283ac89`: clean `lake build Verify StandaloneVerification`, 475 jobs, exit 0 (736.27 s); `cargo test --locked --lib`, 128 passed, 0 failed, 1 ignored. R8 PDF blob identity verified. Revised `SignalY/Leech.lean` replaces the 4096-by-4096 native pair certificate with binary prefix induction from the existing 4096-by-12 basis certificate. Original theorem statement retained. Standalone module exit 0 (7.96 s); local incremental aggregate 475 jobs, exit 0 (87.83 s). These timings are different scopes and not a controlled speedup benchmark. Axiom reports retain the native basis certificate; no sorryAx reported. Unrelated concurrent lakefile/audit changes excluded from this commit; independent clean verification applies to the baseline, not the revised commit.
