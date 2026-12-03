@@ -1,3 +1,4 @@
+import SignalY.NiemeierPivotRecovery
 import SignalY.CrossAffine
 import SignalY.AffineGrowth
 import SignalY.ThreeLatticeSequence
@@ -18,4 +19,9 @@ namespace SignalY.MigrationEquivalence
 #print axioms affine_third_preserved
 #print axioms affine_closed_preserved
 #print axioms affine_hull_preserved
+open SignalY.NiemeierGlue in
+ theorem inverse_check_preserved (i : Nat) : checkRow i = (List.range 24).all (fun j => ((List.range 24).foldl (fun s k => s + entry gram24 i k * entry inverseRows k j) 0) == (if i=j then 1 else 0)) := by
+  unfold checkRow
+  rw [original_gram_binding]
+#print axioms inverse_check_preserved
 end SignalY.MigrationEquivalence

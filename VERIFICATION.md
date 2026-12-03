@@ -146,3 +146,7 @@ Compared against Birdie commit 31c0a63a8f034391b4c7f93b712d62d0c2e87ed9. Migrati
 ## CP-R18: Connected decomposition and lattice source identity
 
 Birdie 31c0a63a8f034391b4c7f93b712d62d0c2e87ed9 Connected.lean and the ordered Domain, Recovery, Coordinates, Projection, Movement, Tetracode, Elements modules have 198 normalized substantive lines each, ordinal identical after removing import/open directives and blank lines and trimming trailing whitespace. This preserves source bodies, not a separate elaborated-expression comparison. ResidueCylinder, ExactSubset and CylinderConnection have identical historical/current Git blob IDs. Historical axiom coverage and current build receipts remain separate evidence.
+
+## CP-R18: Historical inverse-check equivalence
+
+MigrationEquivalence.inverse_check_preserved proves equality for every Nat row index between the historical gram24 check and the current explicitGram check by rewriting original_gram_binding. Lean exit zero, 3.83 seconds; inherits the existing native certificate for original_gram_binding, with no new native certificate or sorryAx. Incremental default build passed.
