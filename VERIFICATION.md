@@ -106,3 +106,7 @@ Recovered affine_occurrence, affine_ternary_rule and affine_witness_admission wi
 ### CP-R13: Original ternary and occurrence proof recovery
 
 Recovered 29 ternary and 12 occurrence Lean modules, byte-identical to the local candidate sources (41 SHA256 matches). Registered all in StandaloneVerification. Default lake build: 559 jobs, exit 0, 40.18 s process runtime. Recovered printed axiom receipts contain no sorryAx or native_decide flags; existing native certificates elsewhere remain. Formal counterparts for Rust occurrence and orbit operations are present; machine-integer implementation equivalence and independent duplicate identity remain separate obligations.
+
+### Occurrence machine arithmetic contract (CP-R14)
+
+`AuditOccurrenceMachine.lean` adds twelve checked theorems for signed 64-bit coordinates, signed 128-bit differences and checked reconstruction, including exact admission, rejection and the combined arithmetic gate. All twelve printed axiom receipts use only standard Lean axioms. The local integrated build passed 565 jobs (including concurrent affine growth work). This is a source-aligned mathematical contract for `rust/src/affine_occurrence.rs`, not a proof of Rust execution semantics, allocation, or independently identified duplicate occurrences.
