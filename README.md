@@ -10,7 +10,7 @@ $$B-A=r$$
 
 [Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Lean build](https://img.shields.io/badge/Lean%20build-563%20jobs%20passed-444444?style=flat-square) ![Rust regression checkpoint](https://img.shields.io/badge/Rust%20regression-142%20passed%20%7C%201%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R9-B59A55?style=flat-square)
+![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Lean build](https://img.shields.io/badge/Lean%20build-577%20jobs%20passed-444444?style=flat-square) ![Rust regression checkpoint](https://img.shields.io/badge/Rust%20regression-150%20passed%20%7C%201%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R10-B59A55?style=flat-square)
 
 </div>
 
@@ -556,7 +556,7 @@ The preceding text is the philosophical companion to Signal Y. The following sec
 
 **[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
 
-> **Cumulative Recovery 406-R9** · Active research · Subject to revision
+> **Cumulative Recovery 406-R10** · Active research · Subject to revision
 
 The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
@@ -568,7 +568,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Cumulative Recovery 406-R9** and remains subject to revision.
+The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Cumulative Recovery 406-R10** and remains subject to revision.
 
 ## 01 — Affine foundation
 
@@ -723,7 +723,7 @@ The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies 
 
 Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). The independent clean baseline build is a separate obligation.
 
-Independent R8 baseline (`15405dc675080a8ad79aa4857088b310b283ac89`): 475 Lean build jobs completed successfully (clean worktree, 736.27 s); Rust library regression 128 passed, 1 ignored, 0 failed. Current combined local checkpoint: **563 Lean build jobs completed successfully (local incremental build including concurrent verification work); 142 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). These results do not certify all manuscript claims or implementation equivalence.
+Independent R8 baseline (`15405dc675080a8ad79aa4857088b310b283ac89`): 475 Lean build jobs completed successfully (clean worktree, 736.27 s); Rust library regression 128 passed, 1 ignored, 0 failed. Current combined local checkpoint: **577 Lean build jobs completed successfully (local incremental build including concurrent verification work); 150 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). These results do not certify all manuscript claims or implementation equivalence.
 
 Reproduce the Rust library regression with `cargo test --manifest-path rust/Cargo.toml --lib`.
 

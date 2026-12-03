@@ -3557,3 +3557,5 @@ pub mod affine_ternary_rule;
 pub mod affine_witness_admission;
 
 pub mod affine_stage_growth;
+
+mod affine_horizon;

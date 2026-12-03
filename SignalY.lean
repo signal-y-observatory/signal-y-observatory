@@ -175,3 +175,7 @@ import SignalY.NiemeierGlueBinding
 import SignalY.AffineTranslationMovement
 
 import SignalY.AffineStageGrowth
+
+import SignalY.AffineHorizon
+
+import SignalY.AffineWitnessTree
