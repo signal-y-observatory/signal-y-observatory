@@ -2,3 +2,6 @@
 
 rust/target/
 *.log
+
+rust/proof-container/*
+!rust/proof-container/dependency-query-v2.lean

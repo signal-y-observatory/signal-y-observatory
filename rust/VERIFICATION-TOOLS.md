@@ -1,0 +1,3 @@
+# Windows verification executables
+
+From rust/, run cargo build --bins. The tools resolve the Lean project to the repository parent and require Windows, PowerShell and elan. Run target/debug/proof_refresh.exe to build SignalY and SignalYExternal and extract the configured declaration dependencies. Run target/debug/signal_y.exe route SignalY.ThreeLatticeSequence.advance_locked to inspect indexed backward routes. These routes are not equivalence proofs. Proof intake and checking require trusted local Lean source; the checker is not a sandbox. Runtime receipts, graphs and caches are excluded from version control. The refresh build does not cover StandaloneVerification or the separate Mathlib lane.
