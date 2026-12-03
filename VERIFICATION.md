@@ -70,3 +70,7 @@ SignalY/NiemeierPivotOrder.lean verifies coordinate completeness, upper triangul
 ### Optional structural determinant verification
 
 The optional verification/mathlib lane proves determinant one for the original gram24 over rationals via coordinate permutation, triangular pivots, four E6 blocks and affine Gram reconstruction. Canonical cached build exit 0 (27.14 seconds); seven native computation certificates, no sorryAx. General Bareiss correctness and full three-lattice dependency remain open. See [verification instructions](verification/mathlib/README.md).
+
+### Niemeier glue carrier binding (CP-R07)
+
+`SignalY/NiemeierGlueBinding.lean` binds the original coefficient rows to symbolic glue synthesis, normalized coefficient independence, coordinate recovery, finite exact carrier equivalence, locked affine recovery, ternary word congruence and parent compatibility, glue word admission, residue-cylinder admission and exact projection. All 13 audited theorems use only standard Lean axioms, with no sorryAx or native computation axioms. Default integrated build: 473 jobs, exit 0 (105.17 s). Full affine closure of the glue word carrier, binding the determinant to the combined construction, and general Bareiss correctness remain open.
