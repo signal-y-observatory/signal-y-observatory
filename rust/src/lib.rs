@@ -3549,3 +3549,9 @@ mod affine_history_bridge_tests {
 }
 
 pub mod affine_movement;
+
+pub mod affine_occurrence;
+
+pub mod affine_ternary_rule;
+
+pub mod affine_witness_admission;

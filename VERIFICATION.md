@@ -96,3 +96,8 @@ Independent detached worktree at `15405dc675080a8ad79aa4857088b310b283ac89`: cle
 ### CP-R11: Checked endpoint recovery
 
 Recovered AuditCheckedEndpointSpec from the local workspace. Explicit Option constructor disjointness avoids reduction timeout while preserving the original statement. Standalone exit 0 (3.67 s); default incremental build exit 0 (477 jobs, 3.96 s). Standard axioms only for checked_endpoint_spec. Deprecated if_pos warning retained. All 176 local core/external module files accounted for; historical standalone name coverage is not statement equivalence.
+
+
+### CP-R12: Rust mathematical source recovery
+
+Recovered affine_occurrence, affine_ternary_rule and affine_witness_admission without replacing affine_movement. Targeted regression: 52 passed, 0 failed. Full cargo test: 140 passed, 0 failed, 1 ignored (ternary_multi_published_count), exit 0, 51.96 s test runtime. Existing Lean admission and ternary rule contracts identified; full implementation correspondence, occurrence and orbit formal coverage remain open. Ten executable utilities excluded pending classification.
