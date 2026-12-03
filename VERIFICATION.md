@@ -154,3 +154,5 @@ MigrationEquivalence.inverse_check_preserved proves equality for every Nat row i
 ## CP-SY-AUD-004.78: Complete Setspace master identity
 
 SetspaceMasterComplete.lean proves multiplicity_absolute, character_absolute, master_hasSum, master_summable and master_identity under the stated strip and absolute convergence conditions. Standalone Lean exit 0, 36.00 s; five standard-axiom receipts, no sorryAx or native certificates. The existing 69-module analytical chain is preserved; the build script registers the new terminal module as number 70. This proves the ordered infinite master bundle identity in its convergence domain, not analytical continuation or a zeta zero-location theorem. Full script rerun and manuscript integration remain open.
+
+CP-R19: inverse_check_preserved now rewrites all_gram_rows instead of original_gram_binding. Standalone Lean exit zero in 3.64 seconds; standard axioms only. The separate experimental Bareiss trace failed its bounded kernel reduction checks and is not integrated. The original native elimination certificate remains unchanged.
