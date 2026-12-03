@@ -122,3 +122,7 @@ Ten recovered Rust executables build successfully. Trusted-local smoke intake an
 ## CP-R16: Setspace analytical source recovery
 
 Recovered 69 original analytical Lean modules into verification/mathlib, with 69/69 SHA-256 source matches and successful sequential compilation of every module. Inspected 176 printed theorem axiom receipts (standard Lean axioms only). The dependency chain includes trace, multiplicity, field, Gram, spectral, boundary and master infinite constructions. The PowerShell build registration covers all 69 modules. This is source recovery and compilation evidence, not a proof of manuscript-wide equivalence or a fresh-install reproduction. Minor linter warnings remain.
+
+## CP-R17: Behavior lattice and ternary residue recovery
+
+Recovered AuditBehaviorLattices, AuditTernaryOrbit and AuditTernaryResidue with original statements retained; obsolete Connected import replaced by Coordinates. Standalone compilation exited zero in 11.27 seconds, with eleven printed axiom receipts using only standard axioms or none. Default incremental build exited zero in the 577-job working graph, including concurrent affine development. Full-index injectivity and proper-residue collisions are distinct verified obligations. One unused hypothesis warning remains.
