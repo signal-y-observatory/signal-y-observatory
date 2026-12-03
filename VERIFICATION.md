@@ -126,3 +126,7 @@ Recovered 69 original analytical Lean modules into verification/mathlib, with 69
 ## CP-R17: Behavior lattice and ternary residue recovery
 
 Recovered AuditBehaviorLattices, AuditTernaryOrbit and AuditTernaryResidue with original statements retained; obsolete Connected import replaced by Coordinates. Standalone compilation exited zero in 11.27 seconds, with eleven printed axiom receipts using only standard axioms or none. Default incremental build exited zero in the 577-job working graph, including concurrent affine development. Full-index injectivity and proper-residue collisions are distinct verified obligations. One unused hypothesis warning remains.
+
+## CP-R17: General determinant bridge recovery
+
+NiemeierDeterminantBridge.lean retains the original general affine determinant transformation and determinant-one theorem (22.58 seconds, exit zero, standard axioms). NiemeierDeterminantRecovery.lean binds both structural and integer synthesis matrices to that bridge (42.21 seconds including dependency recompilation, exit zero). Concrete receipts inherit six native computational certificates. The superseded Bird determinant experiment is not migrated; array conversion and general Bareiss correctness are separate obligations. After building the existing Mathlib dependencies, compile NiemeierDeterminantBridge.lean to its olean, then NiemeierIntegratedCarrier.lean to its olean, then check NiemeierDeterminantRecovery.lean with the existing lane LEAN_PATH.
