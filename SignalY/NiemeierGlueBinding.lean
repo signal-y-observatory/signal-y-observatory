@@ -112,4 +112,45 @@ namespace SignalY.NiemeierGlue
  theorem glue_exact_projection (n k : Nat) (he : k+n = 24) (x : Nat → Nat → Int) (h : SignalY.GlueAB.member x) : exactStage n k (fun w => glueWordCarrier (he ▸ w)) (residueWord n (flattenGlue x)) := by
   exact ((cycle n k (fun w => glueWordCarrier (he ▸ w)) (residueWord n (flattenGlue x))).1).mpr (glue_cylinder_admission n k he x h)
 #print axioms glue_exact_projection
+ theorem glue_third (a b c d : Int) (i j : Nat) : SignalY.GlueAB.glue (2*a-c) (2*b-d) i j = 2*SignalY.GlueAB.glue a b i j - SignalY.GlueAB.glue c d i j := by
+  unfold SignalY.GlueAB.glue
+  by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;> by_cases h2 : i = 2 <;> simp [h0,h1,h2,Int.add_mul,Int.sub_mul,Int.mul_add,Int.mul_sub,Int.mul_assoc] <;> omega
+#print axioms glue_third
+ theorem residueWord_coords (n : Nat) (x : Nat → Int) (i : Fin n) : (coords n (residueWord n x) i).val = (x i.val % 3).toNat := by
+  induction n generalizing x with
+  | zero => exact Fin.elim0 i
+  | succ n ih =>
+    refine Fin.cases ?_ (fun j => ?_) i
+    · rfl
+    · exact ih (fun j => x (j+1)) j
+#print axioms residueWord_coords
+ theorem residueWord_third (n : Nat) (x y : Nat → Int) : wordThird (residueWord n x) (residueWord n y) = residueWord n (fun j => 2*x j-y j) := by
+  rw [← word_coords n (residueWord n (fun j => 2*x j-y j))]
+  unfold wordThird
+  congr 1
+  funext i
+  apply Fin.ext
+  unfold Tracework.RecursiveGrowth.third
+  simp only [Fin.val_sub, Fin.val_add, residueWord_coords]
+  have hx := Int.emod_nonneg (x i.val) (by decide : (3:Int) ≠ 0)
+  have hy := Int.emod_nonneg (y i.val) (by decide : (3:Int) ≠ 0)
+  have hz := Int.emod_nonneg (2*x i.val-y i.val) (by decide : (3:Int) ≠ 0)
+  omega
+#print axioms residueWord_third
+ theorem glue_word_closed : SignalY.RecursiveAffine.Closed glueWordCarrier := by
+  intro u v hu hv
+  obtain ⟨a,b,rfl⟩ := hu
+  obtain ⟨c,d,rfl⟩ := hv
+  refine ⟨2*a-c,2*b-d,?_⟩
+  rw [residueWord_third]
+  apply residueWord_congr
+  intro j hj
+  unfold flattenGlue
+  rw [glue_third]
+#print axioms glue_word_closed
+ theorem glue_hull_identity : SignalY.RecursiveAffine.Hull glueWordCarrier = glueWordCarrier := by
+  funext w
+  apply propext
+  exact ⟨SignalY.RecursiveAffine.least glueWordCarrier glueWordCarrier glue_word_closed (fun _ h => h) w, SignalY.RecursiveAffine.extensive glueWordCarrier w⟩
+#print axioms glue_hull_identity
 end SignalY.NiemeierGlue

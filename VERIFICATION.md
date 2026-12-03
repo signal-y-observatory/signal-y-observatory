@@ -74,3 +74,6 @@ The optional verification/mathlib lane proves determinant one for the original g
 ### Niemeier glue carrier binding (CP-R07)
 
 `SignalY/NiemeierGlueBinding.lean` binds the original coefficient rows to symbolic glue synthesis, normalized coefficient independence, coordinate recovery, finite exact carrier equivalence, locked affine recovery, ternary word congruence and parent compatibility, glue word admission, residue-cylinder admission and exact projection. All 13 audited theorems use only standard Lean axioms, with no sorryAx or native computation axioms. Default integrated build: 473 jobs, exit 0 (105.17 s). Full affine closure of the glue word carrier, binding the determinant to the combined construction, and general Bareiss correctness remain open.
+### Niemeier affine carrier closure (CP-R08)
+
+Five additional theorems in `SignalY/NiemeierGlueBinding.lean`: `glue_third`, `residueWord_coords`, `residueWord_third`, `glue_word_closed`, `glue_hull_identity`. The original glue carrier is closed under affine movement and equals its affine hull. All five use only propext and Quot.sound. Integrated build: 473 jobs, exit 0, 67.02 s. This closes the affine closure obligation recorded in CP-R07; determinant dependency binding and general Bareiss correctness remain open.
