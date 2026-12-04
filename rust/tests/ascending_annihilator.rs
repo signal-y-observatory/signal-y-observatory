@@ -9,7 +9,7 @@ impl Space {
         Self::with_cap(p, exp, 4096)
     }
     fn with_cap(p: u32, exp: &[u32], cap: usize) -> Option<Self> {
-        if ![2,3].contains(&p) || exp.is_empty() || exp.len()>3 ||
+        if ![2,3,5].contains(&p) || exp.is_empty() || exp.len()>3 ||
             exp.iter().any(|a| !(1..=7).contains(a)) { return None; }
         let n=exp.len();
         let modulus:Vec<_>=exp.iter().map(|a| p.pow(*a)).collect();
@@ -52,9 +52,9 @@ impl Space {
     fn mul(&self,a:Mat,b:Mat)->Mat {
         let mut out=ZERO;
         for i in 0..self.n {for j in 0..self.n {
-            let mut sum=0;
-            for k in 0..self.n {sum+=a[i*self.n+k]*b[k*self.n+j];}
-            out[i*self.n+j]=sum%self.modulus[i];
+            let mut sum=0_u64;
+            for k in 0..self.n {sum+=u64::from(a[i*self.n+k])*u64::from(b[k*self.n+j]);}
+            out[i*self.n+j]=(sum%u64::from(self.modulus[i])) as u32;
         }} out
     }
     fn inverse_one_plus(&self,x:Mat)->Mat {
@@ -445,4 +445,79 @@ fn mixed_exponent_third_center_is_not_automatically_the_whole_carrier() {
     expected[2] = 8;
     assert_eq!(l, expected);
     assert_eq!(z, expected);
+}
+
+#[test]
+fn all_depth_centers_match_and_saturate_on_bounded_carriers() {
+    let mut layers = 0;
+    let mut matrix_layer_checks = 0;
+    let mut strict_after_third = 0;
+    for (p, e) in [(2, &[2,2,2][..]), (2, &[3,2,1][..]), (2, &[4,2,1][..]),
+                   (2, &[1,4,3][..]), (2, &[5,4][..]), (2, &[6,4][..]),
+                   (3, &[5,2][..]), (5, &[3,2][..])] {
+        let s = Space::with_cap(p, e, 32768).unwrap();
+        let xs: Vec<_> = (0..s.count).map(|i| s.matrix(i)).collect();
+        let add_gens = s.generators();
+        let unit = s.unit();
+        let units: Vec<_> = xs.iter().map(|&a| s.add(unit, a)).collect();
+        let invs: Vec<_> = xs.iter().map(|&a| s.inverse_one_plus(a)).collect();
+        let group_gens: Vec<_> = xs.iter().enumerate().filter_map(|(i,a)|
+            (a.iter().filter(|&&v| v != 0).count() == 1).then_some(i)).collect();
+
+        // Multiplicative generation is not inferred from additive generation.
+        // Verify the elementary units reach this entire finite carrier.
+        let mut seen = vec![false; s.count];
+        let mut queue = vec![0]; seen[0] = true;
+        let mut head = 0;
+        while head < queue.len() {
+            let a = queue[head]; head += 1;
+            for &g in &group_gens {
+                let b = s.index(s.sub(s.mul(units[a], units[g]), unit));
+                if !seen[b] { seen[b] = true; queue.push(b); }
+            }
+        }
+        assert_eq!(queue.len(), s.count, "multiplicative generation at p={p}, a={e:?}");
+
+        let zero: Vec<_> = xs.iter().map(|&a| a == ZERO).collect();
+        let (mut j, mut l, mut z) = (zero.clone(), zero.clone(), zero);
+        let mut levels = e.to_vec();
+        levels.sort_unstable(); levels.dedup();
+        let max = *levels.last().unwrap();
+        let depth_bound = max as usize;
+        for k in 1..=depth_bound {
+            let jk = s.ann_next(&xs, &add_gens, &j);
+            let lk = s.lie_next(&xs, &add_gens, &l);
+            let zk: Vec<_> = xs.iter().enumerate().map(|(i,&a)| group_gens.iter().all(|&g| {
+                let b = xs[g];
+                let d = s.sub(s.mul(a,b), s.mul(b,a));
+                let c = s.mul(s.mul(d, invs[i]), invs[g]);
+                z[s.index(c)]
+            })).collect();
+            assert_eq!(zk, lk, "group/Lie at depth {k}, p={p}, a={e:?}");
+            assert_eq!(lk, s.lie_next(&xs, &add_gens, &j),
+                "previous-annihilator gate at depth {k}, p={p}, a={e:?}");
+            assert_eq!(lk,s.scalar_sum(&xs,&jk), "scalar gate at depth {k}, p={p}, a={e:?}");
+            let cut: Mat = std::array::from_fn(|pos| {
+                if pos >= s.n*s.n { return 1; }
+                let height = levels.iter().filter(|&&a| a > e[pos % s.n]).count() as u32;
+                p.pow(e[pos/s.n].saturating_sub((k as u32).saturating_sub(height)))
+            });
+            for (i,a) in xs.iter().enumerate() {
+                assert_eq!(jk[i], a.iter().zip(cut).all(|(&v,q)| v % q == 0),
+                    "coordinate threshold, depth {k}, p={p}, a={e:?}, matrix={a:?}");
+            }
+            // Cross-check the generator optimization directly when the carrier is small.
+            if xs.len() <= 1024 {
+                assert_eq!(zk, s.group_next(&xs, &invs, &z));
+            }
+            if k >= 4 && count(&zk) > count(&z) { strict_after_third += 1; }
+            (j,l,z) = (jk,lk,zk);
+            matrix_layer_checks += xs.len();
+            layers += 1;
+        }
+        assert!(j.iter().all(|&x| x) && l.iter().all(|&x| x) && z.iter().all(|&x| x),
+            "finite saturation at p={p}, a={e:?}");
+    }
+    assert!(strict_after_third > 0);
+    println!("{layers} positive carrier-depth checks; {matrix_layer_checks} matrix-layer memberships; {strict_after_third} strict center expansions at depth 4 or later");
 }
