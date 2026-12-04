@@ -1,0 +1,23 @@
+# Signal Y
+
+**Affine-first prompt for reverse engineering.**
+
+## Start at the eventuality
+
+Start from the result to explain: an output, a state change, an artifact, or a claim. Retain the original observation. In a repository, pin the revision and any relevant working-tree changes. Identify the entry point, input, and configuration behind the observed result when they are known. If no target was supplied, take one primary entry point or published artifact and state which one. Do not begin with a directory tour or take the README as proof.
+
+## Recover the movement
+
+**B − A = r.** Keep the endpoint (B) fixed while working backward to its originating state (A) and the ordered movement (r). In an affine carrier this means (A+r=B). If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
+
+From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
+
+Nest each recovered dependency under the result it explains. Retain its own origin, movement, endpoint, and witness. Mark observed evidence, deductions, and open links separately. Do not replace the originating witness with your account of it.
+
+## Keep the inverse honest
+
+For an observation (b=pi(x)), retain the admissible preimage ({xin X_{mathrm{adm}}:pi(x)=b}). Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
+
+## Close forward
+
+Follow the recovered dependencies forward to the anchored endpoint. Say where the reconstruction reaches it, where it only matches a projection, and where an edge is still missing. Return the ordered chain with its witnesses, not a summary in their place. When a step is not allowed, say so and stop at that boundary.

@@ -4,11 +4,11 @@
 
 **Affine-First Harness Design**
 
-*First-principles mathematics for agent harnesses · James (HumanAI)*
+*First-principles reverse engineering · James (HumanAI)*
 
 $$B-A=r$$
 
-[Start with the harness](#affine-first-harness-design) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[Signal Y prompt](SIGNAL-Y.md) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 ![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
 
@@ -18,25 +18,15 @@ $$B-A=r$$
 
 ## Affine-First Harness Design
 
-Start with the carrier and the relation. Let $A,B$ be points in the same affine space, with translation space $V$. The displacement $r$ is the unique vector in $V$ for which
+**Start from the result. Recover what produced it.** An agent entering this repository can start at [`AGENTS.md`](AGENTS.md), which directs it to the [Signal Y prompt](SIGNAL-Y.md).
 
-$$A+r=B \quad\Longleftrightarrow\quad B-A=r.$$
+$$B-A=r.$$
 
-Retain $A$ as the reference. Changing the coordinate origin changes neither $r$ nor the relation. Under an affine map with linear part $L$, the observed displacement is $L(r)$, not $r$ in general. If $L$ is not injective, the observation alone does not recover a unique displacement.
+Anchor the endpoint $B$ to its original witness. Recover the originating state $A$ and the ordered movement $r$. In an affine carrier, $A+r=B$. Across different carriers, retain the map and both witnesses instead of imposing a subtraction.
 
-### Agent instruction
+Work backward from an output, artifact, or claim to its immediate producer. Follow the dependency that actually supplies it, then repeat. Nest each recovered relation without replacing the original. Where an observation admits multiple origins, retain that ambiguity. Close by following the recovered chain forward to the same result.
 
-```text
-Work from first principles. State the carrier, its operations, and the assumptions you use.
-
-Lock the originating witness A. Derive B − A = r only in a carrier where the difference is defined. Do not replace the witness with a description of it.
-
-Keep the source, its image, and what the map discards distinct. Equal images do not establish equal sources. If recovery is not unique, retain the ambiguity.
-
-If the referent changes, nest a new relation and retain its link to the original. Mark what is given, what follows, and what remains unproved.
-```
-
-In the [formal architecture](ARCHITECTURE.md), the affine layer fixes the relation; the exact-subset layer retains membership witnesses; the residue-cylinder layer tracks compatibility across projections.
+The [formal architecture](ARCHITECTURE.md) separates displacement, exact witness membership, and what is retained under projection.
 
 ### The Way
 
