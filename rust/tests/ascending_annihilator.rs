@@ -6,8 +6,11 @@ const ZERO: Mat = [0; 9];
 struct Space { n: usize, p: u32, exp: Vec<u32>, modulus: Vec<u32>, step: Mat, count: usize }
 impl Space {
     fn new(p: u32, exp: &[u32]) -> Option<Self> {
+        Self::with_cap(p, exp, 4096)
+    }
+    fn with_cap(p: u32, exp: &[u32], cap: usize) -> Option<Self> {
         if ![2,3].contains(&p) || exp.is_empty() || exp.len()>3 ||
-            exp.iter().any(|a| !(1..=4).contains(a)) { return None; }
+            exp.iter().any(|a| !(1..=7).contains(a)) { return None; }
         let n=exp.len();
         let modulus:Vec<_>=exp.iter().map(|a| p.pow(*a)).collect();
         let mut step=[1;9];
@@ -16,7 +19,7 @@ impl Space {
             step[i*n+j]=p.pow((exp[i]+1).saturating_sub(exp[j]));
             count=count.checked_mul((modulus[i]/step[i*n+j]) as usize)?;
         }}
-        (count<=4096).then_some(Self{n,p,exp:exp.to_vec(),modulus,step,count})
+        (count<=cap).then_some(Self{n,p,exp:exp.to_vec(),modulus,step,count})
     }
     fn matrix(&self, mut index:usize)->Mat {
         let mut a=ZERO;
@@ -144,6 +147,10 @@ fn reproduce_all_twelve_r11_carriers_and_probe_third_center() {
         for (a,b) in [(&zero,&j1),(&j1,&j2),(&j2,&j3)] {s.check_offdiag_at(&xs,&gens,a,b);}
         let l3=s.lie_next(&xs,&gens,&l2);
         let g3=s.group_next(&xs,&invs,&g2);
+        assert_eq!(l2,s.scalar_sum(&xs,&j2), "second scalar gate at p={p}, exponents={e:?}");
+        assert_eq!(l3,s.scalar_sum(&xs,&j3), "third scalar gate at p={p}, exponents={e:?}");
+        assert_eq!(l3,s.lie_next(&xs,&gens,&j2), "common third-center return at p={p}, exponents={e:?}");
+        assert_eq!(l3,g3, "third center mismatch at p={p}, exponents={e:?}");
         println!("p={p}, exponents={e:?}, N={}, L1={}, K={}, G2={}, L3={}, G3={}, S+J2=L2:{}, S+J3=L3:{}, L3=G3:{}",
             s.count,count(&l1),count(&j1),count(&g2),count(&l3),count(&g3),
             l2==s.scalar_sum(&xs,&j2),l3==s.scalar_sum(&xs,&j3),l3==g3);
@@ -155,7 +162,7 @@ fn diagonal_counterexample_and_admission_bounds() {
     let x=s.matrix(1); assert_eq!(x[0],2);
     for i in 0..s.count {let y=s.matrix(i);assert_eq!(s.mul(x,y),s.mul(y,x));}
     assert_eq!(s.mul(x,x)[0],4);
-    for (p,e) in [(1,&[3][..]),(2,&[][..]),(3,&[0][..]),(2,&[5][..]),(3,&[4,4][..])] {
+    for (p,e) in [(1,&[3][..]),(2,&[][..]),(3,&[0][..]),(2,&[8][..]),(3,&[4,4][..])] {
         assert!(Space::new(p,e).is_none());
     }
 }
@@ -371,4 +378,71 @@ fn second_lie_center_recovers_scalar_from_maximal_residue_and_leaves_j2() {
     }
     assert!(matrices > second_members && anchored_witnesses > second_members);
     println!("higher-center matrices: {matrices}; second-center members: {second_members}; anchored witnesses: {anchored_witnesses}");
+}
+
+#[test]
+fn third_center_transport_retains_the_ordered_scalar_factor() {
+    let mut matrices = 0;
+    let mut paired_returns = 0;
+    for (p, exp) in [(2, &[3,2][..]), (2, &[5,2][..]), (2, &[5,3][..]),
+                     (2, &[6,2][..]), (2, &[6,3][..]), (2, &[7,2][..]),
+                     (3, &[3,2][..]), (3, &[4,2][..])] {
+        let s = Space::new(p, exp).unwrap();
+        let xs: Vec<_> = (0..s.count).map(|i| s.matrix(i)).collect();
+        let invs: Vec<_> = xs.iter().map(|&x| s.inverse_one_plus(x)).collect();
+        let gens = s.generators();
+        let zero: Vec<_> = xs.iter().map(|&x| x == ZERO).collect();
+        let j1 = s.ann_next(&xs, &gens, &zero);
+        let j2 = s.ann_next(&xs, &gens, &j1);
+        let l1 = s.lie_next(&xs, &gens, &zero);
+        let l2 = s.lie_next(&xs, &gens, &l1);
+        let z1 = s.group_next(&xs, &invs, &zero);
+        let z2 = s.group_next(&xs, &invs, &z1);
+        let l3 = s.lie_next(&xs, &gens, &l2);
+        let z3 = s.group_next(&xs, &invs, &z2);
+        assert_eq!(z3, l3, "p={p}, exponents={exp:?}");
+        assert_eq!(l3,s.lie_next(&xs,&gens,&j2), "common third-center return, p={p}, exponents={exp:?}");
+        matrices += xs.len();
+
+        let one = s.unit();
+        let qmax = *s.modulus.iter().max().unwrap();
+        let scalars: Vec<_> = (0..qmax).step_by(p as usize).map(|v| {
+            let mut diag = ZERO;
+            for i in 0..s.n { diag[i*s.n+i] = v % s.modulus[i]; }
+            diag
+        }).collect();
+        for (i, &n) in xs.iter().enumerate() {
+            for (j, &x) in xs.iter().enumerate().step_by((s.count/16).max(1)) {
+                let d = s.sub(s.mul(n, x), s.mul(x, n));
+                let c = s.mul(s.mul(d, invs[i]), invs[j]);
+                let q = s.mul(s.add(one, x), s.add(one, n));
+                let group_gate = scalars.iter().any(|&v| j2[s.index(s.sub(d, s.mul(v,q)))]);
+                let lie_gate = scalars.iter().any(|&v| j2[s.index(s.sub(d, v))]);
+                assert_eq!(group_gate, z2[s.index(c)], "group transport, p={p}, exponents={exp:?}");
+                assert_eq!(lie_gate, l2[s.index(d)], "Lie scalar gate, p={p}, exponents={exp:?}");
+                paired_returns += 1;
+            }
+        }
+    }
+    println!("{matrices} matrices; {paired_returns} paired returns");
+}
+
+#[test]
+fn mixed_exponent_third_center_is_not_automatically_the_whole_carrier() {
+    // Use just three explicit ordered returns, not a full enumeration at this size.
+    let s = Space::with_cap(2, &[5,4], 32768).unwrap();
+    let mut n = ZERO;
+    n[3] = 2;
+    let mut x = ZERO;
+    x[2] = 1;
+    let _ = s.index(n);
+    let _ = s.index(x);
+    let lie = |a, b| s.sub(s.mul(a,b), s.mul(b,a));
+    let group = |a,b| s.mul(s.mul(lie(a,b),s.inverse_one_plus(a)),s.inverse_one_plus(b));
+    let l = lie(lie(lie(n,x),n),n);
+    let z = group(group(group(n,x),n),n);
+    let mut expected = ZERO;
+    expected[2] = 8;
+    assert_eq!(l, expected);
+    assert_eq!(z, expected);
 }

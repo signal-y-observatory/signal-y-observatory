@@ -21,7 +21,7 @@ def kExp {n : Nat} (a : Fin n → Nat) (M : Nat) (i j : Fin n) : Nat :=
 abbrev OnK {n : Nat} (p : Int) (a : Fin n → Nat) (M : Nat) (X : Matrix n) :=
   ∀ i j, p^(kExp a M i j) ∣ X i j
 
-private theorem pow_le_dvd (p : Int) {u v : Nat} (h : u ≤ v) : p^u ∣ p^v := by
+theorem pow_le_dvd (p : Int) {u v : Nat} (h : u ≤ v) : p^u ∣ p^v := by
   have he : v = u+(v-u) := by omega
   exact ⟨p^(v-u), (congrArg (fun k : Nat => p^k) he).trans (Int.pow_add _ _ _)⟩
 
@@ -55,7 +55,7 @@ private theorem one_admitted {n : Nat} {p : Int} {a : Fin n → Nat}
   have he : a i+1-a j = 0 := by omega
   simp [InvisibleCoefficient, he]
 
-private theorem elementary_admitted {n : Nat} {p : Int} {a : Fin n → Nat}
+theorem elementary_admitted {n : Nat} {p : Int} {a : Fin n → Nat}
     {i j : Fin n} {c : Int} (h : InvisibleCoefficient p a i j c) :
     Admitted p a (elementary i j c) := by
   intro r v
@@ -217,7 +217,7 @@ private theorem k_sub {n : Nat} (p : Int) (a : Fin n → Nat)
   · rw [product_sub_right]
     exact Int.dvd_sub (hRa i j) (hRb i j)
 
-private theorem subtract_admitted_scalar {n : Nat} (p : Int) (a : Fin n → Nat)
+theorem subtract_admitted_scalar {n : Nat} (p : Int) (a : Fin n → Nat)
     (C : Matrix n) (s : Int) (hC : Admitted p a C) (hs : p ∣ s) :
     Admitted p a (matSub C (scalarMatrix s)) := by
   intro i j
