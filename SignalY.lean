@@ -180,3 +180,11 @@ import SignalY.AffineHorizon
 
 import SignalY.AffineWitnessTree
 import SignalY.NiemeierEliminationTrace
+
+import SignalY.AscendingAnnihilator
+import SignalY.AscendingAnnihilatorGate
+import SignalY.SecondCenterCoefficients
+import SignalY.SecondCenterMatrixReturns
+import SignalY.SecondCenterGroupDiscrepancy
+import SignalY.SecondCenterDecomposition
+import SignalY.SecondCenterCorrespondence
