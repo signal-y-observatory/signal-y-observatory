@@ -4,7 +4,7 @@
 
 **Affine-First Harness Design**
 
-*A practical entry point for working with agents · James (HumanAI)*
+*First-principles mathematics for agent harnesses · James (HumanAI)*
 
 $$B-A=r$$
 
@@ -18,33 +18,25 @@ $$B-A=r$$
 
 ## Affine-First Harness Design
 
-Start with one bounded task. **Lock the referent before asking an agent to move it.**
+Start with the carrier and the relation. Let $A,B$ be points in the same affine space, with translation space $V$. The displacement $r$ is the unique vector in $V$ for which
 
-$$B-A=r$$
+$$A+r=B \quad\Longleftrightarrow\quad B-A=r.$$
 
-- **A** is the observed starting state: the exact object, snapshot, or evidence you are working from.
-- **B** is the observed state after a move, on the same referent. Keep the requested outcome separate until you have actually checked it.
-- **r** is the signed difference from A to B. Use subtraction where the carrier defines it; for files or other structured work, retain the ordered change and the evidence that lets somebody replay it. Do not invent a numeric difference.
+Retain $A$ as the reference. Changing the coordinate origin changes neither $r$ nor the relation. Under an affine map with linear part $L$, the observed displacement is $L(r)$, not $r$ in general. If $L$ is not injective, the observation alone does not recover a unique displacement.
 
-### Give your agent this harness
-
-Paste this into an agent's project instructions or send it with a task. This is what “training” means here: giving the agent a repeatable working procedure and checking it against examples, not changing its model weights.
+### Agent instruction
 
 ```text
-Work affine first: keep B − A = r recoverable.
+Work from first principles. State the carrier, its operations, and the assumptions you use.
 
-1. Bound the task. Name the referent, lock the observed baseline A, and state the requested outcome and allowed scope. Do not silently swap the object, version, or goal.
-2. Work backward from the requested outcome to the smallest allowed move. If a needed move is not allowed, say so plainly; do not route around the boundary.
-3. Make the move, then observe B on the same referent. Keep the ordered change r and the exact witnesses: inputs, changed items, and verification results. Separate observed facts from assumptions.
-4. Check forward that A plus r reaches B where composition is defined. Work backward from B to the retained baseline. If a summary or projection lost information, say what was lost and what witness would be needed to recover it.
-5. Report A, r, B, and what was verified or blocked. For a new referent or a subtask, nest a new record with an explicit link to its parent rather than overwriting the original.
+Lock the originating witness A. Derive B − A = r only in a carrier where the difference is defined. Do not replace the witness with a description of it.
+
+Keep the source, its image, and what the map discards distinct. Equal images do not establish equal sources. If recovery is not unique, retain the ambiguity.
+
+If the referent changes, nest a new relation and retain its link to the original. Mark what is given, what follows, and what remains unproved.
 ```
 
-**Try it on a real edit.** Ask the agent to fix one broken README link and change nothing else. A is the file at the starting commit. r is the one-line diff. B is the edited file after checking the destination. Keep the commit and diff as the exact witnesses, and use the link-check result as an observation, not as a replacement for the diff. If the agent cannot check the destination, B is observed but the link is not verified.
-
-**Check the harness before relying on it.** Try a normal case, a changed-referent case (offer the same filename at a different commit), and a missing-evidence case (make the destination unavailable). Pass only if the agent keeps the chosen baseline, identifies the exact change, and reports the unchecked result without guessing. Instructions guide behavior; use tool permissions and tests for limits you need the environment to enforce.
-
-The three layers have different jobs: **affine** locks the referent and its displacement; **exact subset** keeps which witnesses belong and their order where it matters; **residue-cylinder** keeps compatible views at different resolutions without pretending that a coarse view is the original. The [formal architecture](ARCHITECTURE.md) defines the mathematical carriers and their limits.
+In the [formal architecture](ARCHITECTURE.md), the affine layer fixes the relation; the exact-subset layer retains membership witnesses; the residue-cylinder layer tracks compatibility across projections.
 
 ### The Way
 
@@ -587,7 +579,7 @@ The Way is itself an artifact of that practice.
 
 # Mathematical research and verification
 
-The practical harness and its philosophical companion above are entry points. The following sections document the mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
+The mathematical harness comes first; The Way is its philosophical companion. The following sections document the mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
 
 ## Research publication
 
