@@ -86,6 +86,7 @@ $modules = @(
     'SetspaceResidueMachine'
     'SetspaceResidueDictionary'
     'SetspaceResidueDictionaryGuard'
+    'SetspaceResidueDictionaryMaster'
 )
 if ($CheckOnly) { $modules; exit 0 }
 foreach ($n in $modules) {

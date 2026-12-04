@@ -182,3 +182,7 @@ SetspaceResidueExecutable, SetspaceResidueSearch and SetspaceResidueMachine add 
 ## CP-SY-AUD-004.84: Dictionary reference and guarded originating membership
 
 Two new modules establish nine theorems (5+4), standalone exit 0 in 25.50 and 25.89 s respectively, standard axioms only. Association-list lookup agrees with search and the classical decoder; separation gives functional residue keys; guarded encoding recovers admitted origins and rejects nonmembers even on residue collision. Cumulative CP81--84 residue theorem count: 54. Modules 80--81 registered. The abstract dictionary is not a formal verification of Rust BTreeMap implementation, and no new Rust regression is claimed in this checkpoint. Full analytical rerun and manuscript integration remain open.
+
+## CP-SY-AUD-004.85: Finite analytical dictionary binding
+
+SetspaceResidueDictionaryMaster: five theorems, standalone exit 0 in 25.77 s, only standard axioms. The dictionary reference preserves exact index, character, term and finite master sums under exact-carrier and u64 hypotheses. Cumulative CP81--85 residue theorem count: 59. Registered analytical modules: 82. No formal Rust refinement, unrestricted machine computation, full 82-module rerun or manuscript integration is claimed.
