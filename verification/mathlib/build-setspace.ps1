@@ -77,6 +77,10 @@ $modules = @(
     'SetspaceMasterComplete'
     'SetspaceResidueBinding'
     'SetspaceResidueComplete'
+    'SetspaceResidueMinimum'
+    'SetspaceResidueSubset'
+    'SetspaceResidueSubsetMinimum'
+    'SetspaceResidueDecoded'
 )
 if ($CheckOnly) { $modules; exit 0 }
 foreach ($n in $modules) {
