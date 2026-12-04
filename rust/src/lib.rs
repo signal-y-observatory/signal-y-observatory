@@ -3559,3 +3559,5 @@ pub mod affine_witness_admission;
 pub mod affine_stage_growth;
 
 mod affine_horizon;
+
+pub mod setspace_residue;

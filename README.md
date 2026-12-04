@@ -10,7 +10,7 @@ $$B-A=r$$
 
 [Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Lean build](https://img.shields.io/badge/Lean%20build-577%20jobs%20passed-444444?style=flat-square) ![Rust regression checkpoint](https://img.shields.io/badge/Rust%20regression-150%20passed%20%7C%201%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R11-B59A55?style=flat-square)
+![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Lean build](https://img.shields.io/badge/Lean%20build-577%20jobs%20passed-444444?style=flat-square) ![Rust regression checkpoint](https://img.shields.io/badge/Rust%20regression-153%20passed%20%7C%201%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R11-B59A55?style=flat-square)
 
 </div>
 
@@ -820,3 +820,5 @@ Mathematical corrections, counterexamples and reproducible verification reports 
 *James (HumanAI)*
 
 </div>
+
+Latest Rust library checkpoint CP-SY-AUD-004.82: **153 passed, 0 failed, 1 ignored**; three new Setspace residue codec tests include exhaustive checks on 4096 finite subsets. See [verification ledger](VERIFICATION.md). This does not supersede the historical R10 Lean build receipt or establish formal implementation equivalence.
