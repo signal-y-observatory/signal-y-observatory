@@ -3297,51 +3297,7 @@ mod ternary_square_affine_regression {
     }
 }
 
-pub mod ternary_multi_rule_count {
-    // Canonical augmentation: reject a nonminimal prefix under
-    // permutations of completed input or output triples.
-    fn normalized_less(w:&[u8;15],order:&[usize])->bool{
-        let mut map=[u8::MAX;15];let mut next=0u8;
-        let mut i=0;
-        for &block in order{
-            for j in 0..3{
-                let k=w[3*block+j] as usize;
-                if map[k]==u8::MAX{map[k]=next;next+=1;}
-                let x=map[k];
-                if x!=w[i]{return x<w[i]}
-                i+=1;
-            }
-        }
-        false
-    }
-    fn visit(w:&mut [u8;15],i:usize,next:u8,total:&mut u64){
-        if i==6{
-            if !w[..3].iter().any(|x|w[3..6].contains(x)){return}
-            if normalized_less(w,&[1,0]){return}
-        }
-        if i==12{
-            if normalized_less(w,&[0,1,3,2])||normalized_less(w,&[1,0,2,3])||normalized_less(w,&[1,0,3,2]){return}
-        }
-        if i==15{
-            let mut reached=3u8;
-            for _ in 0..3{for a in 0..5{if reached&(1<<a)!=0{
-                for b in 2..5{if w[3*a..3*a+3].iter().any(|x|w[3*b..3*b+3].contains(x)){reached|=1<<b;}}
-            }}}
-            if reached!=31{return}
-            for swap in [false,true]{
-                for a in 2..5{for b in 2..5{if a!=b{
-                    let (x,y)=if swap{(1,0)}else{(0,1)};
-                    if normalized_less(w,&[x,y,a,b,9-a-b]){return}
-                }}}
-            }
-            *total+=1;return
-        }
-        for x in 0..=next{w[i]=x;visit(w,i+1,next.max(x+1),total);}
-    }
-    pub fn count()->u64{let mut total=0;visit(&mut [0;15],1,1,&mut total);total}
-    // Expensive exhaustive audit: invoke explicitly in release mode.
-    #[test]#[ignore]fn ternary_multi_published_count(){assert_eq!(count(),79359764);}
-}
+pub mod ternary_multi_rule_count;
 
 #[derive(Clone)]
 pub struct E8BlocksLock { rank: usize, carrier: GuardedLockedState }
