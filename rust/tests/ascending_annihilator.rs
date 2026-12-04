@@ -326,3 +326,49 @@ fn second_center_correspondence_matches_actual_group_commutators() {
     assert!(pairs > equal_returns && equal_returns > 0 && second_members > 0);
     println!("ordered pairs: {pairs}; annihilating equal returns: {equal_returns}; second-center members: {second_members}");
 }
+
+#[test]
+fn second_lie_center_recovers_scalar_from_maximal_residue_and_leaves_j2() {
+    let cases: &[(u32, &[u32])] = &[
+        (2, &[1]), (2, &[4]), (2, &[4, 3]), (2, &[3, 4]), (2, &[3, 3]),
+        (2, &[3, 2, 1]), (2, &[2, 3, 1]), (2, &[1, 2, 2]),
+        (3, &[3, 2]), (3, &[1, 2, 1]),
+    ];
+    let (mut matrices, mut second_members, mut anchored_witnesses) = (0, 0, 0);
+    for &(p, exp) in cases {
+        let s = Space::new(p, exp).unwrap();
+        let xs: Vec<_> = (0..s.count).map(|i| s.matrix(i)).collect();
+        let gens = s.generators();
+        let zero: Vec<_> = xs.iter().map(|&x| x == ZERO).collect();
+        let ann = s.ann_next(&xs, &gens, &zero);
+        let j2 = s.ann_next(&xs, &gens, &ann);
+        let l1 = s.lie_next(&xs, &gens, &zero);
+        let l2 = s.lie_next(&xs, &gens, &l1);
+        let scalar_j2 = s.scalar_sum(&xs, &j2);
+        let max = *exp.iter().max().unwrap();
+        for (ix, &x) in xs.iter().enumerate() {
+            let support_test = (0..s.n).all(|i| (0..s.n).all(|j| {
+                let k = if exp[j] < max { exp[i] } else { exp[i] - 1 };
+                x[i*s.n+j] % p.pow(k) == 0
+            }));
+            assert_eq!(ann[ix], support_test, "K support: p={p}, exp={exp:?}, ix={ix}");
+            assert_eq!(l2[ix], scalar_j2[ix], "L2 and S+J2: p={p}, exp={exp:?}, ix={ix}");
+            if l2[ix] {
+                second_members += 1;
+                for (m, &e) in exp.iter().enumerate() {
+                    if e != max { continue; }
+                    let u = x[m*s.n+m];
+                    assert_eq!(u % p, 0);
+                    let mut sc = ZERO;
+                    for i in 0..s.n { sc[i*s.n+i] = u % s.modulus[i]; }
+                    let h = s.sub(x, sc);
+                    assert!(j2[s.index(h)], "p={p}, exp={exp:?}, index={ix}, max={m}");
+                    anchored_witnesses += 1;
+                }
+            }
+            matrices += 1;
+        }
+    }
+    assert!(matrices > second_members && anchored_witnesses > second_members);
+    println!("higher-center matrices: {matrices}; second-center members: {second_members}; anchored witnesses: {anchored_witnesses}");
+}

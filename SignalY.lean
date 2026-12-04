@@ -188,3 +188,4 @@ import SignalY.SecondCenterMatrixReturns
 import SignalY.SecondCenterGroupDiscrepancy
 import SignalY.SecondCenterDecomposition
 import SignalY.SecondCenterCorrespondence
+import SignalY.HigherCenterScalar
