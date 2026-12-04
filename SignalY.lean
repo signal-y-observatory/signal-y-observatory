@@ -201,3 +201,4 @@ import SignalY.SimultaneousSmithRecovery
 import SignalY.SmithPrecisionLoss
 import SignalY.AffineSections
 import SignalY.CompatibleNestedSections
+import SignalY.FixedWidthReconstruction
