@@ -10,7 +10,7 @@ $$B-A=r$$
 
 [Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Lean build](https://img.shields.io/badge/Lean%20build-577%20jobs%20passed-444444?style=flat-square) ![Rust regression checkpoint](https://img.shields.io/badge/Rust%20regression-153%20passed%20%7C%201%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R13-B59A55?style=flat-square)
+![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
 
 </div>
 
@@ -556,7 +556,7 @@ The preceding text is the philosophical companion to Signal Y. The following sec
 
 **[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
 
-> **Cumulative Recovery 406-R13** · Active research · Subject to revision · [Errata and verification status](publications/406-R12-Errata.md)
+> **Cumulative Recovery 406-R14** · Active research · Subject to revision · [R14 proof status and theorem ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md)
 
 The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
@@ -568,7 +568,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Cumulative Recovery 406-R13** and remains subject to revision.
+The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Cumulative Recovery 406-R14** and remains subject to revision.
 
 ## 01 — Affine foundation
 
@@ -723,7 +723,7 @@ The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies 
 
 Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). The independent clean baseline build is a separate obligation.
 
-Independent R8 baseline (`15405dc675080a8ad79aa4857088b310b283ac89`): 475 Lean build jobs completed successfully (clean worktree, 736.27 s); Rust library regression 128 passed, 1 ignored, 0 failed. Recorded R10 combined local checkpoint: **577 Lean build jobs completed successfully (local incremental build including concurrent verification work); 150 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). The optional Setspace Mathlib lane additionally registers 70 analytical modules; the 69 recovered originals and five new master-identity theorems have separate compilation receipts. R11 integrates those results, ternary behavior and the affine determinant bridge. The full 70-module rerun was outstanding at R11; the current 82-module lane is documented in the verification ledger and has not been rerun end-to-end for R13. These results do not certify all manuscript claims or implementation equivalence.
+Independent R8 baseline (`15405dc675080a8ad79aa4857088b310b283ac89`): 475 Lean build jobs completed successfully (clean worktree, 736.27 s); Rust library regression 128 passed, 1 ignored, 0 failed. Recorded R10 combined local checkpoint: **577 Lean build jobs completed successfully (local incremental build including concurrent verification work); 150 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). The optional Setspace Mathlib lane additionally registers 70 analytical modules; the 69 recovered originals and five new master-identity theorems have separate compilation receipts. R11 integrates those results, ternary behavior and the affine determinant bridge. The full 70-module rerun was outstanding at R11; the current 82-module lane is documented in the verification ledger and has not been rerun end-to-end for R14. These results do not certify all manuscript claims or implementation equivalence.
 
 Reproduce the Rust library regression with `cargo test --manifest-path rust/Cargo.toml --lib`.
 
@@ -824,3 +824,5 @@ Mathematical corrections, counterexamples and reproducible verification reports 
 Latest Rust library checkpoint CP-SY-AUD-004.82: **153 passed, 0 failed, 1 ignored**; three new Setspace residue codec tests include exhaustive checks on 4096 finite subsets. See [verification ledger](VERIFICATION.md). This does not supersede the historical R10 Lean build receipt or establish formal implementation equivalence.
 
 R13 (383 physical pages) retains the R12 corrections and adds the finite analytical dictionary recovery supplement. CP81--85: 59 checked residue theorems, 82 registered analytical modules; finite dictionary sums agree with mathematical sums under exact-carrier and u64 hypotheses. Full analytical rerun and formal Rust refinement remain open. [R13 publication notes](publications/406-R13-Notes.md).
+
+R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). Higher-center reconstruction and formal Rust refinement remain open.

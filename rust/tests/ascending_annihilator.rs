@@ -1,0 +1,328 @@
+//! Bounded finite reference checker for the Signal Y invisible-endomorphism carrier.
+//! Row i is reduced modulo p^a_i. Column j annihilates the order-p generator.
+type Mat = [u32; 9];
+const ZERO: Mat = [0; 9];
+#[derive(Clone)]
+struct Space { n: usize, p: u32, exp: Vec<u32>, modulus: Vec<u32>, step: Mat, count: usize }
+impl Space {
+    fn new(p: u32, exp: &[u32]) -> Option<Self> {
+        if ![2,3].contains(&p) || exp.is_empty() || exp.len()>3 ||
+            exp.iter().any(|a| !(1..=4).contains(a)) { return None; }
+        let n=exp.len();
+        let modulus:Vec<_>=exp.iter().map(|a| p.pow(*a)).collect();
+        let mut step=[1;9];
+        let mut count=1usize;
+        for i in 0..n { for j in 0..n {
+            step[i*n+j]=p.pow((exp[i]+1).saturating_sub(exp[j]));
+            count=count.checked_mul((modulus[i]/step[i*n+j]) as usize)?;
+        }}
+        (count<=4096).then_some(Self{n,p,exp:exp.to_vec(),modulus,step,count})
+    }
+    fn matrix(&self, mut index:usize)->Mat {
+        let mut a=ZERO;
+        for k in 0..self.n*self.n {
+            let radix=(self.modulus[k/self.n]/self.step[k]) as usize;
+            a[k]=(index%radix) as u32*self.step[k]; index/=radix;
+        }
+        a
+    }
+    fn index(&self,a:Mat)->usize {
+        let mut id=0;
+        for k in (0..self.n*self.n).rev() {
+            let modulus=self.modulus[k/self.n];
+            assert!(a[k]<modulus && a[k]%self.step[k]==0);
+            id=id*(modulus/self.step[k]) as usize+(a[k]/self.step[k]) as usize;
+        }
+        id
+    }
+    fn unit(&self)->Mat {
+        let mut a=ZERO; for i in 0..self.n {a[i*self.n+i]=1;} a
+    }
+    fn add(&self,a:Mat,b:Mat)->Mat {
+        let mut out=ZERO;
+        for k in 0..self.n*self.n {out[k]=(a[k]+b[k])%self.modulus[k/self.n];} out
+    }
+    fn sub(&self,a:Mat,b:Mat)->Mat {
+        let mut out=ZERO;
+        for k in 0..self.n*self.n {let m=self.modulus[k/self.n];out[k]=(a[k]+m-b[k])%m;} out
+    }
+    fn mul(&self,a:Mat,b:Mat)->Mat {
+        let mut out=ZERO;
+        for i in 0..self.n {for j in 0..self.n {
+            let mut sum=0;
+            for k in 0..self.n {sum+=a[i*self.n+k]*b[k*self.n+j];}
+            out[i*self.n+j]=sum%self.modulus[i];
+        }} out
+    }
+    fn inverse_one_plus(&self,x:Mat)->Mat {
+        let one=self.unit();
+        let mut out=one;
+        let mut pow=one;
+        let neg=self.sub(ZERO,x);
+        // Each invisible map lowers order. Verify termination and both inverse identities.
+        for _ in 0..*self.exp.iter().max().unwrap() {
+            pow=self.mul(pow,neg);
+            out=self.add(out,pow);
+        }
+        assert_eq!(pow,ZERO);
+        assert_eq!(self.mul(self.add(one,x),out),one);
+        assert_eq!(self.mul(out,self.add(one,x)),one);
+        out
+    }
+    fn generators(&self)->Vec<Mat> {
+        (0..self.n*self.n).filter_map(|k| {
+            if self.step[k]==self.modulus[k/self.n] {return None;}
+            let mut a=ZERO; a[k]=self.step[k]; Some(a)
+        }).collect()
+    }
+    fn ann_next(&self, xs:&[Mat], gens:&[Mat], prev:&[bool])->Vec<bool> {
+        xs.iter().map(|&x| gens.iter().all(|&y|
+            prev[self.index(self.mul(x,y))] && prev[self.index(self.mul(y,x))])).collect()
+    }
+    fn lie_next(&self,xs:&[Mat],gens:&[Mat],prev:&[bool])->Vec<bool> {
+        xs.iter().map(|&x| gens.iter().all(|&y|
+            prev[self.index(self.sub(self.mul(x,y),self.mul(y,x)))])).collect()
+    }
+    fn group_next(&self,xs:&[Mat],invs:&[Mat],prev:&[bool])->Vec<bool> {
+        xs.iter().enumerate().map(|(i,&x)| {
+            if prev[i] {return true;} // upper central sequence is increasing
+            xs.iter().enumerate().all(|(j,&y)|{
+                let d=self.sub(self.mul(x,y),self.mul(y,x));
+                let c=self.mul(self.mul(d,invs[i]),invs[j]);
+                prev[self.index(c)]
+            })
+        }).collect()
+    }
+    fn scalar_sum(&self,xs:&[Mat],ideal:&[bool])->Vec<bool> {
+        let modulus=*self.modulus.iter().max().unwrap();
+        let scalars:Vec<_>=(0..modulus).step_by(self.p as usize).map(|s|{
+            let mut out=ZERO;
+            for i in 0..self.n {out[i*self.n+i]=s%self.modulus[i];}
+            out
+        }).collect();
+        xs.iter().map(|&x|scalars.iter().any(|&s|ideal[self.index(self.sub(x,s))])).collect()
+    }
+    fn check_offdiag_at(&self,xs:&[Mat],gens:&[Mat],prev:&[bool],next:&[bool]) {
+        for (i,&x) in xs.iter().enumerate() {
+            if (0..self.n).any(|j|x[j*self.n+j]!=0) {continue;}
+            let c=gens.iter().all(|&y|prev[self.index(self.sub(self.mul(x,y),self.mul(y,x)))]);
+            assert_eq!(c,next[i],"off-diagonal gate failed");
+        }
+    }
+}
+fn count(v:&[bool])->usize {v.iter().filter(|&&x| x).count()}
+
+#[test]
+fn reproduce_all_twelve_r11_carriers_and_probe_third_center() {
+    let cases:&[(u32,&[u32],[usize;4])]=&[
+        (2,&[1,1],[1,1,1,1]),(2,&[2,1],[4,4,4,4]),
+        (2,&[3,2],[64,8,4,64]),(2,&[4,2],[128,16,4,128]),
+        (2,&[4,3],[1024,16,4,128]),(2,&[3,3],[256,32,16,256]),
+        (2,&[4,4],[4096,64,16,512]),(2,&[3,2,1],[256,16,8,256]),
+        (2,&[4,2,1],[512,32,8,512]),(2,&[3,3,1],[1024,128,64,1024]),
+        (3,&[2,2],[81,81,81,81]),(3,&[3,2],[729,27,9,729]),
+    ];
+    for &(p,e,want) in cases {
+        let s=Space::new(p,e).unwrap();
+        let xs:Vec<_>=(0..s.count).map(|i|s.matrix(i)).collect();
+        for (i,&x) in xs.iter().enumerate(){assert_eq!(s.index(x),i);}
+        let gens=s.generators();
+        let invs:Vec<_>=xs.iter().map(|&x|s.inverse_one_plus(x)).collect();
+        let mut zero=vec![false;s.count];zero[0]=true;
+        let j1=s.ann_next(&xs,&gens,&zero);
+        let l1=s.lie_next(&xs,&gens,&zero);
+        let g1=s.group_next(&xs,&invs,&zero);
+        assert_eq!(l1,g1);
+        assert_eq!(l1,s.scalar_sum(&xs,&j1));
+        let j2=s.ann_next(&xs,&gens,&j1);
+        let j3=s.ann_next(&xs,&gens,&j2);
+        let l2=s.lie_next(&xs,&gens,&l1);
+        let g2=s.group_next(&xs,&invs,&g1);
+        assert_eq!(l2,s.lie_next(&xs,&gens,&j1));
+        assert_eq!(l2,g2);
+        assert_eq!([s.count,count(&l1),count(&j1),count(&g2)],want);
+        for (a,b) in [(&zero,&j1),(&j1,&j2),(&j2,&j3)] {s.check_offdiag_at(&xs,&gens,a,b);}
+        let l3=s.lie_next(&xs,&gens,&l2);
+        let g3=s.group_next(&xs,&invs,&g2);
+        println!("p={p}, exponents={e:?}, N={}, L1={}, K={}, G2={}, L3={}, G3={}, S+J2=L2:{}, S+J3=L3:{}, L3=G3:{}",
+            s.count,count(&l1),count(&j1),count(&g2),count(&l3),count(&g3),
+            l2==s.scalar_sum(&xs,&j2),l3==s.scalar_sum(&xs,&j3),l3==g3);
+    }
+}
+#[test]
+fn diagonal_counterexample_and_admission_bounds() {
+    let s=Space::new(2,&[3]).unwrap();
+    let x=s.matrix(1); assert_eq!(x[0],2);
+    for i in 0..s.count {let y=s.matrix(i);assert_eq!(s.mul(x,y),s.mul(y,x));}
+    assert_eq!(s.mul(x,x)[0],4);
+    for (p,e) in [(1,&[3][..]),(2,&[][..]),(3,&[0][..]),(2,&[5][..]),(3,&[4,4][..])] {
+        assert!(Space::new(p,e).is_none());
+    }
+}
+
+#[test]
+fn mixed_exponent_ordered_returns_and_diagonal_multiplier() {
+    let mut comparisons = 0;
+    for (p, exps) in [(2,&[3,2][..]), (2,&[4,3][..]), (2,&[3,2,1][..]),
+                      (3,&[3,2][..]), (3,&[2,1,1][..])] {
+        let space = Space::new(p,exps).unwrap();
+        let one = space.unit();
+        let n = space.n;
+        for idx in 0..space.count {
+            let a = space.matrix(idx);
+            for i in 0..n {
+                for j in 0..n {
+                    let c = space.step[i*n+j];
+                    if c == space.modulus[i] { continue; }
+                    let mut x = ZERO;
+                    x[i*n+j] = c;
+                    let left = space.mul(a,x);
+                    let right = space.mul(x,a);
+                    let d = space.sub(left,right);
+                    let q = space.mul(space.add(one,x),space.add(one,a));
+                    for r in 0..n {
+                        let m = space.modulus[r];
+                        assert_eq!(left[r*n+r], if r == j {a[j*n+i]*c % m} else {0});
+                        assert_eq!(right[r*n+r], if r == i {c*a[j*n+i] % m} else {0});
+                        assert_eq!(q[r*n+r] % p, 1);
+                        comparisons += 3;
+                        if i == j {
+                            assert_eq!(d[r*n+r], 0);
+                            if r != i {
+                                assert_eq!(d[r*n+i], p*a[r*n+i] % m);
+                                comparisons += 1;
+                            }
+                            comparisons += 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    println!("mixed-exponent matrix comparisons: {comparisons}");
+}
+
+#[test]
+fn concrete_group_discrepancy_retains_factor_order_and_row_moduli() {
+    let cases: &[(u32, &[u32])] = &[
+        (2,&[3,2]),(2,&[4,3]),(2,&[3,2,1]),(2,&[4,4]),(3,&[3,2]),
+    ];
+    let mut pair_checks=0usize;
+    let mut inverse_checks=0usize;
+    let mut noncommuting=0usize;
+    for &(p, exp) in cases {
+        let s=Space::new(p,exp).unwrap();
+        let one=s.unit();
+        let xs:Vec<_>=(0..s.count).map(|i|s.matrix(i)).collect();
+        let invs:Vec<_>=xs.iter().map(|&x|{
+            let inv=s.inverse_one_plus(x); // verifies both inverse identities and nilpotence
+            let _=s.index(s.sub(inv,one)); // correction is invisible
+            inverse_checks+=1;
+            inv
+        }).collect();
+        let step=(s.count/64).max(1);
+        for (i,&x) in xs.iter().enumerate() {
+            for (j,&y) in xs.iter().enumerate().step_by(step) {
+                let g=s.add(one,x);
+                let h=s.add(one,y);
+                let gh=s.mul(g,h);
+                let hg=s.mul(h,g);
+                let c=s.sub(s.mul(s.mul(gh,invs[i]),invs[j]),one);
+                let _=s.index(c);
+                let d=s.sub(s.mul(x,y),s.mul(y,x));
+                assert_eq!(s.mul(c,hg),d,"p={p}, exp={exp:?}, pair=({i},{j})");
+                pair_checks+=1;
+                if d!=ZERO {noncommuting+=1;}
+            }
+        }
+    }
+    assert!(noncommuting>0);
+    println!("inverse witnesses: {inverse_checks}; ordered discrepancy pairs: {pair_checks}; noncommuting: {noncommuting}");
+}
+
+#[test]
+fn center_recovery_uses_the_locked_maximal_coefficient() {
+    let cases: &[(u32, &[u32])] = &[
+        (2, &[1]), (2, &[4]), (2, &[3, 3]), (2, &[4, 3]), (2, &[2, 4]),
+        (2, &[3, 2, 1]), (2, &[1, 2, 2]), (3, &[3, 2]), (3, &[1, 2, 1]),
+    ];
+    let (mut checked, mut central, mut maximum_witnesses) = (0, 0, 0);
+    for &(p, exp) in cases {
+        let s = Space::new(p, exp).unwrap();
+        let xs: Vec<_> = (0..s.count).map(|i| s.matrix(i)).collect();
+        let gens = s.generators();
+        let zero: Vec<_> = xs.iter().map(|&x| x == ZERO).collect();
+        let ann = s.ann_next(&xs, &gens, &zero);
+        let lie = s.lie_next(&xs, &gens, &zero);
+        let max = *exp.iter().max().unwrap();
+        let precision = p.pow(max - 1);
+        for (ix, &x) in xs.iter().enumerate() {
+            let mut first = None;
+            for (i, &a) in exp.iter().enumerate() {
+                if a != max { continue; }
+                let scalar = x[i * s.n + i];
+                assert_eq!(scalar % p, 0);
+                let mut diag = ZERO;
+                for j in 0..s.n {
+                    diag[j * s.n + j] = scalar % s.modulus[j];
+                }
+                let h = s.sub(x, diag);
+                assert_eq!(s.add(diag, h), x);
+                assert_eq!(ann[s.index(h)], lie[ix], "p={p}, exp={exp:?}, index={ix}");
+                if lie[ix] {
+                    if let Some(previous) = first {
+                        assert_eq!(scalar % precision, previous);
+                    }
+                    first = Some(scalar % precision);
+                    maximum_witnesses += 1;
+                }
+            }
+            checked += 1;
+            central += usize::from(lie[ix]);
+        }
+    }
+    assert!(checked > central);
+    assert!(maximum_witnesses > central);
+    println!("matrices: {checked}; central matrices: {central}; maximal witnesses: {maximum_witnesses}");
+}
+
+#[test]
+fn second_center_correspondence_matches_actual_group_commutators() {
+    let cases: &[(u32, &[u32])] = &[
+        (2, &[1]), (2, &[4]), (2, &[2, 3]), (2, &[3, 3]), (2, &[4, 3]),
+        (2, &[3, 2, 1]), (2, &[1, 2, 2]), (3, &[2, 2]), (3, &[3, 2]),
+    ];
+    let (mut pairs, mut second_members, mut equal_returns) = (0, 0, 0);
+    for &(p, exp) in cases {
+        let s = Space::new(p, exp).unwrap();
+        let xs: Vec<_> = (0..s.count).map(|i| s.matrix(i)).collect();
+        let zero: Vec<_> = xs.iter().map(|&x| x == ZERO).collect();
+        let gens = s.generators();
+        let ann = s.ann_next(&xs, &gens, &zero);
+        let center = s.lie_next(&xs, &gens, &zero);
+        let invs: Vec<_> = xs.iter().map(|&x| s.inverse_one_plus(x)).collect();
+        let one = s.unit();
+        for (ix, &x) in xs.iter().enumerate() {
+            let g = s.add(one, x);
+            let (mut is_g2, mut is_l2, mut is_k2) = (true, true, true);
+            for (iy, &y) in xs.iter().enumerate() {
+                let h = s.add(one, y);
+                let d = s.sub(s.mul(x, y), s.mul(y, x));
+                let c = s.sub(s.mul(s.mul(s.mul(g, h), invs[ix]), invs[iy]), one);
+                is_g2 &= center[s.index(c)];
+                is_l2 &= center[s.index(d)];
+                let in_k = ann[s.index(d)];
+                is_k2 &= in_k;
+                if in_k {
+                    assert_eq!(c, d, "p={p}, exp={exp:?}, pair=({ix},{iy})");
+                    equal_returns += 1;
+                }
+                pairs += 1;
+            }
+            assert_eq!((is_g2, is_l2), (is_k2, is_k2), "p={p}, exp={exp:?}, index={ix}");
+            second_members += usize::from(is_g2);
+        }
+    }
+    assert!(pairs > equal_returns && equal_returns > 0 && second_members > 0);
+    println!("ordered pairs: {pairs}; annihilating equal returns: {equal_returns}; second-center members: {second_members}");
+}
