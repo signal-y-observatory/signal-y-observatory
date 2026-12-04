@@ -10,7 +10,7 @@ B−A=r
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness)
 
-[![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square)](#verification) [![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)](publications/SignalY.pdf)
+[![Merged Lean core build](https://img.shields.io/badge/Lean%20core-611%20jobs%20passed-444444?style=flat-square)](#verification) [![Rust library regression](https://img.shields.io/badge/Rust%20library-158%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Draft](https://img.shields.io/badge/Draft-406--R15-B59A55?style=flat-square)](publications/SignalY.pdf)
 
 [Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md) · [The Way](#the-way)
 
@@ -632,7 +632,7 @@ The mathematical harness comes first; The Way is its philosophical companion. Th
 
 **[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
 
-> **Cumulative Recovery 406-R14** · Active research · Subject to revision · [R14 proof status and theorem ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md)
+> **Cumulative Recovery 406-R15** · Active research · Subject to revision · [R15 occurrence verification](publications/406-R15-Verification.md) | [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md)
 
 The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
@@ -644,7 +644,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Cumulative Recovery 406-R14** and remains subject to revision.
+The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Cumulative Recovery 406-R15** and remains subject to revision.
 
 ## 01 — Affine foundation
 

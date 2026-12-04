@@ -43520,3 +43520,3508 @@ trailer
 startxref
 3862208
 %%EOF
+
+% Written by MuPDF 1.28.6
+
+2623 0 obj
+<</Type/Pages/Count 14/Parent 2868 0 R/Kids[2620 0 R 2700 0 R 2743 0 R 3265 0 R 3289 0 R 3296 0 R 3303 0 R 3312 0 R 3315 0 R 6087 0 R 6089 0 R 6091 0 R 6700 0 R 7329 0 R]>>
+endobj
+
+2868 0 obj
+<</Type/Pages/Count 22/Parent 2870 0 R/Kids[2306 0 R 2623 0 R]>>
+endobj
+
+2870 0 obj
+<</Type/Pages/Count 133/Parent 2871 0 R/Kids[2866 0 R 2867 0 R 2868 0 R]>>
+endobj
+
+2871 0 obj
+<</Type/Pages/Count 384/Kids[2869 0 R 2870 0 R]>>
+endobj
+
+3050 0 obj
+<</Type/Catalog/Pages 2871 0 R/AF[3053 0 R]/Names 3049 0 R/PageMode/UseAttachments/PageLabels<</Nums[0<</P(Recovery)>>1<</P(323-)/S/D>>30<</P(26a)>>31<</P(26b)>>32<</P(26c)>>41<</P(323-)/S/D/St 30>>299<</P(262-S)/S/D>>338<</P(323-)/S/D/St 265>>365<</P(288b)>>366<</P(323-)/S/D/St 292>>373<</P(406-X)/S/D>>]>>/OpenAction 450 0 R/Outlines 7356 0 R>>
+endobj
+
+3051 0 obj
+<</Producer(pdfTeX-1.40.26)/Author<FEFF004A0061006D00650073002020140020005300690067006E0061006C00200059002000520065007300650061007200630068>/Title(Signal Y - Cumulative Recovery 406-R15)/Subject(R14 retained; CP87 ordered occurrence identity and historical replay)/Creator(LaTeX with hyperref)/Keywords(Signal Y, affine, exact subset, residue-cylinder, cumulative recovery)/CreationDate(D:20261201163042Z)/ModDate(D:20261204021500Z)/Trapped null/PTEX.Fullbanner(This is pdfTeX, Version 3.141592653-2.6-1.40.26 \(TeX Live 2025/dev/Debian\) kpathsea version 6.4.0/dev)>>
+endobj
+
+3320 0 obj
+<</Type/Page/Contents[7318 0 R 7319 0 R 7320 0 R 7321 0 R 7322 0 R 7323 0 R 7324 0 R 7325 0 R 7326 0 R 7327 0 R]/Resources<</Font<</F2 3317 0 R/F3 3318 0 R/F4 3319 0 R/helv 3423 0 R/hebo 6082 0 R>>>>/MediaBox[0 0 612 792]/Rotate 0/Parent 456 0 R/Annots[6109 0 R 6112 0 R 6115 0 R 6730 0 R 7355 0 R]>>
+endobj
+
+7312 0 obj
+<</Type/Annot/Subtype/Redact/P 3320 0 R/F 4/Rect[50 374 561 455]/IC[1 1 1]/AP<</N 7313 0 R>>/NM(fitz-A0)>>
+endobj
+
+7313 0 obj
+<</Type/XObject/Subtype/Form/BBox[50 374 561 455]/Matrix[1 0 0 1 0 0]/Length 49>>
+stream
+1 0 0 RG
+51 375 m
+560 375 l
+560 454 l
+51 454 l
+s
+
+endstream
+endobj
+
+7314 0 obj
+<</Type/Annot/Subtype/Redact/P 3320 0 R/F 4/Rect[50 211 561 359]/IC[1 1 1]/AP<</N 7315 0 R>>/NM(fitz-A1)>>
+endobj
+
+7315 0 obj
+<</Type/XObject/Subtype/Form/BBox[50 211 561 359]/Matrix[1 0 0 1 0 0]/Length 49>>
+stream
+1 0 0 RG
+51 212 m
+560 212 l
+560 358 l
+51 358 l
+s
+
+endstream
+endobj
+
+7316 0 obj
+<</Type/Annot/Subtype/Redact/P 3320 0 R/F 4/Rect[60 161 552 202]/IC[1 1 1]/AP<</N 7317 0 R>>/NM(fitz-A2)>>
+endobj
+
+7317 0 obj
+<</Type/XObject/Subtype/Form/BBox[60 161 552 202]/Matrix[1 0 0 1 0 0]/Length 49>>
+stream
+1 0 0 RG
+61 162 m
+551 162 l
+551 201 l
+61 201 l
+s
+
+endstream
+endobj
+
+7318 0 obj
+<</Length 2701>>
+stream
+q .133333 .133333 .133333 rg BT/F2 13 Tf 209.943 725 TD <4a414d45532097205349474e414c2059205245534541524348>Tj ET BT/F3 30 Tf 151.005 660 TD (The Relational Universe)Tj ET BT/F2 21 Tf 268.956 625 TD (Signal Y)Tj ET BT/F2 11 Tf 141.638 558 TD (Working Draft 323 with recovered mathematical continuation through 406)Tj ET .533333 .533333 .533333 RG 255 473 102 37 re S BT/F4 17 Tf 275.2385 485 TD (B - A = r)Tj ET Q q 1 1 1 rg 1 1 1 RG 195 573 222 26 re B Q q 1 1 1 rg 1 1 1 RG 260 532 92 18 re B Q q 1 1 1 rg 1 1 1 RG 60 245 493 31 re B Q q 1 1 1 rg 1 1 1 RG 195 577 222 24 re B Q q 1 1 1 rg 1 1 1 RG 61 245 458 30 re B Q q 1 1 1 rg 1 1 1 RG 196.184 579.728 219.63195 22.031983 re B Q q 1 1 1 rg 1 1 1 RG 62 249.89002 431.87986 25.26001 re B Q q 1 1 1 rg 1 1 1 RG 196 579.395 205.90494 20.654969 re B Q q 1 1 1 rg 1 1 1 RG 62 260.30903 310.13996 12.365967 re B Q q 1 1 1 rg 1 1 1 RG 62 247.30902 310.60795 12.365967 re B Q q 1 1 1 rg 1 1 1 RG 54 68.31598 164.72397 16.524048 re B Q q 1 1 1 rg 1 1 1 RG 54 54.30902 312.6419 12.365967 re B Q q 1 1 1 rg 1 1 1 RG 54 41.30902 305.6129 12.365971 re B Q q 1 1 1 rg 1 1 1 RG 368.35505 49.19 17.769989 13.340031 re B Q q 1 1 1 rg 1 1 1 RG 54 68.31598 164.72397 16.524048 re B Q q 1 1 1 rg 1 1 1 RG 54 54.30902 298.63798 12.365967 re B Q q 1 1 1 rg 1 1 1 RG 54 41.30902 292.11296 12.365971 re B Q q 1 1 1 rg 1 1 1 RG 54 68.31598 171.39597 16.524048 re B Q q 1 1 1 rg 1 1 1 RG 54 54.30902 298.63798 12.365967 re B Q q 1 1 1 rg 1 1 1 RG 54 41.30902 309.62693 12.365971 re B Q q 1 1 1 rg 1 1 1 RG 0 0 612 457 re B Q q 1 1 1 rg 1 1 1 RG 230 528 152 23 re B Q q .25 .31 .39 rg .25 .31 .39 RG BT/helv 11 Tf 262.286 539.44 TD[(4 December 2026)]TJ ET Q q .6 .43 .2 RG .8 w 62 373 m 550 373 l S Q q Q q .09 .16 .26 rg Q q Q q Q q .25 .31 .39 rg Q q .94 .96 .98 rg 62 120 488 22 re f Q q .09 .16 .26 rg .09 .16 .26 RG BT/hebo 10 Tf 69 129.4 TD[<526561642074686520A73334303220636F7272656374696F6E20616E6420636F756E7465726578616D706C65>]TJ ET Q q .94 .96 .98 rg 62 94 488 22 re f Q q .09 .16 .26 rg .09 .16 .26 RG BT/hebo 10 Tf 69 103.4 TD[<526561642074686520666F726D616C20737461747573206F6620A7372E333333>]TJ ET Q q .94 .96 .98 rg 62 68 488 22 re f Q q .09 .16 .26 rg .09 .16 .26 RG BT/hebo 10 Tf 69 77.4 TD[(Read the Setspace update and page manifest)]TJ ET Q q 1 1 1 rg 1 1 1 RG 60 374 492 78 re B Q q Q q Q q .94 .96 .98 rg 62 40 488 22 re f Q q .09 .16 .26 rg .09 .16 .26 RG BT/hebo 10 Tf 69 49.4 TD[(Read the finite dictionary recovery supplement \(p. 383\))]TJ ET Q q 1 1 1 rg 1 1 1 RG 50 374 511 81 re B Q q 1 1 1 rg 1 1 1 RG 50 211 511 148 re B Q q .09 .16 .26 rg Q q .25 .31 .39 rg Q q .09 .16 .26 rg Q q .09 .16 .26 rg Q q .09 .16 .26 rg Q q .09 .16 .26 rg Q q Q
+endstream
+endobj
+
+7319 0 obj
+<</Length 73/Filter/FlateDecode>>
+stream
+x⁄„*‰25P067Q054T∞0T(JÂ ‡2T ¡ w£(]¡â+êã¨÷®§÷–ƒÇÄb3C3CK#º ƒ%¯
+endstream
+endobj
+
+7320 0 obj
+<</Length 116/Filter/FlateDecode>>
+stream
+x⁄U«±
+1E—~æ‚}A6ô…º! "lß§]W˝ˇ¬µîÀ-éºeÏRê◊
+®®©)˙√„vyA}A ©Iâ„˛èü;Nõj·ú◊Ø,QŸÇtÕÆtóüB£i∂jŸ®≥´ÛÌπO≤Îrê/õ
+endstream
+endobj
+
+7321 0 obj
+<</Length 151/Filter/FlateDecode>>
+stream
+x⁄Uç±
+B1E˜~Eæ‡Ÿ&ÌM‚ à‡¶t≠:Ë‡˜õ>'	Åú‰$q/∑≠.ê∑&)qäôÍìV˜ˆ¯P`™ù&N4I∞,t⁄ˇ·˚FÁuRte\Q–†Ïç†ëΩŒÏE$À®=≤ÛƒÊÛ“	P$ïü«ùhÃH∞t3EçóN3JféZÏ'Ü©es©∑´ÓËæzS-~
+endstream
+endobj
+
+7322 0 obj
+<</Length 110/Filter/FlateDecode>>
+stream
+x⁄Uâ1
+¬@E˚9≈?¡∫≥≥3£ Å∞S¶6ëç6"Ò˛Ö€ÜÔÒ¯¥—ƒ»}≠ê*I‚É√ª-_∞ V§|BbC*Ü˚¥ÀﬂÛY›é∆^KÆOSck%[≥’Ω[˙ßùãÀÂWÉnÙ‡b
+endstream
+endobj
+
+7323 0 obj
+<</Length 271/Filter/FlateDecode>>
+stream
+x⁄ïQ1Nƒ0ÏÛä}A∞◊ˆl,!äì(¢!8P@qºüŸΩ”IW"K±=ﬁô›ôL«È∞NYWñV•hûkïı[n>«◊Ø‰,Î.sÍ2g»¨êÁá´Îœáº‹6-πTM(hV—L5Y2≈Œ+ÍÁÜwdtVûæ¿Nú,Â≠Ésì´¯…µX•^çljù∑ùı≈ÿ!G∞…≠ï]6æ/ËV8É+wæf8:»Œ 3ƒŸ„Óu}ºÚüñπ∂¨ˇMÄ”5ÔÈπ≥ÔŸ±'“ôÑOSòqo1a¶≥Õß≈ÿB§úÛÑ73wçz—⁄ûm‰ŸÔÇQ’´JËÊﬁ¬;"øÓˇÂ§ƒÑ7*w·ˇ~ùû¶?”¬s3
+endstream
+endobj
+
+7324 0 obj
+<</Length 108/Filter/FlateDecode>>
+stream
+x⁄Uà1
+B1D˚=≈ú ?ª?;! ÇøS∂!—FDÔ_òVÜ«„ç|‰¢»s
+/0˜‰Üxayˆ˚∫"RnHJ$#.ßø¸>p›9È’ÿ»…J≠ez∞[¶qTggôØ’∂ø≈&«ê≥¸ KÿΩ
+endstream
+endobj
+
+7325 0 obj
+<</Length 262/Filter/FlateDecode>>
+stream
+x⁄ïQ1N1ÏÛ
+ø`I€!¢@BHt†tàÌÌrP~∆Œ“ïhã›ôLÏôŸÙïÓF*îÒR!Æu°ÒIW«Ì„áJ°±”í;-≈ha£Áá¯˝N/7“Lm3ml≈VÎÌX8€n’jèWTS∞®7iùW†Éuútºqós(°É"CSCc∂É?)d≈i±ç ò]õúnYLRË∞ÀYWÖk
+_s8ø_<w‹æé«ã8/¢Öˇ€ÇªFRÅwRë”øw8ù˛|wwÑ4Ÿ=2æUÏ:Z—ËÌ˘‡ÍôgÁ9h„/ì˙6Ù”úâ^]å§—€Ï˘ÃÀ‹ˇeãƒ˜#=•_øPr]
+endstream
+endobj
+
+7326 0 obj
+<</Length 41>>
+stream
+
+q
+62 172 488 24 re
+h
+.94 .96 .98 rg f
+Q
+
+endstream
+endobj
+
+7327 0 obj
+<</Length 142/Filter/FlateDecode>>
+stream
+x⁄Uã±
+B1E˜~Eæ†¶I{”Ç8"∏)›ƒE}O˝ˇ¡ÙmíÂû{O¬'l{Hƒ~â–(Uâô˙ãVœÈ˙¶ƒ‘gä‹(&P–iˇáﬂù◊EPêêÖ-£¢c6AF±±‰¡P®9/Õ‰‰÷í’]”ö7√ac‹|π”¸[™±L¬™Z5K€\˙!Ïz8ÜgT)Ü
+endstream
+endobj
+
+7328 0 obj
+<</Font<</hebo 7330 0 R/helv 7334 0 R>>>>
+endobj
+
+7329 0 obj
+<</Type/Page/MediaBox[0 0 612 792]/Rotate 0/Resources 7328 0 R/Parent 2623 0 R/Contents[7331 0 R 7332 0 R 7333 0 R 7335 0 R 7336 0 R 7337 0 R 7338 0 R 7339 0 R 7340 0 R 7341 0 R 7342 0 R 7343 0 R 7344 0 R 7345 0 R 7346 0 R 7347 0 R 7349 0 R 7351 0 R 7353 0 R 7354 0 R]/Annots[7348 0 R 7350 0 R 7352 0 R]>>
+endobj
+
+7330 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>
+endobj
+
+7331 0 obj
+<</Length 129/Filter/FlateDecode>>
+stream
+x⁄MäΩ
+1Ñ˚<≈>A‹ÏŒ‰àÖ ÇùíNlºÀi#¢Ô_∏•√¸§O⁄˜TDCEôºeó˛íÕs‹ﬂRT˙*πJÜK6πˇ¬˜!◊-
+fS6S[MÆ^m°yqF_AZ<k‡(D¯äãìT*fK0à›≠ü“°ßs˙¬"Ó
+endstream
+endobj
+
+7332 0 obj
+<</Length 44>>
+stream
+
+q
+54 726 m
+558 726 l
+.8 w
+.6 .43 .2 RG S
+Q
+
+endstream
+endobj
+
+7333 0 obj
+<</Length 114/Filter/FlateDecode>>
+stream
+x⁄U Ω
+¬@‡~übû‡‹˚õK@R∞S∂!ßç}ˇ¬5ù,Û+o9òD®_D-‡†!∞vœÂæ"÷tDàDp^Ê?~∏ÓKoâÖ’≥≤$egfnÓmY\5È÷3{„Ô≥ç”ÕNr49ÀõÎ.
+endstream
+endobj
+
+7334 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>
+endobj
+
+7335 0 obj
+<</Length 149/Filter/FlateDecode>>
+stream
+x⁄UãΩ
+AÉ˚}äyÇsg2?.àÖ Çù≤ùXywZh°ÖœÔ¿U	_Rﬁe◊SM1ôí+£˛¢’cz~âô˙LÉ‡t£Û·Ø~ÓtŸ(¨ h∞&£≤ô™å®)ï	kÑ‘∏I5¯‚pìÍ ‹¡nnêe°‚Õ'Áêhπ»ö<<_Ÿ-ôFıy!ÅÌµÀæóS˘>Æ,@
+endstream
+endobj
+
+7336 0 obj
+<</Length 121/Filter/FlateDecode>>
+stream
+x⁄Uä±¬@C˜|Öø‡∏‰ÓíûÑ: °Jl†làÖ™¿R!¯ˇÅtƒl?ô>tpb‰0£U¥>§‹·+vØÂ˛¯J¨H¢∏LÛ˚ƒu_Y7u]¥…,Yõ Z¨FÁ†ë&AK|™µxeùï≠+„ÕOtt:”«P4
+endstream
+endobj
+
+7337 0 obj
+<</Length 333/Filter/FlateDecode>>
+stream
+x⁄ïRªNƒ0ÏÛ˛Ç`Ø◊ª±Ñ(ê(¢@π
+(†‡˚ô]'‚hNßËÚòôùÔ1\œC
+ø
+á¢2&-a~ØÎ€WH)Ã-å±Ü1II¬√Ì…„ÁKxº‰$+E[ä¨ vèkí§ˇ˝kïUòhª€ê+P¨E	∏Ö"WÊŒÓ,5¨ÇI¥q°—˙”ÁD∆#Zç›ﬂA≠Äó|j1%ÕÓß;´Ü°…g-G
+ëWOÛ›I%íF…ëÙ¸R®ö¨*∆±L^,H÷=òX(+n˝ÄP(Bi≥Ö∞Mû 0ö©=\vÆ)‰≠¥≈Àl¶nÛ<h∂¢<´¡Î˝ß@õ}Ï,·pVf¯Ã?ï∞éq*gØâ˘Ür€]õ∂,Z¸Z*‰Ôy˝ÿ~≠p_ Wê≠ã…’2x÷
+9"oS™Øü5¡æD=œÕ<‹ﬂ‰(™É
+endstream
+endobj
+
+7338 0 obj
+<</Length 120/Filter/FlateDecode>>
+stream
+x⁄Uâª
+B1D˚˝ä˘Çò«ﬁâ±D∞S“âçöx˝ˇ¬ΩÈd‡0sF>≤´‡-ìBù/®/¨Êv{#$‘éEπ@∏HúÛ˚ƒe£kñú≤≤Á»¬ƒ¿{ÙFÂc<…lgÆQ£œŸºZü∆k‹^ÎQˆUNÚ]w Ø
+endstream
+endobj
+
+7339 0 obj
+<</Length 327/Filter/FlateDecode>>
+stream
+x⁄ïRªNƒ0ÏÛ˛Ç`'Î›XBHâîQ%>(é
+æüôMí”5ß»ÒcΩ3;„mæö˚±I!‚K!Kì6Y„g∏˘®«üêR°ç%¥IC€ixy‹møﬂ√ÎmVM:iQÈ¢ı&ö0≤ıÿuò±G¨bóµj10hÓ"3Lπí"¬€∏Wâ¡ˇ≤âúN8ÀÊy⁄/›¨Íq‚¿#;Ú¨0_ïú÷{˛â»í÷ àïîÒ£ö‹ΩçO;Criµèz•%:ìÿ(¶G!k'°∏sÈ·ÖE†¥•≤0ä^e!¶é∏±´sq’y‘ÛfHXë¸lo	§g∆àjÃss›H:IºbÒÇí€8‰´õc€ﬁß
+ˆœm·W∞ˇé∏o∫ûNÁn.7\m¶«ÂOuqh€`ŒUX¡•qÂcÛ‹¸ùÆÌ
+endstream
+endobj
+
+7340 0 obj
+<</Length 41>>
+stream
+
+q
+54 343 504 56 re
+h
+.94 .96 .98 rg f
+Q
+
+endstream
+endobj
+
+7341 0 obj
+<</Length 152/Filter/FlateDecode>>
+stream
+x⁄Uå¡
+1DÔ˝ä|Amìf≤Ò à‡MÈM<Ë∫’ãà˛ˇ¡¨ûdÃ0/^a›B¶‰ %±!≤P{–‚>]ûî3µN1Uätÿ˛≈˜çéÀtcNPÉ[Âdb
+q©;<çN ™®3Ïm¬à<8√Ë∏rRÒÆ†ª+ÓÏÀ?~^ÙÏΩ9•l"Á’©Ì¬¶Ö}¯ L-
+endstream
+endobj
+
+7342 0 obj
+<</Length 132/Filter/FlateDecode>>
+stream
+x⁄Uå±
+Ç1Ñ˜>Eû†&is± ÇnJ7qÚ∑:Ë†Éœo@Â8∏Ô‡.=“™'!	¡®XÕ‚F˝N≥Î˘ˆ"ÍÉ27  
+⁄o˛y°√¬gTSò3No V√ÍEπL ^00¡¢ãÊ´πˇ,lçœó◊»ÕY€Úÿ∑i›”.Ω–Ì&*
+endstream
+endobj
+
+7343 0 obj
+<</Length 108/Filter/FlateDecode>>
+stream
+x⁄Uâ±
+¬@D˚˝ä˘ÇÛˆÓvB@,Ñ∞S∂ì4¬EÛˇÖõRÜaxo‰+gEé(¨°jKyÑøqxı«Z·+vïîHÖ∏Õ∏=q?iC·HF+uh±+{…·w◊hÏÒÿiÒãL.W˘Fçë
+endstream
+endobj
+
+7344 0 obj
+<</Length 349/Filter/FlateDecode>>
+stream
+x⁄ïR;Nƒ@Ìsä9Aò±«vFBHâîQ,Ÿd)†ÄÇÛÛÏâ@+™UÂ3ˆ˚Ÿ√Áp;%e\%IM‘h,&i˛HWoÎ˚w*%Õ[sKc—4í¶ß˚≥œØSzæff°\-∫R÷ä7÷EãÓ™M7]çq“‚\4ù¨RFÖ‡Ω£N‚ıàéjAﬂÇ:?:∞’käMÅ|d0ËbçÄ_¡‚hj;«$sﬁE+(≥r·ÇøtRÁ ≠ﬁºÃg±òç v/&;,‚YAÁvŸ
+§∏!P.êD!ì¨Ö∞¬¬*› ZCºpàx6Ù(Çp#›÷f¡ÿzÄ¸
+ú
+{+F”Ç5Gºù”mb@–∞è&4ı`MÂ70vﬁı/Â1OrÒ¢¯¯}10pÑ∆ÃçµØÅyE›Ò7FÉç°£ñêãÜ™X¶?¶éµ/P$zÔÊ·q¯tz¢÷
+endstream
+endobj
+
+7345 0 obj
+<</Length 84/Filter/FlateDecode>>
+stream
+x⁄„*‰r
+·2T0 BCS#CC=KÖê\˝å‘§|CcÖê4êêû°ôÇûëôBê;
+∑(]!⁄∆‘ÿÃÿ,Õ‹¿Ã‘.6ƒãÀ5Ñ+ê e¯u
+endstream
+endobj
+
+7346 0 obj
+<</Length 303/Filter/FlateDecode>>
+stream
+x⁄ïR±N≈0‹˚˛Çê8é›Hà	!±Å∫!‘◊Ú`‡˚9ªΩ'¶◊™Mr9€wNÜœ·v
+eºÖöP{*÷h˙†´„Ú˛M•–¥R ùRQJ¨Ùt∂¸z£ÁÎ∆⁄¥‚ÎñM¨r6 &Z¥Î¬Y’öŒ:7pDÏV´˛g†XØ&Œ«w@§≥+∏+r5måLçÕ#¡ı1‚1´ZÅHŸÛıÅ¢E≈≤ÆûwSÜ\¿ÇS*◊ÒÊez8kÅI“ö˘‚&®†à?ÕÕ£»&¢E√ƒnÍƒÇÛ4,7Ï6óÚ-‚[ü—∞W¨]rÇˆYÁhÕhOﬁLÇk;÷aıÛäßˆÅçÛw4±Éz÷#≤˙¸_s4ß<∂ã{◊æCá€ﬂ´±Z/QÎnáoîì
+endstream
+endobj
+
+7347 0 obj
+<</Length 120/Filter/FlateDecode>>
+stream
+x⁄Uä=
+Ç1D˚=≈ú ÓÊgB@,>¡NI'¢6"zˇ¬µîifﬁ<yÀ“≈†C…∞òBBbıò◊L—o⁄åë8Ó˛ÊÁé”:g∫D%Ÿ8ŸjfâZ#KUZm˛π√ÏîﬁÜ{˘Á’∂9˜Ωlª‰æuÅ
+endstream
+endobj
+
+7348 0 obj
+<</A<</S/URI/URI(https://github.com/signal-y-observatory/signal-y-observatory/blob/c3f1ee288d4ac98fa11200c5093bc781d541511b/AuditOccurrenceIdentityReplay.lean)>>/Rect[54 116 558 136]/BS<</W 0>>/Subtype/Link/NM(fitz-L0)>>
+endobj
+
+7349 0 obj
+<</Length 121/Filter/FlateDecode>>
+stream
+x⁄Uã=
+BAÉ˚9EN∞ÓÏOÜ±x Çù≤ùÿË€ßçàﬁøpƒJB·K‰%SEt)jÅF˝Å’}\û^—Ñÿîâ8Ó˛Í˚Ü”∫&´ñ≠§»∆Ÿ"Ø¨ú›√
+’›∏p8U˙ í3˚¶øÚènŒ}/€.˘ =Ô ª
+endstream
+endobj
+
+7350 0 obj
+<</A<</S/URI/URI(https://github.com/signal-y-observatory/signal-y-observatory/blob/c3f1ee288d4ac98fa11200c5093bc781d541511b/rust/src/occurrence_identity.rs)>>/Rect[54 94 558 114]/BS<</W 0>>/Subtype/Link/NM(fitz-L1)>>
+endobj
+
+7351 0 obj
+<</Length 116/Filter/FlateDecode>>
+stream
+x⁄Uäª
+B1D˚˝ä˘Ç∏õ«,±D∏ùíNlîD˝ˇ¬X^Ü√pòëèÏõt∆P2ºÜÑˆ¬ÊŸooò¢≠FÑHúè+˝>pŸ≤xd%'âÊyˆ`è ;3˝øO3vÊ®ûÊk∏≤ÏÆmëCìì¸ €ä≈
+endstream
+endobj
+
+7352 0 obj
+<</A<</S/URI/URI(https://github.com/signal-y-observatory/signal-y-observatory/blob/c3f1ee288d4ac98fa11200c5093bc781d541511b/VERIFICATION.md)>>/Rect[54 72 558 92]/BS<</W 0>>/Subtype/Link/NM(fitz-L2)>>
+endobj
+
+7353 0 obj
+<</Length 42>>
+stream
+
+q
+54 66 m
+558 66 l
+.7 w
+.6 .43 .2 RG S
+Q
+
+endstream
+endobj
+
+7354 0 obj
+<</Length 147/Filter/FlateDecode>>
+stream
+x⁄ïç±
+AD˚˝ä|¡ôÕlí[A;e;±∫Û¥8-¸~s`c)√ﬁ0a“3m[ ƒ°LZ®hQjZ›ØÛõ*µâ∫H:‰p•”˛_7:Ø\mñΩXu3V15ÿ¥êãWa0LFdD„_}ˇFr	[Ô’a5ñ≤¬Œq}Ÿ–£l.Ìêv-”#1ù
+endstream
+endobj
+
+7355 0 obj
+<</A<</S/GoTo/D[7329 0 R/XYZ 0 792 0]>>/Rect[62 172 550 196]/BS<</W 0>>/Subtype/Link/NM(fitz-L4)>>
+endobj
+
+7356 0 obj
+<</Type/Outlines/Count -1/First 7357 0 R/Last 7864 0 R>>
+endobj
+
+7357 0 obj
+<</A<</S/GoTo/D[3320 0 R/XYZ 72 756 0]>>/Next 7358 0 R/Parent 7356 0 R/Title(Cumulative recovery 406-R11)>>
+endobj
+
+7358 0 obj
+<</A<</S/GoTo/D[944 0 R/XYZ 72 756 0]>>/Next 7359 0 R/Parent 7356 0 R/Prev 7357 0 R/Title(Introduction)>>
+endobj
+
+7359 0 obj
+<</Count -10/A<</S/GoTo/D[953 0 R/XYZ 72 756 0]>>/First 7360 0 R/Last 7369 0 R/Next 7370 0 R/Parent 7356 0 R/Prev 7358 0 R/Title(Basic Form of Models)>>
+endobj
+
+7360 0 obj
+<</A<</S/GoTo/D[953 0 R/XYZ 72 756 0]>>/Next 7361 0 R/Parent 7359 0 R/Title(Basic structure)>>
+endobj
+
+7361 0 obj
+<</A<</S/GoTo/D[953 0 R/XYZ 72 756 0]>>/Next 7362 0 R/Parent 7359 0 R/Prev 7360 0 R/Title(Transformation rules)>>
+endobj
+
+7362 0 obj
+<</A<</S/GoTo/D[953 0 R/XYZ 72 756 0]>>/Next 7363 0 R/Parent 7359 0 R/Prev 7361 0 R/Title(Transformation of relational collections)>>
+endobj
+
+7363 0 obj
+<</A<</S/GoTo/D[966 0 R/XYZ 72 756 0]>>/Next 7364 0 R/Parent 7359 0 R/Prev 7362 0 R/Title(Transformation order and backward alignment)>>
+endobj
+
+7364 0 obj
+<</A<</S/GoTo/D[966 0 R/XYZ 72 756 0]>>/Next 7365 0 R/Parent 7359 0 R/Prev 7363 0 R/Title(Local transformations and overlap)>>
+endobj
+
+7365 0 obj
+<</A<</S/GoTo/D[966 0 R/XYZ 72 756 0]>>/Next 7366 0 R/Parent 7359 0 R/Prev 7364 0 R/Title(Composition and nested movement)>>
+endobj
+
+7366 0 obj
+<</A<</S/GoTo/D[966 0 R/XYZ 72 756 0]>>/Next 7367 0 R/Parent 7359 0 R/Prev 7365 0 R/Title(Branching transformations and ancestry)>>
+endobj
+
+7367 0 obj
+<</A<</S/GoTo/D[971 0 R/XYZ 72 756 0]>>/Next 7368 0 R/Parent 7359 0 R/Prev 7366 0 R/Title(Branching under the triple-lattice sequence)>>
+endobj
+
+7368 0 obj
+<</A<</S/GoTo/D[971 0 R/XYZ 72 756 0]>>/Next 7369 0 R/Parent 7359 0 R/Prev 7367 0 R/Title(Affine root and carrier representation)>>
+endobj
+
+7369 0 obj
+<</A<</S/GoTo/D[1000 0 R/XYZ 72 756 0]>>/Parent 7359 0 R/Prev 7368 0 R/Title(Triple-lattice structure and backward alignment)>>
+endobj
+
+7370 0 obj
+<</Count -8/A<</S/GoTo/D[1070 0 R/XYZ 72 756 0]>>/First 7371 0 R/Last 7401 0 R/Next 7402 0 R/Parent 7356 0 R/Prev 7359 0 R/Title(Typical Behaviors)>>
+endobj
+
+7371 0 obj
+<</Count -1/A<</S/GoTo/D[1070 0 R/XYZ 72 756 0]>>/First 7372 0 R/Last 7372 0 R/Next 7373 0 R/Parent 7370 0 R/Title(Rule representation and finite classification)>>
+endobj
+
+7372 0 obj
+<</A<</S/GoTo/D[3415 0 R/XYZ 72 756 0]>>/Parent 7371 0 R/Title(3.1.1 Verified derivation: affine and reversible rules)>>
+endobj
+
+7373 0 obj
+<</Count -18/A<</S/GoTo/D[1077 0 R/XYZ 72 756 0]>>/First 7374 0 R/Last 7391 0 R/Next 7392 0 R/Parent 7370 0 R/Prev 7371 0 R/Title(Periodicity and growth)>>
+endobj
+
+7374 0 obj
+<</A<</S/GoTo/D[4002 0 R/XYZ 72 756 0]>>/Next 7375 0 R/Parent 7373 0 R/Title(3.2 Recursive translation and invariant displacement)>>
+endobj
+
+7375 0 obj
+<</A<</S/GoTo/D[4004 0 R/XYZ 72 756 0]>>/Next 7376 0 R/Parent 7373 0 R/Prev 7374 0 R/Title(3.2 Exact return and distinct support)>>
+endobj
+
+7376 0 obj
+<</A<</S/GoTo/D[4006 0 R/XYZ 72 756 0]>>/Next 7377 0 R/Parent 7373 0 R/Prev 7375 0 R/Title(3.2 Ordered occurrences and residue projection)>>
+endobj
+
+7377 0 obj
+<</A<</S/GoTo/D[4008 0 R/XYZ 72 756 0]>>/Next 7378 0 R/Parent 7373 0 R/Prev 7376 0 R/Title(3.2 Three-lattice closure and verification boundary)>>
+endobj
+
+7378 0 obj
+<</A<</S/GoTo/D[4503 0 R/XYZ 72 756 0]>>/Next 7379 0 R/Parent 7373 0 R/Prev 7377 0 R/Title(3.3 Recursive affine growth and closure)>>
+endobj
+
+7379 0 obj
+<</A<</S/GoTo/D[4505 0 R/XYZ 72 756 0]>>/Next 7380 0 R/Parent 7373 0 R/Prev 7378 0 R/Title(3.3 Exact membership and residue projection)>>
+endobj
+
+7380 0 obj
+<</A<</S/GoTo/D[4507 0 R/XYZ 72 756 0]>>/Next 7381 0 R/Parent 7373 0 R/Prev 7379 0 R/Title(3.3 Anchored independent basis recovery)>>
+endobj
+
+7381 0 obj
+<</A<</S/GoTo/D[4509 0 R/XYZ 72 756 0]>>/Next 7382 0 R/Parent 7373 0 R/Prev 7380 0 R/Title(3.3 Exact cardinality and termination)>>
+endobj
+
+7382 0 obj
+<</A<</S/GoTo/D[4511 0 R/XYZ 72 756 0]>>/Next 7383 0 R/Parent 7373 0 R/Prev 7381 0 R/Title(3.3 Verification receipts and scope)>>
+endobj
+
+7383 0 obj
+<</A<</S/GoTo/D[5015 0 R/XYZ 72 756 0]>>/Next 7384 0 R/Parent 7373 0 R/Prev 7382 0 R/Title(3.3 Least saturation horizon)>>
+endobj
+
+7384 0 obj
+<</A<</S/GoTo/D[5017 0 R/XYZ 72 756 0]>>/Next 7385 0 R/Parent 7373 0 R/Prev 7383 0 R/Title(3.3 Ordered binary witness trees)>>
+endobj
+
+7385 0 obj
+<</A<</S/GoTo/D[5019 0 R/XYZ 72 756 0]>>/Next 7386 0 R/Parent 7373 0 R/Prev 7384 0 R/Title(3.3 Signed coefficient conservation)>>
+endobj
+
+7386 0 obj
+<</A<</S/GoTo/D[5021 0 R/XYZ 72 756 0]>>/Next 7387 0 R/Parent 7373 0 R/Prev 7385 0 R/Title(3.3 Originating independent seed basis)>>
+endobj
+
+7387 0 obj
+<</A<</S/GoTo/D[5023 0 R/XYZ 72 756 0]>>/Next 7388 0 R/Parent 7373 0 R/Prev 7386 0 R/Title(3.3 Balanced displacement synthesis)>>
+endobj
+
+7388 0 obj
+<</A<</S/GoTo/D[5025 0 R/XYZ 72 756 0]>>/Next 7389 0 R/Parent 7373 0 R/Prev 7387 0 R/Title(3.3 Exact displacement-budget threshold)>>
+endobj
+
+7389 0 obj
+<</A<</S/GoTo/D[5027 0 R/XYZ 72 756 0]>>/Next 7390 0 R/Parent 7373 0 R/Prev 7388 0 R/Title(3.3 Matching worst-case lower bound)>>
+endobj
+
+7390 0 obj
+<</A<</S/GoTo/D[5029 0 R/XYZ 72 756 0]>>/Next 7391 0 R/Parent 7373 0 R/Prev 7389 0 R/Title(3.3 Nested projection and residue saturation)>>
+endobj
+
+7391 0 obj
+<</A<</S/GoTo/D[5031 0 R/XYZ 72 756 0]>>/Parent 7373 0 R/Prev 7390 0 R/Title(3.3 Executable contracts and verification)>>
+endobj
+
+7392 0 obj
+<</A<</S/GoTo/D[1077 0 R/XYZ 72 756 0]>>/Next 7393 0 R/Parent 7370 0 R/Prev 7373 0 R/Title(Growth through affine closure)>>
+endobj
+
+7393 0 obj
+<</A<</S/GoTo/D[1077 0 R/XYZ 72 756 0]>>/Next 7394 0 R/Parent 7370 0 R/Prev 7392 0 R/Title(Dimensional emergence)>>
+endobj
+
+7394 0 obj
+<</Count -4/A<</S/GoTo/D[1077 0 R/XYZ 72 756 0]>>/First 7395 0 R/Last 7398 0 R/Next 7399 0 R/Parent 7370 0 R/Prev 7393 0 R/Title(Multiple rules and disconnected structures)>>
+endobj
+
+7395 0 obj
+<</A<</S/GoTo/D[3491 0 R/XYZ 72 756 0]>>/Next 7396 0 R/Parent 7394 0 R/Title(3.1.2 Orbit iteration and scalar classification)>>
+endobj
+
+7396 0 obj
+<</A<</S/GoTo/D[3499 0 R/XYZ 72 756 0]>>/Next 7397 0 R/Parent 7394 0 R/Prev 7395 0 R/Title(3.5.2 Kernel stabilization and stable image)>>
+endobj
+
+7397 0 obj
+<</A<</S/GoTo/D[3502 0 R/XYZ 72 756 0]>>/Next 7398 0 R/Parent 7394 0 R/Prev 7396 0 R/Title(3.5.3 Canonical history and finite admission)>>
+endobj
+
+7398 0 obj
+<</A<</S/GoTo/D[3505 0 R/XYZ 72 756 0]>>/Parent 7394 0 R/Prev 7397 0 R/Title(3.5.3 Exact digit record and verification)>>
+endobj
+
+7399 0 obj
+<</A<</S/GoTo/D[1088 0 R/XYZ 72 756 0]>>/Next 7400 0 R/Parent 7370 0 R/Prev 7394 0 R/Title(Recursive growth and nesting)>>
+endobj
+
+7400 0 obj
+<</A<</S/GoTo/D[5568 0 R/XYZ 72 756 0]>>/Next 7401 0 R/Parent 7370 0 R/Prev 7399 0 R/Title(3-BR-1 Behavior lattices and exact residue pullback)>>
+endobj
+
+7401 0 obj
+<</A<</S/GoTo/D[5570 0 R/XYZ 72 756 0]>>/Parent 7370 0 R/Prev 7400 0 R/Title(3-BR-2 Ternary affine orbit classification)>>
+endobj
+
+7402 0 obj
+<</Count -33/A<</S/GoTo/D[1117 0 R/XYZ 72 756 0]>>/First 7403 0 R/Last 7435 0 R/Next 7436 0 R/Parent 7356 0 R/Prev 7370 0 R/Title(Limiting Behavior and Emergent Geometry)>>
+endobj
+
+7403 0 obj
+<</A<</S/GoTo/D[1117 0 R/XYZ 72 756 0]>>/Next 7404 0 R/Parent 7402 0 R/Title(Affine and metric structure)>>
+endobj
+
+7404 0 obj
+<</A<</S/GoTo/D[1117 0 R/XYZ 72 756 0]>>/Next 7405 0 R/Parent 7402 0 R/Prev 7403 0 R/Title(Euclidean lattice construction)>>
+endobj
+
+7405 0 obj
+<</A<</S/GoTo/D[1117 0 R/XYZ 72 756 0]>>/Next 7406 0 R/Parent 7402 0 R/Prev 7404 0 R/Title(Classical root lattices)>>
+endobj
+
+7406 0 obj
+<</A<</S/GoTo/D[1122 0 R/XYZ 72 756 0]>>/Next 7407 0 R/Parent 7402 0 R/Prev 7405 0 R/Title(Exceptional root lattices)>>
+endobj
+
+7407 0 obj
+<</A<</S/GoTo/D[1122 0 R/XYZ 72 756 0]>>/Next 7408 0 R/Parent 7402 0 R/Prev 7406 0 R/Title(Affine continuity and the tetracode)>>
+endobj
+
+7408 0 obj
+<</A<</S/GoTo/D[1126 0 R/XYZ 72 756 0]>>/Next 7409 0 R/Parent 7402 0 R/Prev 7407 0 R/Title(Metric preservation and dimensional reduction)>>
+endobj
+
+7409 0 obj
+<</A<</S/GoTo/D[1129 0 R/XYZ 72 756 0]>>/Next 7410 0 R/Parent 7402 0 R/Prev 7408 0 R/Title(Limiting geometry and continuous carriers)>>
+endobj
+
+7410 0 obj
+<</A<</S/GoTo/D[1129 0 R/XYZ 72 756 0]>>/Next 7411 0 R/Parent 7402 0 R/Prev 7409 0 R/Title(Curvature and local geometric structure)>>
+endobj
+
+7411 0 obj
+<</A<</S/GoTo/D[1133 0 R/XYZ 72 756 0]>>/Next 7412 0 R/Parent 7402 0 R/Prev 7410 0 R/Title(Geodesics and relational movement)>>
+endobj
+
+7412 0 obj
+<</A<</S/GoTo/D[1133 0 R/XYZ 72 756 0]>>/Next 7413 0 R/Parent 7402 0 R/Prev 7411 0 R/Title(Lorentzian geometry and invariant spacetime intervals)>>
+endobj
+
+7413 0 obj
+<</A<</S/GoTo/D[1138 0 R/XYZ 72 756 0]>>/Next 7414 0 R/Parent 7402 0 R/Prev 7412 0 R/Title(Lorentzian movement and worldlines)>>
+endobj
+
+7414 0 obj
+<</A<</S/GoTo/D[1138 0 R/XYZ 72 756 0]>>/Next 7415 0 R/Parent 7402 0 R/Prev 7413 0 R/Title(Causal structure and relational ordering)>>
+endobj
+
+7415 0 obj
+<</A<</S/GoTo/D[1142 0 R/XYZ 72 756 0]>>/Next 7416 0 R/Parent 7402 0 R/Prev 7414 0 R/Title(Local causality and global relational continuity)>>
+endobj
+
+7416 0 obj
+<</A<</S/GoTo/D[1147 0 R/XYZ 72 756 0]>>/Next 7417 0 R/Parent 7402 0 R/Prev 7415 0 R/Title(Geometric invariants under relational transformation)>>
+endobj
+
+7417 0 obj
+<</A<</S/GoTo/D[1147 0 R/XYZ 72 756 0]>>/Next 7418 0 R/Parent 7402 0 R/Prev 7416 0 R/Title(Symmetry groups and lattice automorphisms)>>
+endobj
+
+7418 0 obj
+<</A<</S/GoTo/D[1151 0 R/XYZ 72 756 0]>>/Next 7419 0 R/Parent 7402 0 R/Prev 7417 0 R/Title(Root systems, reflection groups and exceptional lattice symmetry)>>
+endobj
+
+7419 0 obj
+<</A<</S/GoTo/D[1155 0 R/XYZ 72 756 0]>>/Next 7420 0 R/Parent 7402 0 R/Prev 7418 0 R/Title(Fundamental domains and recoverable representation)>>
+endobj
+
+7420 0 obj
+<</A<</S/GoTo/D[1155 0 R/XYZ 72 756 0]>>/Next 7421 0 R/Parent 7402 0 R/Prev 7419 0 R/Title(Quotient spaces, equivalence and retained relational identity)>>
+endobj
+
+7421 0 obj
+<</A<</S/GoTo/D[1159 0 R/XYZ 72 756 0]>>/Next 7422 0 R/Parent 7402 0 R/Prev 7420 0 R/Title(Nested quotient structures and hierarchical recovery)>>
+endobj
+
+7422 0 obj
+<</A<</S/GoTo/D[1163 0 R/XYZ 72 756 0]>>/Next 7423 0 R/Parent 7402 0 R/Prev 7421 0 R/Title(Multiscale relational continuity and hierarchical invariants)>>
+endobj
+
+7423 0 obj
+<</A<</S/GoTo/D[1163 0 R/XYZ 72 756 0]>>/Next 7424 0 R/Parent 7402 0 R/Prev 7422 0 R/Title(Discrete and continuous limits within the relational carrier)>>
+endobj
+
+7424 0 obj
+<</A<</S/GoTo/D[1166 0 R/XYZ 72 756 0]>>/Next 7425 0 R/Parent 7402 0 R/Prev 7423 0 R/Title(Topological invariants and relational continuity)>>
+endobj
+
+7425 0 obj
+<</A<</S/GoTo/D[1166 0 R/XYZ 72 756 0]>>/Next 7426 0 R/Parent 7402 0 R/Prev 7424 0 R/Title(Relational neighborhoods and local-to-global reconstruction)>>
+endobj
+
+7426 0 obj
+<</A<</S/GoTo/D[1177 0 R/XYZ 72 756 0]>>/Next 7427 0 R/Parent 7402 0 R/Prev 7425 0 R/Title(Global obstructions and relational consistency)>>
+endobj
+
+7427 0 obj
+<</A<</S/GoTo/D[1181 0 R/XYZ 72 756 0]>>/Next 7428 0 R/Parent 7402 0 R/Prev 7426 0 R/Title(Obstruction recovery and relational realignment)>>
+endobj
+
+7428 0 obj
+<</A<</S/GoTo/D[1181 0 R/XYZ 72 756 0]>>/Next 7429 0 R/Parent 7402 0 R/Prev 7427 0 R/Title(Independence of representation and invariant obstruction classes)>>
+endobj
+
+7429 0 obj
+<</A<</S/GoTo/D[1186 0 R/XYZ 72 756 0]>>/Next 7430 0 R/Parent 7402 0 R/Prev 7428 0 R/Title(Relational conservation under movement)>>
+endobj
+
+7430 0 obj
+<</A<</S/GoTo/D[1186 0 R/XYZ 72 756 0]>>/Next 7431 0 R/Parent 7402 0 R/Prev 7429 0 R/Title(Relational symmetry and conservation across nested carriers)>>
+endobj
+
+7431 0 obj
+<</A<</S/GoTo/D[1189 0 R/XYZ 72 756 0]>>/Next 7432 0 R/Parent 7402 0 R/Prev 7430 0 R/Title(Closure of the geometric framework and discrete updating)>>
+endobj
+
+7432 0 obj
+<</A<</S/GoTo/D[1189 0 R/XYZ 72 756 0]>>/Next 7433 0 R/Parent 7402 0 R/Prev 7431 0 R/Title(Nested geometry and global consistency)>>
+endobj
+
+7433 0 obj
+<</A<</S/GoTo/D[1219 0 R/XYZ 72 756 0]>>/Next 7434 0 R/Parent 7402 0 R/Prev 7432 0 R/Title(Affine symmetries and quotient geometry)>>
+endobj
+
+7434 0 obj
+<</A<</S/GoTo/D[1251 0 R/XYZ 72 756 0]>>/Next 7435 0 R/Parent 7402 0 R/Prev 7433 0 R/Title(Residue limits and completions)>>
+endobj
+
+7435 0 obj
+<</A<</S/GoTo/D[1294 0 R/XYZ 72 756 0]>>/Parent 7402 0 R/Prev 7434 0 R/Title(Euclidean lattice recovery and symmetry)>>
+endobj
+
+7436 0 obj
+<</Count -16/A<</S/GoTo/D[1376 0 R/XYZ 72 756 0]>>/First 7437 0 R/Last 7452 0 R/Next 7453 0 R/Parent 7356 0 R/Prev 7402 0 R/Title(String Substitution and Updating)>>
+endobj
+
+7437 0 obj
+<</A<</S/GoTo/D[1376 0 R/XYZ 72 756 0]>>/Next 7438 0 R/Parent 7436 0 R/Title(Elementary substitution rules)>>
+endobj
+
+7438 0 obj
+<</A<</S/GoTo/D[1376 0 R/XYZ 72 756 0]>>/Next 7439 0 R/Parent 7436 0 R/Prev 7437 0 R/Title(Multiple substitution positions and branching movement)>>
+endobj
+
+7439 0 obj
+<</A<</S/GoTo/D[1379 0 R/XYZ 72 756 0]>>/Next 7440 0 R/Parent 7436 0 R/Prev 7438 0 R/Title(Overlapping substitutions and interaction between update events)>>
+endobj
+
+7440 0 obj
+<</A<</S/GoTo/D[1384 0 R/XYZ 72 756 0]>>/Next 7441 0 R/Parent 7436 0 R/Prev 7439 0 R/Title(Confluence and convergence of distinct movement histories)>>
+endobj
+
+7441 0 obj
+<</A<</S/GoTo/D[1384 0 R/XYZ 72 756 0]>>/Next 7442 0 R/Parent 7436 0 R/Prev 7440 0 R/Title(Termination, periodicity and unbounded substitution)>>
+endobj
+
+7442 0 obj
+<</A<</S/GoTo/D[1388 0 R/XYZ 72 756 0]>>/Next 7443 0 R/Parent 7436 0 R/Prev 7441 0 R/Title(Substitution invariants and conserved symbol relationships)>>
+endobj
+
+7443 0 obj
+<</A<</S/GoTo/D[1388 0 R/XYZ 72 756 0]>>/Next 7444 0 R/Parent 7436 0 R/Prev 7442 0 R/Title(Substitution matrices and recursive structural growth)>>
+endobj
+
+7444 0 obj
+<</A<</S/GoTo/D[1392 0 R/XYZ 72 756 0]>>/Next 7445 0 R/Parent 7436 0 R/Prev 7443 0 R/Title(Eigenvalues, growth rates and asymptotic structural relationships)>>
+endobj
+
+7445 0 obj
+<</A<</S/GoTo/D[1397 0 R/XYZ 72 756 0]>>/Next 7446 0 R/Parent 7436 0 R/Prev 7444 0 R/Title(Recursive substitution, nesting and self-similarity)>>
+endobj
+
+7446 0 obj
+<</A<</S/GoTo/D[1397 0 R/XYZ 72 756 0]>>/Next 7447 0 R/Parent 7436 0 R/Prev 7445 0 R/Title(Unique decomposition and backward substitution)>>
+endobj
+
+7447 0 obj
+<</A<</S/GoTo/D[1401 0 R/XYZ 72 756 0]>>/Next 7448 0 R/Parent 7436 0 R/Prev 7446 0 R/Title(Ambiguous decomposition and minimal recovery information)>>
+endobj
+
+7448 0 obj
+<</A<</S/GoTo/D[1401 0 R/XYZ 72 756 0]>>/Next 7449 0 R/Parent 7436 0 R/Prev 7447 0 R/Title(Compressed substitution histories and recoverable movement)>>
+endobj
+
+7449 0 obj
+<</A<</S/GoTo/D[1401 0 R/XYZ 72 756 0]>>/Next 7450 0 R/Parent 7436 0 R/Prev 7448 0 R/Title(Substitution equivalence and recoverable composition)>>
+endobj
+
+7450 0 obj
+<</A<</S/GoTo/D[1405 0 R/XYZ 72 756 0]>>/Next 7451 0 R/Parent 7436 0 R/Prev 7449 0 R/Title(Substitution systems and computational equivalence)>>
+endobj
+
+7451 0 obj
+<</A<</S/GoTo/D[1405 0 R/XYZ 72 756 0]>>/Next 7452 0 R/Parent 7436 0 R/Prev 7450 0 R/Title(Closure of substitution systems)>>
+endobj
+
+7452 0 obj
+<</A<</S/GoTo/D[1411 0 R/XYZ 72 756 0]>>/Parent 7436 0 R/Prev 7451 0 R/Title(Recoverable substitution and bundle representation)>>
+endobj
+
+7453 0 obj
+<</Count -16/A<</S/GoTo/D[1463 0 R/XYZ 72 756 0]>>/First 7454 0 R/Last 7469 0 R/Next 7470 0 R/Parent 7356 0 R/Prev 7436 0 R/Title(Updating Processes in Relational Models)>>
+endobj
+
+7454 0 obj
+<</A<</S/GoTo/D[1463 0 R/XYZ 72 756 0]>>/Next 7455 0 R/Parent 7453 0 R/Title(Admissible movement and event selection)>>
+endobj
+
+7455 0 obj
+<</A<</S/GoTo/D[1463 0 R/XYZ 72 756 0]>>/Next 7456 0 R/Parent 7453 0 R/Prev 7454 0 R/Title(Sequential and simultaneous updating)>>
+endobj
+
+7456 0 obj
+<</A<</S/GoTo/D[1467 0 R/XYZ 72 756 0]>>/Next 7457 0 R/Parent 7453 0 R/Prev 7455 0 R/Title(Event dependencies and causal ordering of updates)>>
+endobj
+
+7457 0 obj
+<</A<</S/GoTo/D[1467 0 R/XYZ 72 756 0]>>/Next 7458 0 R/Parent 7453 0 R/Prev 7456 0 R/Title(Event independence and recoverable concurrent movement)>>
+endobj
+
+7458 0 obj
+<</A<</S/GoTo/D[1477 0 R/XYZ 72 756 0]>>/Next 7459 0 R/Parent 7453 0 R/Prev 7457 0 R/Title(Event synchronization and shared relational boundaries)>>
+endobj
+
+7459 0 obj
+<</A<</S/GoTo/D[1477 0 R/XYZ 72 756 0]>>/Next 7460 0 R/Parent 7453 0 R/Prev 7458 0 R/Title(Synchronization across nested carriers and affine locked movement)>>
+endobj
+
+7460 0 obj
+<</A<</S/GoTo/D[1481 0 R/XYZ 72 756 0]>>/Next 7461 0 R/Parent 7453 0 R/Prev 7459 0 R/Title(Updating invariance across alternative event histories)>>
+endobj
+
+7461 0 obj
+<</A<</S/GoTo/D[1485 0 R/XYZ 72 756 0]>>/Next 7462 0 R/Parent 7453 0 R/Prev 7460 0 R/Title(Updating equivalence and historical compression)>>
+endobj
+
+7462 0 obj
+<</A<</S/GoTo/D[1485 0 R/XYZ 72 756 0]>>/Next 7463 0 R/Parent 7453 0 R/Prev 7461 0 R/Title(Reversible updating and backward reconstruction)>>
+endobj
+
+7463 0 obj
+<</A<</S/GoTo/D[1485 0 R/XYZ 72 756 0]>>/Next 7464 0 R/Parent 7453 0 R/Prev 7462 0 R/Title(Irreversible updating and residual recovery)>>
+endobj
+
+7464 0 obj
+<</A<</S/GoTo/D[1489 0 R/XYZ 72 756 0]>>/Next 7465 0 R/Parent 7453 0 R/Prev 7463 0 R/Title(Information preservation across updating processes)>>
+endobj
+
+7465 0 obj
+<</A<</S/GoTo/D[1489 0 R/XYZ 72 756 0]>>/Next 7466 0 R/Parent 7453 0 R/Prev 7464 0 R/Title(Updating consistency across nested relational histories)>>
+endobj
+
+7466 0 obj
+<</A<</S/GoTo/D[1493 0 R/XYZ 72 756 0]>>/Next 7467 0 R/Parent 7453 0 R/Prev 7465 0 R/Title(Global consistency of local updating processes)>>
+endobj
+
+7467 0 obj
+<</A<</S/GoTo/D[1493 0 R/XYZ 72 756 0]>>/Next 7468 0 R/Parent 7453 0 R/Prev 7466 0 R/Title(Closure of relational updating processes)>>
+endobj
+
+7468 0 obj
+<</A<</S/GoTo/D[1499 0 R/XYZ 72 756 0]>>/Next 7469 0 R/Parent 7453 0 R/Prev 7467 0 R/Title(Atomic and concurrent movement)>>
+endobj
+
+7469 0 obj
+<</A<</S/GoTo/D[1542 0 R/XYZ 72 756 0]>>/Parent 7453 0 R/Prev 7468 0 R/Title(Admissibility and historical certificates)>>
+endobj
+
+7470 0 obj
+<</Count -329/A<</S/GoTo/D[1610 0 R/XYZ 72 756 0]>>/First 7471 0 R/Last 7816 0 R/Next 7817 0 R/Parent 7356 0 R/Prev 7453 0 R/Title(Equivalence and Computation)>>
+endobj
+
+7471 0 obj
+<</A<</S/GoTo/D[1610 0 R/XYZ 72 756 0]>>/Next 7472 0 R/Parent 7470 0 R/Title(Relational equivalence)>>
+endobj
+
+7472 0 obj
+<</A<</S/GoTo/D[1610 0 R/XYZ 72 756 0]>>/Next 7473 0 R/Parent 7470 0 R/Prev 7471 0 R/Title(Computational equivalence across relational representations)>>
+endobj
+
+7473 0 obj
+<</A<</S/GoTo/D[1614 0 R/XYZ 72 756 0]>>/Next 7474 0 R/Parent 7470 0 R/Prev 7472 0 R/Title(Computational equivalence classes and canonical representations)>>
+endobj
+
+7474 0 obj
+<</A<</S/GoTo/D[1614 0 R/XYZ 72 756 0]>>/Next 7475 0 R/Parent 7470 0 R/Prev 7473 0 R/Title(Computational reduction and preservation of relational structure)>>
+endobj
+
+7475 0 obj
+<</A<</S/GoTo/D[1618 0 R/XYZ 72 756 0]>>/Next 7476 0 R/Parent 7470 0 R/Prev 7474 0 R/Title(Computational irreducibility and recoverable movement)>>
+endobj
+
+7476 0 obj
+<</A<</S/GoTo/D[1618 0 R/XYZ 72 756 0]>>/Next 7477 0 R/Parent 7470 0 R/Prev 7475 0 R/Title(Computational universality and relational encoding)>>
+endobj
+
+7477 0 obj
+<</A<</S/GoTo/D[1627 0 R/XYZ 72 756 0]>>/Next 7478 0 R/Parent 7470 0 R/Prev 7476 0 R/Title(Computational simulation and bidirectional recovery)>>
+endobj
+
+7478 0 obj
+<</A<</S/GoTo/D[1627 0 R/XYZ 72 756 0]>>/Next 7479 0 R/Parent 7470 0 R/Prev 7477 0 R/Title(Computational composition and nested equivalence)>>
+endobj
+
+7479 0 obj
+<</A<</S/GoTo/D[1631 0 R/XYZ 72 756 0]>>/Next 7480 0 R/Parent 7470 0 R/Prev 7478 0 R/Title(Computational complexity and relational reduction)>>
+endobj
+
+7480 0 obj
+<</A<</S/GoTo/D[1631 0 R/XYZ 72 756 0]>>/Next 7481 0 R/Parent 7470 0 R/Prev 7479 0 R/Title(Computational equivalence under lattice transformations)>>
+endobj
+
+7481 0 obj
+<</A<</S/GoTo/D[1635 0 R/XYZ 72 756 0]>>/Next 7482 0 R/Parent 7470 0 R/Prev 7480 0 R/Title(Computational invariants across the three-lattice structure)>>
+endobj
+
+7482 0 obj
+<</A<</S/GoTo/D[1635 0 R/XYZ 72 756 0]>>/Next 7483 0 R/Parent 7470 0 R/Prev 7481 0 R/Title(Computational closure and the limits of relational equivalence)>>
+endobj
+
+7483 0 obj
+<</A<</S/GoTo/D[1640 0 R/XYZ 72 756 0]>>/Next 7484 0 R/Parent 7470 0 R/Prev 7482 0 R/Title(Algebraic constructions and foundational reduction)>>
+endobj
+
+7484 0 obj
+<</A<</S/GoTo/D[1643 0 R/XYZ 72 756 0]>>/Next 7485 0 R/Parent 7470 0 R/Prev 7483 0 R/Title(Inner-product recovery and operator correspondence)>>
+endobj
+
+7485 0 obj
+<</A<</S/GoTo/D[1647 0 R/XYZ 72 756 0]>>/Next 7486 0 R/Parent 7470 0 R/Prev 7484 0 R/Title(Spectral recovery and functional calculus)>>
+endobj
+
+7486 0 obj
+<</A<</S/GoTo/D[1647 0 R/XYZ 72 756 0]>>/Next 7487 0 R/Parent 7470 0 R/Prev 7485 0 R/Title(Spectral measures and observable correspondence)>>
+endobj
+
+7487 0 obj
+<</A<</S/GoTo/D[1650 0 R/XYZ 72 756 0]>>/Next 7488 0 R/Parent 7470 0 R/Prev 7486 0 R/Title(Composite carriers and partial-trace recovery)>>
+endobj
+
+7488 0 obj
+<</A<</S/GoTo/D[1653 0 R/XYZ 72 756 0]>>/Next 7489 0 R/Parent 7470 0 R/Prev 7487 0 R/Title(Channel dilation and conditional observation)>>
+endobj
+
+7489 0 obj
+<</A<</S/GoTo/D[1653 0 R/XYZ 72 756 0]>>/Next 7490 0 R/Parent 7470 0 R/Prev 7488 0 R/Title(Continuous channels and generator recovery)>>
+endobj
+
+7490 0 obj
+<</A<</S/GoTo/D[1657 0 R/XYZ 72 756 0]>>/Next 7491 0 R/Parent 7470 0 R/Prev 7489 0 R/Title(Invariant carriers and conserved observations)>>
+endobj
+
+7491 0 obj
+<</A<</S/GoTo/D[1662 0 R/XYZ 72 756 0]>>/Next 7492 0 R/Parent 7470 0 R/Prev 7490 0 R/Title(Asymptotic decomposition and recurrence)>>
+endobj
+
+7492 0 obj
+<</A<</S/GoTo/D[1665 0 R/XYZ 72 756 0]>>/Next 7493 0 R/Parent 7470 0 R/Prev 7491 0 R/Title(Quantitative observation and stable recovery)>>
+endobj
+
+7493 0 obj
+<</A<</S/GoTo/D[1665 0 R/XYZ 72 756 0]>>/Next 7494 0 R/Parent 7470 0 R/Prev 7492 0 R/Title(Finite generator criteria for continuous observation)>>
+endobj
+
+7494 0 obj
+<</A<</S/GoTo/D[1672 0 R/XYZ 72 756 0]>>/Next 7495 0 R/Parent 7470 0 R/Prev 7493 0 R/Title<FEFF0052006500610063006800610062006C006500200063006100720072006900650072007300200061006E00640020006F00620073006500720076006100740069006F006E2013006D006F00760065006D0065006E00740020006400750061006C006900740079>>>
+endobj
+
+7495 0 obj
+<</A<</S/GoTo/D[1672 0 R/XYZ 72 756 0]>>/Next 7496 0 R/Parent 7470 0 R/Prev 7494 0 R/Title<FEFF004D0069006E0069006D0061006C00200072006500610063006800610062006C00652013006F0062007300650072007600610062006C00650020007200650061006C0069007A006100740069006F006E>>>
+endobj
+
+7496 0 obj
+<</A<</S/GoTo/D[1677 0 R/XYZ 72 756 0]>>/Next 7497 0 R/Parent 7470 0 R/Prev 7495 0 R/Title(Finite observation reconstruction of minimal movement)>>
+endobj
+
+7497 0 obj
+<</A<</S/GoTo/D[1677 0 R/XYZ 72 756 0]>>/Next 7498 0 R/Parent 7470 0 R/Prev 7496 0 R/Title(Finite recurrence and redundant observation records)>>
+endobj
+
+7498 0 obj
+<</A<</S/GoTo/D[1682 0 R/XYZ 72 756 0]>>/Next 7499 0 R/Parent 7470 0 R/Prev 7497 0 R/Title(Rational transfer correspondence and generating functions)>>
+endobj
+
+7499 0 obj
+<</A<</S/GoTo/D[1688 0 R/XYZ 72 756 0]>>/Next 7500 0 R/Parent 7470 0 R/Prev 7498 0 R/Title(Spectral poles and minimal multiplicity)>>
+endobj
+
+7500 0 obj
+<</A<</S/GoTo/D[1688 0 R/XYZ 72 756 0]>>/Next 7501 0 R/Parent 7470 0 R/Prev 7499 0 R/Title(Canonical movement and marked affine correspondence)>>
+endobj
+
+7501 0 obj
+<</A<</S/GoTo/D[1694 0 R/XYZ 72 756 0]>>/Next 7502 0 R/Parent 7470 0 R/Prev 7500 0 R/Title(Linear reduction and nonlinear closure boundary)>>
+endobj
+
+7502 0 obj
+<</A<</S/GoTo/D[1694 0 R/XYZ 72 756 0]>>/Next 7503 0 R/Parent 7470 0 R/Prev 7501 0 R/Title(Exact nonlinear observation quotients)>>
+endobj
+
+7503 0 obj
+<</A<</S/GoTo/D[1699 0 R/XYZ 72 756 0]>>/Next 7504 0 R/Parent 7470 0 R/Prev 7502 0 R/Title(Multiple movement rules and recursive observation)>>
+endobj
+
+7504 0 obj
+<</A<</S/GoTo/D[1703 0 R/XYZ 72 756 0]>>/Next 7505 0 R/Parent 7470 0 R/Prev 7503 0 R/Title(Relational branching and bisimulation recovery)>>
+endobj
+
+7505 0 obj
+<</A<</S/GoTo/D[1703 0 R/XYZ 72 756 0]>>/Next 7506 0 R/Parent 7470 0 R/Prev 7504 0 R/Title(Weighted branching and stochastic quotient recovery)>>
+endobj
+
+7506 0 obj
+<</A<</S/GoTo/D[1707 0 R/XYZ 72 756 0]>>/Next 7507 0 R/Parent 7470 0 R/Prev 7505 0 R/Title(Stationary distributions and reversible stochastic movement)>>
+endobj
+
+7507 0 obj
+<</A<</S/GoTo/D[1707 0 R/XYZ 72 756 0]>>/Next 7508 0 R/Parent 7470 0 R/Prev 7506 0 R/Title(Stochastic information contraction and exact recovery)>>
+endobj
+
+7508 0 obj
+<</A<</S/GoTo/D[1711 0 R/XYZ 72 756 0]>>/Next 7509 0 R/Parent 7470 0 R/Prev 7507 0 R/Title(Minimal information-preserving statistical carriers)>>
+endobj
+
+7509 0 obj
+<</A<</S/GoTo/D[1711 0 R/XYZ 72 756 0]>>/Next 7510 0 R/Parent 7470 0 R/Prev 7508 0 R/Title(Common compatibility of movement and observation)>>
+endobj
+
+7510 0 obj
+<</A<</S/GoTo/D[1714 0 R/XYZ 72 756 0]>>/Next 7511 0 R/Parent 7470 0 R/Prev 7509 0 R/Title(Common kernel composition and weighted reduction)>>
+endobj
+
+7511 0 obj
+<</A<</S/GoTo/D[1718 0 R/XYZ 72 756 0]>>/Next 7512 0 R/Parent 7470 0 R/Prev 7510 0 R/Title(Graph reachability and recursive kernel closure)>>
+endobj
+
+7512 0 obj
+<</A<</S/GoTo/D[1718 0 R/XYZ 72 756 0]>>/Next 7513 0 R/Parent 7470 0 R/Prev 7511 0 R/Title(Connectivity and the reachability partial order)>>
+endobj
+
+7513 0 obj
+<</A<</S/GoTo/D[1722 0 R/XYZ 72 756 0]>>/Next 7514 0 R/Parent 7470 0 R/Prev 7512 0 R/Title(Causal cuts and distributive lattice recovery)>>
+endobj
+
+7514 0 obj
+<</A<</S/GoTo/D[1722 0 R/XYZ 72 756 0]>>/Next 7515 0 R/Parent 7470 0 R/Prev 7513 0 R/Title(Concurrency and causal history equivalence)>>
+endobj
+
+7515 0 obj
+<</A<</S/GoTo/D[1725 0 R/XYZ 72 756 0]>>/Next 7516 0 R/Parent 7470 0 R/Prev 7514 0 R/Title(Local causal consistency and global movement obstruction)>>
+endobj
+
+7516 0 obj
+<</A<</S/GoTo/D[1725 0 R/XYZ 72 756 0]>>/Next 7517 0 R/Parent 7470 0 R/Prev 7515 0 R/Title(Closed-path movement and discrete holonomy)>>
+endobj
+
+7517 0 obj
+<</A<</S/GoTo/D[1729 0 R/XYZ 72 756 0]>>/Next 7518 0 R/Parent 7470 0 R/Prev 7516 0 R/Title(Cycle generators and topological movement obstruction)>>
+endobj
+
+7518 0 obj
+<</A<</S/GoTo/D[1732 0 R/XYZ 72 756 0]>>/Next 7519 0 R/Parent 7470 0 R/Prev 7517 0 R/Title(Higher boundary operators and homology recovery)>>
+endobj
+
+7519 0 obj
+<</A<</S/GoTo/D[1732 0 R/XYZ 72 756 0]>>/Next 7520 0 R/Parent 7470 0 R/Prev 7518 0 R/Title(Cohomology and exact movement potentials)>>
+endobj
+
+7520 0 obj
+<</A<</S/GoTo/D[1735 0 R/XYZ 72 756 0]>>/Next 7521 0 R/Parent 7470 0 R/Prev 7519 0 R/Title(Discrete Hodge decomposition and harmonic recovery)>>
+endobj
+
+7521 0 obj
+<</A<</S/GoTo/D[1735 0 R/XYZ 72 756 0]>>/Next 7522 0 R/Parent 7470 0 R/Prev 7520 0 R/Title(Hodge diffusion and spectral relaxation)>>
+endobj
+
+7522 0 obj
+<</A<</S/GoTo/D[1739 0 R/XYZ 72 756 0]>>/Next 7523 0 R/Parent 7470 0 R/Prev 7521 0 R/Title(Green operators and minimum-energy transport)>>
+endobj
+
+7523 0 obj
+<</A<</S/GoTo/D[1739 0 R/XYZ 72 756 0]>>/Next 7524 0 R/Parent 7470 0 R/Prev 7522 0 R/Title(Constrained variational movement and stationary states)>>
+endobj
+
+7524 0 obj
+<</A<</S/GoTo/D[1743 0 R/XYZ 72 756 0]>>/Next 7525 0 R/Parent 7470 0 R/Prev 7523 0 R/Title(Stationary action and conservation through variational movement)>>
+endobj
+
+7525 0 obj
+<</A<</S/GoTo/D[1743 0 R/XYZ 72 756 0]>>/Next 7526 0 R/Parent 7470 0 R/Prev 7524 0 R/Title(Hamiltonian movement and symplectic conservation)>>
+endobj
+
+7526 0 obj
+<</A<</S/GoTo/D[1746 0 R/XYZ 72 756 0]>>/Next 7527 0 R/Parent 7470 0 R/Prev 7525 0 R/Title<FEFF00430061006E006F006E006900630061006C0020007400720061006E00730066006F0072006D006100740069006F006E007300200061006E0064002000480061006D0069006C0074006F006E2013004A00610063006F006200690020007200650063006F0076006500720079>>>
+endobj
+
+7527 0 obj
+<</A<</S/GoTo/D[1746 0 R/XYZ 72 756 0]>>/Next 7528 0 R/Parent 7470 0 R/Prev 7526 0 R/Title(Integrable movement and action-angle recovery)>>
+endobj
+
+7528 0 obj
+<</A<</S/GoTo/D[1749 0 R/XYZ 72 756 0]>>/Next 7529 0 R/Parent 7470 0 R/Prev 7527 0 R/Title(Resonance and angular orbit closure)>>
+endobj
+
+7529 0 obj
+<</A<</S/GoTo/D[1749 0 R/XYZ 72 756 0]>>/Next 7530 0 R/Parent 7470 0 R/Prev 7528 0 R/Title(Invariant measures and angular time averages)>>
+endobj
+
+7530 0 obj
+<</A<</S/GoTo/D[1752 0 R/XYZ 72 756 0]>>/Next 7531 0 R/Parent 7470 0 R/Prev 7529 0 R/Title(Correlation spectra and mixing boundaries)>>
+endobj
+
+7531 0 obj
+<</A<</S/GoTo/D[1752 0 R/XYZ 72 756 0]>>/Next 7532 0 R/Parent 7470 0 R/Prev 7530 0 R/Title(Perturbation growth and dynamical stability)>>
+endobj
+
+7532 0 obj
+<</A<</S/GoTo/D[1756 0 R/XYZ 72 756 0]>>/Next 7533 0 R/Parent 7470 0 R/Prev 7531 0 R/Title(Symbolic dynamics and recursive history growth)>>
+endobj
+
+7533 0 obj
+<</A<</S/GoTo/D[1760 0 R/XYZ 72 756 0]>>/Next 7534 0 R/Parent 7470 0 R/Prev 7532 0 R/Title(Minimal symbolic carriers and continuation recovery)>>
+endobj
+
+7534 0 obj
+<</A<</S/GoTo/D[1760 0 R/XYZ 72 756 0]>>/Next 7535 0 R/Parent 7470 0 R/Prev 7533 0 R/Title(Weighted symbolic carriers and Hankel recovery)>>
+endobj
+
+7535 0 obj
+<</A<</S/GoTo/D[1763 0 R/XYZ 72 756 0]>>/Next 7536 0 R/Parent 7470 0 R/Prev 7534 0 R/Title(Formal series and rational movement closure)>>
+endobj
+
+7536 0 obj
+<</A<</S/GoTo/D[1763 0 R/XYZ 72 756 0]>>/Next 7537 0 R/Parent 7470 0 R/Prev 7535 0 R/Title(Recursive grammars and least fixed-point recovery)>>
+endobj
+
+7537 0 obj
+<</A<</S/GoTo/D[1766 0 R/XYZ 72 756 0]>>/Next 7538 0 R/Parent 7470 0 R/Prev 7536 0 R/Title(Pushdown memory and backward derivation recovery)>>
+endobj
+
+7538 0 obj
+<</A<</S/GoTo/D[1766 0 R/XYZ 72 756 0]>>/Next 7539 0 R/Parent 7470 0 R/Prev 7537 0 R/Title(Two-stack computation and affine universality)>>
+endobj
+
+7539 0 obj
+<</A<</S/GoTo/D[1769 0 R/XYZ 72 756 0]>>/Next 7540 0 R/Parent 7470 0 R/Prev 7538 0 R/Title(Reversible execution and information retention)>>
+endobj
+
+7540 0 obj
+<</A<</S/GoTo/D[1772 0 R/XYZ 72 756 0]>>/Next 7541 0 R/Parent 7470 0 R/Prev 7539 0 R/Title(Conditional entropy and minimum historical retention)>>
+endobj
+
+7541 0 obj
+<</A<</S/GoTo/D[1772 0 R/XYZ 72 756 0]>>/Next 7542 0 R/Parent 7470 0 R/Prev 7540 0 R/Title(Cumulative information loss and recursive receipt retention)>>
+endobj
+
+7542 0 obj
+<</A<</S/GoTo/D[1775 0 R/XYZ 72 756 0]>>/Next 7543 0 R/Parent 7470 0 R/Prev 7541 0 R/Title(Stochastic histories and backward probability recovery)>>
+endobj
+
+7543 0 obj
+<</A<</S/GoTo/D[1775 0 R/XYZ 72 756 0]>>/Next 7544 0 R/Parent 7470 0 R/Prev 7542 0 R/Title(Stochastic path conditioning and bridge recovery)>>
+endobj
+
+7544 0 obj
+<</A<</S/GoTo/D[1779 0 R/XYZ 72 756 0]>>/Next 7545 0 R/Parent 7470 0 R/Prev 7543 0 R/Title(Constrained stochastic movement and entropy projection)>>
+endobj
+
+7545 0 obj
+<</A<</S/GoTo/D[1779 0 R/XYZ 72 756 0]>>/Next 7546 0 R/Parent 7470 0 R/Prev 7544 0 R/Title(Optimal transport and zero-temperature recovery)>>
+endobj
+
+7546 0 obj
+<</A<</S/GoTo/D[1782 0 R/XYZ 72 756 0]>>/Next 7547 0 R/Parent 7470 0 R/Prev 7545 0 R/Title(Metric transport and affine displacement geodesics)>>
+endobj
+
+7547 0 obj
+<</A<</S/GoTo/D[1782 0 R/XYZ 72 756 0]>>/Next 7548 0 R/Parent 7470 0 R/Prev 7546 0 R/Title(Transport continuity and probability flux)>>
+endobj
+
+7548 0 obj
+<</A<</S/GoTo/D[1785 0 R/XYZ 72 756 0]>>/Next 7549 0 R/Parent 7470 0 R/Prev 7547 0 R/Title(Dynamic transport and minimum quadratic action)>>
+endobj
+
+7549 0 obj
+<</A<</S/GoTo/D[1785 0 R/XYZ 72 756 0]>>/Next 7550 0 R/Parent 7470 0 R/Prev 7548 0 R/Title(Wasserstein gradient movement and energy dissipation)>>
+endobj
+
+7550 0 obj
+<</A<</S/GoTo/D[1788 0 R/XYZ 72 756 0]>>/Next 7551 0 R/Parent 7470 0 R/Prev 7549 0 R/Title(Free energy and Gibbs equilibrium recovery)>>
+endobj
+
+7551 0 obj
+<</A<</S/GoTo/D[1791 0 R/XYZ 72 756 0]>>/Next 7552 0 R/Parent 7470 0 R/Prev 7550 0 R/Title(Quantitative equilibrium convergence and entropy contraction)>>
+endobj
+
+7552 0 obj
+<</A<</S/GoTo/D[1791 0 R/XYZ 72 756 0]>>/Next 7553 0 R/Parent 7470 0 R/Prev 7551 0 R/Title(Coupled stochastic movement and Wasserstein contraction)>>
+endobj
+
+7553 0 obj
+<</A<</S/GoTo/D[1794 0 R/XYZ 72 756 0]>>/Next 7554 0 R/Parent 7470 0 R/Prev 7552 0 R/Title(Perturbed movement laws and quantitative stability)>>
+endobj
+
+7554 0 obj
+<</A<</S/GoTo/D[1794 0 R/XYZ 72 756 0]>>/Next 7555 0 R/Parent 7470 0 R/Prev 7553 0 R/Title(Discrete movement and numerical stability)>>
+endobj
+
+7555 0 obj
+<</A<</S/GoTo/D[1798 0 R/XYZ 72 756 0]>>/Next 7556 0 R/Parent 7470 0 R/Prev 7554 0 R/Title(Stochastic numerical movement and strong approximation)>>
+endobj
+
+7556 0 obj
+<</A<</S/GoTo/D[1798 0 R/XYZ 72 756 0]>>/Next 7557 0 R/Parent 7470 0 R/Prev 7555 0 R/Title(Infinitesimal generators and weak observable recovery)>>
+endobj
+
+7557 0 obj
+<</A<</S/GoTo/D[1802 0 R/XYZ 72 756 0]>>/Next 7558 0 R/Parent 7470 0 R/Prev 7556 0 R/Title(Martingales and stopped boundary recovery)>>
+endobj
+
+7558 0 obj
+<</A<</S/GoTo/D[1802 0 R/XYZ 72 756 0]>>/Next 7559 0 R/Parent 7470 0 R/Prev 7557 0 R/Title(Occupation measures and resolvent recovery)>>
+endobj
+
+7559 0 obj
+<</A<</S/GoTo/D[1806 0 R/XYZ 72 756 0]>>/Next 7560 0 R/Parent 7470 0 R/Prev 7558 0 R/Title<FEFF0050006F00740065006E007400690061006C002D007700650069006700680074006500640020006D006F00760065006D0065006E007400200061006E00640020004600650079006E006D0061006E2013004B006100630020007200650063006F0076006500720079>>>
+endobj
+
+7560 0 obj
+<</A<</S/GoTo/D[1806 0 R/XYZ 72 756 0]>>/Next 7561 0 R/Parent 7470 0 R/Prev 7559 0 R/Title(Imaginary-time evolution and ground-state recovery)>>
+endobj
+
+7561 0 obj
+<</A<</S/GoTo/D[1810 0 R/XYZ 72 756 0]>>/Next 7562 0 R/Parent 7470 0 R/Prev 7560 0 R/Title(Real-time unitary movement and operator composition)>>
+endobj
+
+7562 0 obj
+<</A<</S/GoTo/D[1810 0 R/XYZ 72 756 0]>>/Next 7563 0 R/Parent 7470 0 R/Prev 7561 0 R/Title(Symmetric composition and higher-order movement)>>
+endobj
+
+7563 0 obj
+<</A<</S/GoTo/D[1813 0 R/XYZ 72 756 0]>>/Next 7564 0 R/Parent 7470 0 R/Prev 7562 0 R/Title(Time-dependent generators and ordered exponential recovery)>>
+endobj
+
+7564 0 obj
+<</A<</S/GoTo/D[1816 0 R/XYZ 72 756 0]>>/Next 7565 0 R/Parent 7470 0 R/Prev 7563 0 R/Title(Periodic generators and Floquet recovery)>>
+endobj
+
+7565 0 obj
+<</A<</S/GoTo/D[1816 0 R/XYZ 72 756 0]>>/Next 7566 0 R/Parent 7470 0 R/Prev 7564 0 R/Title(Quasienergy and periodic resonance recovery)>>
+endobj
+
+7566 0 obj
+<</A<</S/GoTo/D[1820 0 R/XYZ 72 756 0]>>/Next 7567 0 R/Parent 7470 0 R/Prev 7565 0 R/Title(Spectral parallel transport and geometric phase)>>
+endobj
+
+7567 0 obj
+<</A<</S/GoTo/D[1820 0 R/XYZ 72 756 0]>>/Next 7568 0 R/Parent 7470 0 R/Prev 7566 0 R/Title(Gauge connections and infinitesimal holonomy)>>
+endobj
+
+7568 0 obj
+<</A<</S/GoTo/D[1824 0 R/XYZ 72 756 0]>>/Next 7569 0 R/Parent 7470 0 R/Prev 7567 0 R/Title(Covariant differentiation and curvature consistency)>>
+endobj
+
+7569 0 obj
+<</A<</S/GoTo/D[1824 0 R/XYZ 72 756 0]>>/Next 7570 0 R/Parent 7470 0 R/Prev 7568 0 R/Title(Gauge action and curvature variation)>>
+endobj
+
+7570 0 obj
+<</A<</S/GoTo/D[1828 0 R/XYZ 72 756 0]>>/Next 7571 0 R/Parent 7470 0 R/Prev 7569 0 R/Title(Self-dual curvature and topological action bounds)>>
+endobj
+
+7571 0 obj
+<</A<</S/GoTo/D[1828 0 R/XYZ 72 756 0]>>/Next 7572 0 R/Parent 7470 0 R/Prev 7570 0 R/Title(Characteristic classes and topological obstruction)>>
+endobj
+
+7572 0 obj
+<</A<</S/GoTo/D[1831 0 R/XYZ 72 756 0]>>/Next 7573 0 R/Parent 7470 0 R/Prev 7571 0 R/Title(Transition functions and global reconstruction)>>
+endobj
+
+7573 0 obj
+<</A<</S/GoTo/D[1831 0 R/XYZ 72 756 0]>>/Next 7574 0 R/Parent 7470 0 R/Prev 7572 0 R/Title(Flat connections and global holonomy)>>
+endobj
+
+7574 0 obj
+<</A<</S/GoTo/D[1835 0 R/XYZ 72 756 0]>>/Next 7575 0 R/Parent 7470 0 R/Prev 7573 0 R/Title(Discrete gauge transport and continuum recovery)>>
+endobj
+
+7575 0 obj
+<</A<</S/GoTo/D[1838 0 R/XYZ 72 756 0]>>/Next 7576 0 R/Parent 7470 0 R/Prev 7574 0 R/Title(Discrete covariant differences and gauge Laplacians)>>
+endobj
+
+7576 0 obj
+<</A<</S/GoTo/D[1838 0 R/XYZ 72 756 0]>>/Next 7577 0 R/Parent 7470 0 R/Prev 7575 0 R/Title(Gauge heat kernels and weighted path recovery)>>
+endobj
+
+7577 0 obj
+<</A<</S/GoTo/D[1842 0 R/XYZ 72 756 0]>>/Next 7578 0 R/Parent 7470 0 R/Prev 7576 0 R/Title(Spectral determinants and equilibrium recovery)>>
+endobj
+
+7578 0 obj
+<</A<</S/GoTo/D[1842 0 R/XYZ 72 756 0]>>/Next 7579 0 R/Parent 7470 0 R/Prev 7577 0 R/Title(Entropy and equilibrium variational recovery)>>
+endobj
+
+7579 0 obj
+<</A<</S/GoTo/D[1845 0 R/XYZ 72 756 0]>>/Next 7580 0 R/Parent 7470 0 R/Prev 7578 0 R/Title(Equilibrium-preserving channels and irreversible recovery)>>
+endobj
+
+7580 0 obj
+<</A<</S/GoTo/D[1845 0 R/XYZ 72 756 0]>>/Next 7581 0 R/Parent 7470 0 R/Prev 7579 0 R/Title(Quantum detailed balance and spectral relaxation)>>
+endobj
+
+7581 0 obj
+<</A<</S/GoTo/D[1848 0 R/XYZ 72 756 0]>>/Next 7582 0 R/Parent 7470 0 R/Prev 7580 0 R/Title(Quantum entropy production and logarithmic Sobolev recovery)>>
+endobj
+
+7582 0 obj
+<</A<</S/GoTo/D[1848 0 R/XYZ 72 756 0]>>/Next 7583 0 R/Parent 7470 0 R/Prev 7581 0 R/Title(Composite entropy and correlation recovery)>>
+endobj
+
+7583 0 obj
+<</A<</S/GoTo/D[1851 0 R/XYZ 72 756 0]>>/Next 7584 0 R/Parent 7470 0 R/Prev 7582 0 R/Title(Quantum Markov structure and recursive subsystem recovery)>>
+endobj
+
+7584 0 obj
+<</A<</S/GoTo/D[1854 0 R/XYZ 72 756 0]>>/Next 7585 0 R/Parent 7470 0 R/Prev 7583 0 R/Title(Approximate conditional independence and recursive stability)>>
+endobj
+
+7585 0 obj
+<</A<</S/GoTo/D[1854 0 R/XYZ 72 756 0]>>/Next 7586 0 R/Parent 7470 0 R/Prev 7584 0 R/Title(Triple-lattice recovery and certified error)>>
+endobj
+
+7586 0 obj
+<</A<</S/GoTo/D[1857 0 R/XYZ 72 756 0]>>/Next 7587 0 R/Parent 7470 0 R/Prev 7585 0 R/Title(Minimum retained information and representation redundancy)>>
+endobj
+
+7587 0 obj
+<</A<</S/GoTo/D[1857 0 R/XYZ 72 756 0]>>/Next 7588 0 R/Parent 7470 0 R/Prev 7586 0 R/Title(Minimum common movement representation and exact receipts)>>
+endobj
+
+7588 0 obj
+<</A<</S/GoTo/D[1861 0 R/XYZ 72 756 0]>>/Next 7589 0 R/Parent 7470 0 R/Prev 7587 0 R/Title(Simultaneous observations and common movement refinement)>>
+endobj
+
+7589 0 obj
+<</A<</S/GoTo/D[1861 0 R/XYZ 72 756 0]>>/Next 7590 0 R/Parent 7470 0 R/Prev 7588 0 R/Title(Compatible residue projections and common reconstruction)>>
+endobj
+
+7590 0 obj
+<</A<</S/GoTo/D[1864 0 R/XYZ 72 756 0]>>/Next 7591 0 R/Parent 7470 0 R/Prev 7589 0 R/Title(Global affine consistency and minimal relational retention)>>
+endobj
+
+7591 0 obj
+<</A<</S/GoTo/D[1864 0 R/XYZ 72 756 0]>>/Next 7592 0 R/Parent 7470 0 R/Prev 7590 0 R/Title(Nested carrier alignment and global reconstruction)>>
+endobj
+
+7592 0 obj
+<</A<</S/GoTo/D[1867 0 R/XYZ 72 756 0]>>/Next 7593 0 R/Parent 7470 0 R/Prev 7591 0 R/Title(Hierarchical affine bundling and minimal retention)>>
+endobj
+
+7593 0 obj
+<</A<</S/GoTo/D[1867 0 R/XYZ 72 756 0]>>/Next 7594 0 R/Parent 7470 0 R/Prev 7592 0 R/Title(Recursive rebundling and history equivalence)>>
+endobj
+
+7594 0 obj
+<</A<</S/GoTo/D[1870 0 R/XYZ 72 756 0]>>/Next 7595 0 R/Parent 7470 0 R/Prev 7593 0 R/Title(Canonical affine bundles and retained distinctions)>>
+endobj
+
+7595 0 obj
+<</A<</S/GoTo/D[1870 0 R/XYZ 72 756 0]>>/Next 7596 0 R/Parent 7470 0 R/Prev 7594 0 R/Title(State-dependent bundles and contextual equivalence)>>
+endobj
+
+7596 0 obj
+<</A<</S/GoTo/D[1873 0 R/XYZ 72 756 0]>>/Next 7597 0 R/Parent 7470 0 R/Prev 7595 0 R/Title(Backward reconstruction of state-dependent bundles)>>
+endobj
+
+7597 0 obj
+<</A<</S/GoTo/D[1873 0 R/XYZ 72 756 0]>>/Next 7598 0 R/Parent 7470 0 R/Prev 7596 0 R/Title(Common triple-lattice recovery theorem)>>
+endobj
+
+7598 0 obj
+<</A<</S/GoTo/D[1877 0 R/XYZ 72 756 0]>>/Next 7599 0 R/Parent 7470 0 R/Prev 7597 0 R/Title(Common triple-lattice composition theorem)>>
+endobj
+
+7599 0 obj
+<</A<</S/GoTo/D[1877 0 R/XYZ 72 756 0]>>/Next 7600 0 R/Parent 7470 0 R/Prev 7598 0 R/Title(Foundational reduction and independent assumptions)>>
+endobj
+
+7600 0 obj
+<</A<</S/GoTo/D[1882 0 R/XYZ 72 756 0]>>/Next 7601 0 R/Parent 7470 0 R/Prev 7599 0 R/Title(Metric recovery from affine symmetry constraints)>>
+endobj
+
+7601 0 obj
+<</A<</S/GoTo/D[1882 0 R/XYZ 72 756 0]>>/Next 7602 0 R/Parent 7470 0 R/Prev 7600 0 R/Title(Metric recovery from root reflection data)>>
+endobj
+
+7602 0 obj
+<</A<</S/GoTo/D[1886 0 R/XYZ 72 756 0]>>/Next 7603 0 R/Parent 7470 0 R/Prev 7601 0 R/Title(Algebraic reflection recovery and its identification boundary)>>
+endobj
+
+7603 0 obj
+<</A<</S/GoTo/D[1886 0 R/XYZ 72 756 0]>>/Next 7604 0 R/Parent 7470 0 R/Prev 7602 0 R/Title(Root carrier recovery by algebraic orbit closure)>>
+endobj
+
+7604 0 obj
+<</A<</S/GoTo/D[1886 0 R/XYZ 72 756 0]>>/Next 7605 0 R/Parent 7470 0 R/Prev 7603 0 R/Title(Finite closure and reflection coefficient constraints)>>
+endobj
+
+7605 0 obj
+<</A<</S/GoTo/D[1889 0 R/XYZ 72 756 0]>>/Next 7606 0 R/Parent 7470 0 R/Prev 7604 0 R/Title(Global finite reflection closure)>>
+endobj
+
+7606 0 obj
+<</A<</S/GoTo/D[1889 0 R/XYZ 72 756 0]>>/Next 7607 0 R/Parent 7470 0 R/Prev 7605 0 R/Title(ADE recovery from finite affine reflection closure)>>
+endobj
+
+7607 0 obj
+<</A<</S/GoTo/D[1892 0 R/XYZ 72 756 0]>>/Next 7608 0 R/Parent 7470 0 R/Prev 7606 0 R/Title(ADE determinants and discriminant recovery)>>
+endobj
+
+7608 0 obj
+<</A<</S/GoTo/D[1892 0 R/XYZ 72 756 0]>>/Next 7609 0 R/Parent 7470 0 R/Prev 7607 0 R/Title(Discriminant forms and exact lattice extensions)>>
+endobj
+
+7609 0 obj
+<</A<</S/GoTo/D[1895 0 R/XYZ 72 756 0]>>/Next 7610 0 R/Parent 7470 0 R/Prev 7608 0 R/Title(Simultaneous lattice extensions and glue compatibility)>>
+endobj
+
+7610 0 obj
+<</A<</S/GoTo/D[1898 0 R/XYZ 72 756 0]>>/Next 7611 0 R/Parent 7470 0 R/Prev 7609 0 R/Title(Recursive glue selection and its uniqueness boundary)>>
+endobj
+
+7611 0 obj
+<</A<</S/GoTo/D[1898 0 R/XYZ 72 756 0]>>/Next 7612 0 R/Parent 7470 0 R/Prev 7610 0 R/Title(Glue equivalence and locked identity)>>
+endobj
+
+7612 0 obj
+<</A<</S/GoTo/D[1902 0 R/XYZ 72 756 0]>>/Next 7613 0 R/Parent 7470 0 R/Prev 7611 0 R/Title(Reversible glue classification and ancestry)>>
+endobj
+
+7613 0 obj
+<</A<</S/GoTo/D[1902 0 R/XYZ 72 756 0]>>/Next 7614 0 R/Parent 7470 0 R/Prev 7612 0 R/Title(Nested glue extension and residue continuity)>>
+endobj
+
+7614 0 obj
+<</A<</S/GoTo/D[1902 0 R/XYZ 72 756 0]>>/Next 7615 0 R/Parent 7470 0 R/Prev 7613 0 R/Title(Backward recovery of intermediate extension intervals)>>
+endobj
+
+7615 0 obj
+<</A<</S/GoTo/D[5562 0 R/XYZ 72 756 0]>>/Next 7616 0 R/Parent 7470 0 R/Prev 7614 0 R/Title(7-DB-1 Affine determinant and glue carrier)>>
+endobj
+
+7616 0 obj
+<</A<</S/GoTo/D[1905 0 R/XYZ 72 756 0]>>/Next 7617 0 R/Parent 7470 0 R/Prev 7615 0 R/Title(Branching and merging of intermediate extensions)>>
+endobj
+
+7617 0 obj
+<</A<</S/GoTo/D[1905 0 R/XYZ 72 756 0]>>/Next 7618 0 R/Parent 7470 0 R/Prev 7616 0 R/Title(Branching distance and minimum nesting movement)>>
+endobj
+
+7618 0 obj
+<</A<</S/GoTo/D[1909 0 R/XYZ 72 756 0]>>/Next 7619 0 R/Parent 7470 0 R/Prev 7617 0 R/Title(Shortest nesting histories and backward multiplicity)>>
+endobj
+
+7619 0 obj
+<</A<</S/GoTo/D[1909 0 R/XYZ 72 756 0]>>/Next 7620 0 R/Parent 7470 0 R/Prev 7618 0 R/Title(Forward and backward shortest-history intersection)>>
+endobj
+
+7620 0 obj
+<</A<</S/GoTo/D[1912 0 R/XYZ 72 756 0]>>/Next 7621 0 R/Parent 7470 0 R/Prev 7619 0 R/Title(Necessary states and movements in shortest histories)>>
+endobj
+
+7621 0 obj
+<</A<</S/GoTo/D[1912 0 R/XYZ 72 756 0]>>/Next 7622 0 R/Parent 7470 0 R/Prev 7620 0 R/Title(Necessary movement cuts and recursive separation)>>
+endobj
+
+7622 0 obj
+<</A<</S/GoTo/D[1912 0 R/XYZ 72 756 0]>>/Next 7623 0 R/Parent 7470 0 R/Prev 7621 0 R/Title(Constructive minimum separation by backward augmentation)>>
+endobj
+
+7623 0 obj
+<</A<</S/GoTo/D[1915 0 R/XYZ 72 756 0]>>/Next 7624 0 R/Parent 7470 0 R/Prev 7622 0 R/Title(All minimum boundaries from residual closure)>>
+endobj
+
+7624 0 obj
+<</A<</S/GoTo/D[1915 0 R/XYZ 72 756 0]>>/Next 7625 0 R/Parent 7470 0 R/Prev 7623 0 R/Title(Residual component choices and backward boundary recovery)>>
+endobj
+
+7625 0 obj
+<</A<</S/GoTo/D[1918 0 R/XYZ 72 756 0]>>/Next 7626 0 R/Parent 7470 0 R/Prev 7624 0 R/Title(Recursive boundary counting and exact recovery)>>
+endobj
+
+7626 0 obj
+<</A<</S/GoTo/D[1918 0 R/XYZ 72 756 0]>>/Next 7627 0 R/Parent 7470 0 R/Prev 7625 0 R/Title(Exact equivalence and reusable boundary subproblems)>>
+endobj
+
+7627 0 obj
+<</A<</S/GoTo/D[1922 0 R/XYZ 72 756 0]>>/Next 7628 0 R/Parent 7470 0 R/Prev 7626 0 R/Title(Incremental relational refinement and exact equivalence)>>
+endobj
+
+7628 0 obj
+<</A<</S/GoTo/D[1922 0 R/XYZ 72 756 0]>>/Next 7629 0 R/Parent 7470 0 R/Prev 7627 0 R/Title(Recursive individualization and backward relational refinement)>>
+endobj
+
+7629 0 obj
+<</A<</S/GoTo/D[1922 0 R/XYZ 72 756 0]>>/Next 7630 0 R/Parent 7470 0 R/Prev 7628 0 R/Title(Certified automorphism pruning and locked ancestry)>>
+endobj
+
+7630 0 obj
+<</A<</S/GoTo/D[1925 0 R/XYZ 72 756 0]>>/Next 7631 0 R/Parent 7470 0 R/Prev 7629 0 R/Title(Recovery of certified automorphism generators)>>
+endobj
+
+7631 0 obj
+<</A<</S/GoTo/D[1925 0 R/XYZ 72 756 0]>>/Next 7632 0 R/Parent 7470 0 R/Prev 7630 0 R/Title(Nested identity stabilizers and symmetry recovery)>>
+endobj
+
+7632 0 obj
+<</A<</S/GoTo/D[1928 0 R/XYZ 72 756 0]>>/Next 7633 0 R/Parent 7470 0 R/Prev 7631 0 R/Title(Exact symmetry membership and receipt composition)>>
+endobj
+
+7633 0 obj
+<</A<</S/GoTo/D[1928 0 R/XYZ 72 756 0]>>/Next 7634 0 R/Parent 7470 0 R/Prev 7632 0 R/Title(Generator orbit closure and reversible equivalence witnesses)>>
+endobj
+
+7634 0 obj
+<</A<</S/GoTo/D[1931 0 R/XYZ 72 756 0]>>/Next 7635 0 R/Parent 7470 0 R/Prev 7633 0 R/Title(Simultaneous orbit and stabilizer recovery)>>
+endobj
+
+7635 0 obj
+<</A<</S/GoTo/D[1931 0 R/XYZ 72 756 0]>>/Next 7636 0 R/Parent 7470 0 R/Prev 7634 0 R/Title<FEFF004E006500730074006500640020006F0072006200690074201300730074006100620069006C0069007A0065007200200063006F006D0070006F0073006900740069006F006E0020006100630072006F007300730020006C006F0063006B006500640020007200650066006500720065006E00740073>>>
+endobj
+
+7636 0 obj
+<</A<</S/GoTo/D[1934 0 R/XYZ 72 756 0]>>/Next 7637 0 R/Parent 7470 0 R/Prev 7635 0 R/Title(Consolidated recursive recovery across the three lattices)>>
+endobj
+
+7637 0 obj
+<</A<</S/GoTo/D[1934 0 R/XYZ 72 756 0]>>/Next 7638 0 R/Parent 7470 0 R/Prev 7636 0 R/Title(Independent assumption audit and conditional elimination)>>
+endobj
+
+7638 0 obj
+<</A<</S/GoTo/D[1938 0 R/XYZ 72 756 0]>>/Next 7639 0 R/Parent 7470 0 R/Prev 7637 0 R/Title(Probability recovery from finite relational symmetry)>>
+endobj
+
+7639 0 obj
+<</A<</S/GoTo/D[1938 0 R/XYZ 72 756 0]>>/Next 7640 0 R/Parent 7470 0 R/Prev 7638 0 R/Title(Invariant transition kernels from relational symmetry)>>
+endobj
+
+7640 0 obj
+<</A<</S/GoTo/D[1942 0 R/XYZ 72 756 0]>>/Next 7641 0 R/Parent 7470 0 R/Prev 7639 0 R/Title(Transition composition from exact intersection counts)>>
+endobj
+
+7641 0 obj
+<</A<</S/GoTo/D[1942 0 R/XYZ 72 756 0]>>/Next 7642 0 R/Parent 7470 0 R/Prev 7640 0 R/Title(Spectral recovery from exact intersection algebra)>>
+endobj
+
+7642 0 obj
+<</A<</S/GoTo/D[1945 0 R/XYZ 72 756 0]>>/Next 7643 0 R/Parent 7470 0 R/Prev 7641 0 R/Title(Nested exact-subset rank recovery)>>
+endobj
+
+7643 0 obj
+<</A<</S/GoTo/D[1945 0 R/XYZ 72 756 0]>>/Next 7644 0 R/Parent 7470 0 R/Prev 7642 0 R/Title(General nested subset decomposition)>>
+endobj
+
+7644 0 obj
+<</A<</S/GoTo/D[1949 0 R/XYZ 72 756 0]>>/Next 7645 0 R/Parent 7470 0 R/Prev 7643 0 R/Title(Boolean movement algebra from exact membership)>>
+endobj
+
+7645 0 obj
+<</A<</S/GoTo/D[1949 0 R/XYZ 72 756 0]>>/Next 7646 0 R/Parent 7470 0 R/Prev 7644 0 R/Title(Local Boolean movement and triple-lattice correspondence)>>
+endobj
+
+7646 0 obj
+<</A<</S/GoTo/D[1953 0 R/XYZ 72 756 0]>>/Next 7647 0 R/Parent 7470 0 R/Prev 7645 0 R/Title(Complete Boolean operator recovery from local movement)>>
+endobj
+
+7647 0 obj
+<</A<</S/GoTo/D[1953 0 R/XYZ 72 756 0]>>/Next 7648 0 R/Parent 7470 0 R/Prev 7646 0 R/Title(Local operator support and independent movement)>>
+endobj
+
+7648 0 obj
+<</A<</S/GoTo/D[1953 0 R/XYZ 72 756 0]>>/Next 7649 0 R/Parent 7470 0 R/Prev 7647 0 R/Title(Nested support and propagation boundaries)>>
+endobj
+
+7649 0 obj
+<</A<</S/GoTo/D[1956 0 R/XYZ 72 756 0]>>/Next 7650 0 R/Parent 7470 0 R/Prev 7648 0 R/Title(Interaction topology recovered from movement)>>
+endobj
+
+7650 0 obj
+<</A<</S/GoTo/D[1956 0 R/XYZ 72 756 0]>>/Next 7651 0 R/Parent 7470 0 R/Prev 7649 0 R/Title(Movement generator recovery from exact observations)>>
+endobj
+
+7651 0 obj
+<</A<</S/GoTo/D[1959 0 R/XYZ 72 756 0]>>/Next 7652 0 R/Parent 7470 0 R/Prev 7650 0 R/Title(Recursive generator recovery from one originating state)>>
+endobj
+
+7652 0 obj
+<</A<</S/GoTo/D[1959 0 R/XYZ 72 756 0]>>/Next 7653 0 R/Parent 7470 0 R/Prev 7651 0 R/Title(Minimum polynomial and compressed recursive movement)>>
+endobj
+
+7653 0 obj
+<</A<</S/GoTo/D[1963 0 R/XYZ 72 756 0]>>/Next 7654 0 R/Parent 7470 0 R/Prev 7652 0 R/Title(Nested cyclic carriers and common movement polynomial)>>
+endobj
+
+7654 0 obj
+<</A<</S/GoTo/D[1963 0 R/XYZ 72 756 0]>>/Next 7655 0 R/Parent 7470 0 R/Prev 7653 0 R/Title(Primary residue decomposition and backward affine alignment)>>
+endobj
+
+7655 0 obj
+<</A<</S/GoTo/D[1963 0 R/XYZ 72 756 0]>>/Next 7656 0 R/Parent 7470 0 R/Prev 7654 0 R/Title(Primary kernel nesting and canonical movement recovery)>>
+endobj
+
+7656 0 obj
+<</A<</S/GoTo/D[1966 0 R/XYZ 72 756 0]>>/Next 7657 0 R/Parent 7470 0 R/Prev 7655 0 R/Title(Direct primary cyclic recovery from exact kernel quotients)>>
+endobj
+
+7657 0 obj
+<</A<</S/GoTo/D[1966 0 R/XYZ 72 756 0]>>/Next 7658 0 R/Parent 7470 0 R/Prev 7656 0 R/Title(Rational canonical recovery from primary residue bundles)>>
+endobj
+
+7658 0 obj
+<</A<</S/GoTo/D[1969 0 R/XYZ 72 756 0]>>/Next 7659 0 R/Parent 7470 0 R/Prev 7657 0 R/Title(Simultaneous generator and locked-referent equivalence)>>
+endobj
+
+7659 0 obj
+<</A<</S/GoTo/D[1969 0 R/XYZ 72 756 0]>>/Next 7660 0 R/Parent 7470 0 R/Prev 7658 0 R/Title(Locked referent heights in primary image carriers)>>
+endobj
+
+7660 0 obj
+<</A<</S/GoTo/D[1972 0 R/XYZ 72 756 0]>>/Next 7661 0 R/Parent 7470 0 R/Prev 7659 0 R/Title(Complete locked-referent orbit recovery)>>
+endobj
+
+7661 0 obj
+<</A<</S/GoTo/D[1972 0 R/XYZ 72 756 0]>>/Next 7662 0 R/Parent 7470 0 R/Prev 7660 0 R/Title(Ordered referent bundles and shared alignment)>>
+endobj
+
+7662 0 obj
+<</A<</S/GoTo/D[1976 0 R/XYZ 72 756 0]>>/Next 7663 0 R/Parent 7470 0 R/Prev 7661 0 R/Title(Ambient alignment of nonspanning referent bundles)>>
+endobj
+
+7663 0 obj
+<</A<</S/GoTo/D[1976 0 R/XYZ 72 756 0]>>/Next 7664 0 R/Parent 7470 0 R/Prev 7662 0 R/Title(Direct ambient extension through residue arithmetic)>>
+endobj
+
+7664 0 obj
+<</A<</S/GoTo/D[1980 0 R/XYZ 72 756 0]>>/Next 7665 0 R/Parent 7470 0 R/Prev 7663 0 R/Title(Stabilized movement and direct ambient alignment)>>
+endobj
+
+7665 0 obj
+<</A<</S/GoTo/D[1980 0 R/XYZ 72 756 0]>>/Next 7666 0 R/Parent 7470 0 R/Prev 7664 0 R/Title(Finite nested relation kernels for bundled alignment)>>
+endobj
+
+7666 0 obj
+<</A<</S/GoTo/D[1980 0 R/XYZ 72 756 0]>>/Next 7667 0 R/Parent 7470 0 R/Prev 7665 0 R/Title(Nonredundant nested relation observations)>>
+endobj
+
+7667 0 obj
+<</A<</S/GoTo/D[1984 0 R/XYZ 72 756 0]>>/Next 7668 0 R/Parent 7470 0 R/Prev 7666 0 R/Title(Finite counting bounds for nested relation observations)>>
+endobj
+
+7668 0 obj
+<</A<</S/GoTo/D[1984 0 R/XYZ 72 756 0]>>/Next 7669 0 R/Parent 7470 0 R/Prev 7667 0 R/Title(Realizable nested relation structures and ambient embedding)>>
+endobj
+
+7669 0 obj
+<</A<</S/GoTo/D[1987 0 R/XYZ 72 756 0]>>/Next 7670 0 R/Parent 7470 0 R/Prev 7668 0 R/Title(Common residue rank constraints and finite-field feasibility)>>
+endobj
+
+7670 0 obj
+<</A<</S/GoTo/D[1987 0 R/XYZ 72 756 0]>>/Next 7671 0 R/Parent 7470 0 R/Prev 7669 0 R/Title(Exact bundled orbit counts from fixed movement carriers)>>
+endobj
+
+7671 0 obj
+<</A<</S/GoTo/D[1991 0 R/XYZ 72 756 0]>>/Next 7672 0 R/Parent 7470 0 R/Prev 7670 0 R/Title(Primary fixed-space distributions and cyclic residue counting)>>
+endobj
+
+7672 0 obj
+<</A<</S/GoTo/D[1991 0 R/XYZ 72 756 0]>>/Next 7673 0 R/Parent 7470 0 R/Prev 7671 0 R/Title(Repeated-primary residue matrices and automorphism counts)>>
+endobj
+
+7673 0 obj
+<</A<</S/GoTo/D[1994 0 R/XYZ 72 756 0]>>/Next 7674 0 R/Parent 7470 0 R/Prev 7672 0 R/Title(Fixed-space recovery through recursive residue lifting)>>
+endobj
+
+7674 0 obj
+<</A<</S/GoTo/D[1994 0 R/XYZ 72 756 0]>>/Next 7675 0 R/Parent 7470 0 R/Prev 7673 0 R/Title(Affine families of residue-lift obstructions)>>
+endobj
+
+7675 0 obj
+<</A<</S/GoTo/D[1994 0 R/XYZ 72 756 0]>>/Next 7676 0 R/Parent 7470 0 R/Prev 7674 0 R/Title(Exact extension-state aggregation)>>
+endobj
+
+7676 0 obj
+<</A<</S/GoTo/D[1997 0 R/XYZ 72 756 0]>>/Next 7677 0 R/Parent 7470 0 R/Prev 7675 0 R/Title(Ambient conjugacy signatures for residue extensions)>>
+endobj
+
+7677 0 obj
+<</A<</S/GoTo/D[1997 0 R/XYZ 72 756 0]>>/Next 7678 0 R/Parent 7470 0 R/Prev 7676 0 R/Title(Linear residue conjugacy and stabilizer recovery)>>
+endobj
+
+7678 0 obj
+<</A<</S/GoTo/D[2001 0 R/XYZ 72 756 0]>>/Next 7679 0 R/Parent 7470 0 R/Prev 7677 0 R/Title(Recursive conjugacy recovery through residue centralizers)>>
+endobj
+
+7679 0 obj
+<</A<</S/GoTo/D[2001 0 R/XYZ 72 756 0]>>/Next 7680 0 R/Parent 7470 0 R/Prev 7678 0 R/Title(Affine residue correction orbits and weighted traversal)>>
+endobj
+
+7680 0 obj
+<</A<</S/GoTo/D[2001 0 R/XYZ 72 756 0]>>/Next 7681 0 R/Parent 7470 0 R/Prev 7679 0 R/Title(Translation quotient of affine correction orbits)>>
+endobj
+
+7681 0 obj
+<</A<</S/GoTo/D[2005 0 R/XYZ 72 756 0]>>/Next 7682 0 R/Parent 7470 0 R/Prev 7680 0 R/Title(Translation recovery from affine generator relations)>>
+endobj
+
+7682 0 obj
+<</A<</S/GoTo/D[2005 0 R/XYZ 72 756 0]>>/Next 7683 0 R/Parent 7470 0 R/Prev 7681 0 R/Title(Translation discrepancies from stabilizer normal forms)>>
+endobj
+
+7683 0 obj
+<</A<</S/GoTo/D[2008 0 R/XYZ 72 756 0]>>/Next 7684 0 R/Parent 7470 0 R/Prev 7682 0 R/Title(Local stabilizer relations recover the translation kernel)>>
+endobj
+
+7684 0 obj
+<</A<</S/GoTo/D[2008 0 R/XYZ 72 756 0]>>/Next 7685 0 R/Parent 7470 0 R/Prev 7683 0 R/Title(Recovering the quotient displacement cocycle)>>
+endobj
+
+7685 0 obj
+<</A<</S/GoTo/D[2008 0 R/XYZ 72 756 0]>>/Next 7686 0 R/Parent 7470 0 R/Prev 7684 0 R/Title(Irreducible displacement and its exact residue representation)>>
+endobj
+
+7686 0 obj
+<</A<</S/GoTo/D[2011 0 R/XYZ 72 756 0]>>/Next 7687 0 R/Parent 7470 0 R/Prev 7685 0 R/Title(Local relation equations and independent obstruction coordinates)>>
+endobj
+
+7687 0 obj
+<</A<</S/GoTo/D[2011 0 R/XYZ 72 756 0]>>/Next 7688 0 R/Parent 7470 0 R/Prev 7686 0 R/Title(Nested invariant carriers and displacement extension)>>
+endobj
+
+7688 0 obj
+<</A<</S/GoTo/D[2014 0 R/XYZ 72 756 0]>>/Next 7689 0 R/Parent 7470 0 R/Prev 7687 0 R/Title(Exact recovery across nested displacement carriers)>>
+endobj
+
+7689 0 obj
+<</A<</S/GoTo/D[2014 0 R/XYZ 72 756 0]>>/Next 7690 0 R/Parent 7470 0 R/Prev 7688 0 R/Title(Higher nested composition defects)>>
+endobj
+
+7690 0 obj
+<</A<</S/GoTo/D[2014 0 R/XYZ 72 756 0]>>/Next 7691 0 R/Parent 7470 0 R/Prev 7689 0 R/Title(Normalized higher movement carriers)>>
+endobj
+
+7691 0 obj
+<</A<</S/GoTo/D[2017 0 R/XYZ 72 756 0]>>/Next 7692 0 R/Parent 7470 0 R/Prev 7690 0 R/Title(Direct normalization by identity insertion)>>
+endobj
+
+7692 0 obj
+<</A<</S/GoTo/D[2017 0 R/XYZ 72 756 0]>>/Next 7693 0 R/Parent 7470 0 R/Prev 7691 0 R/Title(Smaller movement resolutions from originating relations)>>
+endobj
+
+7693 0 obj
+<</A<</S/GoTo/D[2021 0 R/XYZ 72 756 0]>>/Next 7694 0 R/Parent 7470 0 R/Prev 7692 0 R/Title(Reversible cancellation and the boundary of minimality)>>
+endobj
+
+7694 0 obj
+<</A<</S/GoTo/D[2021 0 R/XYZ 72 756 0]>>/Next 7695 0 R/Parent 7470 0 R/Prev 7693 0 R/Title(Minimal projective carriers through radical reduction)>>
+endobj
+
+7695 0 obj
+<</A<</S/GoTo/D[2025 0 R/XYZ 72 756 0]>>/Next 7696 0 R/Parent 7470 0 R/Prev 7694 0 R/Title(Radical recovery from multiplication and nested ideals)>>
+endobj
+
+7696 0 obj
+<</A<</S/GoTo/D[2025 0 R/XYZ 72 756 0]>>/Next 7697 0 R/Parent 7470 0 R/Prev 7695 0 R/Title(Primitive idempotents through nested radical lifting)>>
+endobj
+
+7697 0 obj
+<</A<</S/GoTo/D[2028 0 R/XYZ 72 756 0]>>/Next 7698 0 R/Parent 7470 0 R/Prev 7696 0 R/Title(Radical layers and irreducible movement multiplicities)>>
+endobj
+
+7698 0 obj
+<</A<</S/GoTo/D[2028 0 R/XYZ 72 756 0]>>/Next 7699 0 R/Parent 7470 0 R/Prev 7697 0 R/Title(Extension movements and exact equivalence)>>
+endobj
+
+7699 0 obj
+<</A<</S/GoTo/D[2028 0 R/XYZ 72 756 0]>>/Next 7700 0 R/Parent 7470 0 R/Prev 7698 0 R/Title(Unmarked extension equivalence and orbit recovery)>>
+endobj
+
+7700 0 obj
+<</A<</S/GoTo/D[2031 0 R/XYZ 72 756 0]>>/Next 7701 0 R/Parent 7470 0 R/Prev 7699 0 R/Title(Compatibility of nested extension movements)>>
+endobj
+
+7701 0 obj
+<</A<</S/GoTo/D[2031 0 R/XYZ 72 756 0]>>/Next 7702 0 R/Parent 7470 0 R/Prev 7700 0 R/Title(Arbitrary-depth extension recovery)>>
+endobj
+
+7702 0 obj
+<</A<</S/GoTo/D[2034 0 R/XYZ 72 756 0]>>/Next 7703 0 R/Parent 7470 0 R/Prev 7701 0 R/Title(Complete filtered equivalence through triangular movements)>>
+endobj
+
+7703 0 obj
+<</A<</S/GoTo/D[2034 0 R/XYZ 72 756 0]>>/Next 7704 0 R/Parent 7470 0 R/Prev 7702 0 R/Title(Indecomposable movement carriers from endomorphism idempotents)>>
+endobj
+
+7704 0 obj
+<</A<</S/GoTo/D[2034 0 R/XYZ 72 756 0]>>/Next 7705 0 R/Parent 7470 0 R/Prev 7703 0 R/Title(Uniqueness of indecomposable movement multiplicities)>>
+endobj
+
+7705 0 obj
+<</A<</S/GoTo/D[2037 0 R/XYZ 72 756 0]>>/Next 7706 0 R/Parent 7470 0 R/Prev 7704 0 R/Title(Locked decomposition equivalence by component matching)>>
+endobj
+
+7706 0 obj
+<</A<</S/GoTo/D[2037 0 R/XYZ 72 756 0]>>/Next 7707 0 R/Parent 7470 0 R/Prev 7705 0 R/Title(Canonical locked component signatures)>>
+endobj
+
+7707 0 obj
+<</A<</S/GoTo/D[2040 0 R/XYZ 72 756 0]>>/Next 7708 0 R/Parent 7470 0 R/Prev 7706 0 R/Title(Locked signature orbit and stabilizer reduction)>>
+endobj
+
+7708 0 obj
+<</A<</S/GoTo/D[2040 0 R/XYZ 72 756 0]>>/Next 7709 0 R/Parent 7470 0 R/Prev 7707 0 R/Title(Nested locked bundle stabilizers)>>
+endobj
+
+7709 0 obj
+<</A<</S/GoTo/D[2040 0 R/XYZ 72 756 0]>>/Next 7710 0 R/Parent 7470 0 R/Prev 7708 0 R/Title(Minimal determining referent bundles)>>
+endobj
+
+7710 0 obj
+<</A<</S/GoTo/D[2044 0 R/XYZ 72 756 0]>>/Next 7711 0 R/Parent 7470 0 R/Prev 7709 0 R/Title(Exchange boundary for determining referent bundles)>>
+endobj
+
+7711 0 obj
+<</A<</S/GoTo/D[2044 0 R/XYZ 72 756 0]>>/Next 7712 0 R/Parent 7470 0 R/Prev 7710 0 R/Title(Basis recovery from exchange movements)>>
+endobj
+
+7712 0 obj
+<</A<</S/GoTo/D[2048 0 R/XYZ 72 756 0]>>/Next 7713 0 R/Parent 7470 0 R/Prev 7711 0 R/Title(Rank and geometric closure from exchange)>>
+endobj
+
+7713 0 obj
+<</A<</S/GoTo/D[2048 0 R/XYZ 72 756 0]>>/Next 7714 0 R/Parent 7470 0 R/Prev 7712 0 R/Title(Circuits and fundamental referent dependencies)>>
+endobj
+
+7714 0 obj
+<</A<</S/GoTo/D[2051 0 R/XYZ 72 756 0]>>/Next 7715 0 R/Parent 7470 0 R/Prev 7713 0 R/Title(Circuit elimination and dependency composition)>>
+endobj
+
+7715 0 obj
+<</A<</S/GoTo/D[2051 0 R/XYZ 72 756 0]>>/Next 7716 0 R/Parent 7470 0 R/Prev 7714 0 R/Title(Dual dependency recovery by exact complement)>>
+endobj
+
+7716 0 obj
+<</A<</S/GoTo/D[2051 0 R/XYZ 72 756 0]>>/Next 7717 0 R/Parent 7470 0 R/Prev 7715 0 R/Title(Deletion and contraction of dependency carriers)>>
+endobj
+
+7717 0 obj
+<</A<</S/GoTo/D[2054 0 R/XYZ 72 756 0]>>/Next 7718 0 R/Parent 7470 0 R/Prev 7716 0 R/Title(Dependency invariants by deletion and contraction)>>
+endobj
+
+7718 0 obj
+<</A<</S/GoTo/D[2054 0 R/XYZ 72 756 0]>>/Next 7719 0 R/Parent 7470 0 R/Prev 7717 0 R/Title(Canonical minor signatures and recursive reuse)>>
+endobj
+
+7719 0 obj
+<</A<</S/GoTo/D[2057 0 R/XYZ 72 756 0]>>/Next 7720 0 R/Parent 7470 0 R/Prev 7718 0 R/Title(Independent dependency carrier factorization)>>
+endobj
+
+7720 0 obj
+<</A<</S/GoTo/D[2057 0 R/XYZ 72 756 0]>>/Next 7721 0 R/Parent 7470 0 R/Prev 7719 0 R/Title(Dependency components from fundamental circuits)>>
+endobj
+
+7721 0 obj
+<</A<</S/GoTo/D[2060 0 R/XYZ 72 756 0]>>/Next 7722 0 R/Parent 7470 0 R/Prev 7720 0 R/Title(Dependency connectivity and separation rank)>>
+endobj
+
+7722 0 obj
+<</A<</S/GoTo/D[2060 0 R/XYZ 72 756 0]>>/Next 7723 0 R/Parent 7470 0 R/Prev 7721 0 R/Title(Exact composition across shared affine interfaces)>>
+endobj
+
+7723 0 obj
+<</A<</S/GoTo/D[2060 0 R/XYZ 72 756 0]>>/Next 7724 0 R/Parent 7470 0 R/Prev 7722 0 R/Title(Recursive composition of branching interfaces)>>
+endobj
+
+7724 0 obj
+<</A<</S/GoTo/D[2064 0 R/XYZ 72 756 0]>>/Next 7725 0 R/Parent 7470 0 R/Prev 7723 0 R/Title(Optimal branching width from separation rank)>>
+endobj
+
+7725 0 obj
+<</A<</S/GoTo/D[2064 0 R/XYZ 72 756 0]>>/Next 7726 0 R/Parent 7470 0 R/Prev 7724 0 R/Title(Separation-preserving branching symmetries)>>
+endobj
+
+7726 0 obj
+<</A<</S/GoTo/D[2067 0 R/XYZ 72 756 0]>>/Next 7727 0 R/Parent 7470 0 R/Prev 7725 0 R/Title(Threshold feasibility of branching interfaces)>>
+endobj
+
+7727 0 obj
+<</A<</S/GoTo/D[2067 0 R/XYZ 72 756 0]>>/Next 7728 0 R/Parent 7470 0 R/Prev 7726 0 R/Title(Reusable branching infeasibility certificates)>>
+endobj
+
+7728 0 obj
+<</A<</S/GoTo/D[2070 0 R/XYZ 72 756 0]>>/Next 7729 0 R/Parent 7470 0 R/Prev 7727 0 R/Title(Paired certificates for optimal branching width)>>
+endobj
+
+7729 0 obj
+<</A<</S/GoTo/D[2070 0 R/XYZ 72 756 0]>>/Next 7730 0 R/Parent 7470 0 R/Prev 7728 0 R/Title(Oriented separation obstructions)>>
+endobj
+
+7730 0 obj
+<</A<</S/GoTo/D[2070 0 R/XYZ 72 756 0]>>/Next 7731 0 R/Parent 7470 0 R/Prev 7729 0 R/Title(Separation obstruction duality)>>
+endobj
+
+7731 0 obj
+<</A<</S/GoTo/D[2074 0 R/XYZ 72 756 0]>>/Next 7732 0 R/Parent 7470 0 R/Prev 7730 0 R/Title(Exact orientation constraints and a direct obstruction case)>>
+endobj
+
+7732 0 obj
+<</A<</S/GoTo/D[2074 0 R/XYZ 72 756 0]>>/Next 7733 0 R/Parent 7470 0 R/Prev 7731 0 R/Title(Bounded corner recovery and orientation consistency)>>
+endobj
+
+7733 0 obj
+<</A<</S/GoTo/D[2077 0 R/XYZ 72 756 0]>>/Next 7734 0 R/Parent 7470 0 R/Prev 7732 0 R/Title(Forced orientation propagation and branching receipts)>>
+endobj
+
+7734 0 obj
+<</A<</S/GoTo/D[2077 0 R/XYZ 72 756 0]>>/Next 7735 0 R/Parent 7470 0 R/Prev 7733 0 R/Title(Restriction of overlapping branching receipts)>>
+endobj
+
+7735 0 obj
+<</A<</S/GoTo/D[2077 0 R/XYZ 72 756 0]>>/Next 7736 0 R/Parent 7470 0 R/Prev 7734 0 R/Title(Minimal restriction obstructions and boundary recovery)>>
+endobj
+
+7736 0 obj
+<</A<</S/GoTo/D[2081 0 R/XYZ 72 756 0]>>/Next 7737 0 R/Parent 7470 0 R/Prev 7735 0 R/Title(Well-founded correction and the replacement boundary)>>
+endobj
+
+7737 0 obj
+<</A<</S/GoTo/D[2081 0 R/XYZ 72 756 0]>>/Next 7738 0 R/Parent 7470 0 R/Prev 7736 0 R/Title(Simultaneous corner control by interval minimization)>>
+endobj
+
+7738 0 obj
+<</A<</S/GoTo/D[2085 0 R/XYZ 72 756 0]>>/Next 7739 0 R/Parent 7470 0 R/Prev 7737 0 R/Title(Compatible interval minimizers and simultaneous restriction)>>
+endobj
+
+7739 0 obj
+<</A<</S/GoTo/D[2085 0 R/XYZ 72 756 0]>>/Next 7740 0 R/Parent 7470 0 R/Prev 7738 0 R/Title(Extremal interval minimizers and compatible restriction)>>
+endobj
+
+7740 0 obj
+<</A<</S/GoTo/D[2085 0 R/XYZ 72 756 0]>>/Next 7741 0 R/Parent 7470 0 R/Prev 7739 0 R/Title(Dependency recovery within minimizing carriers)>>
+endobj
+
+7741 0 obj
+<</A<</S/GoTo/D[2088 0 R/XYZ 72 756 0]>>/Next 7742 0 R/Parent 7470 0 R/Prev 7740 0 R/Title(Constrained minimizer selection by dependency closure)>>
+endobj
+
+7742 0 obj
+<</A<</S/GoTo/D[2088 0 R/XYZ 72 756 0]>>/Next 7743 0 R/Parent 7470 0 R/Prev 7741 0 R/Title(Simultaneous minimizer compatibility by combined dependencies)>>
+endobj
+
+7743 0 obj
+<</A<</S/GoTo/D[2091 0 R/XYZ 72 756 0]>>/Next 7744 0 R/Parent 7470 0 R/Prev 7742 0 R/Title(Minimal incompatible dependency bundles)>>
+endobj
+
+7744 0 obj
+<</A<</S/GoTo/D[2091 0 R/XYZ 72 756 0]>>/Next 7745 0 R/Parent 7470 0 R/Prev 7743 0 R/Title(Mandatory feasible sides and the orientation extension boundary)>>
+endobj
+
+7745 0 obj
+<</A<</S/GoTo/D[2094 0 R/XYZ 72 756 0]>>/Next 7746 0 R/Parent 7470 0 R/Prev 7744 0 R/Title(Disjoint cover recovery by global minimization)>>
+endobj
+
+7746 0 obj
+<</A<</S/GoTo/D[2094 0 R/XYZ 72 756 0]>>/Next 7747 0 R/Parent 7470 0 R/Prev 7745 0 R/Title(Maximal partial orientations and exact partition gluing)>>
+endobj
+
+7747 0 obj
+<</A<</S/GoTo/D[2098 0 R/XYZ 72 756 0]>>/Next 7748 0 R/Parent 7470 0 R/Prev 7746 0 R/Title(Restriction closure as the remaining block-family obligation)>>
+endobj
+
+7748 0 obj
+<</A<</S/GoTo/D[2098 0 R/XYZ 72 756 0]>>/Next 7749 0 R/Parent 7470 0 R/Prev 7747 0 R/Title(Complementary interval control and the block membership boundary)>>
+endobj
+
+7749 0 obj
+<</A<</S/GoTo/D[2098 0 R/XYZ 72 756 0]>>/Next 7750 0 R/Parent 7470 0 R/Prev 7748 0 R/Title(Component reduction of positive-threshold obstructions)>>
+endobj
+
+7750 0 obj
+<</A<</S/GoTo/D[2101 0 R/XYZ 72 756 0]>>/Next 7751 0 R/Parent 7470 0 R/Prev 7749 0 R/Title(Minimum positive separation and the singleton boundary)>>
+endobj
+
+7751 0 obj
+<</A<</S/GoTo/D[2101 0 R/XYZ 72 756 0]>>/Next 7752 0 R/Parent 7470 0 R/Prev 7750 0 R/Title(Minor transport of separation obstructions)>>
+endobj
+
+7752 0 obj
+<</A<</S/GoTo/D[2105 0 R/XYZ 72 756 0]>>/Next 7753 0 R/Parent 7470 0 R/Prev 7751 0 R/Title(Minor-minimal obstruction recovery)>>
+endobj
+
+7753 0 obj
+<</A<</S/GoTo/D[2105 0 R/XYZ 72 756 0]>>/Next 7754 0 R/Parent 7470 0 R/Prev 7752 0 R/Title(Structural constraints on minor-minimal obstructions)>>
+endobj
+
+7754 0 obj
+<</A<</S/GoTo/D[2105 0 R/XYZ 72 756 0]>>/Next 7755 0 R/Parent 7470 0 R/Prev 7753 0 R/Title(Uniform obstruction orientations and exact width)>>
+endobj
+
+7755 0 obj
+<</A<</S/GoTo/D[2108 0 R/XYZ 72 756 0]>>/Next 7756 0 R/Parent 7470 0 R/Prev 7754 0 R/Title(Binary obstruction beyond uniform minor detection)>>
+endobj
+
+7756 0 obj
+<</A<</S/GoTo/D[2108 0 R/XYZ 72 756 0]>>/Next 7757 0 R/Parent 7470 0 R/Prev 7755 0 R/Title(Projective carrier obstruction recovery)>>
+endobj
+
+7757 0 obj
+<</A<</S/GoTo/D[2108 0 R/XYZ 72 756 0]>>/Next 7758 0 R/Parent 7470 0 R/Prev 7756 0 R/Title(Persistence under projective deletion)>>
+endobj
+
+7758 0 obj
+<</A<</S/GoTo/D[2111 0 R/XYZ 72 756 0]>>/Next 7759 0 R/Parent 7470 0 R/Prev 7757 0 R/Title(Geometric deletion boundary)>>
+endobj
+
+7759 0 obj
+<</A<</S/GoTo/D[2111 0 R/XYZ 72 756 0]>>/Next 7760 0 R/Parent 7470 0 R/Prev 7758 0 R/Title(Binary hyperplane-cover width reduction)>>
+endobj
+
+7760 0 obj
+<</A<</S/GoTo/D[2111 0 R/XYZ 72 756 0]>>/Next 7761 0 R/Parent 7470 0 R/Prev 7759 0 R/Title(Exact three-hyperplane deletion boundary)>>
+endobj
+
+7761 0 obj
+<</A<</S/GoTo/D[2114 0 R/XYZ 72 756 0]>>/Next 7762 0 R/Parent 7470 0 R/Prev 7760 0 R/Title(Three-lattice obstruction bundle and converse boundary)>>
+endobj
+
+7762 0 obj
+<</A<</S/GoTo/D[2114 0 R/XYZ 72 756 0]>>/Next 7763 0 R/Parent 7470 0 R/Prev 7761 0 R/Title(Exact block-family extension test)>>
+endobj
+
+7763 0 obj
+<</A<</S/GoTo/D[2117 0 R/XYZ 72 756 0]>>/Next 7764 0 R/Parent 7470 0 R/Prev 7762 0 R/Title(Maximal block membership and the restriction boundary)>>
+endobj
+
+7764 0 obj
+<</A<</S/GoTo/D[2117 0 R/XYZ 72 756 0]>>/Next 7765 0 R/Parent 7470 0 R/Prev 7763 0 R/Title(Complementary overlap and the one-element restriction gate)>>
+endobj
+
+7765 0 obj
+<</A<</S/GoTo/D[2117 0 R/XYZ 72 756 0]>>/Next 7766 0 R/Parent 7470 0 R/Prev 7764 0 R/Title(Minimal bounded removal bundles)>>
+endobj
+
+7766 0 obj
+<</A<</S/GoTo/D[2120 0 R/XYZ 72 756 0]>>/Next 7767 0 R/Parent 7470 0 R/Prev 7765 0 R/Title(Endpoint saturation of minimal movement bundles)>>
+endobj
+
+7767 0 obj
+<</A<</S/GoTo/D[2120 0 R/XYZ 72 756 0]>>/Next 7768 0 R/Parent 7470 0 R/Prev 7766 0 R/Title(Contracted rank recovery of minimal bundles)>>
+endobj
+
+7768 0 obj
+<</A<</S/GoTo/D[2120 0 R/XYZ 72 756 0]>>/Next 7769 0 R/Parent 7470 0 R/Prev 7767 0 R/Title(Combined circuit connectivity of movement bundles)>>
+endobj
+
+7769 0 obj
+<</A<</S/GoTo/D[2124 0 R/XYZ 72 756 0]>>/Next 7770 0 R/Parent 7470 0 R/Prev 7768 0 R/Title(Common contracted basis and strict exchange boundary)>>
+endobj
+
+7770 0 obj
+<</A<</S/GoTo/D[2124 0 R/XYZ 72 756 0]>>/Next 7771 0 R/Parent 7470 0 R/Prev 7769 0 R/Title(Directed exchange and the rank-cut certificate)>>
+endobj
+
+7771 0 obj
+<</A<</S/GoTo/D[2124 0 R/XYZ 72 756 0]>>/Next 7772 0 R/Parent 7470 0 R/Prev 7770 0 R/Title(Shortest exchange path augmentation)>>
+endobj
+
+7772 0 obj
+<</A<</S/GoTo/D[2127 0 R/XYZ 72 756 0]>>/Next 7773 0 R/Parent 7470 0 R/Prev 7771 0 R/Title(Common basis compression and the exact overlap boundary)>>
+endobj
+
+7773 0 obj
+<</A<</S/GoTo/D[2127 0 R/XYZ 72 756 0]>>/Next 7774 0 R/Parent 7470 0 R/Prev 7772 0 R/Title(Global overlap minimization and the remaining membership gate)>>
+endobj
+
+7774 0 obj
+<</A<</S/GoTo/D[2131 0 R/XYZ 72 756 0]>>/Next 7775 0 R/Parent 7470 0 R/Prev 7773 0 R/Title(Restriction-closed orientation selection and dependency audit)>>
+endobj
+
+7775 0 obj
+<</A<</S/GoTo/D[2131 0 R/XYZ 72 756 0]>>/Next 7776 0 R/Parent 7470 0 R/Prev 7774 0 R/Title(Disjoint orientation propagation and receipt recovery)>>
+endobj
+
+7776 0 obj
+<</A<</S/GoTo/D[2131 0 R/XYZ 72 756 0]>>/Next 7777 0 R/Parent 7470 0 R/Prev 7775 0 R/Title(Resolution gluing and partition receipt recovery)>>
+endobj
+
+7777 0 obj
+<</A<</S/GoTo/D[2135 0 R/XYZ 72 756 0]>>/Next 7778 0 R/Parent 7470 0 R/Prev 7776 0 R/Title(Global exactification of complementary cover trees)>>
+endobj
+
+7778 0 obj
+<</A<</S/GoTo/D[2135 0 R/XYZ 72 756 0]>>/Next 7779 0 R/Parent 7470 0 R/Prev 7777 0 R/Title(Cover-tree maximality and occurrence boundary)>>
+endobj
+
+7779 0 obj
+<</A<</S/GoTo/D[2141 0 R/XYZ 72 756 0]>>/Next 7780 0 R/Parent 7470 0 R/Prev 7778 0 R/Title(Rooted witness shifting and its precise gate)>>
+endobj
+
+7780 0 obj
+<</A<</S/GoTo/D[2141 0 R/XYZ 72 756 0]>>/Next 7781 0 R/Parent 7470 0 R/Prev 7779 0 R/Title(Minimum unresolved separation and the independent converse)>>
+endobj
+
+7781 0 obj
+<</A<</S/GoTo/D[2146 0 R/XYZ 72 756 0]>>/Next 7782 0 R/Parent 7470 0 R/Prev 7780 0 R/Title(Consolidated branching duality and assumption ledger)>>
+endobj
+
+7782 0 obj
+<</A<</S/GoTo/D[2146 0 R/XYZ 72 756 0]>>/Next 7783 0 R/Parent 7470 0 R/Prev 7781 0 R/Title(Connectivity axioms recovered from represented rank)>>
+endobj
+
+7783 0 obj
+<</A<</S/GoTo/D[2150 0 R/XYZ 72 756 0]>>/Next 7784 0 R/Parent 7470 0 R/Prev 7782 0 R/Title(Connectivity recovery from exchange closure)>>
+endobj
+
+7784 0 obj
+<</A<</S/GoTo/D[2150 0 R/XYZ 72 756 0]>>/Next 7785 0 R/Parent 7470 0 R/Prev 7783 0 R/Title(Reversible scalar movement and exchange)>>
+endobj
+
+7785 0 obj
+<</A<</S/GoTo/D[2150 0 R/XYZ 72 756 0]>>/Next 7786 0 R/Parent 7470 0 R/Prev 7784 0 R/Title(Residue scalar recovery and its exact boundary)>>
+endobj
+
+7786 0 obj
+<</A<</S/GoTo/D[2153 0 R/XYZ 72 756 0]>>/Next 7787 0 R/Parent 7470 0 R/Prev 7785 0 R/Title(Composite residue decomposition and exact fibers)>>
+endobj
+
+7787 0 obj
+<</A<</S/GoTo/D[2153 0 R/XYZ 72 756 0]>>/Next 7788 0 R/Parent 7470 0 R/Prev 7786 0 R/Title(Prime-power filtration and retained extension movement)>>
+endobj
+
+7788 0 obj
+<</A<</S/GoTo/D[2153 0 R/XYZ 72 756 0]>>/Next 7789 0 R/Parent 7470 0 R/Prev 7787 0 R/Title(Carry recurrence and nested projection compatibility)>>
+endobj
+
+7789 0 obj
+<</A<</S/GoTo/D[2159 0 R/XYZ 72 756 0]>>/Next 7790 0 R/Parent 7470 0 R/Prev 7788 0 R/Title(Carry-aware representation and affine equivalence)>>
+endobj
+
+7790 0 obj
+<</Count -17/A<</S/GoTo/D[3092 0 R/XYZ 72 756 0]>>/First 7791 0 R/Last 7807 0 R/Next 7808 0 R/Parent 7470 0 R/Prev 7789 0 R/Title<FEFF005200650063006F00760065007200650064002000430068006100700074006500720020003700200063006F006E00740069006E0075006100740069006F006E0020201400200037002E00330031003920130037002E003300330035>>>
+endobj
+
+7791 0 obj
+<</A<</S/GoTo/D[3128 0 R/XYZ 72 756 0]>>/Next 7792 0 R/Parent 7790 0 R/Title(7.319 Multiplication carry and nested positional movement)>>
+endobj
+
+7792 0 obj
+<</A<</S/GoTo/D[3141 0 R/XYZ 72 756 0]>>/Next 7793 0 R/Parent 7790 0 R/Prev 7791 0 R/Title(7.320 Exact linear residue recovery and precision boundaries)>>
+endobj
+
+7793 0 obj
+<</A<</S/GoTo/D[3152 0 R/XYZ 72 756 0]>>/Next 7794 0 R/Parent 7790 0 R/Prev 7792 0 R/Title(7.321 Simultaneous affine compatibility and minimal observation)>>
+endobj
+
+7794 0 obj
+<</A<</S/GoTo/D[3155 0 R/XYZ 72 756 0]>>/Next 7795 0 R/Parent 7790 0 R/Prev 7793 0 R/Title(7.322 Finite primary observation and the socle gate)>>
+endobj
+
+7795 0 obj
+<</A<</S/GoTo/D[3161 0 R/XYZ 72 756 0]>>/Next 7796 0 R/Parent 7790 0 R/Prev 7794 0 R/Title(7.323 Invisible automorphism movement and exact coefficient carriers)>>
+endobj
+
+7796 0 obj
+<</A<</S/GoTo/D[3164 0 R/XYZ 72 756 0]>>/Next 7797 0 R/Parent 7790 0 R/Prev 7795 0 R/Title(7.324 Commutator movement and exact nilpotence boundary)>>
+endobj
+
+7797 0 obj
+<</A<</S/GoTo/D[3167 0 R/XYZ 72 756 0]>>/Next 7798 0 R/Parent 7790 0 R/Prev 7796 0 R/Title(7.325 The originating scalar-plus-terminal center)>>
+endobj
+
+7798 0 obj
+<</A<</S/GoTo/D[3173 0 R/XYZ 72 756 0]>>/Next 7799 0 R/Parent 7790 0 R/Prev 7797 0 R/Title(7.326 Central reconstruction as exact affine kernels)>>
+endobj
+
+7799 0 obj
+<</A<</S/GoTo/D[3175 0 R/XYZ 72 756 0]>>/Next 7800 0 R/Parent 7790 0 R/Prev 7798 0 R/Title(7.327 Exact commutator corrections and the terminal carrier)>>
+endobj
+
+7800 0 obj
+<</A<</S/GoTo/D[3186 0 R/XYZ 72 756 0]>>/Next 7801 0 R/Parent 7790 0 R/Prev 7799 0 R/Title(7.328 Multiplicative representative transport and ambient tests)>>
+endobj
+
+7801 0 obj
+<</A<</S/GoTo/D[3188 0 R/XYZ 72 756 0]>>/Next 7802 0 R/Parent 7790 0 R/Prev 7800 0 R/Title(7.329 Terminal reduction and simultaneous central lift systems)>>
+endobj
+
+7802 0 obj
+<</A<</S/GoTo/D[3191 0 R/XYZ 72 756 0]>>/Next 7803 0 R/Parent 7790 0 R/Prev 7801 0 R/Title(7.330 Inhomogeneous terminal obstruction and exact consistency)>>
+endobj
+
+7803 0 obj
+<</A<</S/GoTo/D[3200 0 R/XYZ 72 756 0]>>/Next 7804 0 R/Parent 7790 0 R/Prev 7802 0 R/Title(7.331 Terminal path dimensions and complete dual factorization)>>
+endobj
+
+7804 0 obj
+<</A<</S/GoTo/D[3202 0 R/XYZ 72 756 0]>>/Next 7805 0 R/Parent 7790 0 R/Prev 7803 0 R/Title(7.332 Central discrepancy identities and residual test restrictions)>>
+endobj
+
+7805 0 obj
+<</A<</S/GoTo/D[3207 0 R/XYZ 72 756 0]>>/Next 7806 0 R/Parent 7790 0 R/Prev 7804 0 R/Title(7.333 Universal second-center correspondence for the invisible ring)>>
+endobj
+
+7806 0 obj
+<</A<</S/GoTo/D[3213 0 R/XYZ 72 756 0]>>/Next 7807 0 R/Parent 7790 0 R/Prev 7805 0 R/Title(7.334 Ascending annihilator reconstruction and the remaining diagonal gate)>>
+endobj
+
+7807 0 obj
+<</A<</S/GoTo/D[3219 0 R/XYZ 72 756 0]>>/Parent 7790 0 R/Prev 7806 0 R/Title(7.335 Recovery ledger, retained witnesses and verification responsibilities)>>
+endobj
+
+7808 0 obj
+<</A<</S/GoTo/D[5540 0 R/XYZ 72 756 0]>>/Next 7809 0 R/Parent 7470 0 R/Prev 7790 0 R/Title(7-SS-1 Setspace: originating divisor coordinates)>>
+endobj
+
+7809 0 obj
+<</A<</S/GoTo/D[5542 0 R/XYZ 72 756 0]>>/Next 7810 0 R/Parent 7470 0 R/Prev 7808 0 R/Title(7-SS-2 Finite character zero recovery)>>
+endobj
+
+7810 0 obj
+<</A<</S/GoTo/D[5544 0 R/XYZ 72 756 0]>>/Next 7811 0 R/Parent 7470 0 R/Prev 7809 0 R/Title(7-SS-3 Product fibers and infinite trace)>>
+endobj
+
+7811 0 obj
+<</A<</S/GoTo/D[5546 0 R/XYZ 72 756 0]>>/Next 7812 0 R/Parent 7470 0 R/Prev 7810 0 R/Title(7-SS-4 Depth multiplicity and actual field)>>
+endobj
+
+7812 0 obj
+<</A<</S/GoTo/D[5548 0 R/XYZ 72 756 0]>>/Next 7813 0 R/Parent 7470 0 R/Prev 7811 0 R/Title(7-SS-5 Primitive vector and energy)>>
+endobj
+
+7813 0 obj
+<</A<</S/GoTo/D[5550 0 R/XYZ 72 756 0]>>/Next 7814 0 R/Parent 7470 0 R/Prev 7812 0 R/Title(7-SS-6 Gram integrability and reversible spectral movement)>>
+endobj
+
+7814 0 obj
+<</A<</S/GoTo/D[5552 0 R/XYZ 72 756 0]>>/Next 7815 0 R/Parent 7470 0 R/Prev 7813 0 R/Title(7-SS-7 Zero modes and angular closure)>>
+endobj
+
+7815 0 obj
+<</A<</S/GoTo/D[5554 0 R/XYZ 72 756 0]>>/Next 7816 0 R/Parent 7470 0 R/Prev 7814 0 R/Title(7-SS-8 Complete pointwise energy recovery)>>
+endobj
+
+7816 0 obj
+<</A<</S/GoTo/D[5556 0 R/XYZ 72 756 0]>>/Parent 7470 0 R/Prev 7815 0 R/Title(7-SS-9 Complete infinite master identity)>>
+endobj
+
+7817 0 obj
+<</Count -33/A<</S/GoTo/D[2184 0 R/XYZ 72 756 0]>>/First 7818 0 R/Last 7850 0 R/Next 7851 0 R/Parent 7356 0 R/Prev 7470 0 R/Title(Potential Relation to Physics)>>
+endobj
+
+7818 0 obj
+<</A<</S/GoTo/D[2184 0 R/XYZ 72 756 0]>>/Next 7819 0 R/Parent 7817 0 R/Title(Relational movement as a physical representation)>>
+endobj
+
+7819 0 obj
+<</A<</S/GoTo/D[2184 0 R/XYZ 72 756 0]>>/Next 7820 0 R/Parent 7817 0 R/Prev 7818 0 R/Title(Reference frames and relational invariance)>>
+endobj
+
+7820 0 obj
+<</A<</S/GoTo/D[2189 0 R/XYZ 72 756 0]>>/Next 7821 0 R/Parent 7817 0 R/Prev 7819 0 R/Title(Lorentz transformations and spacetime invariance)>>
+endobj
+
+7821 0 obj
+<</A<</S/GoTo/D[2189 0 R/XYZ 72 756 0]>>/Next 7822 0 R/Parent 7817 0 R/Prev 7820 0 R/Title(Causal structure and relational worldlines)>>
+endobj
+
+7822 0 obj
+<</A<</S/GoTo/D[2193 0 R/XYZ 72 756 0]>>/Next 7823 0 R/Parent 7817 0 R/Prev 7821 0 R/Title(Proper time and invariant relational histories)>>
+endobj
+
+7823 0 obj
+<</A<</S/GoTo/D[2193 0 R/XYZ 72 756 0]>>/Next 7824 0 R/Parent 7817 0 R/Prev 7822 0 R/Title(Relational conservation and physical symmetries)>>
+endobj
+
+7824 0 obj
+<</A<</S/GoTo/D[2197 0 R/XYZ 72 756 0]>>/Next 7825 0 R/Parent 7817 0 R/Prev 7823 0 R/Title(Energy conservation and relational dynamics)>>
+endobj
+
+7825 0 obj
+<</A<</S/GoTo/D[2200 0 R/XYZ 72 756 0]>>/Next 7826 0 R/Parent 7817 0 R/Prev 7824 0 R/Title(Angular momentum and rotational symmetry)>>
+endobj
+
+7826 0 obj
+<</A<</S/GoTo/D[2200 0 R/XYZ 72 756 0]>>/Next 7827 0 R/Parent 7817 0 R/Prev 7825 0 R/Title(Gravitational interaction and relational movement)>>
+endobj
+
+7827 0 obj
+<</A<</S/GoTo/D[2204 0 R/XYZ 72 756 0]>>/Next 7828 0 R/Parent 7817 0 R/Prev 7826 0 R/Title(Spacetime curvature and gravitational geometry)>>
+endobj
+
+7828 0 obj
+<</A<</S/GoTo/D[2204 0 R/XYZ 72 756 0]>>/Next 7829 0 R/Parent 7817 0 R/Prev 7827 0 R/Title(Geodesic movement and gravitational continuity)>>
+endobj
+
+7829 0 obj
+<</A<</S/GoTo/D[2208 0 R/XYZ 72 756 0]>>/Next 7830 0 R/Parent 7817 0 R/Prev 7828 0 R/Title(Gravitational field equations and relational curvature)>>
+endobj
+
+7830 0 obj
+<</A<</S/GoTo/D[2213 0 R/XYZ 72 756 0]>>/Next 7831 0 R/Parent 7817 0 R/Prev 7829 0 R/Title(Discrete curvature and continuum recovery)>>
+endobj
+
+7831 0 obj
+<</A<</S/GoTo/D[2217 0 R/XYZ 72 756 0]>>/Next 7832 0 R/Parent 7817 0 R/Prev 7830 0 R/Title(Quantum states and relational representation)>>
+endobj
+
+7832 0 obj
+<</A<</S/GoTo/D[2217 0 R/XYZ 72 756 0]>>/Next 7833 0 R/Parent 7817 0 R/Prev 7831 0 R/Title(Quantum measurement and recoverable relational information)>>
+endobj
+
+7833 0 obj
+<</A<</S/GoTo/D[2221 0 R/XYZ 72 756 0]>>/Next 7834 0 R/Parent 7817 0 R/Prev 7832 0 R/Title(Quantum evolution and unitary relational movement)>>
+endobj
+
+7834 0 obj
+<</A<</S/GoTo/D[2221 0 R/XYZ 72 756 0]>>/Next 7835 0 R/Parent 7817 0 R/Prev 7833 0 R/Title(Quantum interference and relational phase)>>
+endobj
+
+7835 0 obj
+<</A<</S/GoTo/D[2224 0 R/XYZ 72 756 0]>>/Next 7836 0 R/Parent 7817 0 R/Prev 7834 0 R/Title(Quantum correlations and Bell inequalities)>>
+endobj
+
+7836 0 obj
+<</A<</S/GoTo/D[2224 0 R/XYZ 72 756 0]>>/Next 7837 0 R/Parent 7817 0 R/Prev 7835 0 R/Title(Quantum decoherence and relational information loss)>>
+endobj
+
+7837 0 obj
+<</A<</S/GoTo/D[2227 0 R/XYZ 72 756 0]>>/Next 7838 0 R/Parent 7817 0 R/Prev 7836 0 R/Title(Quantum entropy and relational information preservation)>>
+endobj
+
+7838 0 obj
+<</A<</S/GoTo/D[2227 0 R/XYZ 72 756 0]>>/Next 7839 0 R/Parent 7817 0 R/Prev 7837 0 R/Title(Thermodynamic entropy and irreversible relational movement)>>
+endobj
+
+7839 0 obj
+<</A<</S/GoTo/D[2231 0 R/XYZ 72 756 0]>>/Next 7840 0 R/Parent 7817 0 R/Prev 7838 0 R/Title(Statistical mechanics and relational probability)>>
+endobj
+
+7840 0 obj
+<</A<</S/GoTo/D[2231 0 R/XYZ 72 756 0]>>/Next 7841 0 R/Parent 7817 0 R/Prev 7839 0 R/Title(Statistical equilibrium and relational constraints)>>
+endobj
+
+7841 0 obj
+<</A<</S/GoTo/D[2235 0 R/XYZ 72 756 0]>>/Next 7842 0 R/Parent 7817 0 R/Prev 7840 0 R/Title(Entropy gradients and nonequilibrium relational movement)>>
+endobj
+
+7842 0 obj
+<</A<</S/GoTo/D[2235 0 R/XYZ 72 756 0]>>/Next 7843 0 R/Parent 7817 0 R/Prev 7841 0 R/Title(Time asymmetry and recoverable relational histories)>>
+endobj
+
+7843 0 obj
+<</A<</S/GoTo/D[2239 0 R/XYZ 72 756 0]>>/Next 7844 0 R/Parent 7817 0 R/Prev 7842 0 R/Title(Physical information and relational conservation)>>
+endobj
+
+7844 0 obj
+<</A<</S/GoTo/D[2239 0 R/XYZ 72 756 0]>>/Next 7845 0 R/Parent 7817 0 R/Prev 7843 0 R/Title(Physical computation and reversible relational movement)>>
+endobj
+
+7845 0 obj
+<</A<</S/GoTo/D[2243 0 R/XYZ 72 756 0]>>/Next 7846 0 R/Parent 7817 0 R/Prev 7844 0 R/Title(Computational limits and relational complexity)>>
+endobj
+
+7846 0 obj
+<</A<</S/GoTo/D[2243 0 R/XYZ 72 756 0]>>/Next 7847 0 R/Parent 7817 0 R/Prev 7845 0 R/Title(Computational irreducibility and affine relational invariants)>>
+endobj
+
+7847 0 obj
+<</A<</S/GoTo/D[2247 0 R/XYZ 72 756 0]>>/Next 7848 0 R/Parent 7817 0 R/Prev 7846 0 R/Title(Emergent physical laws and affine relational continuity)>>
+endobj
+
+7848 0 obj
+<</A<</S/GoTo/D[2250 0 R/XYZ 72 756 0]>>/Next 7849 0 R/Parent 7817 0 R/Prev 7847 0 R/Title(Universality and the limits of affine physical representation)>>
+endobj
+
+7849 0 obj
+<</A<</S/GoTo/D[2254 0 R/XYZ 72 756 0]>>/Next 7850 0 R/Parent 7817 0 R/Prev 7848 0 R/Title(Physical observables and empirical verification)>>
+endobj
+
+7850 0 obj
+<</A<</S/GoTo/D[2259 0 R/XYZ 72 756 0]>>/Parent 7817 0 R/Prev 7849 0 R/Title(Physical correspondence and the boundaries of Signal Y)>>
+endobj
+
+7851 0 obj
+<</Count -3/A<</S/GoTo/D[2268 0 R/XYZ 72 756 0]>>/First 7852 0 R/Last 7854 0 R/Next 7855 0 R/Parent 7356 0 R/Prev 7817 0 R/Title(Additional Material)>>
+endobj
+
+7852 0 obj
+<</A<</S/GoTo/D[2268 0 R/XYZ 72 756 0]>>/Next 7853 0 R/Parent 7851 0 R/Title(Mathematical dependency and source correspondence)>>
+endobj
+
+7853 0 obj
+<</A<</S/GoTo/D[2300 0 R/XYZ 72 756 0]>>/Next 7854 0 R/Parent 7851 0 R/Prev 7852 0 R/Title(Executable reference checks and native implementation)>>
+endobj
+
+7854 0 obj
+<</A<</S/GoTo/D[2311 0 R/XYZ 72 756 0]>>/Parent 7851 0 R/Prev 7853 0 R/Title(Source and verification record)>>
+endobj
+
+7855 0 obj
+<</A<</S/GoTo/D[2319 0 R/XYZ 72 756 0]>>/Next 7856 0 R/Parent 7356 0 R/Prev 7851 0 R/Title(References)>>
+endobj
+
+7856 0 obj
+<</A<</S/GoTo/D[2319 0 R/XYZ 72 756 0]>>/Next 7857 0 R/Parent 7356 0 R/Prev 7855 0 R/Title(11 Index)>>
+endobj
+
+7857 0 obj
+<</A<</S/GoTo/D[3265 0 R/XYZ 72 756 0]>>/Next 7858 0 R/Parent 7356 0 R/Prev 7856 0 R/Title<FEFF005000720065007300650072007600650064002000560065007200730069006F006E002000340030003600200063006800650063006B0070006F0069006E007400200065007800740072006100630074002000280068006900730074006F0072006900630061006C00200033003300380034201300330034003000320029>>>
+endobj
+
+7858 0 obj
+<</A<</S/GoTo/D[3512 0 R/XYZ 72 756 0]>>/Next 7859 0 R/Parent 7356 0 R/Prev 7857 0 R/Title(3.1.3 occurrence derivations \(R7\))>>
+endobj
+
+7859 0 obj
+<</Count -3/A<</S/GoTo/D[6087 0 R/XYZ 72 756 0]>>/First 7860 0 R/Last 7862 0 R/Next 7863 0 R/Parent 7356 0 R/Prev 7858 0 R/Title(R12 Errata and Verification)>>
+endobj
+
+7860 0 obj
+<</A<</S/GoTo/D[6087 0 R/XYZ 72 756 0]>>/Next 7861 0 R/Parent 7859 0 R/Title(\2473402: Off-diagonal scope)>>
+endobj
+
+7861 0 obj
+<</A<</S/GoTo/D[6089 0 R/XYZ 72 756 0]>>/Next 7862 0 R/Parent 7859 0 R/Prev 7860 0 R/Title(\2477.333: Second-center definitions and status)>>
+endobj
+
+7862 0 obj
+<</A<</S/GoTo/D[6091 0 R/XYZ 72 756 0]>>/Parent 7859 0 R/Prev 7861 0 R/Title(Setspace update and page manifest)>>
+endobj
+
+7863 0 obj
+<</A<</S/GoTo/D[6700 0 R/XYZ 72 756 0]>>/Next 7864 0 R/Parent 7356 0 R/Prev 7859 0 R/Title(R13 Finite Dictionary Recovery)>>
+endobj
+
+7864 0 obj
+<</A<</S/GoTo/D[7329 0 R/XYZ 72 756 0]>>/Parent 7356 0 R/Prev 7863 0 R/Title(R15 Ordered Occurrence Recovery)>>
+endobj
+
+xref
+2623 1
+0003864160 00000 n 
+2868 1
+0003864352 00000 n 
+2870 2
+0003864436 00000 n 
+0003864530 00000 n 
+3050 2
+0003864599 00000 n 
+0003864966 00000 n 
+3320 1
+0003865554 00000 n 
+6731 508
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+0000000000 65535 f 
+7312 553
+0003865874 00000 n 
+0003866000 00000 n 
+0003866168 00000 n 
+0003866294 00000 n 
+0003866462 00000 n 
+0003866588 00000 n 
+0003866756 00000 n 
+0003869511 00000 n 
+0003869655 00000 n 
+0003869843 00000 n 
+0003870066 00000 n 
+0003870248 00000 n 
+0003870591 00000 n 
+0003870771 00000 n 
+0003871105 00000 n 
+0003871198 00000 n 
+0003871412 00000 n 
+0003871473 00000 n 
+0003871798 00000 n 
+0003871895 00000 n 
+0003872096 00000 n 
+0003872192 00000 n 
+0003872378 00000 n 
+0003872470 00000 n 
+0003872691 00000 n 
+0003872884 00000 n 
+0003873289 00000 n 
+0003873481 00000 n 
+0003873880 00000 n 
+0003873973 00000 n 
+0003874197 00000 n 
+0003874401 00000 n 
+0003874581 00000 n 
+0003875002 00000 n 
+0003875157 00000 n 
+0003875532 00000 n 
+0003875724 00000 n 
+0003875964 00000 n 
+0003876157 00000 n 
+0003876393 00000 n 
+0003876581 00000 n 
+0003876800 00000 n 
+0003876894 00000 n 
+0003877113 00000 n 
+0003877231 00000 n 
+0003877307 00000 n 
+0003877434 00000 n 
+0003877559 00000 n 
+0003877731 00000 n 
+0003877845 00000 n 
+0003877978 00000 n 
+0003878131 00000 n 
+0003878287 00000 n 
+0003878433 00000 n 
+0003878577 00000 n 
+0003878728 00000 n 
+0003878884 00000 n 
+0003879035 00000 n 
+0003879182 00000 n 
+0003879351 00000 n 
+0003879534 00000 n 
+0003879674 00000 n 
+0003879849 00000 n 
+0003880001 00000 n 
+0003880152 00000 n 
+0003880312 00000 n 
+0003880477 00000 n 
+0003880630 00000 n 
+0003880787 00000 n 
+0003880940 00000 n 
+0003881091 00000 n 
+0003881240 00000 n 
+0003881382 00000 n 
+0003881528 00000 n 
+0003881677 00000 n 
+0003881829 00000 n 
+0003881978 00000 n 
+0003882131 00000 n 
+0003882280 00000 n 
+0003882438 00000 n 
+0003882579 00000 n 
+0003882722 00000 n 
+0003882857 00000 n 
+0003883051 00000 n 
+0003883198 00000 n 
+0003883355 00000 n 
+0003883513 00000 n 
+0003883654 00000 n 
+0003883796 00000 n 
+0003883961 00000 n 
+0003884103 00000 n 
+0003884295 00000 n 
+0003884422 00000 n 
+0003884566 00000 n 
+0003884703 00000 n 
+0003884842 00000 n 
+0003884991 00000 n 
+0003885150 00000 n 
+0003885305 00000 n 
+0003885458 00000 n 
+0003885605 00000 n 
+0003885772 00000 n 
+0003885920 00000 n 
+0003886074 00000 n 
+0003886236 00000 n 
+0003886402 00000 n 
+0003886557 00000 n 
+0003886735 00000 n 
+0003886899 00000 n 
+0003887074 00000 n 
+0003887240 00000 n 
+0003887414 00000 n 
+0003887588 00000 n 
+0003887750 00000 n 
+0003887923 00000 n 
+0003888083 00000 n 
+0003888244 00000 n 
+0003888422 00000 n 
+0003888574 00000 n 
+0003888747 00000 n 
+0003888917 00000 n 
+0003889069 00000 n 
+0003889222 00000 n 
+0003889366 00000 n 
+0003889505 00000 n 
+0003889690 00000 n 
+0003889819 00000 n 
+0003889987 00000 n 
+0003890164 00000 n 
+0003890335 00000 n 
+0003890500 00000 n 
+0003890672 00000 n 
+0003890839 00000 n 
+0003891018 00000 n 
+0003891183 00000 n 
+0003891343 00000 n 
+0003891513 00000 n 
+0003891685 00000 n 
+0003891851 00000 n 
+0003892015 00000 n 
+0003892160 00000 n 
+0003892310 00000 n 
+0003892502 00000 n 
+0003892641 00000 n 
+0003892791 00000 n 
+0003892954 00000 n 
+0003893122 00000 n 
+0003893290 00000 n 
+0003893469 00000 n 
+0003893637 00000 n 
+0003893798 00000 n 
+0003893959 00000 n 
+0003894116 00000 n 
+0003894280 00000 n 
+0003894449 00000 n 
+0003894609 00000 n 
+0003894763 00000 n 
+0003894907 00000 n 
+0003895048 00000 n 
+0003895229 00000 n 
+0003895351 00000 n 
+0003895524 00000 n 
+0003895701 00000 n 
+0003895879 00000 n 
+0003896046 00000 n 
+0003896210 00000 n 
+0003896375 00000 n 
+0003896537 00000 n 
+0003896700 00000 n 
+0003896869 00000 n 
+0003897042 00000 n 
+0003897218 00000 n 
+0003897382 00000 n 
+0003897546 00000 n 
+0003897701 00000 n 
+0003897862 00000 n 
+0003898021 00000 n 
+0003898179 00000 n 
+0003898335 00000 n 
+0003898494 00000 n 
+0003898647 00000 n 
+0003898805 00000 n 
+0003898971 00000 n 
+0003899293 00000 n 
+0003899571 00000 n 
+0003899738 00000 n 
+0003899903 00000 n 
+0003900074 00000 n 
+0003900227 00000 n 
+0003900392 00000 n 
+0003900553 00000 n 
+0003900704 00000 n 
+0003900867 00000 n 
+0003901027 00000 n 
+0003901192 00000 n 
+0003901365 00000 n 
+0003901532 00000 n 
+0003901697 00000 n 
+0003901859 00000 n 
+0003902021 00000 n 
+0003902182 00000 n 
+0003902343 00000 n 
+0003902502 00000 n 
+0003902658 00000 n 
+0003902828 00000 n 
+0003902984 00000 n 
+0003903151 00000 n 
+0003903312 00000 n 
+0003903466 00000 n 
+0003903630 00000 n 
+0003903783 00000 n 
+0003903941 00000 n 
+0003904109 00000 n 
+0003904286 00000 n 
+0003904448 00000 n 
+0003904782 00000 n 
+0003904941 00000 n 
+0003905090 00000 n 
+0003905248 00000 n 
+0003905403 00000 n 
+0003905560 00000 n 
+0003905720 00000 n 
+0003905885 00000 n 
+0003906045 00000 n 
+0003906202 00000 n 
+0003906365 00000 n 
+0003906527 00000 n 
+0003906686 00000 n 
+0003906846 00000 n 
+0003907012 00000 n 
+0003907185 00000 n 
+0003907353 00000 n 
+0003907515 00000 n 
+0003907683 00000 n 
+0003907844 00000 n 
+0003908008 00000 n 
+0003908163 00000 n 
+0003908323 00000 n 
+0003908489 00000 n 
+0003908645 00000 n 
+0003908819 00000 n 
+0003908988 00000 n 
+0003909152 00000 n 
+0003909307 00000 n 
+0003909475 00000 n 
+0003909642 00000 n 
+0003909797 00000 n 
+0003909953 00000 n 
+0003910279 00000 n 
+0003910443 00000 n 
+0003910608 00000 n 
+0003910769 00000 n 
+0003910941 00000 n 
+0003911095 00000 n 
+0003911252 00000 n 
+0003911413 00000 n 
+0003911571 00000 n 
+0003911736 00000 n 
+0003911886 00000 n 
+0003912049 00000 n 
+0003912213 00000 n 
+0003912373 00000 n 
+0003912523 00000 n 
+0003912684 00000 n 
+0003912849 00000 n 
+0003913008 00000 n 
+0003913168 00000 n 
+0003913326 00000 n 
+0003913497 00000 n 
+0003913659 00000 n 
+0003913832 00000 n 
+0003913988 00000 n 
+0003914159 00000 n 
+0003914333 00000 n 
+0003914490 00000 n 
+0003914662 00000 n 
+0003914833 00000 n 
+0003915003 00000 n 
+0003915173 00000 n 
+0003915345 00000 n 
+0003915509 00000 n 
+0003915673 00000 n 
+0003915831 00000 n 
+0003915995 00000 n 
+0003916159 00000 n 
+0003916323 00000 n 
+0003916475 00000 n 
+0003916630 00000 n 
+0003916794 00000 n 
+0003916956 00000 n 
+0003917111 00000 n 
+0003917286 00000 n 
+0003917448 00000 n 
+0003917615 00000 n 
+0003917761 00000 n 
+0003917925 00000 n 
+0003918081 00000 n 
+0003918242 00000 n 
+0003918410 00000 n 
+0003918576 00000 n 
+0003918726 00000 n 
+0003918883 00000 n 
+0003919041 00000 n 
+0003919208 00000 n 
+0003919364 00000 n 
+0003919526 00000 n 
+0003919687 00000 n 
+0003919853 00000 n 
+0003920017 00000 n 
+0003920183 00000 n 
+0003920345 00000 n 
+0003920515 00000 n 
+0003920673 00000 n 
+0003920844 00000 n 
+0003921004 00000 n 
+0003921169 00000 n 
+0003921338 00000 n 
+0003921514 00000 n 
+0003921678 00000 n 
+0003921837 00000 n 
+0003922000 00000 n 
+0003922163 00000 n 
+0003922337 00000 n 
+0003922493 00000 n 
+0003922847 00000 n 
+0003923018 00000 n 
+0003923188 00000 n 
+0003923354 00000 n 
+0003923521 00000 n 
+0003923688 00000 n 
+0003923851 00000 n 
+0003923998 00000 n 
+0003924147 00000 n 
+0003924307 00000 n 
+0003924477 00000 n 
+0003924645 00000 n 
+0003924806 00000 n 
+0003924961 00000 n 
+0003925119 00000 n 
+0003925284 00000 n 
+0003925453 00000 n 
+0003925619 00000 n 
+0003925786 00000 n 
+0003925959 00000 n 
+0003926127 00000 n 
+0003926299 00000 n 
+0003926469 00000 n 
+0003926637 00000 n 
+0003926800 00000 n 
+0003926953 00000 n 
+0003927112 00000 n 
+0003927275 00000 n 
+0003927440 00000 n 
+0003927602 00000 n 
+0003927768 00000 n 
+0003927923 00000 n 
+0003928092 00000 n 
+0003928265 00000 n 
+0003928439 00000 n 
+0003928608 00000 n 
+0003928783 00000 n 
+0003928954 00000 n 
+0003929122 00000 n 
+0003929280 00000 n 
+0003929427 00000 n 
+0003929592 00000 n 
+0003929754 00000 n 
+0003929925 00000 n 
+0003930094 00000 n 
+0003930256 00000 n 
+0003930422 00000 n 
+0003930590 00000 n 
+0003930761 00000 n 
+0003930919 00000 n 
+0003931094 00000 n 
+0003931272 00000 n 
+0003931438 00000 n 
+0003931602 00000 n 
+0003931749 00000 n 
+0003931898 00000 n 
+0003932054 00000 n 
+0003932223 00000 n 
+0003932391 00000 n 
+0003932558 00000 n 
+0003932726 00000 n 
+0003932892 00000 n 
+0003933060 00000 n 
+0003933215 00000 n 
+0003933378 00000 n 
+0003933535 00000 n 
+0003933683 00000 n 
+0003933855 00000 n 
+0003934031 00000 n 
+0003934197 00000 n 
+0003934365 00000 n 
+0003934516 00000 n 
+0003934677 00000 n 
+0003934823 00000 n 
+0003934973 00000 n 
+0003935137 00000 n 
+0003935289 00000 n 
+0003935443 00000 n 
+0003935603 00000 n 
+0003935763 00000 n 
+0003935921 00000 n 
+0003936082 00000 n 
+0003936245 00000 n 
+0003936405 00000 n 
+0003936563 00000 n 
+0003936724 00000 n 
+0003936881 00000 n 
+0003937044 00000 n 
+0003937203 00000 n 
+0003937361 00000 n 
+0003937517 00000 n 
+0003937676 00000 n 
+0003937835 00000 n 
+0003937996 00000 n 
+0003938142 00000 n 
+0003938286 00000 n 
+0003938459 00000 n 
+0003938624 00000 n 
+0003938791 00000 n 
+0003938950 00000 n 
+0003939118 00000 n 
+0003939284 00000 n 
+0003939450 00000 n 
+0003939623 00000 n 
+0003939792 00000 n 
+0003939952 00000 n 
+0003940119 00000 n 
+0003940294 00000 n 
+0003940447 00000 n 
+0003940624 00000 n 
+0003940784 00000 n 
+0003940953 00000 n 
+0003941127 00000 n 
+0003941305 00000 n 
+0003941473 00000 n 
+0003941641 00000 n 
+0003941797 00000 n 
+0003941945 00000 n 
+0003942111 00000 n 
+0003942273 00000 n 
+0003942436 00000 n 
+0003942589 00000 n 
+0003942740 00000 n 
+0003942881 00000 n 
+0003943034 00000 n 
+0003943188 00000 n 
+0003943356 00000 n 
+0003943503 00000 n 
+0003943670 00000 n 
+0003943842 00000 n 
+0003943987 00000 n 
+0003944148 00000 n 
+0003944305 00000 n 
+0003944468 00000 n 
+0003944634 00000 n 
+0003944794 00000 n 
+0003944943 00000 n 
+0003945112 00000 n 
+0003945287 00000 n 
+0003945462 00000 n 
+0003945629 00000 n 
+0003945791 00000 n 
+0003945955 00000 n 
+0003946114 00000 n 
+0003946272 00000 n 
+0003946444 00000 n 
+0003946610 00000 n 
+0003946775 00000 n 
+0003946932 00000 n 
+0003947085 00000 n 
+0003947245 00000 n 
+0003947407 00000 n 
+0003947575 00000 n 
+0003947741 00000 n 
+0003947904 00000 n 
+0003948245 00000 n 
+0003948402 00000 n 
+0003948576 00000 n 
+0003948753 00000 n 
+0003948918 00000 n 
+0003949100 00000 n 
+0003949269 00000 n 
+0003949432 00000 n 
+0003949598 00000 n 
+0003949771 00000 n 
+0003949948 00000 n 
+0003950124 00000 n 
+0003950300 00000 n 
+0003950476 00000 n 
+0003950657 00000 n 
+0003950838 00000 n 
+0003951026 00000 n 
+0003951201 00000 n 
+0003951363 00000 n 
+0003951514 00000 n 
+0003951668 00000 n 
+0003951824 00000 n 
+0003951972 00000 n 
+0003952144 00000 n 
+0003952295 00000 n 
+0003952450 00000 n 
+0003952590 00000 n 
+0003952772 00000 n 
+0003952920 00000 n 
+0003953076 00000 n 
+0003953238 00000 n 
+0003953394 00000 n 
+0003953554 00000 n 
+0003953715 00000 n 
+0003953872 00000 n 
+0003954026 00000 n 
+0003954189 00000 n 
+0003954349 00000 n 
+0003954509 00000 n 
+0003954677 00000 n 
+0003954832 00000 n 
+0003954990 00000 n 
+0003955162 00000 n 
+0003955325 00000 n 
+0003955480 00000 n 
+0003955636 00000 n 
+0003955801 00000 n 
+0003955970 00000 n 
+0003956142 00000 n 
+0003956304 00000 n 
+0003956468 00000 n 
+0003956638 00000 n 
+0003956803 00000 n 
+0003956965 00000 n 
+0003957134 00000 n 
+0003957294 00000 n 
+0003957469 00000 n 
+0003957638 00000 n 
+0003957813 00000 n 
+0003957974 00000 n 
+0003958128 00000 n 
+0003958299 00000 n 
+0003958448 00000 n 
+0003958615 00000 n 
+0003958745 00000 n 
+0003958869 00000 n 
+0003958991 00000 n 
+0003959361 00000 n 
+0003959510 00000 n 
+0003959689 00000 n 
+0003959817 00000 n 
+0003959978 00000 n 
+0003960111 00000 n 
+0003960255 00000 n 
+
+trailer
+<</Size 7865/Info 3051 0 R/Root 3050 0 R/ID[<2782D66C39E9DF9B79CF05C98BC4EF14><ABD081575951D6D288B3EA87FF8F5F0E>]/Prev 3862208>>
+startxref
+3960386
+%%EOF
