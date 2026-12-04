@@ -198,3 +198,4 @@ import SignalY.ExactMultiplicativeFibers
 import SignalY.NestedResidueProjection
 import SignalY.CompatibleSignedResidues
 import SignalY.SimultaneousSmithRecovery
+import SignalY.SmithPrecisionLoss
