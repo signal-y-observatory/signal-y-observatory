@@ -81,6 +81,9 @@ $modules = @(
     'SetspaceResidueSubset'
     'SetspaceResidueSubsetMinimum'
     'SetspaceResidueDecoded'
+    'SetspaceResidueExecutable'
+    'SetspaceResidueSearch'
+    'SetspaceResidueMachine'
 )
 if ($CheckOnly) { $modules; exit 0 }
 foreach ($n in $modules) {
