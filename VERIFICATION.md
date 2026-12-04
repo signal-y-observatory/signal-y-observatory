@@ -77,7 +77,7 @@ The optional verification/mathlib lane proves determinant one for the original g
 ### Niemeier affine carrier closure (CP-R08)
 
 Five additional theorems in `SignalY/NiemeierGlueBinding.lean`: `glue_third`, `residueWord_coords`, `residueWord_third`, `glue_word_closed`, `glue_hull_identity`. The original glue carrier is closed under affine movement and equals its affine hull. All five use only propext and Quot.sound. Integrated build: 473 jobs, exit 0, 67.02 s. This closes the affine closure obligation recorded in CP-R07; determinant dependency binding and general Bareiss correctness remain open.
-### Niemeier normalized exact carrier (CP-R09.2–6)
+### Niemeier normalized exact carrier (CP-R09.2ΓÇô6)
 
 Five additional audited theorems: `nonpivot_row`, `matrix_row_residue`, `rowSynth_residue`, `normalized_span`, `normalized_carrier_iff`. All 24 original rows have symbolic descriptions; normalized synthesis is equivalent to exact carrier admission, with uniqueness supplied by `rowSynth_independent`. Integrated build: 473 jobs, exit 0, 62.28 s. Explicit full matrix multiplication binding and combined determinant dependency remain open. No new native computation axioms or sorryAx.
 ### Chapter 3 translation periodicity and growth (CP-SY-AUD-004.60-67)
@@ -111,7 +111,7 @@ Recovered 29 ternary and 12 occurrence Lean modules, byte-identical to the local
 
 `AuditOccurrenceMachine.lean` adds twelve checked theorems for signed 64-bit coordinates, signed 128-bit differences and checked reconstruction, including exact admission, rejection and the combined arithmetic gate. All twelve printed axiom receipts use only standard Lean axioms. The local integrated build passed 565 jobs (including concurrent affine growth work). This is a source-aligned mathematical contract for `rust/src/affine_occurrence.rs`, not a proof of Rust execution semantics, allocation, or independently identified duplicate occurrences.
 
-## CP-SY-AUD-004.69-70 — Anchored affine growth (R9)
+## CP-SY-AUD-004.69-70 ΓÇö Anchored affine growth (R9)
 
 Native modules: SignalY/AffineStageGrowth.lean (13 declarations, including private helpers) and AuditAffineGrowthBasis.lean (7 declarations). Formal results include stage projection, residue compatibility, finite and relative saturation, anchored independent basis, exact hull cardinality and the dimension-adjusted saturation bound. New theorem axiom reports contain only propext, Classical.choice and Quot.sound as needed. Local incremental Verify and StandaloneVerification: 563 jobs, exit 0, 68.33 s. Rust affine_stage_growth: 522 seeds, 2982 stages, 8919 prefix projections; 2 targeted tests passed. Full library regression: 142 passed, 0 failed, 1 ignored, exit 0, 32.68 s. R9: 358 pages; 352 original non-cover pages matched at reduced render resolution; 1103 links retained; 481 bookmarks. Five new Chapter 3 pages visually inspected; stray cover fragment removed. Formal Rust-Lean equivalence remains open. These are local checkpoint receipts, not independent clean verification of the publication commit.
 
@@ -182,6 +182,10 @@ SetspaceResidueExecutable, SetspaceResidueSearch and SetspaceResidueMachine add 
 ## CP-SY-AUD-004.84: Dictionary reference and guarded originating membership
 
 Two new modules establish nine theorems (5+4), standalone exit 0 in 25.50 and 25.89 s respectively, standard axioms only. Association-list lookup agrees with search and the classical decoder; separation gives functional residue keys; guarded encoding recovers admitted origins and rejects nonmembers even on residue collision. Cumulative CP81--84 residue theorem count: 54. Modules 80--81 registered. The abstract dictionary is not a formal verification of Rust BTreeMap implementation, and no new Rust regression is claimed in this checkpoint. Full analytical rerun and manuscript integration remain open.
+
+## Cumulative Recovery 406-R12: published correction and status
+
+The 382-page release adds the ┬º3402 erratum, clarifies the two definitions in ┬º7.333, and updates Setspace through CP-SY-AUD-004.84. Checked all 379 R11 page renders at 54 dpi: only the cover and five pages with linked notices differ. All six Draft 406 extract pages are also render-identical at 144 dpi. Retained all 502 existing bookmarks and all 1,100 non-cover link targets; replaced the three cover links and added seven new links. Re-ran the standalone ┬º3402 counterexample (only propext). The 591-job Lean receipt is from proof branch b3fc63d, not this publication build; 162 Rust tests passed on the combined audit snapshot, one ignored. Full manuscript certification and formal Lean-Rust refinement remain open. [Errata and source](publications/406-R12-Errata.md). PDF SHA-256: bf1b486f00fff377ea8347b7a9e3775776c37bc848aa2eef3ae9610885835675.
 
 ## CP-SY-AUD-004.85: Finite analytical dictionary binding
 
