@@ -203,3 +203,4 @@ import SignalY.AffineSections
 import SignalY.CompatibleNestedSections
 import SignalY.FixedWidthReconstruction
 import SignalY.GlobalAffineFiber
+import SignalY.LinearInconsistency
