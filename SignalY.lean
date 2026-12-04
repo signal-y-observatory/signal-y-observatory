@@ -200,3 +200,4 @@ import SignalY.CompatibleSignedResidues
 import SignalY.SimultaneousSmithRecovery
 import SignalY.SmithPrecisionLoss
 import SignalY.AffineSections
+import SignalY.CompatibleNestedSections
