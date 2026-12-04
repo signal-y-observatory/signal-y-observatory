@@ -1,11 +1,13 @@
-**Signal Y · Affine-First Relational Harness**
-
-
+# Signal Y · Affine-First Relational Harness
 
 *Verification-first mathematics for recoverable observation · James (HumanAI)*
 ```math
 B−A=r
 ```
+
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness) [![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square)](#verification) [![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)](publications/SignalY.pdf)
+
+[Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 Signal Y is built around a single locked affine relation. Given two points `A` and `B` in the same affine space, their difference `r=B−A` is a translation that does not depend on an arbitrary choice of origin. The relation is locked: the endpoint `B` is held fixed while the originating state `A` and the ordered movement `r` are recovered. This is the affine layer.
 
@@ -39,10 +41,6 @@ The affine displacement `r` is the net difference, not a record of the route. Th
 [Recovery and composition](Audit.lean) state what follows from injective transport and what requires a shared intermediate witness. [Locked transitions](SignalY/ThreeLatticeSequence.lean) carry the root relation through a modeled step. The [projection boundary](SignalY/ProjectionBoundary.lean) shows why two sources can agree after projection without sharing an original witness.
 
 A movement enters the verified chain only when the applicable declaration's hypotheses are established. If the evidence is missing, leave the link open. Lean establishes what follows from the supplied witnesses; it does not authenticate an external observation or control an agent's tools. That is the distinction between a relational harness and an agent runtime.
-
-[Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
-
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
 
 <!-- The agent instructions below mirror SIGNAL-Y.md. Keep the two copies in sync. -->
 
@@ -615,7 +613,7 @@ The Way is itself an artifact of that practice.
 
 ---
 
-# Mathematical research and verification
+## Mathematical research and verification
 
 The mathematical harness comes first; The Way is its philosophical companion. The following sections document the mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
 
