@@ -285,3 +285,44 @@ fn center_recovery_uses_the_locked_maximal_coefficient() {
     assert!(maximum_witnesses > central);
     println!("matrices: {checked}; central matrices: {central}; maximal witnesses: {maximum_witnesses}");
 }
+
+#[test]
+fn second_center_correspondence_matches_actual_group_commutators() {
+    let cases: &[(u32, &[u32])] = &[
+        (2, &[1]), (2, &[4]), (2, &[2, 3]), (2, &[3, 3]), (2, &[4, 3]),
+        (2, &[3, 2, 1]), (2, &[1, 2, 2]), (3, &[2, 2]), (3, &[3, 2]),
+    ];
+    let (mut pairs, mut second_members, mut equal_returns) = (0, 0, 0);
+    for &(p, exp) in cases {
+        let s = Space::new(p, exp).unwrap();
+        let xs: Vec<_> = (0..s.count).map(|i| s.matrix(i)).collect();
+        let zero: Vec<_> = xs.iter().map(|&x| x == ZERO).collect();
+        let gens = s.generators();
+        let ann = s.ann_next(&xs, &gens, &zero);
+        let center = s.lie_next(&xs, &gens, &zero);
+        let invs: Vec<_> = xs.iter().map(|&x| s.inverse_one_plus(x)).collect();
+        let one = s.unit();
+        for (ix, &x) in xs.iter().enumerate() {
+            let g = s.add(one, x);
+            let (mut is_g2, mut is_l2, mut is_k2) = (true, true, true);
+            for (iy, &y) in xs.iter().enumerate() {
+                let h = s.add(one, y);
+                let d = s.sub(s.mul(x, y), s.mul(y, x));
+                let c = s.sub(s.mul(s.mul(s.mul(g, h), invs[ix]), invs[iy]), one);
+                is_g2 &= center[s.index(c)];
+                is_l2 &= center[s.index(d)];
+                let in_k = ann[s.index(d)];
+                is_k2 &= in_k;
+                if in_k {
+                    assert_eq!(c, d, "p={p}, exp={exp:?}, pair=({ix},{iy})");
+                    equal_returns += 1;
+                }
+                pairs += 1;
+            }
+            assert_eq!((is_g2, is_l2), (is_k2, is_k2), "p={p}, exp={exp:?}, index={ix}");
+            second_members += usize::from(is_g2);
+        }
+    }
+    assert!(pairs > equal_returns && equal_returns > 0 && second_members > 0);
+    println!("ordered pairs: {pairs}; annihilating equal returns: {equal_returns}; second-center members: {second_members}");
+}
