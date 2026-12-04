@@ -1,13 +1,24 @@
+<div align="center">
+
 # Signal Y · Affine-First Relational Harness
 
 *Verification-first mathematics for recoverable observation · James (HumanAI)*
+
 ```math
 B−A=r
 ```
 
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness) [![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square)](#verification) [![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)](publications/SignalY.pdf)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness)
 
-[Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square)](#verification) [![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)](publications/SignalY.pdf)
+
+[Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md) · [The Way](#the-way)
+
+[Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+
+</div>
+
+---
 
 Signal Y is built around a single locked affine relation. Given two points `A` and `B` in the same affine space, their difference `r=B−A` is a translation that does not depend on an arbitrary choice of origin. The relation is locked: the endpoint `B` is held fixed while the originating state `A` and the ordered movement `r` are recovered. This is the affine layer.
 
@@ -26,7 +37,7 @@ Because the method begins at an observed eventuality (an output, a state change,
 
 
 
-The Lean developments are the guardrails, not post-hoc checks. The research manuscript and the executable Rust checks are separate layers; neither is automatically entailed by the other.
+> The Lean developments are the guardrails, not post-hoc checks. The research manuscript and the executable Rust checks are separate layers; neither is automatically entailed by the other.
 
 ## Relational harness
 
