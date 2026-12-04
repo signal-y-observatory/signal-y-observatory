@@ -2,13 +2,13 @@
 
 # S I G N A L &nbsp; Y
 
-**Signal Y · Affine-First Relational Harness**
+**Signal Y · Verification-First Relational Harness**
 
 *Verification-first mathematics for recoverable observation · James (HumanAI)*
 
 $$B-A=r$$
 
-[Relational harness](#affine-first-harness-design) · [Agent instruction](#agent-instruction) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 ![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
 
@@ -16,11 +16,25 @@ $$B-A=r$$
 
 ---
 
-## Affine-First Harness Design
+## Relational harness
 
 <!-- The agent instructions below mirror SIGNAL-Y.md. Keep the two copies in sync. -->
 
-**Signal Y is a verification-first relational harness for recoverable observation.** An agent runtime governs how a model acts. Signal Y defines which movements of a locked relation count as verified. It does not manage the agent’s tools, memory, or execution.
+Signal Y is a mathematical / verification-first relational harness, not a conventional agent-runtime harness.
+
+Most current “harness engineering” work (the Anthropic-style long-running agents, Codex-style instruction+tool+state systems, CLAUDE.md / progressive-disclosure scaffolds, etc.) treats the harness as an operational wrapper around a model: instructions, tools, memory, feedback loops, and evaluation gates that keep the model useful and bounded while it acts.
+
+Signal Y is different in kind. It is built around a single mathematical primitive—the locked affine relation (B - A = r)—and then layers exact membership and residue compatibility on top of it. The Lean developments are not optional checks or post-hoc tests; they are the guardrails. An admissible movement is one that preserves the locked relation (or an explicitly nested successor of it) under the proved transport, recovery, and projection properties. Everything else is outside the harness by construction.
+
+So the closest description is:
+
+- Affine-first relational harness (its own stated method)
+- Verification-native harness — the proofs define the boundary of allowed state transitions rather than merely auditing them after the fact
+- Witness-preserving / continuity harness — the core obligation is that the originating referent and its displacement remain recoverable; aggregation, projection, and nesting are secondary and must not erase that recoverability
+
+It is closer to a formal methods / proof-carrying architecture for observation and movement than it is to a prompt-and-tool agent loop. The agent instruction in the README is really just the readable surface of a deeper invariant: lock the relation first, keep source/image/discard distinct, and only advance inside what the Lean declarations already admit.
+
+In short: Signal Y is a relation-locking, proof-bounded harness for recoverable observation, not a general-purpose agent execution harness.
 
 ### What the harness preserves
 
@@ -33,6 +47,14 @@ Changing the coordinate origin leaves $r$ unchanged. An affine map with linear p
 **Lean sets the boundary for verified steps.** [`recovery` and `composition`](Audit.lean) say what injective transport and shared intermediate witnesses allow you to recover. [`LockedState` and `advance`](SignalY/ThreeLatticeSequence.lean) require a proof of the root relation's identity and carry it through the formal transition. [`projection_not_meet`](SignalY/ProjectionBoundary.lean) shows why a shared projected image need not have a shared original witness.
 
 These proofs define which transitions are admitted in the formal model; they are not a post-hoc audit. A term cannot inhabit `LockedState` without evidence that its relation is the root. A verified step must preserve its lock under the applicable theorem. A new referent requires a new lock linked to its parent; it is not a silent replacement. The agent instruction below exposes that proof boundary without acting as a runtime gate on external tools.
+
+### What makes a movement admissible
+
+1. **Lock the relation.** Name the carrier, the originating witness, and the displacement. If the step changes carriers, name the map. If it changes the referent, open a nested relation and retain the witness that links it to the parent.
+2. **Discharge the proof obligation.** Match the operation to the applicable Lean declaration and establish its hypotheses on that carrier. For composition, the two steps must meet at the same intermediate witness. A shared image is not evidence that their source witnesses agree.
+3. **State what survives.** A projection may certify an observation without recovering its source. Claim unique recovery only at a precision and on an admitted set where the evidence singles out one preimage. If it does not, keep the alternatives open. A step with an unmet proof obligation does not enter the verified chain.
+
+In reverse engineering, these rules apply to each recovered dependency, not just the final conclusion. Work backward from the result to recover its witnesses, then follow the admitted movements forward. If the chain stops short, record the missing edge rather than treating a plausible source as the original.
 
 ### Agent instruction
 
