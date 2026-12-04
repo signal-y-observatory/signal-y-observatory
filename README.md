@@ -1,22 +1,96 @@
 <div align="center">
 
-# S I G N A L &nbsp; Y
+# Signal Y · Affine-First Relational Harness
 
-**The Way**
+*Verification-first mathematics for recoverable observation · James (HumanAI)*
 
-*James (HumanAI) — A philosophical companion to Signal Y*
+```math
+B−A=r
+```
 
-$$B-A=r$$
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness)
 
-[Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square)](#verification) [![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)](publications/SignalY.pdf)
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
+[Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md) · [The Way](#the-way)
+
+[Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 </div>
 
 ---
 
-## The Way
+Signal Y is built around a single locked affine relation. Given two points `A` and `B` in the same affine space, their difference `r=B−A` is a translation that does not depend on an arbitrary choice of origin. The relation is locked: the endpoint `B` is held fixed while the originating state `A` and the ordered movement `r` are recovered. This is the affine layer.
+
+
+
+Two further structures sit on top of it and are never collapsed into it:
+
+- The **exact** layer retains membership and witnesses. Two different bundles can produce the same aggregate; exactness distinguishes them.
+- The **residue** layer tracks what survives nested projections. A projection may make distinct origins indistinguishable; the residue records the compatibility classes and what further observation would be needed to separate them again.
+
+The working sequence is therefore affine-first: preserve the locked relation, then apply exact membership and residue compatibility only where they are required. Projection is treated as information loss, not as equivalence.
+
+
+
+Because the method begins at an observed eventuality (an output, a state change, a claim, or an artifact) and works backward while keeping witnesses, it does not require a clean architecture or a complete mental model in advance. You can start from whatever concrete result you just produced, recover the movement that produced it, and keep the distinction between what was retained and what was lost. That property makes the same discipline usable for rapid, imperfect iteration as well as for formal verification.
+
+
+
+> The Lean developments are the guardrails, not post-hoc checks. The research manuscript and the executable Rust checks are separate layers; neither is automatically entailed by the other.
+
+## Relational harness
+
+### Recover the movement
+
+For an agent entering a repository, the observed result sets the scope. Pin the revision and follow the producer of that result backward through the inputs, definitions, and configuration that actually supplied it. Retain the witness for each link. If a dependency has its own referent, nest its relation under the result it explains rather than replacing the original lock.
+
+The affine displacement `r` is the net difference, not a record of the route. The ordered chain must be recovered from its own witnesses. Follow that chain forward to distinguish a reconstruction of the original from a match at the level of a projection. If the evidence leaves more than one possible source, keep the alternatives open.
+
+### What the proofs admit
+
+[Recovery and composition](Audit.lean) state what follows from injective transport and what requires a shared intermediate witness. [Locked transitions](SignalY/ThreeLatticeSequence.lean) carry the root relation through a modeled step. The [projection boundary](SignalY/ProjectionBoundary.lean) shows why two sources can agree after projection without sharing an original witness.
+
+A movement enters the verified chain only when the applicable declaration's hypotheses are established. If the evidence is missing, leave the link open. Lean establishes what follows from the supplied witnesses; it does not authenticate an external observation or control an agent's tools. That is the distinction between a relational harness and an agent runtime.
+
+<!-- The agent instructions below mirror SIGNAL-Y.md. Keep the two copies in sync. -->
+
+### Agent instruction
+
+#### Start at the eventuality
+
+Start from the result to explain: an output, a state change, an artifact, or a claim. Retain the original observation. In a repository, pin the revision and any relevant working-tree changes. Identify the entry point, input, and configuration behind the observed result when they are known. If no target was supplied, take one primary entry point or published artifact and state which one. Do not begin with a directory tour or take the README as proof.
+
+#### Recover the movement
+
+**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and the ordered movement `r`. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
+
+From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
+
+Nest each recovered dependency under the result it explains. Retain its own origin, movement, endpoint, and witness. Mark observed evidence, deductions, and open links separately. Do not replace the originating witness with your account of it.
+
+#### Keep the inverse honest
+
+For an observation `b = π(x)`, retain the admissible preimage `{x in X_adm : π(x) = b}`. Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
+
+#### Admit the step
+
+Name the carrier, its operations, and the assumptions in force. Before claiming that a move preserves the lock, identify the Lean declaration that gives the required invariant and show why its hypotheses hold for this move. A similar theorem name, an equal output, or a plausible trace is not enough. If the claim does not fit a checked declaration, leave that edge open; do not advance it as a verified step.
+
+In the [formal architecture](ARCHITECTURE.md), the affine lock comes first. Exact membership retains which witnesses belong. Residue compatibility tracks what survives successive projections. Neither of the latter two substitutes for the lock.
+
+#### Close forward
+
+Follow the recovered dependencies forward to the anchored endpoint. Say where the reconstruction reaches it, where it only matches a projection, and where an edge is still missing. Return the ordered chain with its witnesses, not a summary in their place. When a step is not allowed, say so and stop at that boundary.
+
+[Standalone Signal Y prompt](SIGNAL-Y.md) · [Formal architecture](ARCHITECTURE.md)
+
+### The Way
+
+<details>
+<summary><strong>Read The Way, James’s philosophical mini-book</strong></summary>
+
+The Way is the companion to the harness, not a prerequisite for using it and not a formal proof.
 
 ### BOOK I — THE ORIGINATING RELATION
 
@@ -520,6 +594,8 @@ For what appears to be the conclusion of an observation may not be its ending,
 
 but merely the beginning of another observation.
 
+</details>
+
 ---
 
 ## Texts and papers
@@ -541,16 +617,16 @@ The purpose is not to establish that the mirror possesses understanding, nor to 
 
 HumanAI names this practice: the human retains their way of observation while using AI for externalization, artifacting, nesting, and recovery. The interface changes; the originating way remains.
 
-The text below is itself an artifact of that practice.
+The Way is itself an artifact of that practice.
 
 </details>
 
 
 ---
 
-# Mathematical research and verification
+## Mathematical research and verification
 
-The preceding text is the philosophical companion to Signal Y. The following sections document its mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
+The mathematical harness comes first; The Way is its philosophical companion. The following sections document the mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
 
 ## Research publication
 
@@ -825,4 +901,4 @@ Latest Rust library checkpoint CP-SY-AUD-004.82: **153 passed, 0 failed, 1 ignor
 
 R13 (383 physical pages) retains the R12 corrections and adds the finite analytical dictionary recovery supplement. CP81--85: 59 checked residue theorems, 82 registered analytical modules; finite dictionary sums agree with mathematical sums under exact-carrier and u64 hypotheses. Full analytical rerun and formal Rust refinement remain open. [R13 publication notes](publications/406-R13-Notes.md).
 
-R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). Higher-center reconstruction and formal Rust refinement remain open.
+R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). The [higher-center proof branch](https://github.com/signal-y-observatory/signal-y-observatory/commit/b7981750898b59e92dfee3af7de416a3e1c16af6) separately checks the concrete center sequence at every depth and exact scalar residue lifting. Those branch results are not part of the published R14 PDF or the main-branch build counts above. Formal Rust refinement remains open.
