@@ -1,48 +1,48 @@
-<div align="center">
-
-# S I G N A L &nbsp; Y
-
 **Signal Y · Affine-First Relational Harness**
 
-*Verification-first mathematics for recoverable observation · James (HumanAI)*
 
-$$B-A=r$$
+
+*Verification-first mathematics for recoverable observation · James (HumanAI)*
+```math
+B−A=r
+```
+
+Signal Y is built around a single locked affine relation. Given two points `A` and `B` in the same affine space, their difference `r=B−A` is a translation that does not depend on an arbitrary choice of origin. The relation is locked: the endpoint `B` is held fixed while the originating state `A` and the ordered movement `r` are recovered. This is the affine layer.
+
+
+
+Two further structures sit on top of it and are never collapsed into it:
+
+- The **exact** layer retains membership and witnesses. Two different bundles can produce the same aggregate; exactness distinguishes them.
+- The **residue** layer tracks what survives nested projections. A projection may make distinct origins indistinguishable; the residue records the compatibility classes and what further observation would be needed to separate them again.
+
+The working sequence is therefore affine-first: preserve the locked relation, then apply exact membership and residue compatibility only where they are required. Projection is treated as information loss, not as equivalence.
+
+
+
+Because the method begins at an observed eventuality (an output, a state change, a claim, or an artifact) and works backward while keeping witnesses, it does not require a clean architecture or a complete mental model in advance. You can start from whatever concrete result you just produced, recover the movement that produced it, and keep the distinction between what was retained and what was lost. That property makes the same discipline usable for rapid, imperfect iteration as well as for formal verification.
+
+
+
+The Lean developments are the guardrails, not post-hoc checks. The research manuscript and the executable Rust checks are separate layers; neither is automatically entailed by the other.
+
+## Relational harness
+
+### Recover the movement
+
+For an agent entering a repository, the observed result sets the scope. Pin the revision and follow the producer of that result backward through the inputs, definitions, and configuration that actually supplied it. Retain the witness for each link. If a dependency has its own referent, nest its relation under the result it explains rather than replacing the original lock.
+
+The affine displacement `r` is the net difference, not a record of the route. The ordered chain must be recovered from its own witnesses. Follow that chain forward to distinguish a reconstruction of the original from a match at the level of a projection. If the evidence leaves more than one possible source, keep the alternatives open.
+
+### What the proofs admit
+
+[Recovery and composition](Audit.lean) state what follows from injective transport and what requires a shared intermediate witness. [Locked transitions](SignalY/ThreeLatticeSequence.lean) carry the root relation through a modeled step. The [projection boundary](SignalY/ProjectionBoundary.lean) shows why two sources can agree after projection without sharing an original witness.
+
+A movement enters the verified chain only when the applicable declaration's hypotheses are established. If the evidence is missing, leave the link open. Lean establishes what follows from the supplied witnesses; it does not authenticate an external observation or control an agent's tools. That is the distinction between a relational harness and an agent runtime.
 
 [Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 ![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
-
-</div>
-
----
-
-## Relational harness
-
-Start with the result you have: an output, a state change, a claim, or an artifact. Keep that observation fixed and work backward. What produced it? What supplied that step? Which links can you recover from evidence, and which are still open?
-
-Signal Y is a verification-first relational harness, not an agent runtime. It gives an agent a way to recover and verify how a result came about without requiring a complete model of the system up front. In a repository, that means starting at the actual result and following its dependencies, not treating the file tree or README as the explanation.
-
-### Lock the relation before you move
-
-Hold the observed endpoint $B$ fixed while recovering the originating state $A$ and tracing the movement between them. When $A$ and $B$ belong to the same affine space, their difference $r = B - A$ is a displacement independent of the choice of coordinate origin. The lock retains the witness to that relation as its representation changes.
-
-The endpoint alone does not determine its origin. Nor does the net displacement tell you which steps were taken, or in what order. Keep the witnesses for the recovered steps. When the referent changes, nest a new relation and keep the witness that links it to the original.
-
-### Keep the three layers distinct
-
-1. **Affine:** Lock the originating relation before transporting or projecting it. Name the carrier and the map when changing representations.
-2. **Exact:** Retain which witnesses belong to the bundle. Two different bundles can produce the same aggregate.
-3. **Residue:** Track what remains compatible across nested projections. If several sources have the same image, keep those possibilities open and state what further observation would distinguish them.
-
-The latter two layers build on the affine lock; neither replaces it. A projection can preserve an observation while losing the information needed to recover its source. Agreement after projection is not identity before it.
-
-### What Lean admits
-
-The Lean declarations define which movements are admissible in the formal model. [Recovery and composition](Audit.lean) state what follows from injective transport and shared intermediate witnesses. [Locked transitions](SignalY/ThreeLatticeSequence.lean) require evidence that the root relation is preserved. The [projection boundary](SignalY/ProjectionBoundary.lean) shows why overlap after projection need not come from a shared source witness.
-
-Work backward from the observed result, then follow the recovered chain forward. A link can enter the verified chain only when the applicable declaration's hypotheses are established. Otherwise leave the link open. Lean verifies the modeled movement; it does not authenticate an external observation or gate an agent's tools.
-
-The [research manuscript](publications/SignalY.pdf) develops the mathematics. The [Lean proofs and Rust checks](#verification) give different kinds of evidence: a proof of a modeled invariant does not by itself verify the executable implementation, and executable checks do not replace a proof.
 
 <!-- The agent instructions below mirror SIGNAL-Y.md. Keep the two copies in sync. -->
 
