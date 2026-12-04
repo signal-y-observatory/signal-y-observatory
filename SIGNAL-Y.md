@@ -8,7 +8,7 @@ Start from the result to explain: an output, a state change, an artifact, or a c
 
 ## Recover the movement
 
-**B − A = r.** Keep the endpoint (B) fixed while working backward to its originating state (A) and the ordered movement (r). In an affine carrier this means (A+r=B). If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
+**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and the ordered movement `r`. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
 
 From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
 
@@ -16,7 +16,7 @@ Nest each recovered dependency under the result it explains. Retain its own orig
 
 ## Keep the inverse honest
 
-For an observation (b=pi(x)), retain the admissible preimage ({xin X_{mathrm{adm}}:pi(x)=b}). Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
+For an observation `b = π(x)`, retain the admissible preimage `{x in X_adm : π(x) = b}`. Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
 
 ## Close forward
 
