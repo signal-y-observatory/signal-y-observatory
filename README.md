@@ -2,13 +2,13 @@
 
 # S I G N A L &nbsp; Y
 
-**Affine-First Harness Design**
+**Signal Y · Affine-First AI Agent Harness**
 
 *First-principles reverse engineering · James (HumanAI)*
 
 $$B-A=r$$
 
-[Signal Y prompt](SIGNAL-Y.md) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[AI harness](#affine-first-harness-design) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 ![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
 
@@ -18,15 +18,31 @@ $$B-A=r$$
 
 ## Affine-First Harness Design
 
-**Start from the result. Recover what produced it.** An agent entering this repository can start at [`AGENTS.md`](AGENTS.md), which directs it to the [Signal Y prompt](SIGNAL-Y.md).
+<!-- The agent instructions below mirror SIGNAL-Y.md. Keep the two copies in sync. -->
 
-$$B-A=r.$$
+**Affine-first prompt for reverse engineering.**
 
-Anchor the endpoint $B$ to its original witness. Recover the originating state $A$ and the ordered movement $r$. In an affine carrier, $A+r=B$. Across different carriers, retain the map and both witnesses instead of imposing a subtraction.
+### Start at the eventuality
 
-Work backward from an output, artifact, or claim to its immediate producer. Follow the dependency that actually supplies it, then repeat. Nest each recovered relation without replacing the original. Where an observation admits multiple origins, retain that ambiguity. Close by following the recovered chain forward to the same result.
+Start from the result to explain: an output, a state change, an artifact, or a claim. Retain the original observation. In a repository, pin the revision and any relevant working-tree changes. Identify the entry point, input, and configuration behind the observed result when they are known. If no target was supplied, take one primary entry point or published artifact and state which one. Do not begin with a directory tour or take the README as proof.
 
-The [formal architecture](ARCHITECTURE.md) separates displacement, exact witness membership, and what is retained under projection.
+### Recover the movement
+
+**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and the ordered movement `r`. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
+
+From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
+
+Nest each recovered dependency under the result it explains. Retain its own origin, movement, endpoint, and witness. Mark observed evidence, deductions, and open links separately. Do not replace the originating witness with your account of it.
+
+### Keep the inverse honest
+
+For an observation `b = π(x)`, retain the admissible preimage `{x in X_adm : π(x) = b}`. Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
+
+### Close forward
+
+Follow the recovered dependencies forward to the anchored endpoint. Say where the reconstruction reaches it, where it only matches a projection, and where an edge is still missing. Return the ordered chain with its witnesses, not a summary in their place. When a step is not allowed, say so and stop at that boundary.
+
+[Standalone Signal Y prompt](SIGNAL-Y.md) · [Formal architecture](ARCHITECTURE.md)
 
 ### The Way
 
