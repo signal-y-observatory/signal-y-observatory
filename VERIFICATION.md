@@ -77,7 +77,7 @@ The optional verification/mathlib lane proves determinant one for the original g
 ### Niemeier affine carrier closure (CP-R08)
 
 Five additional theorems in `SignalY/NiemeierGlueBinding.lean`: `glue_third`, `residueWord_coords`, `residueWord_third`, `glue_word_closed`, `glue_hull_identity`. The original glue carrier is closed under affine movement and equals its affine hull. All five use only propext and Quot.sound. Integrated build: 473 jobs, exit 0, 67.02 s. This closes the affine closure obligation recorded in CP-R07; determinant dependency binding and general Bareiss correctness remain open.
-### Niemeier normalized exact carrier (CP-R09.2ΓÇô6)
+### Niemeier normalized exact carrier (CP-R09.2–6)
 
 Five additional audited theorems: `nonpivot_row`, `matrix_row_residue`, `rowSynth_residue`, `normalized_span`, `normalized_carrier_iff`. All 24 original rows have symbolic descriptions; normalized synthesis is equivalent to exact carrier admission, with uniqueness supplied by `rowSynth_independent`. Integrated build: 473 jobs, exit 0, 62.28 s. Explicit full matrix multiplication binding and combined determinant dependency remain open. No new native computation axioms or sorryAx.
 ### Chapter 3 translation periodicity and growth (CP-SY-AUD-004.60-67)
@@ -111,7 +111,7 @@ Recovered 29 ternary and 12 occurrence Lean modules, byte-identical to the local
 
 `AuditOccurrenceMachine.lean` adds twelve checked theorems for signed 64-bit coordinates, signed 128-bit differences and checked reconstruction, including exact admission, rejection and the combined arithmetic gate. All twelve printed axiom receipts use only standard Lean axioms. The local integrated build passed 565 jobs (including concurrent affine growth work). This is a source-aligned mathematical contract for `rust/src/affine_occurrence.rs`, not a proof of Rust execution semantics, allocation, or independently identified duplicate occurrences.
 
-## CP-SY-AUD-004.69-70 ΓÇö Anchored affine growth (R9)
+## CP-SY-AUD-004.69-70 — Anchored affine growth (R9)
 
 Native modules: SignalY/AffineStageGrowth.lean (13 declarations, including private helpers) and AuditAffineGrowthBasis.lean (7 declarations). Formal results include stage projection, residue compatibility, finite and relative saturation, anchored independent basis, exact hull cardinality and the dimension-adjusted saturation bound. New theorem axiom reports contain only propext, Classical.choice and Quot.sound as needed. Local incremental Verify and StandaloneVerification: 563 jobs, exit 0, 68.33 s. Rust affine_stage_growth: 522 seeds, 2982 stages, 8919 prefix projections; 2 targeted tests passed. Full library regression: 142 passed, 0 failed, 1 ignored, exit 0, 32.68 s. R9: 358 pages; 352 original non-cover pages matched at reduced render resolution; 1103 links retained; 481 bookmarks. Five new Chapter 3 pages visually inspected; stray cover fragment removed. Formal Rust-Lean equivalence remains open. These are local checkpoint receipts, not independent clean verification of the publication commit.
 
@@ -185,7 +185,7 @@ Two new modules establish nine theorems (5+4), standalone exit 0 in 25.50 and 25
 
 ## Cumulative Recovery 406-R12: published correction and status
 
-The 382-page release adds the ┬º3402 erratum, clarifies the two definitions in ┬º7.333, and updates Setspace through CP-SY-AUD-004.84. Checked all 379 R11 page renders at 54 dpi: only the cover and five pages with linked notices differ. All six Draft 406 extract pages are also render-identical at 144 dpi. Retained all 502 existing bookmarks and all 1,100 non-cover link targets; replaced the three cover links and added seven new links. Re-ran the standalone ┬º3402 counterexample (only propext). The 591-job Lean receipt is from proof branch b3fc63d, not this publication build; 162 Rust tests passed on the combined audit snapshot, one ignored. Full manuscript certification and formal Lean-Rust refinement remain open. [Errata and source](publications/406-R12-Errata.md). PDF SHA-256: bf1b486f00fff377ea8347b7a9e3775776c37bc848aa2eef3ae9610885835675.
+The 382-page release adds the §3402 erratum, clarifies the two definitions in §7.333, and updates Setspace through CP-SY-AUD-004.84. Checked all 379 R11 page renders at 54 dpi: only the cover and five pages with linked notices differ. All six Draft 406 extract pages are also render-identical at 144 dpi. Retained all 502 existing bookmarks and all 1,100 non-cover link targets; replaced the three cover links and added seven new links. Re-ran the standalone §3402 counterexample (only propext). The 591-job Lean receipt is from proof branch b3fc63d, not this publication build; 162 Rust tests passed on the combined audit snapshot, one ignored. Full manuscript certification and formal Lean-Rust refinement remain open. [Errata and source](publications/406-R12-Errata.md). PDF SHA-256: bf1b486f00fff377ea8347b7a9e3775776c37bc848aa2eef3ae9610885835675.
 
 ## CP-SY-AUD-004.85: Finite analytical dictionary binding
 
@@ -194,3 +194,7 @@ SetspaceResidueDictionaryMaster: five theorems, standalone exit 0 in 25.77 s, on
 ## CP-SY-AUD-004.86: R13 publication
 
 R13 (383 pages) preserves R12 corrections and appends finite dictionary recovery on p. 383. Builder exited 0 in 6.62 s; all 381 non-cover R12 page renders match at 54 dpi, non-cover links and 506 bookmarks preserved, new cover and supplement visually inspected. PDF SHA-256: 11D86F85E6E95EA7D438F62ACB05886F531AED62F1588E069840ACBCD5F44345. [Publication notes](publications/406-R13-Notes.md). No additional theorem or regression receipt is claimed.
+
+## Cumulative Recovery 406-R14: integrated center correspondence
+
+Integrated revision `e096ca65c73b4651a6e958f9fca16cac2e9c16e7` merges the center proof branch and retains R13's finite dictionary supplement. `lake build Verify StandaloneVerification`: 595 incremental jobs, exit 0. `cargo test --locked --release`: 164 passed, zero failed, one previously ignored (whole integrated Rust tree). New center axiom receipts contain only standard Lean axioms. The result is the first- and second-center classification on the concrete finite row-residue matrix carrier. The optional 82-module analytical rerun, general higher centers and formal Lean-Rust refinement remain open. See [claim-to-theorem ledger and scope](publications/406-R14-Verification.md). PDF SHA-256: cc4e2a8e0947d3d361b38330ccd2983d3979bfccfc7fb9463a0bdae7cc2ed59b.
