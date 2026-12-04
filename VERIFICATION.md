@@ -190,3 +190,7 @@ The 382-page release adds the ┬º3402 erratum, clarifies the two definitions i
 ## CP-SY-AUD-004.85: Finite analytical dictionary binding
 
 SetspaceResidueDictionaryMaster: five theorems, standalone exit 0 in 25.77 s, only standard axioms. The dictionary reference preserves exact index, character, term and finite master sums under exact-carrier and u64 hypotheses. Cumulative CP81--85 residue theorem count: 59. Registered analytical modules: 82. No formal Rust refinement, unrestricted machine computation, full 82-module rerun or manuscript integration is claimed.
+
+## CP-SY-AUD-004.86: R13 publication
+
+R13 (383 pages) preserves R12 corrections and appends finite dictionary recovery on p. 383. Builder exited 0 in 6.62 s; all 381 non-cover R12 page renders match at 54 dpi, non-cover links and 506 bookmarks preserved, new cover and supplement visually inspected. PDF SHA-256: 11D86F85E6E95EA7D438F62ACB05886F531AED62F1588E069840ACBCD5F44345. [Publication notes](publications/406-R13-Notes.md). No additional theorem or regression receipt is claimed.
