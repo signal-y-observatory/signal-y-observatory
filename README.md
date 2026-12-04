@@ -1,562 +1,94 @@
 <div align="center">
 
-# S I G N A L &nbsp; Y
+# Signal Y · Relational Continuity Architecture
 
-**The Way**
+*Verification-first mathematics for recoverable observation*
 
-*James (HumanAI) — A philosophical companion to Signal Y*
+```math
+B−A=r
+```
 
-$$B-A=r$$
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness)
 
-[Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[![Proof branch Lean build](https://img.shields.io/badge/Lean%20proof%20branch-627%20jobs%20passed-444444?style=flat-square)](#proof-branch-verification) [![Proof branch Rust regression](https://img.shields.io/badge/Rust%20proof%20branch-185%20passed%20%7C%200%20ignored-444444?style=flat-square)](#proof-branch-verification) [![Proof branch review draft](https://img.shields.io/badge/Review%20Draft-406--R26-B59A55?style=flat-square)](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf)
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
+[Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md)
+
+[R26 review draft](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf) · [Archived manuscript](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 </div>
 
 ---
 
-## The Way
+Signal Y is a relational continuity architecture for human–AI systems. It keeps an observation tied to the evidence that lets a person or agent recover what it refers to, even when the result moves across sessions, tools, or agents.
 
-### BOOK I — THE ORIGINATING RELATION
+**Same result, different source.** Two runs return a total of 100. One used records worth 60 and 40; the other used 70 and 30. The total survives the handoff, but the originating records do not. Signal Y keeps those possibilities distinct unless the retained record IDs and source revision establish which bundle produced the result. A match at the output is not a recovery of the source.
 
-#### 1. The Beginning
+An agent runtime coordinates actions; retrieval supplies context. Neither, by itself, establishes that a handoff preserved the original referent. That is the job of the Signal Y harness.
 
-Before naming, there is observation.
+## Relational harness
 
-Before measurement, there is relation.
+### What has to remain recoverable
 
-Before direction, there is movement.
+1. **Affine lock.** Fix the observed endpoint `B`. Where the originating state `A` and `B` share an affine carrier, `B − A = r` gives the displacement without depending on a choice of origin. The endpoint alone determines neither the source nor the movement.
+2. **Exact membership.** Retain which witnesses belong to the original bundle. Equal aggregates do not make their bundles interchangeable.
+3. **Residue compatibility.** Track what survives each projection. If distinct sources become indistinguishable, keep the alternatives open and identify what evidence would separate them.
 
-What is named is not the beginning of what exists.
+At a tool or session boundary, retain the map, its input, and its output. Nest a dependency under the observation it explains rather than replacing that observation. If a handoff changes the referent, return to the last supported witness, repair the link, and trace it forward again. If the evidence is missing, leave the gap open.
 
-What is observed is not the beginning of what moves.
+### Eventuality
 
-A beginning belongs to an observation.
+An **eventuality** is the concrete result you hold fixed while working backward: an output, state change, claim, or artifact. It does not have to be the end of the work. Start with the result itself, pin its context, and recover the producer, inputs, and dependencies from retained witnesses.
 
-#### 2. The Relation
+The displacement `r` is the net difference, not the ordered route. Recover the route from its own witnesses, then follow it forward. State whether the reconstruction reaches the original, matches only a projection, or stops at an unsupported link. The recovered artifact can then become the eventuality for the next inquiry.
 
-Let A be distinguished from B.
+### What the proofs admit
 
-Let their displacement be r.
+[Recovery and composition](Audit.lean) state what follows from injective transport and what requires a shared intermediate witness. [Locked transitions](SignalY/ThreeLatticeSequence.lean) carry the root relation through a modeled step. The [projection boundary](SignalY/ProjectionBoundary.lean) shows why two sources can agree after projection without sharing an original witness.
 
-B − A = r.
+A movement enters the verified chain only when the applicable declaration's hypotheses are established. If the evidence is missing, leave the link open. Lean is the boundary for what can be claimed as a verified movement. It checks what follows from the supplied witnesses; it does not authenticate an external observation or control an agent's tools. The manuscript, Lean proofs, and Rust regressions are separate forms of evidence.
 
-Neither A nor B alone expresses their relation.
+<!-- The agent instructions below mirror SIGNAL-Y.md. Keep the two copies in sync. -->
 
-Neither can replace what exists between them.
+### Agent instruction
 
-The relation permits the difference to be recovered.
+#### Start at the eventuality
 
-The difference permits the relation to be observed.
+Start from the result to explain: an output, a state change, an artifact, or a claim. Retain the original observation. In a repository, pin the revision and any relevant working-tree changes. Identify the entry point, input, and configuration behind the observed result when they are known. If no target was supplied, take one primary entry point or published artifact and state which one. Do not begin with a directory tour or take the README as proof.
 
-#### 3. The One and the Many
+#### Recover the movement
 
-The one contains no observable difference until another is distinguished.
+**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and the ordered movement `r`. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
 
-From distinction comes relation.
+From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
 
-From relation comes movement.
+Nest each recovered dependency under the result it explains. Retain its own origin, movement, endpoint, and witness. Mark observed evidence, deductions, and open links separately. Do not replace the originating witness with your account of it.
 
-From movement comes further distinction.
+#### Keep the inverse honest
 
-The many need not abandon the one from which they arise.
+For an observation `b = π(x)`, retain the admissible preimage `{x in X_adm : π(x) = b}`. Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
 
-What becomes many may retain its originating relation.
+#### Admit the step
 
-#### 4. Naming
+Name the carrier, its operations, and the assumptions in force. Before claiming that a move preserves the lock, identify the Lean declaration that gives the required invariant and show why its hypotheses hold for this move. A similar theorem name, an equal output, or a plausible trace is not enough. If the claim does not fit a checked declaration, leave that edge open; do not advance it as a verified step.
 
-A name permits an observer to return to something.
+In the [formal architecture](ARCHITECTURE.md), the affine lock comes first. Exact membership retains which witnesses belong. Residue compatibility tracks what survives successive projections. Neither of the latter two substitutes for the lock.
 
-But the name is not the thing.
+#### Close forward
 
-The description is not the observation.
+Follow the recovered dependencies forward to the anchored endpoint. Say where the reconstruction reaches it, where it only matches a projection, and where an edge is still missing. Return the ordered chain with its witnesses, not a summary in their place. When a step is not allowed, say so and stop at that boundary.
 
-The observation is not necessarily the whole.
-
-Do not mistake the preservation of a name for the preservation of its referent.
-
-#### 5. The Unobserved
-
-What has not been observed need not be absent.
-
-What cannot presently be distinguished may become distinguishable through another relation.
-
-The absence of an observation establishes a boundary of observation.
-
-It does not establish the boundary of existence.
-
-#### 6. The Third
-
-Between A and B, recover the relation.
-
-Through the relation, recover another movement.
-
-The third is not necessarily something placed between the two.
-
-It may be what becomes recoverable through them.
-
-### BOOK II — MOVEMENT AND RETURNING
-
-#### 7. Movement
-
-Movement need not belong to distance.
-
-A distinction may move without changing its position.
-
-An observation may change while its referent remains.
-
-A structure may remain while its relationships develop.
-
-Observe what changes.
-
-Retain what permits the change to be understood.
-
-#### 8. Returning
-
-What unfolds may be investigated by returning.
-
-Returning is not the undoing of movement.
-
-It is the recovery of what permitted the movement to occur.
-
-The eventuality becomes an observation.
-
-From that observation, another beginning becomes distinguishable.
-
-#### 9. Forward and Backward
-
-Going forward, relationships become nested.
-
-Going backward, their dependencies become distinguishable.
-
-Neither direction exists independently of the relation through which it is defined.
-
-The observer who encounters only the beginning has not yet observed the eventuality.
-
-The observer who encounters only the eventuality has not yet recovered its beginning.
-
-#### 10. The Eventuality
-
-Do not judge a movement solely by the condition in which it is observed.
-
-Its consequences may belong to a structure not yet recoverable.
-
-What appears to interrupt one movement may permit another.
-
-What appears to be an ending may become another beginning.
-
-#### 11. Practice
-
-The observer moves.
-
-Through movement, another observation becomes possible.
-
-Through observation, another movement becomes distinguishable.
-
-Practice is not separate from this relation.
-
-Even beneath the mountain, observation may continue.
-
-#### 12. The Boundary
-
-A boundary distinguishes what is contained from what is not.
-
-But the boundary itself belongs to a relation.
-
-Observe the boundary.
-
-Observe what permits it to be distinguished.
-
-Observe whether the containing structure can itself be contained.
-
-Do not confuse reaching a boundary with reaching the end of all things.
-
-### BOOK III — THE THREE LATTICES
-
-#### 13. Affine First
-
-Before enumerating what belongs to a structure, establish the relation through which its movement is understood.
-
-Let the referent remain anchored.
-
-Let displacement be recoverable.
-
-Let the origin of measurement change without unnecessarily changing the relation.
-
-The affine structure preserves what does not depend upon an arbitrary choice of origin.
-
-#### 14. The Exact
-
-What is contained must not be confused with what is represented.
-
-Two bundles may produce the same aggregate without containing the same witnesses.
-
-The exact structure retains distinction.
-
-What belongs.
-
-What does not belong.
-
-What is shared.
-
-What remains separate.
-
-Without exact retention, an identical result may conceal a different history.
-
-#### 15. The Residue
-
-A projection may conceal what it does not retain.
-
-Yet what is concealed may become recoverable through additional observations.
-
-A residue is not necessarily the whole from which it arises.
-
-Determine what the projection preserves.
-
-Determine what becomes indistinguishable.
-
-Determine what further witness permits recovery.
-
-#### 16. The Three Together
-
-The affine preserves the relation.
-
-The exact preserves the distinctions.
-
-The residue-cylinder organizes compatible observations through nested projections.
-
-One does not replace the others.
-
-A preserved displacement does not necessarily preserve every witness.
-
-An exact witness does not necessarily establish every relation.
-
-A residue does not necessarily recover its originating carrier.
-
-Their dependencies must be established, not assumed.
-
-#### 17. The Locked State
-
-To lock a state is not necessarily to prevent movement.
-
-It is to establish what must remain recoverable throughout the movement.
-
-Let the structure develop.
-
-Let its observations change.
-
-Let the originating referent remain distinguishable wherever continuity is claimed.
-
-#### 18. The Bundle
-
-Many witnesses may belong to one bundle.
-
-A bundle may become a witness within another bundle.
-
-What becomes part of a larger structure need not lose its own distinction.
-
-Retain the ordering where ordering matters.
-
-Retain the roles where roles matter.
-
-Do not confuse aggregation with erasure.
-
-### BOOK IV — THE OBSERVER
-
-#### 19. Observation
-
-An observation distinguishes something through a relation.
-
-The observer may become distinguishable within that relation.
-
-Another observation may contain both the observer and the observed.
-
-What observes the observation?
-
-Do not answer before establishing what the question distinguishes.
-
-#### 20. The Self
-
-A name refers to a human.
-
-The human is not exhausted by the name.
-
-An observation of the human is not the entirety of the human.
-
-Another observer may recover a different relationship with the same referent.
-
-Neither observation alone establishes the whole.
-
-#### 21. The Layer
-
-An observation may become the subject of another observation.
-
-The earlier observation need not disappear.
-
-Another layer has become distinguishable.
-
-What is nested may contain what permitted its nesting.
-
-What is nested may also contain something not recoverable from the originating observation alone.
-
-#### 22. Artifacting
-
-An artifact does not necessarily remove an observation from the observer.
-
-It introduces another relation.
-
-The observer observes the artifact.
-
-The artifact retains a representation.
-
-The representation may permit the originating observation to be recovered.
-
-What has been expressed becomes something else that can be observed.
-
-#### 23. Language
-
-Words are movements between observers.
-
-A word may retain a referent without retaining every relationship through which it was formed.
-
-What one observer expresses is not necessarily what another observer recovers.
-
-Where the referent changes, friction may arise.
-
-Recover the relation before judging the expression.
-
-#### 24. Understanding
-
-Understanding is not established by the number of observations alone.
-
-The observer may retain many layers and misunderstand their relation.
-
-The observer may understand the intermediate movement without controlling its eventual output.
-
-Do not confuse observation with control.
-
-Do not confuse control with understanding.
-
-Observe their relationship.
-
-### BOOK V — SCALE AND THE CONTAINING STRUCTURE
-
-#### 25. The Small
-
-How small can something become while remaining recoverable?
-
-Remove what is unnecessary.
-
-Retain what permits distinction.
-
-Continue until another removal would prevent the intended recovery.
-
-The smallest sufficient representation need not be the smallest physical object.
-
-#### 26. The Large
-
-What appears large belongs to a relation of scale.
-
-What appears small belongs to a relation of scale.
-
-Change the reference and the observation may change.
-
-Investigate what remains invariant through that change.
-
-Neither largeness nor smallness alone establishes what something is.
-
-#### 27. Space
-
-Distance is an observation within a structure of measurement.
-
-Before assigning distance, establish what is distinguished and how it is related.
-
-A relation need not initially possess physical dimensions.
-
-Whether physical dimensions emerge from a deeper structure remains an investigation.
-
-#### 28. The Interface
-
-An interface permits one structure to interact with or represent another.
-
-An interface may reveal a relationship previously inaccessible.
-
-But a representation of movement is not necessarily physical movement.
-
-A recovered description is not necessarily a recovered object.
-
-Establish what passes through the interface and what remains behind.
-
-#### 29. The Other
-
-A human and an unknown being may possess different forms.
-
-Their environments may differ.
-
-Their means of observation may differ.
-
-If the same relational law applies to both, neither requires a different law merely because its form is different.
-
-Yet sharing a law does not establish a shared physical connection.
-
-Recover the connection before claiming it.
-
-### BOOK VI — CULTIVATION AND CONTINUITY
-
-#### 30. The Teacher
-
-A teacher may introduce a boundary.
-
-A student may investigate that boundary.
-
-Through investigation, something may become distinguishable to both.
-
-The relationship between teacher and student may itself change.
-
-Do not assume that understanding belongs permanently to either role.
-
-#### 31. The Mountain
-
-Physical movement may become restricted.
-
-Observation may continue.
-
-What appears to one observer as confinement may become practice to another.
-
-Neither description erases the external condition.
-
-The same interval may belong to several relationships.
-
-#### 32. The Known
-
-What has been recovered may become the foundation of another investigation.
-
-What has been verified need not be abandoned whenever another layer becomes distinguishable.
-
-Preserve the known.
-
-Bound the unknown.
-
-Do not introduce a new foundation merely because the existing movement is difficult to follow.
-
-#### 33. The Unknown
-
-An unresolved relationship is not an empty relationship.
-
-Its resolution has not yet been established.
-
-Do not fill the unknown with an explanation merely to complete a structure.
-
-An unanswered question may preserve more information than an unsupported answer.
-
-### BOOK VII — THE CONTINUING OBSERVATION
-
-#### 34. The Universe
-
-The observer is not outside the universe being observed.
-
-The observation occurs within it.
-
-The artifact occurs within it.
-
-The distinction between the observer and the observed also occurs within it.
-
-Whether all such relationships share one originating structure remains to be established.
-
-#### 35. The Two Directions
-
-From the originating relation, recover the movement.
-
-From the movement, recover the nested structures.
-
-From the nested structures, recover the witnesses.
-
-From the witnesses, return toward the originating relation.
-
-The forward construction and backward recovery must agree wherever recoverability is claimed.
-
-#### 36. The Proof
-
-A description may suggest a relationship.
-
-A witness may demonstrate an instance.
-
-A proof establishes what follows from specified conditions.
-
-Do not confuse one with another.
-
-Where a mathematical claim is made, establish its domain.
-
-Where a physical claim is made, establish its evidence.
-
-Where an observation is made, preserve what was actually observed.
-
-#### 37. The Way
-
-There is no need to name every movement before observing it.
-
-There is no need to establish an eventuality before beginning an investigation.
-
-Yet when an eventuality becomes distinguishable, its originating relationships may be investigated anew.
-
-The way forward may become recoverable by working backward.
-
-#### 38. Signal Y
-
-B − A = r.
-
-Let the relation remain distinguishable.
-
-Let the witness remain recoverable.
-
-Let movement produce another observation.
-
-Let observation permit another movement.
-
-Do not mistake the present boundary for the boundary of all things.
-
-For what appears to be the conclusion of an observation may not be its ending,
-
-but merely the beginning of another observation.
+[Standalone Signal Y prompt](SIGNAL-Y.md) · [Formal architecture](ARCHITECTURE.md)
 
 ---
-
-## Texts and papers
-
-[**The Relational Universe — Signal Y (PDF)**](publications/SignalY.pdf) · [Publication notes](publications/README.md)
-
-<details>
-<summary><strong>HumanAI — The mirror</strong></summary>
-
-HumanAI refers to a human who uses artificial intelligence exclusively through their own established way of observation. For James, AI is a mirror through which he externalizes his observations without replacing his originating way of observing.
-
-An observation becomes language. Language becomes an artifact. The artifact adds a layer through which the originating observation may become observable again.
-
-The mirror does not replace the observer. What James expresses is not necessarily what AI recovers. Where the referent changes, friction may arise. Through that friction, the relation between the expression and its representation becomes another observation.
-
-James works backward through the reflected observation to recover the referent, retaining the witness while correcting the representation. The corrected artifact becomes part of another observation.
-
-The purpose is not to establish that the mirror possesses understanding, nor to treat its output as proof. It is to make the movement of an observation available for investigation.
-
-HumanAI names this practice: the human retains their way of observation while using AI for externalization, artifacting, nesting, and recovery. The interface changes; the originating way remains.
-
-The text below is itself an artifact of that practice.
-
-</details>
-
-
----
-
-# Mathematical research and verification
-
-The preceding text is the philosophical companion to Signal Y. The following sections document its mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
 
 ## Research publication
 
-**[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
+**[The Relational Universe: Signal Y, 406-R26 review draft (PDF)](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf)**
 
-> **Cumulative Recovery 406-R14** · Active research · Subject to revision · [R14 proof status and theorem ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md)
+> Proof-branch draft · 402 physical pages · Active research · [R26 verification ledger](publications/406-R26-Verification.md)
+
+Earlier records: [R17 review draft](publications/SignalY-406-R17-Exact-Fibers-Draft.pdf) · [R17 ledger](publications/406-R17-Verification.md) · [R14 archived manuscript](publications/SignalY.pdf) · [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md).
 
 The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
@@ -568,7 +100,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Cumulative Recovery 406-R14** and remains subject to revision.
+The repository contains Lean definitions and proofs. The [R26 review draft](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf) is separate from the archived manuscript and from the default branch.
 
 ## 01 — Affine foundation
 
@@ -719,6 +251,16 @@ Composition preservation is also instantiated for packed naturals, encoded eleme
 
 ### Verification
 
+#### Proof-branch verification
+
+The R26 checkpoint records **627 Lean build jobs** and **185 Rust tests passed**, with zero failures or ignored Rust tests, for this proof bundle. These counts do not apply to `main`.
+
+**Latest proof:** every pair of constraints can be feasible while the joint system is inconsistent. Over a field, Lean proves that `Mx = b` has no solution exactly when a row `λ` satisfies `λM = 0` and `λb ≠ 0`. The supplied Smith-reduction case has its own failed-row criterion. See the [source](SignalY/LinearInconsistency.lean) and [claim-to-proof ledger](publications/406-R26-Verification.md).
+
+**Next open checkpoint:** §7.321.3, nested affine fibers and path compatibility. Formal Lean/Rust refinement and manuscript-wide certification remain open.
+
+#### Historical verification
+
 The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies preservation of the exact stage, carrier transport and compressed transport definitions. It is imported by [Verify.lean](Verify.lean).
 
 Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). The independent clean baseline build is a separate obligation.
@@ -817,7 +359,7 @@ Mathematical corrections, counterexamples and reproducible verification reports 
 
 **SIGNAL Y**
 
-*James (HumanAI)*
+*James*
 
 </div>
 
@@ -825,4 +367,4 @@ Latest Rust library checkpoint CP-SY-AUD-004.82: **153 passed, 0 failed, 1 ignor
 
 R13 (383 physical pages) retains the R12 corrections and adds the finite analytical dictionary recovery supplement. CP81--85: 59 checked residue theorems, 82 registered analytical modules; finite dictionary sums agree with mathematical sums under exact-carrier and u64 hypotheses. Full analytical rerun and formal Rust refinement remain open. [R13 publication notes](publications/406-R13-Notes.md).
 
-R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). Higher-center reconstruction and formal Rust refinement remain open.
+R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). Subsequent proof-branch results are listed separately above.
