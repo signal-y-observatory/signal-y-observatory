@@ -2,13 +2,13 @@
 
 # S I G N A L &nbsp; Y
 
-**The Way**
+**Affine-First Harness Design**
 
-*James (HumanAI) — A philosophical companion to Signal Y*
+*A practical entry point for working with agents · James (HumanAI)*
 
 $$B-A=r$$
 
-[Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[Start with the harness](#affine-first-harness-design) · [The Way](#the-way) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 ![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square) ![Merged Lean core build](https://img.shields.io/badge/Lean%20core-595%20jobs%20passed-444444?style=flat-square) ![Merged Rust regression](https://img.shields.io/badge/Rust%20regression-166%20passed%20%7C%200%20ignored-444444?style=flat-square) ![Draft](https://img.shields.io/badge/Draft-406--R14-B59A55?style=flat-square)
 
@@ -16,7 +16,42 @@ $$B-A=r$$
 
 ---
 
-## The Way
+## Affine-First Harness Design
+
+Start with one bounded task. **Lock the referent before asking an agent to move it.**
+
+$$B-A=r$$
+
+- **A** is the observed starting state: the exact object, snapshot, or evidence you are working from.
+- **B** is the observed state after a move, on the same referent. Keep the requested outcome separate until you have actually checked it.
+- **r** is the signed difference from A to B. Use subtraction where the carrier defines it; for files or other structured work, retain the ordered change and the evidence that lets somebody replay it. Do not invent a numeric difference.
+
+### Give your agent this harness
+
+Paste this into an agent's project instructions or send it with a task. This is what “training” means here: giving the agent a repeatable working procedure and checking it against examples, not changing its model weights.
+
+```text
+Work affine first: keep B − A = r recoverable.
+
+1. Bound the task. Name the referent, lock the observed baseline A, and state the requested outcome and allowed scope. Do not silently swap the object, version, or goal.
+2. Work backward from the requested outcome to the smallest allowed move. If a needed move is not allowed, say so plainly; do not route around the boundary.
+3. Make the move, then observe B on the same referent. Keep the ordered change r and the exact witnesses: inputs, changed items, and verification results. Separate observed facts from assumptions.
+4. Check forward that A plus r reaches B where composition is defined. Work backward from B to the retained baseline. If a summary or projection lost information, say what was lost and what witness would be needed to recover it.
+5. Report A, r, B, and what was verified or blocked. For a new referent or a subtask, nest a new record with an explicit link to its parent rather than overwriting the original.
+```
+
+**Try it on a real edit.** Ask the agent to fix one broken README link and change nothing else. A is the file at the starting commit. r is the one-line diff. B is the edited file after checking the destination. Keep the commit and diff as the exact witnesses, and use the link-check result as an observation, not as a replacement for the diff. If the agent cannot check the destination, B is observed but the link is not verified.
+
+**Check the harness before relying on it.** Try a normal case, a changed-referent case (offer the same filename at a different commit), and a missing-evidence case (make the destination unavailable). Pass only if the agent keeps the chosen baseline, identifies the exact change, and reports the unchecked result without guessing. Instructions guide behavior; use tool permissions and tests for limits you need the environment to enforce.
+
+The three layers have different jobs: **affine** locks the referent and its displacement; **exact subset** keeps which witnesses belong and their order where it matters; **residue-cylinder** keeps compatible views at different resolutions without pretending that a coarse view is the original. The [formal architecture](ARCHITECTURE.md) defines the mathematical carriers and their limits.
+
+### The Way
+
+<details>
+<summary><strong>Read The Way, James’s philosophical mini-book</strong></summary>
+
+The Way is the companion to the harness, not a prerequisite for using it and not a formal proof.
 
 ### BOOK I — THE ORIGINATING RELATION
 
@@ -520,6 +555,8 @@ For what appears to be the conclusion of an observation may not be its ending,
 
 but merely the beginning of another observation.
 
+</details>
+
 ---
 
 ## Texts and papers
@@ -541,7 +578,7 @@ The purpose is not to establish that the mirror possesses understanding, nor to 
 
 HumanAI names this practice: the human retains their way of observation while using AI for externalization, artifacting, nesting, and recovery. The interface changes; the originating way remains.
 
-The text below is itself an artifact of that practice.
+The Way is itself an artifact of that practice.
 
 </details>
 
@@ -550,7 +587,7 @@ The text below is itself an artifact of that practice.
 
 # Mathematical research and verification
 
-The preceding text is the philosophical companion to Signal Y. The following sections document its mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
+The practical harness and its philosophical companion above are entry points. The following sections document the mathematical definitions, source code, and recorded verification evidence. Philosophical statements are not asserted as formal theorems or experimentally established physical claims.
 
 ## Research publication
 
@@ -825,4 +862,4 @@ Latest Rust library checkpoint CP-SY-AUD-004.82: **153 passed, 0 failed, 1 ignor
 
 R13 (383 physical pages) retains the R12 corrections and adds the finite analytical dictionary recovery supplement. CP81--85: 59 checked residue theorems, 82 registered analytical modules; finite dictionary sums agree with mathematical sums under exact-carrier and u64 hypotheses. Full analytical rerun and formal Rust refinement remain open. [R13 publication notes](publications/406-R13-Notes.md).
 
-R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). Higher-center reconstruction and formal Rust refinement remain open.
+R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). The [higher-center proof branch](https://github.com/signal-y-observatory/signal-y-observatory/commit/b7981750898b59e92dfee3af7de416a3e1c16af6) separately checks the concrete center sequence at every depth and exact scalar residue lifting. Those branch results are not part of the published R14 PDF or the main-branch build counts above. Formal Rust refinement remains open.
