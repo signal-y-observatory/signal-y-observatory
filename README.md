@@ -1,6 +1,6 @@
 <div align="center">
 
-# Signal Y · Affine-First Relational Harness
+# Signal Y · Relational Continuity Architecture
 
 *Verification-first mathematics for recoverable observation · James (HumanAI)*
 
@@ -12,7 +12,7 @@ B−A=r
 
 [![Merged Lean core build](https://img.shields.io/badge/Lean%20core-611%20jobs%20passed-444444?style=flat-square)](#verification) [![Rust library regression](https://img.shields.io/badge/Rust%20library-158%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Draft](https://img.shields.io/badge/Draft-406--R15-B59A55?style=flat-square)](publications/SignalY.pdf)
 
-[Relational harness](#relational-harness) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md) · [The Way](#the-way)
+[Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md) · [The Way](#the-way)
 
 [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
@@ -20,32 +20,38 @@ B−A=r
 
 ---
 
-Signal Y is built around a single locked affine relation. Given two points `A` and `B` in the same affine space, their difference `r=B−A` is a translation that does not depend on an arbitrary choice of origin. The relation is locked: the endpoint `B` is held fixed while the originating state `A` and the ordered movement `r` are recovered. This is the affine layer.
+Signal Y is a relational continuity architecture for human–AI systems.
 
+It treats observation, witness, and A/B relational structure as primary rather than treating the model as a black-box generator.
 
+The work focuses on recoverable continuity, drift detection/correction, and nested engines that preserve the integrity of the observation itself across sessions, tools, and agents.
 
-Two further structures sit on top of it and are never collapsed into it:
-
-- The **exact** layer retains membership and witnesses. Two different bundles can produce the same aggregate; exactness distinguishes them.
-- The **residue** layer tracks what survives nested projections. A projection may make distinct origins indistinguishable; the residue records the compatibility classes and what further observation would be needed to separate them again.
-
-The working sequence is therefore affine-first: preserve the locked relation, then apply exact membership and residue compatibility only where they are required. Projection is treated as information loss, not as equivalence.
-
-
-
-Because the method begins at an observed eventuality (an output, a state change, a claim, or an artifact) and works backward while keeping witnesses, it does not require a clean architecture or a complete mental model in advance. You can start from whatever concrete result you just produced, recover the movement that produced it, and keep the distinction between what was retained and what was lost. That property makes the same discipline usable for rapid, imperfect iteration as well as for formal verification.
-
-
-
-> The Lean developments are the guardrails, not post-hoc checks. The research manuscript and the executable Rust checks are separate layers; neither is automatically entailed by the other.
+This is distinct from typical agent frameworks or RAG systems — it is an attempt to give the relationship between observer and system a stable mathematical and operational grammar.
 
 ## Relational harness
 
-### Recover the movement
+### What has to remain recoverable
 
-For an agent entering a repository, the observed result sets the scope. Pin the revision and follow the producer of that result backward through the inputs, definitions, and configuration that actually supplied it. Retain the witness for each link. If a dependency has its own referent, nest its relation under the result it explains rather than replacing the original lock.
+An observation records what was actually seen. A witness lets someone return to what that observation refers to: a source revision, an input, a tool result, or an artifact in its original context. A handoff can change the representation without changing the referent. Drift occurs when that link changes or disappears while the new representation is treated as if it still refers to the same thing.
 
-The affine displacement `r` is the net difference, not a record of the route. The ordered chain must be recovered from its own witnesses. Follow that chain forward to distinguish a reconstruction of the original from a match at the level of a projection. If the evidence leaves more than one possible source, keep the alternatives open.
+The first obligation is to lock the relation. Where `A` and `B` are points in the same affine carrier, `B − A = r` gives a displacement independent of the choice of origin. Keep the observed endpoint `B` fixed while investigating the originating state `A`. The endpoint alone does not determine both `A` and `r`; that recovery needs retained evidence. Where a step crosses carriers, retain the map and its input and output instead of subtracting unlike objects.
+
+Two structures sit on top of that lock:
+
+- The **exact** layer retains which witnesses belong to a bundle. Two bundles can produce the same aggregate without containing the same witnesses.
+- The **residue** layer tracks what survives nested projections. When distinct sources become indistinguishable, it keeps the compatible possibilities open and identifies what further evidence would distinguish them.
+
+A nested engine can treat one dependency as a new observation with its own origin, movement, endpoint, and witnesses. Its link to the parent relation stays intact. A drift correction returns to the last supported witness, repairs the changed link or representation, and follows the relation forward again. If the witness is missing, the gap stays open.
+
+### Eventuality
+
+An **eventuality** is the concrete endpoint that gives an inquiry its scope: an output, state change, claim, or artifact. It need not be the last thing the system does. Once observed, it becomes a place to start. The question is not “What could have produced this?” but “What can we recover about the movement that produced this?”
+
+For an agent entering a repository, pin the revision and start from the result itself. Trace backward through the actual producer, inputs, definitions, and configuration. For example, two revisions may produce the same report totals using different source records. The matching totals do not recover the original bundle. Keep the report as the anchored endpoint and nest the input and generation steps beneath it, with evidence for each link.
+
+The displacement `r` is the net difference, not the ordered route. Recover the route from its own witnesses, then follow it forward to distinguish a reconstruction of the original from a match at the level of a projection. The resulting artifact can itself become the endpoint of another inquiry. This is how the work continues without starting over or silently changing its referent.
+
+> The Lean developments are the guardrails for modeled movements, not post-hoc checks. The research manuscript and executable Rust checks are separate layers; neither is automatically entailed by the other.
 
 ### What the proofs admit
 
