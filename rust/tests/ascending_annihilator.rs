@@ -239,3 +239,49 @@ fn concrete_group_discrepancy_retains_factor_order_and_row_moduli() {
     assert!(noncommuting>0);
     println!("inverse witnesses: {inverse_checks}; ordered discrepancy pairs: {pair_checks}; noncommuting: {noncommuting}");
 }
+
+#[test]
+fn center_recovery_uses_the_locked_maximal_coefficient() {
+    let cases: &[(u32, &[u32])] = &[
+        (2, &[1]), (2, &[4]), (2, &[3, 3]), (2, &[4, 3]), (2, &[2, 4]),
+        (2, &[3, 2, 1]), (2, &[1, 2, 2]), (3, &[3, 2]), (3, &[1, 2, 1]),
+    ];
+    let (mut checked, mut central, mut maximum_witnesses) = (0, 0, 0);
+    for &(p, exp) in cases {
+        let s = Space::new(p, exp).unwrap();
+        let xs: Vec<_> = (0..s.count).map(|i| s.matrix(i)).collect();
+        let gens = s.generators();
+        let zero: Vec<_> = xs.iter().map(|&x| x == ZERO).collect();
+        let ann = s.ann_next(&xs, &gens, &zero);
+        let lie = s.lie_next(&xs, &gens, &zero);
+        let max = *exp.iter().max().unwrap();
+        let precision = p.pow(max - 1);
+        for (ix, &x) in xs.iter().enumerate() {
+            let mut first = None;
+            for (i, &a) in exp.iter().enumerate() {
+                if a != max { continue; }
+                let scalar = x[i * s.n + i];
+                assert_eq!(scalar % p, 0);
+                let mut diag = ZERO;
+                for j in 0..s.n {
+                    diag[j * s.n + j] = scalar % s.modulus[j];
+                }
+                let h = s.sub(x, diag);
+                assert_eq!(s.add(diag, h), x);
+                assert_eq!(ann[s.index(h)], lie[ix], "p={p}, exp={exp:?}, index={ix}");
+                if lie[ix] {
+                    if let Some(previous) = first {
+                        assert_eq!(scalar % precision, previous);
+                    }
+                    first = Some(scalar % precision);
+                    maximum_witnesses += 1;
+                }
+            }
+            checked += 1;
+            central += usize::from(lie[ix]);
+        }
+    }
+    assert!(checked > central);
+    assert!(maximum_witnesses > central);
+    println!("matrices: {checked}; central matrices: {central}; maximal witnesses: {maximum_witnesses}");
+}
