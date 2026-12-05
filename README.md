@@ -2,7 +2,7 @@
 
 # Signal Y
 
-**Make your agent reverse anything with orbital math.**
+**Reverse anything with orbital math.**
 
 ```math
 B - A = r
