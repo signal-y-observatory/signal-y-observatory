@@ -8,7 +8,7 @@
 B - A = r
 ```
 
-**Affine lock − Exact membership = Residue compatibility**
+**Affine lock (B) − Exact membership (A) = Residue compatibility (r)**
 
 Hold the result fixed. Keep the exact witnesses that belong to the step. If a projection drops a detail, keep the possibilities that still fit what remains.
 
