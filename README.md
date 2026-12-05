@@ -8,16 +8,13 @@
 B - A = r
 ```
 
-[**Run the Signal Y prompt**](SIGNAL-Y.md) · [The mechanism](#relational-harness) · [Read the mathematics](#research-publication)
+[The mechanism](#relational-harness) · [Read the mathematics](#research-publication)
 
 </div>
 
 ---
 
-Most agents only go forward.<br>
-They emit a result and call it done.
-
-**Signal Y makes them reverse.**
+Signal Y is a relational continuity architecture for human–AI systems.
 
 Pin the thing you actually hold: the number, the claim, the file, the answer, the total. Start there. Walk backward under the affine lock. Recover the movement where the witnesses support it. Leave the edge open where they don’t.
 
@@ -51,7 +48,7 @@ Both sum to **100**. If one of these bundles produced the total, only one is the
 
 The guide below turns the short walkthrough into step-by-step instructions for an agent.
 
-[Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[Eventuality](#eventuality) · [Run the Signal Y prompt](SIGNAL-Y.md) · [Agent instruction](#agent-instruction) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 <details>
 <summary><strong>Relational continuity guide</strong> · The harness, eventuality, and agent instructions</summary>
