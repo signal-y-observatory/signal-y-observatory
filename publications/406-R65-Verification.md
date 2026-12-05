@@ -1,6 +1,6 @@
 # Cumulative Recovery 406-R65: proof-branch verification
 
-[R65 review draft](SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf), 441 physical pages. This proof-branch checkpoint extends [R26](406-R26-Verification.md). The R15 archived manuscript remains available separately.
+[R65 review draft](SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf), 441 physical pages. This proof-branch checkpoint extends [R26](406-R26-Verification.md).
 
 ## Original proof-branch build receipts
 

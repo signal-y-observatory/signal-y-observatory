@@ -14,7 +14,7 @@ B−A=r
 
 [Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md)
 
-[R65 manuscript](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) · [Archived manuscript](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[R65 manuscript](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 </div>
 
@@ -87,8 +87,6 @@ Follow the recovered dependencies forward to the anchored endpoint. Say where th
 **[The Relational Universe: Signal Y, 406-R65 review draft (PDF)](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf)**
 
 > **Cumulative Recovery 406-R65** · 441 physical pages · Active research · [R65 verification ledger](publications/406-R65-Verification.md)
-
-Earlier records: [R15 archived manuscript](publications/SignalY.pdf) · [R15 occurrence verification](publications/406-R15-Verification.md) · [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md).
 
 The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
@@ -258,6 +256,8 @@ The combined R65 + R15 occurrence-identity sources on `main` passed **721 Lean b
 **Next open checkpoint:** §7.330, the inhomogeneous terminal obstruction and exact consistency. Formal Lean/Rust refinement and manuscript-wide certification remain open.
 
 #### Historical verification
+
+[R15 occurrence verification](publications/406-R15-Verification.md) · [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md).
 
 The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies preservation of the exact stage, carrier transport and compressed transport definitions. It is imported by [Verify.lean](Verify.lean).
 
