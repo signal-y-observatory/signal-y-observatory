@@ -10,7 +10,9 @@ B−A=r
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness)
 
-[![Lean build](https://img.shields.io/badge/Lean%20build-721%20jobs%20passed-444444?style=flat-square)](#verification) [![Rust regression](https://img.shields.io/badge/Rust%20regression-239%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Proof manuscript](https://img.shields.io/badge/Proof%20Manuscript-R82-B59A55?style=flat-square)](publications/SignalY.pdf)
+[![Reading edition: 59 pages](https://img.shields.io/badge/Reading%20edition-59%20pages-B59A55?style=flat-square)](publications/SignalY-Reading-Edition.pdf) [![Proof manuscript: 406-R82](https://img.shields.io/badge/Proof%20manuscript-406--R82-B59A55?style=flat-square)](publications/SignalY.pdf) [![Evidence index](https://img.shields.io/badge/Evidence-proof%20index-444444?style=flat-square)](publications/READING-EDITION-EVIDENCE.md)
+
+[![R65 Lean build: 721 jobs passed](https://img.shields.io/badge/R65%20Lean%20build-721%20jobs%20passed-444444?style=flat-square)](#verification) [![R65 Rust regression: 239 passed, 0 ignored](https://img.shields.io/badge/R65%20Rust%20regression-239%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification)
 
 [Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md)
 
