@@ -1,12 +1,55 @@
 <div align="center">
 
-# Signal Y · Relational Continuity Architecture
+# Signal Y
 
-*Verification-first mathematics for recoverable observation*
+**NEW MODEL · ORBITAL MATH**
+
+**Make your agent reverse anything with orbital math.**
 
 ```math
-B−A=r
+B - A = r
 ```
+
+[**Run the Signal Y prompt**](SIGNAL-Y.md) · [The mechanism](#relational-harness) · [Read the mathematics](#research-publication)
+
+</div>
+
+---
+
+Most agents only go forward.<br>
+They emit a result and call it done.
+
+**Signal Y makes them reverse.**
+
+Pin the thing you actually hold: the number, the claim, the file, the answer, the total. Start there. Walk backward under the affine lock. Recover the movement where the witnesses support it. Leave the edge open where they don’t.
+
+### Same surface result. Different orbits.
+
+| One path | Another path |
+| :---: | :---: |
+| `60 + 40 = 100` | `70 + 30 = 100` |
+
+Both sum to **100**. If one of these bundles produced the total, only one is the original orbit. The total doesn’t tell you which.
+
+### What the orbit keeps
+
+1. **Lock the endpoint** `B`. Keep the result fixed while you work backward.
+2. **Recover the displacement** `B − A = r` when the source is supported. The displacement is the net change; the ordered path needs its own witnesses.
+3. **Keep the exact witnesses** that belong to this bundle.
+4. **Track what survives projection.** Keep compatible sources distinct, and say what evidence would separate them.
+5. **Admit the gap** if the evidence is missing.
+
+**Lean is the boundary.** A step counts as verified only when a checked declaration admits it and its hypotheses are met. Rust runs the regressions. The manuscript records the development.
+
+> **Paste a result. Force the reverse. See what the orbit still holds.**
+
+---
+
+## Go deeper
+
+[Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+
+<div align="center">
 
 [![Lean 4.36.0](assets/badges/lean-version.svg)](lean-toolchain) [![Research status](assets/badges/research-status.svg)](#research-publication) [![Method](assets/badges/method.svg)](#relational-harness)
 
@@ -14,13 +57,10 @@ B−A=r
 
 [![R65 Lean build: 721 jobs passed](assets/badges/lean-build.svg)](#verification) [![R65 Rust regression: 239 passed, 0 ignored](assets/badges/rust-regression.svg)](#verification)
 
-[Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md)
-
-[Reading edition](publications/SignalY-Reading-Edition.pdf) · [Current proof manuscript](publications/SignalY.pdf) · [Evidence index](publications/READING-EDITION-EVIDENCE.md) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
-
 </div>
 
----
+<details>
+<summary><strong>Relational continuity guide</strong> · The harness, eventuality, and agent instructions</summary>
 
 Signal Y is a relational continuity architecture for human–AI systems. It keeps an observation tied to the evidence that lets a person or agent recover what it refers to, even when the result moves across sessions, tools, or agents.
 
@@ -82,7 +122,7 @@ Follow the recovered dependencies forward to the anchored endpoint. Say where th
 
 [Standalone Signal Y prompt](SIGNAL-Y.md) · [Formal architecture](ARCHITECTURE.md)
 
----
+</details>
 
 ## Research publication
 
@@ -94,7 +134,8 @@ The reading edition is a stable route through the mathematics. The proof manuscr
 
 [Publication notes and update rotation](publications/README.md) · [Architecture and mathematical definitions](ARCHITECTURE.md)
 
----
+<details>
+<summary><strong>Technical reference</strong> · Mathematical foundations, verification, and source index</summary>
 
 ## Overview
 
@@ -342,6 +383,8 @@ The default Lake targets are the core and external Lean libraries; `Audit.lean` 
 | [`publications/`](publications/) | Manuscript and accompanying material |
 | [`lakefile.toml`](lakefile.toml) | Build configuration |
 | [Historical Birdie repository](https://github.com/birdiewildesings-web/1) | Original source and historical material |
+
+</details>
 
 </details>
 
