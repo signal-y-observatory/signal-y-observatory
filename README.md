@@ -2,8 +2,6 @@
 
 # Signal Y
 
-**NEW MODEL · ORBITAL MATH**
-
 **Make your agent reverse anything with orbital math.**
 
 ```math
