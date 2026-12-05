@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500" role="img" aria-labelledby="title desc">
+<title id="title">Backward additive recovery</title>
+<desc id="desc">Signal Y 406-R82. Recover the missing addend from the sum and one known addend. Recovery commutes with truncation at the retained width. Next: Carry discarded digits into the quotient during truncation.</desc>
+<metadata>Signal Y proof tree SHA-256: 7bd5465040c5474ddc2d0446e77aab238fd8c21e508fa742d4b3e674b9858477</metadata>
+<rect width="1500" height="500" fill="#0C1425"/>
+<path d="M55 76 H930 M55 430 H1445" stroke="#B98E4E" stroke-width="1"/>
+<g fill="none" transform="translate(1190 247)">
+<circle r="172" stroke="#4A3A31"/><circle r="140" stroke="#735636"/>
+<circle r="109" stroke="#443829" stroke-dasharray="2 7"/>
+<path d="M-130 -74 L130 -74 L0 152 Z" stroke="#D6A64E" stroke-width="2"/>
+<path d="M-130 -74 L0 0 L130 -74 M0 0 V152" stroke="#F2C46D" stroke-width="4"/>
+<circle r="20" stroke="#F3CA77" stroke-width="2"/><circle r="6" fill="#F3CA77"/>
+<circle cx="-130" cy="-74" r="4" fill="#F3CA77"/><circle cx="130" cy="-74" r="4" fill="#F3CA77"/>
+<circle cy="152" r="4" fill="#F3CA77"/></g>
+<text x="55" y="55" fill="#E3BA75" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700">SIGNAL Y  /  406-R82  /  WORKING DRAFT</text>
+<text x="55" y="152" fill="#F6F2E8" font-family="Georgia,DejaVu Serif,serif" font-size="41" font-weight="700">Backward additive recovery</text>
+<text x="55" y="202" fill="#E3BA75" font-family="Georgia,DejaVu Serif,serif" font-size="28" font-weight="400">B − A = r</text>
+<text x="55" y="260" fill="#E3BA75" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700">CHECKED IN LEAN</text>
+<text x="55" y="295" fill="#F6F2E8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400">Recover the missing addend from the sum and one known addend.</text>
+<text x="55" y="329" fill="#F6F2E8" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Recovery commutes with truncation at the retained width.</text>
+<rect x="56" y="374" width="21" height="21" fill="none" stroke="#E3BA75" stroke-width="2"/>
+<text x="94" y="392" fill="#F6F2E8" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="400">Next: Carry discarded digits into the quotient during truncation.</text>
+<text x="55" y="463" fill="#E3BA75" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700">Section 7.317  /  Proof receipt p. 461</text>
+</svg>

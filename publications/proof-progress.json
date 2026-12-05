@@ -1,0 +1,13 @@
+{
+  "checkpoint": "406-R82-additive",
+  "revision": "406-R82",
+  "state": "WORKING DRAFT",
+  "title": "Backward additive recovery",
+  "checked": [
+    "Recover the missing addend from the sum and one known addend.",
+    "Recovery commutes with truncation at the retained width."
+  ],
+  "receipt": "Section 7.317  /  Proof receipt p. 461",
+  "next": "Carry discarded digits into the quotient during truncation.",
+  "proof_tree_sha256": "7bd5465040c5474ddc2d0446e77aab238fd8c21e508fa742d4b3e674b9858477"
+}
