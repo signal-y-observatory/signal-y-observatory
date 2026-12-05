@@ -53,16 +53,6 @@ The guide below turns the short walkthrough into step-by-step instructions for a
 
 [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
-<div align="center">
-
-[![Lean 4.36.0](assets/badges/lean-version.svg)](lean-toolchain) [![Research status](assets/badges/research-status.svg)](#research-publication) [![Method](assets/badges/method.svg)](#relational-harness)
-
-[![Manuscript: 406-R82](assets/badges/manuscript.svg)](publications/SignalY.pdf) [![Evidence index](assets/badges/evidence.svg)](publications/READING-EDITION-EVIDENCE.md)
-
-[![R65 Lean build: 721 jobs passed](assets/badges/lean-build.svg)](#verification) [![R65 Rust regression: 239 passed, 0 ignored](assets/badges/rust-regression.svg)](#verification)
-
-</div>
-
 <details>
 <summary><strong>Relational continuity guide</strong> · The harness, eventuality, and agent instructions</summary>
 
