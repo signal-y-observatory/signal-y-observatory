@@ -16,7 +16,7 @@ B - A = r
 
 Signal Y is a relational continuity architecture for human–AI systems.
 
-Pin the thing you actually hold: the number, the claim, the file, the answer, the total. Start there. Walk backward under the affine lock. Recover the movement where the witnesses support it. Leave the edge open where they don’t.
+Start with what you have: a number, a scientific finding, a program’s output, an idea, or even a dream. Whatever the composition, hold the result fixed and trace back through what went into it. Recover only what the evidence supports. Leave any missing link open.
 
 An **orbit** is one step where three things come together: what changed from the starting point to the result you hold fixed, exactly what went into that step, and which possibilities still fit when some details are lost. A reverse trace can link one orbit to the next. If a witness is missing, leave that link open.
 
