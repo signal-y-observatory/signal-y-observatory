@@ -390,13 +390,3 @@ The software, formal proof sources, and technical documentation are provided und
 Copyright © 2026 James.
 
 Mathematical corrections, counterexamples and reproducible verification reports are welcome through [GitHub issues](https://github.com/signal-y-observatory/signal-y-observatory/issues). Include the declaration, source revision and reproduction steps.
-
----
-
-<div align="center">
-
-**SIGNAL Y**
-
-*James*
-
-</div>
