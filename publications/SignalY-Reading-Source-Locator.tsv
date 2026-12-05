@@ -1,0 +1,588 @@
+source_physical_page	source_outline_level	source_bookmark_as_printed	reading_page	reading_anchor	reading_heading	status_note
+1	1	Cumulative recovery 406-R11	1	front	Cover	Nearest reading section, not a claim of full transcription.
+14	1	Introduction	3	intro	The relation under observation	Nearest reading section, not a claim of full transcription.
+15	1	Basic Form of Models	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+15	2	Basic structure	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+15	2	Transformation rules	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+15	2	Transformation of relational collections	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+16	2	Transformation order and backward alignment	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+16	2	Local transformations and overlap	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+16	2	Composition and nested movement	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+16	2	Branching transformations and ancestry	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+17	2	Branching under the triple-lattice sequence	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+17	2	Affine root and carrier representation	4	forms	Lock the relation before moving	Nearest reading section, not a claim of full transcription.
+20	2	Triple-lattice structure and backward alignment	5	closures	Closure, membership, and projection	Nearest reading section, not a claim of full transcription.
+28	1	Typical Behaviors	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+28	2	Rule representation and finite classification	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+31	3	3.1.1 Verified derivation: affine and reversible rules	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+29	2	Periodicity and growth	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+46	3	3.2 Recursive translation and invariant displacement	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+47	3	3.2 Exact return and distinct support	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+48	3	3.2 Ordered occurrences and residue projection	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+49	3	3.2 Three-lattice closure and verification boundary	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+50	3	3.3 Recursive affine growth and closure	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+51	3	3.3 Exact membership and residue projection	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+52	3	3.3 Anchored independent basis recovery	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+53	3	3.3 Exact cardinality and termination	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+54	3	3.3 Verification receipts and scope	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+55	3	3.3 Least saturation horizon	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+56	3	3.3 Ordered binary witness trees	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+57	3	3.3 Signed coefficient conservation	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+58	3	3.3 Originating independent seed basis	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+59	3	3.3 Balanced displacement synthesis	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+60	3	3.3 Exact displacement-budget threshold	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+61	3	3.3 Matching worst-case lower bound	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+62	3	3.3 Nested projection and residue saturation	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+63	3	3.3 Executable contracts and verification	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+29	2	Growth through affine closure	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+29	2	Dimensional emergence	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+29	2	Multiple rules and disconnected structures	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+34	3	3.1.2 Orbit iteration and scalar classification	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+35	3	3.5.2 Kernel stabilization and stable image	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+36	3	3.5.3 Canonical history and finite admission	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+37	3	3.5.3 Exact digit record and verification	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+42	2	Recursive growth and nesting	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+64	2	3-BR-1 Behavior lattices and exact residue pullback	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+65	2	3-BR-2 Ternary affine orbit classification	7	orbits	Transient, periodic, and growing	Nearest reading section, not a claim of full transcription.
+66	1	Limiting Behavior and Emergent Geometry	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+66	2	Affine and metric structure	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+66	2	Euclidean lattice construction	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+66	2	Classical root lattices	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+67	2	Exceptional root lattices	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+67	2	Affine continuity and the tetracode	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+68	2	Metric preservation and dimensional reduction	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+69	2	Limiting geometry and continuous carriers	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+69	2	Curvature and local geometric structure	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+70	2	Geodesics and relational movement	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+70	2	Lorentzian geometry and invariant spacetime intervals	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+71	2	Lorentzian movement and worldlines	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+71	2	Causal structure and relational ordering	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+72	2	Local causality and global relational continuity	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+73	2	Geometric invariants under relational transformation	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+73	2	Symmetry groups and lattice automorphisms	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+74	2	Root systems, reflection groups and exceptional lattice symmetry	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+75	2	Fundamental domains and recoverable representation	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+75	2	Quotient spaces, equivalence and retained relational identity	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+76	2	Nested quotient structures and hierarchical recovery	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+77	2	Multiscale relational continuity and hierarchical invariants	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+77	2	Discrete and continuous limits within the relational carrier	8	geometry	The displacement is not the metric	Nearest reading section, not a claim of full transcription.
+78	2	Topological invariants and relational continuity	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+78	2	Relational neighborhoods and local-to-global reconstruction	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+81	2	Global obstructions and relational consistency	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+82	2	Obstruction recovery and relational realignment	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+82	2	Independence of representation and invariant obstruction classes	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+83	2	Relational conservation under movement	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+83	2	Relational symmetry and conservation across nested carriers	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+84	2	Closure of the geometric framework and discrete updating	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+84	2	Nested geometry and global consistency	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+89	2	Affine symmetries and quotient geometry	9	cycles	Recover a global anchor from local differences	Nearest reading section, not a claim of full transcription.
+93	2	Residue limits and completions	10	limits	What a quotient or a limit retains	Nearest reading section, not a claim of full transcription.
+98	2	Euclidean lattice recovery and symmetry	10	limits	What a quotient or a limit retains	Nearest reading section, not a claim of full transcription.
+108	1	String Substitution and Updating	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+108	2	Elementary substitution rules	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+108	2	Multiple substitution positions and branching movement	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+109	2	Overlapping substitutions and interaction between update events	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+110	2	Confluence and convergence of distinct movement histories	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+110	2	Termination, periodicity and unbounded substitution	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+111	2	Substitution invariants and conserved symbol relationships	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+111	2	Substitution matrices and recursive structural growth	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+112	2	Eigenvalues, growth rates and asymptotic structural relationships	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+113	2	Recursive substitution, nesting and self-similarity	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+113	2	Unique decomposition and backward substitution	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+114	2	Ambiguous decomposition and minimal recovery information	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+114	2	Compressed substitution histories and recoverable movement	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+114	2	Substitution equivalence and recoverable composition	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+115	2	Substitution systems and computational equivalence	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+115	2	Closure of substitution systems	11	substitution	The rule is not the history	Nearest reading section, not a claim of full transcription.
+116	2	Recoverable substitution and bundle representation	12	history	Normalize the movement, not the witness	Nearest reading section, not a claim of full transcription.
+123	1	Updating Processes in Relational Models	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+123	2	Admissible movement and event selection	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+123	2	Sequential and simultaneous updating	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+124	2	Event dependencies and causal ordering of updates	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+124	2	Event independence and recoverable concurrent movement	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+126	2	Event synchronization and shared relational boundaries	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+126	2	Synchronization across nested carriers and affine locked movement	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+127	2	Updating invariance across alternative event histories	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+128	2	Updating equivalence and historical compression	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+128	2	Reversible updating and backward reconstruction	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+128	2	Irreversible updating and residual recovery	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+129	2	Information preservation across updating processes	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+129	2	Updating consistency across nested relational histories	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+130	2	Global consistency of local updating processes	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+130	2	Closure of relational updating processes	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+131	2	Atomic and concurrent movement	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+136	2	Admissibility and historical certificates	13	updates	Admitted events and independent blocks	Nearest reading section, not a claim of full transcription.
+143	1	Equivalence and Computation	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+143	2	Relational equivalence	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+143	2	Computational equivalence across relational representations	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+144	2	Computational equivalence classes and canonical representations	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+144	2	Computational reduction and preservation of relational structure	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+145	2	Computational irreducibility and recoverable movement	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+145	2	Computational universality and relational encoding	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+147	2	Computational simulation and bidirectional recovery	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+147	2	Computational composition and nested equivalence	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+148	2	Computational complexity and relational reduction	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+148	2	Computational equivalence under lattice transformations	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+149	2	Computational invariants across the three-lattice structure	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+149	2	Computational closure and the limits of relational equivalence	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+150	2	Algebraic constructions and foundational reduction	15	equiv	Name the equivalence being used	Nearest reading section, not a claim of full transcription.
+151	2	Inner-product recovery and operator correspondence	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+152	2	Spectral recovery and functional calculus	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+152	2	Spectral measures and observable correspondence	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+153	2	Composite carriers and partial-trace recovery	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+154	2	Channel dilation and conditional observation	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+154	2	Continuous channels and generator recovery	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+155	2	Invariant carriers and conserved observations	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+156	2	Asymptotic decomposition and recurrence	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+157	2	Quantitative observation and stable recovery	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+157	2	Finite generator criteria for continuous observation	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+158	2	Reachable carriers and observation–movement duality	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+158	2	Minimal reachable–observable realization	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+159	2	Finite observation reconstruction of minimal movement	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+159	2	Finite recurrence and redundant observation records	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+160	2	Rational transfer correspondence and generating functions	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+161	2	Spectral poles and minimal multiplicity	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+161	2	Canonical movement and marked affine correspondence	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+162	2	Linear reduction and nonlinear closure boundary	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+162	2	Exact nonlinear observation quotients	16	operators	What a family of observations can see	Nearest reading section, not a claim of full transcription.
+163	2	Multiple movement rules and recursive observation	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+164	2	Relational branching and bisimulation recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+164	2	Weighted branching and stochastic quotient recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+165	2	Stationary distributions and reversible stochastic movement	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+165	2	Stochastic information contraction and exact recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+166	2	Minimal information-preserving statistical carriers	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+166	2	Common compatibility of movement and observation	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+167	2	Common kernel composition and weighted reduction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+168	2	Graph reachability and recursive kernel closure	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+168	2	Connectivity and the reachability partial order	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+169	2	Causal cuts and distributive lattice recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+169	2	Concurrency and causal history equivalence	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+170	2	Local causal consistency and global movement obstruction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+170	2	Closed-path movement and discrete holonomy	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+171	2	Cycle generators and topological movement obstruction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+172	2	Higher boundary operators and homology recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+172	2	Cohomology and exact movement potentials	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+173	2	Discrete Hodge decomposition and harmonic recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+173	2	Hodge diffusion and spectral relaxation	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+174	2	Green operators and minimum-energy transport	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+174	2	Constrained variational movement and stationary states	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+175	2	Stationary action and conservation through variational movement	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+175	2	Hamiltonian movement and symplectic conservation	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+176	2	Canonical transformations and Hamilton–Jacobi recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+176	2	Integrable movement and action-angle recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+177	2	Resonance and angular orbit closure	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+177	2	Invariant measures and angular time averages	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+178	2	Correlation spectra and mixing boundaries	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+178	2	Perturbation growth and dynamical stability	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+179	2	Symbolic dynamics and recursive history growth	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+180	2	Minimal symbolic carriers and continuation recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+180	2	Weighted symbolic carriers and Hankel recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+181	2	Formal series and rational movement closure	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+181	2	Recursive grammars and least fixed-point recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+182	2	Pushdown memory and backward derivation recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+182	2	Two-stack computation and affine universality	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+183	2	Reversible execution and information retention	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+184	2	Conditional entropy and minimum historical retention	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+184	2	Cumulative information loss and recursive receipt retention	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+185	2	Stochastic histories and backward probability recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+185	2	Stochastic path conditioning and bridge recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+186	2	Constrained stochastic movement and entropy projection	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+186	2	Optimal transport and zero-temperature recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+187	2	Metric transport and affine displacement geodesics	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+187	2	Transport continuity and probability flux	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+188	2	Dynamic transport and minimum quadratic action	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+188	2	Wasserstein gradient movement and energy dissipation	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+189	2	Free energy and Gibbs equilibrium recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+190	2	Quantitative equilibrium convergence and entropy contraction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+190	2	Coupled stochastic movement and Wasserstein contraction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+191	2	Perturbed movement laws and quantitative stability	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+191	2	Discrete movement and numerical stability	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+192	2	Stochastic numerical movement and strong approximation	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+192	2	Infinitesimal generators and weak observable recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+193	2	Martingales and stopped boundary recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+193	2	Occupation measures and resolvent recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+194	2	Potential-weighted movement and Feynman–Kac recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+194	2	Imaginary-time evolution and ground-state recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+195	2	Real-time unitary movement and operator composition	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+195	2	Symmetric composition and higher-order movement	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+196	2	Time-dependent generators and ordered exponential recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+197	2	Periodic generators and Floquet recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+197	2	Quasienergy and periodic resonance recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+198	2	Spectral parallel transport and geometric phase	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+198	2	Gauge connections and infinitesimal holonomy	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+199	2	Covariant differentiation and curvature consistency	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+199	2	Gauge action and curvature variation	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+200	2	Self-dual curvature and topological action bounds	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+200	2	Characteristic classes and topological obstruction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+201	2	Transition functions and global reconstruction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+201	2	Flat connections and global holonomy	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+202	2	Discrete gauge transport and continuum recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+203	2	Discrete covariant differences and gauge Laplacians	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+203	2	Gauge heat kernels and weighted path recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+204	2	Spectral determinants and equilibrium recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+204	2	Entropy and equilibrium variational recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+205	2	Equilibrium-preserving channels and irreversible recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+205	2	Quantum detailed balance and spectral relaxation	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+206	2	Quantum entropy production and logarithmic Sobolev recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+206	2	Composite entropy and correlation recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+207	2	Quantum Markov structure and recursive subsystem recovery	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+208	2	Approximate conditional independence and recursive stability	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+208	2	Triple-lattice recovery and certified error	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+209	2	Minimum retained information and representation redundancy	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+209	2	Minimum common movement representation and exact receipts	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+210	2	Simultaneous observations and common movement refinement	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+210	2	Compatible residue projections and common reconstruction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+211	2	Global affine consistency and minimal relational retention	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+211	2	Nested carrier alignment and global reconstruction	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+212	2	Hierarchical affine bundling and minimal retention	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+212	2	Recursive rebundling and history equivalence	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+213	2	Canonical affine bundles and retained distinctions	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+213	2	State-dependent bundles and contextual equivalence	17	structures	The same recovery question in different models	Nearest reading section, not a claim of full transcription.
+214	2	Backward reconstruction of state-dependent bundles	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+214	2	Common triple-lattice recovery theorem	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+215	2	Common triple-lattice composition theorem	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+215	2	Foundational reduction and independent assumptions	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+216	2	Metric recovery from affine symmetry constraints	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+216	2	Metric recovery from root reflection data	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+217	2	Algebraic reflection recovery and its identification boundary	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+217	2	Root carrier recovery by algebraic orbit closure	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+217	2	Finite closure and reflection coefficient constraints	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+218	2	Global finite reflection closure	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+218	2	ADE recovery from finite affine reflection closure	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+219	2	ADE determinants and discriminant recovery	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+219	2	Discriminant forms and exact lattice extensions	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+220	2	Simultaneous lattice extensions and glue compatibility	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+221	2	Recursive glue selection and its uniqueness boundary	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+221	2	Glue equivalence and locked identity	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+222	2	Reversible glue classification and ancestry	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+222	2	Nested glue extension and residue continuity	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+222	2	Backward recovery of intermediate extension intervals	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+223	2	7-DB-1 Affine determinant and glue carrier	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+224	2	Branching and merging of intermediate extensions	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+224	2	Branching distance and minimum nesting movement	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+225	2	Shortest nesting histories and backward multiplicity	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+225	2	Forward and backward shortest-history intersection	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+226	2	Necessary states and movements in shortest histories	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+226	2	Necessary movement cuts and recursive separation	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+226	2	Constructive minimum separation by backward augmentation	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+227	2	All minimum boundaries from residual closure	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+227	2	Residual component choices and backward boundary recovery	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+228	2	Recursive boundary counting and exact recovery	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+228	2	Exact equivalence and reusable boundary subproblems	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+229	2	Incremental relational refinement and exact equivalence	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+229	2	Recursive individualization and backward relational refinement	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+229	2	Certified automorphism pruning and locked ancestry	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+230	2	Recovery of certified automorphism generators	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+230	2	Nested identity stabilizers and symmetry recovery	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+231	2	Exact symmetry membership and receipt composition	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+231	2	Generator orbit closure and reversible equivalence witnesses	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+232	2	Simultaneous orbit and stabilizer recovery	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+232	2	Nested orbit–stabilizer composition across locked referents	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+233	2	Consolidated recursive recovery across the three lattices	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+233	2	Independent assumption audit and conditional elimination	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+234	2	Probability recovery from finite relational symmetry	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+234	2	Invariant transition kernels from relational symmetry	18	glue	Extensions keep their discriminant data	Nearest reading section, not a claim of full transcription.
+235	2	Transition composition from exact intersection counts	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+235	2	Spectral recovery from exact intersection algebra	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+236	2	Nested exact-subset rank recovery	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+236	2	General nested subset decomposition	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+237	2	Boolean movement algebra from exact membership	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+237	2	Local Boolean movement and triple-lattice correspondence	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+238	2	Complete Boolean operator recovery from local movement	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+238	2	Local operator support and independent movement	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+238	2	Nested support and propagation boundaries	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+239	2	Interaction topology recovered from movement	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+239	2	Movement generator recovery from exact observations	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+240	2	Recursive generator recovery from one originating state	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+240	2	Minimum polynomial and compressed recursive movement	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+241	2	Nested cyclic carriers and common movement polynomial	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+241	2	Primary residue decomposition and backward affine alignment	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+241	2	Primary kernel nesting and canonical movement recovery	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+242	2	Direct primary cyclic recovery from exact kernel quotients	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+242	2	Rational canonical recovery from primary residue bundles	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+243	2	Simultaneous generator and locked-referent equivalence	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+243	2	Locked referent heights in primary image carriers	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+244	2	Complete locked-referent orbit recovery	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+244	2	Ordered referent bundles and shared alignment	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+245	2	Ambient alignment of nonspanning referent bundles	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+245	2	Direct ambient extension through residue arithmetic	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+246	2	Stabilized movement and direct ambient alignment	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+246	2	Finite nested relation kernels for bundled alignment	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+246	2	Nonredundant nested relation observations	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+247	2	Finite counting bounds for nested relation observations	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+247	2	Realizable nested relation structures and ambient embedding	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+248	2	Common residue rank constraints and finite-field feasibility	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+248	2	Exact bundled orbit counts from fixed movement carriers	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+249	2	Primary fixed-space distributions and cyclic residue counting	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+249	2	Repeated-primary residue matrices and automorphism counts	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+250	2	Fixed-space recovery through recursive residue lifting	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+250	2	Affine families of residue-lift obstructions	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+250	2	Exact extension-state aggregation	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+251	2	Ambient conjugacy signatures for residue extensions	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+251	2	Linear residue conjugacy and stabilizer recovery	19	generators	Recover the action on its observed span	Nearest reading section, not a claim of full transcription.
+252	2	Recursive conjugacy recovery through residue centralizers	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+252	2	Affine residue correction orbits and weighted traversal	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+252	2	Translation quotient of affine correction orbits	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+253	2	Translation recovery from affine generator relations	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+253	2	Translation discrepancies from stabilizer normal forms	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+254	2	Local stabilizer relations recover the translation kernel	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+254	2	Recovering the quotient displacement cocycle	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+254	2	Irreducible displacement and its exact residue representation	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+255	2	Local relation equations and independent obstruction coordinates	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+255	2	Nested invariant carriers and displacement extension	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+256	2	Exact recovery across nested displacement carriers	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+256	2	Higher nested composition defects	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+256	2	Normalized higher movement carriers	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+257	2	Direct normalization by identity insertion	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+257	2	Smaller movement resolutions from originating relations	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+258	2	Reversible cancellation and the boundary of minimality	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+258	2	Minimal projective carriers through radical reduction	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+259	2	Radical recovery from multiplication and nested ideals	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+259	2	Primitive idempotents through nested radical lifting	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+260	2	Radical layers and irreducible movement multiplicities	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+260	2	Extension movements and exact equivalence	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+260	2	Unmarked extension equivalence and orbit recovery	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+261	2	Compatibility of nested extension movements	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+261	2	Arbitrary-depth extension recovery	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+262	2	Complete filtered equivalence through triangular movements	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+262	2	Indecomposable movement carriers from endomorphism idempotents	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+262	2	Uniqueness of indecomposable movement multiplicities	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+263	2	Locked decomposition equivalence by component matching	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+263	2	Canonical locked component signatures	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+264	2	Locked signature orbit and stabilizer reduction	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+264	2	Nested locked bundle stabilizers	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+264	2	Minimal determining referent bundles	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+265	2	Exchange boundary for determining referent bundles	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+265	2	Basis recovery from exchange movements	20	cocycles	Lift a movement without dropping its defect	Nearest reading section, not a claim of full transcription.
+266	2	Rank and geometric closure from exchange	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+266	2	Circuits and fundamental referent dependencies	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+267	2	Circuit elimination and dependency composition	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+267	2	Dual dependency recovery by exact complement	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+267	2	Deletion and contraction of dependency carriers	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+268	2	Dependency invariants by deletion and contraction	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+268	2	Canonical minor signatures and recursive reuse	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+269	2	Independent dependency carrier factorization	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+269	2	Dependency components from fundamental circuits	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+270	2	Dependency connectivity and separation rank	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+270	2	Exact composition across shared affine interfaces	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+270	2	Recursive composition of branching interfaces	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+271	2	Optimal branching width from separation rank	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+271	2	Separation-preserving branching symmetries	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+272	2	Threshold feasibility of branching interfaces	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+272	2	Reusable branching infeasibility certificates	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+273	2	Paired certificates for optimal branching width	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+273	2	Oriented separation obstructions	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+273	2	Separation obstruction duality	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+274	2	Exact orientation constraints and a direct obstruction case	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+274	2	Bounded corner recovery and orientation consistency	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+275	2	Forced orientation propagation and branching receipts	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+275	2	Restriction of overlapping branching receipts	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+275	2	Minimal restriction obstructions and boundary recovery	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+276	2	Well-founded correction and the replacement boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+276	2	Simultaneous corner control by interval minimization	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+277	2	Compatible interval minimizers and simultaneous restriction	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+277	2	Extremal interval minimizers and compatible restriction	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+277	2	Dependency recovery within minimizing carriers	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+278	2	Constrained minimizer selection by dependency closure	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+278	2	Simultaneous minimizer compatibility by combined dependencies	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+279	2	Minimal incompatible dependency bundles	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+279	2	Mandatory feasible sides and the orientation extension boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+280	2	Disjoint cover recovery by global minimization	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+280	2	Maximal partial orientations and exact partition gluing	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+281	2	Restriction closure as the remaining block-family obligation	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+281	2	Complementary interval control and the block membership boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+281	2	Component reduction of positive-threshold obstructions	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+282	2	Minimum positive separation and the singleton boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+282	2	Minor transport of separation obstructions	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+283	2	Minor-minimal obstruction recovery	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+283	2	Structural constraints on minor-minimal obstructions	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+283	2	Uniform obstruction orientations and exact width	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+284	2	Binary obstruction beyond uniform minor detection	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+284	2	Projective carrier obstruction recovery	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+284	2	Persistence under projective deletion	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+285	2	Geometric deletion boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+285	2	Binary hyperplane-cover width reduction	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+285	2	Exact three-hyperplane deletion boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+286	2	Three-lattice obstruction bundle and converse boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+286	2	Exact block-family extension test	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+287	2	Maximal block membership and the restriction boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+287	2	Complementary overlap and the one-element restriction gate	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+287	2	Minimal bounded removal bundles	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+288	2	Endpoint saturation of minimal movement bundles	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+288	2	Contracted rank recovery of minimal bundles	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+288	2	Combined circuit connectivity of movement bundles	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+289	2	Common contracted basis and strict exchange boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+289	2	Directed exchange and the rank-cut certificate	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+289	2	Shortest exchange path augmentation	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+290	2	Common basis compression and the exact overlap boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+290	2	Global overlap minimization and the remaining membership gate	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+291	2	Restriction-closed orientation selection and dependency audit	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+291	2	Disjoint orientation propagation and receipt recovery	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+291	2	Resolution gluing and partition receipt recovery	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+292	2	Global exactification of complementary cover trees	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+292	2	Cover-tree maximality and occurrence boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+293	2	Rooted witness shifting and its precise gate	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+293	2	Minimum unresolved separation and the independent converse	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+294	2	Consolidated branching duality and assumption ledger	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+294	2	Connectivity axioms recovered from represented rank	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+295	2	Connectivity recovery from exchange closure	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+295	2	Reversible scalar movement and exchange	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+295	2	Residue scalar recovery and its exact boundary	21	exchange	Independent supports and branching width	Nearest reading section, not a claim of full transcription.
+296	2	Composite residue decomposition and exact fibers	22	radix	Two operations on the same ternary words	Nearest reading section, not a claim of full transcription.
+296	2	Prime-power filtration and retained extension movement	22	radix	Two operations on the same ternary words	Nearest reading section, not a claim of full transcription.
+296	2	Carry recurrence and nested projection compatibility	22	radix	Two operations on the same ternary words	Nearest reading section, not a claim of full transcription.
+297	2	Carry-aware representation and affine equivalence	22	radix	Two operations on the same ternary words	Nearest reading section, not a claim of full transcription.
+300	2	Chapter 7 continuation | 7.319–7.334	23	carry	Carry is ordered arithmetic	Nearest reading section, not a claim of full transcription.
+301	3	7.319 Multiplication carry and nested positional movement	23	carry	Carry is ordered arithmetic	Nearest reading section, not a claim of full transcription.
+303	3	7.320 Exact linear residue recovery and precision boundaries	25	smith	Solve the simultaneous system	Nearest reading section, not a claim of full transcription.
+305	3	7.321 Simultaneous affine compatibility and minimal observation	27	observation	What a bundle can observe	Nearest reading section, not a claim of full transcription.
+306	3	7.322 Finite primary observation and the socle gate	28	primary	The primary detection gate	Nearest reading section, not a claim of full transcription.
+308	3	7.323 Invisible automorphism movement and exact coefficient carriers	30	carrier	What counts as movement	Nearest reading section, not a claim of full transcription.
+310	3	7.324 Commutator movement and exact nilpotence boundary	32	return	The exact ordered return	Nearest reading section, not a claim of full transcription.
+311	3	7.325 The originating scalar-plus-terminal center	33	center	The first-center scalar	Nearest reading section, not a claim of full transcription.
+312	3	7.326 Central reconstruction as exact affine kernels	34	kernels	Centrality as a family of tests	Nearest reading section, not a claim of full transcription.
+313	3	7.327 Exact commutator corrections and the terminal carrier	35	terminal	Leading and terminal returns	Nearest reading section, not a claim of full transcription.
+314	3	7.328 Multiplicative representative transport and ambient tests	36	lifting	An order-p witness may not lift	Nearest reading section, not a claim of full transcription.
+316	3	7.329 Terminal reduction and simultaneous central lift systems	38	reduction	What reduction forgets	Nearest reading section, not a claim of full transcription.
+316	3	7.330 Inhomogeneous terminal obstruction and exact consistency	38	reduction	What reduction forgets	Nearest reading section, not a claim of full transcription.
+319	3	7.331 Terminal path dimensions and complete dual factorization	41	rank	Terminal support and rank	Nearest reading section, not a claim of full transcription.
+321	3	7.332 Central discrepancy identities and residual test restrictions	43	central	Keep the ordered discrepancy	Nearest reading section, not a claim of full transcription.
+323	3	7.333 Universal second-center correspondence for the invisible ring	45	second_setup	The second-center question	Nearest reading section, not a claim of full transcription.
+325	3	7.334 Ascending annihilator reconstruction and the remaining diagonal gate	47	ideals	The annihilator sequence	Nearest reading section, not a claim of full transcription.
+329	3	7.335 Historical ledger pointer and 7.336 handoff	59	references	Find the source without changing this edition	Nearest reading section, not a claim of full transcription.
+330	2	7-SS-1 Setspace: originating divisor coordinates	52	setspace	Begin with the exact divisor carrier	Nearest reading section, not a claim of full transcription.
+331	2	7-SS-2 Finite character zero recovery	52	setspace	Begin with the exact divisor carrier	Nearest reading section, not a claim of full transcription.
+332	2	7-SS-3 Product fibers and infinite trace	52	setspace	Begin with the exact divisor carrier	Nearest reading section, not a claim of full transcription.
+333	2	7-SS-4 Depth multiplicity and actual field	53	setenergy	Keep field, depth, and character distinct	Nearest reading section, not a claim of full transcription.
+334	2	7-SS-5 Primitive vector and energy	53	setenergy	Keep field, depth, and character distinct	Nearest reading section, not a claim of full transcription.
+335	2	7-SS-6 Gram integrability and reversible spectral movement	53	setenergy	Keep field, depth, and character distinct	Nearest reading section, not a claim of full transcription.
+336	2	7-SS-7 Zero modes and angular closure	53	setenergy	Keep field, depth, and character distinct	Nearest reading section, not a claim of full transcription.
+337	2	7-SS-8 Complete pointwise energy recovery	53	setenergy	Keep field, depth, and character distinct	Nearest reading section, not a claim of full transcription.
+338	2	7-SS-9 Complete infinite master identity	53	setenergy	Keep field, depth, and character distinct	Nearest reading section, not a claim of full transcription.
+339	1	Potential Relation to Physics	55	physics	A relation is a representation, not a law	Nearest reading section, not a claim of full transcription.
+339	2	Relational movement as a physical representation	55	physics	A relation is a representation, not a law	Nearest reading section, not a claim of full transcription.
+339	2	Reference frames and relational invariance	55	physics	A relation is a representation, not a law	Nearest reading section, not a claim of full transcription.
+340	2	Lorentz transformations and spacetime invariance	55	physics	A relation is a representation, not a law	Nearest reading section, not a claim of full transcription.
+340	2	Causal structure and relational worldlines	55	physics	A relation is a representation, not a law	Nearest reading section, not a claim of full transcription.
+341	2	Proper time and invariant relational histories	55	physics	A relation is a representation, not a law	Nearest reading section, not a claim of full transcription.
+341	2	Relational conservation and physical symmetries	55	physics	A relation is a representation, not a law	Nearest reading section, not a claim of full transcription.
+342	2	Energy conservation and relational dynamics	56	dynamics	Symmetry, curvature, and dynamics	Nearest reading section, not a claim of full transcription.
+343	2	Angular momentum and rotational symmetry	56	dynamics	Symmetry, curvature, and dynamics	Nearest reading section, not a claim of full transcription.
+343	2	Gravitational interaction and relational movement	56	dynamics	Symmetry, curvature, and dynamics	Nearest reading section, not a claim of full transcription.
+344	2	Spacetime curvature and gravitational geometry	56	dynamics	Symmetry, curvature, and dynamics	Nearest reading section, not a claim of full transcription.
+344	2	Geodesic movement and gravitational continuity	56	dynamics	Symmetry, curvature, and dynamics	Nearest reading section, not a claim of full transcription.
+345	2	Gravitational field equations and relational curvature	56	dynamics	Symmetry, curvature, and dynamics	Nearest reading section, not a claim of full transcription.
+346	2	Discrete curvature and continuum recovery	56	dynamics	Symmetry, curvature, and dynamics	Nearest reading section, not a claim of full transcription.
+347	2	Quantum states and relational representation	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+347	2	Quantum measurement and recoverable relational information	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+348	2	Quantum evolution and unitary relational movement	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+348	2	Quantum interference and relational phase	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+349	2	Quantum correlations and Bell inequalities	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+349	2	Quantum decoherence and relational information loss	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+350	2	Quantum entropy and relational information preservation	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+350	2	Thermodynamic entropy and irreversible relational movement	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+351	2	Statistical mechanics and relational probability	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+351	2	Statistical equilibrium and relational constraints	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+352	2	Entropy gradients and nonequilibrium relational movement	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+352	2	Time asymmetry and recoverable relational histories	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+353	2	Physical information and relational conservation	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+353	2	Physical computation and reversible relational movement	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+354	2	Computational limits and relational complexity	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+354	2	Computational irreducibility and affine relational invariants	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+355	2	Emergent physical laws and affine relational continuity	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+356	2	Universality and the limits of affine physical representation	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+357	2	Physical observables and empirical verification	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+358	2	Physical correspondence and the boundaries of Signal Y	57	quantum	When an observation discards correlations	Nearest reading section, not a claim of full transcription.
+360	1	Additional Material	58	methods	Read evidence at the level it certifies	Nearest reading section, not a claim of full transcription.
+360	2	Mathematical dependency and source correspondence	58	methods	Read evidence at the level it certifies	Nearest reading section, not a claim of full transcription.
+363	2	Executable reference checks and native implementation	58	methods	Read evidence at the level it certifies	Nearest reading section, not a claim of full transcription.
+364	2	Source and verification record	58	methods	Read evidence at the level it certifies	Nearest reading section, not a claim of full transcription.
+367	1	References	59	references	Find the source without changing this edition	Nearest reading section, not a claim of full transcription.
+367	1	11 Index	59	references	Find the source without changing this edition	Nearest reading section, not a claim of full transcription.
+374	1	Preserved Version 406 checkpoint extract (historical 3384–3402)	59	references	Find the source without changing this edition	Historical or supplemental proof locator; consult the source for scope.
+38	1	3.1.3 occurrence derivations (R7)	6	finite	The finite affine rule	Nearest reading section, not a claim of full transcription.
+380	1	R12 Errata and Verification	48	quot	Center is not annihilation	Historical or supplemental proof locator; consult the source for scope.
+380	2	§3402: Off-diagonal scope	48	quot	Center is not annihilation	Historical or supplemental proof locator; consult the source for scope.
+381	2	§7.333: Second-center definitions and status	45	second_setup	The second-center question	Historical or supplemental proof locator; consult the source for scope.
+382	2	Setspace update and page manifest	54	dictionary	Exact lookup after residue decoding	Historical or supplemental proof locator; consult the source for scope.
+383	1	R13 Finite Dictionary Recovery	54	dictionary	Exact lookup after residue decoding	Historical or supplemental proof locator; consult the source for scope.
+384	1	7.336 All-depth center correspondence (R15)	51	depth	Why the argument extends	Historical or supplemental proof locator; consult the source for scope.
+384	2	7.336.1 The center correspondence at every depth	51	depth	Why the argument extends	Historical or supplemental proof locator; consult the source for scope.
+385	2	7.336.2 The exact annihilator threshold	51	depth	Why the argument extends	Historical or supplemental proof locator; consult the source for scope.
+386	2	7.336.3 Recover one scalar from the maximal slot	51	depth	Why the argument extends	Historical or supplemental proof locator; consult the source for scope.
+387	2	7.336.4 Keep the ordered group return	51	depth	Why the argument extends	Historical or supplemental proof locator; consult the source for scope.
+388	2	7.336.5 Bridge to the cyclic-sum model	51	depth	Why the argument extends	Historical or supplemental proof locator; consult the source for scope.
+389	2	7.336.6 What is checked and what is still open	51	depth	Why the argument extends	Historical or supplemental proof locator; consult the source for scope.
+390	1	7.337 Multiplication carry: verification continuation	23	carry	Carry is ordered arithmetic	Historical or supplemental proof locator; consult the source for scope.
+391	1	7.338 Exact residue lifting (R16)	24	lift	Retain every admissible lift	Historical or supplemental proof locator; consult the source for scope.
+391	2	7.338.1 The exact lift obstruction	24	lift	Retain every admissible lift	Historical or supplemental proof locator; consult the source for scope.
+392	2	7.338.2 Recover the correction and its entire fiber	24	lift	Retain every admissible lift	Historical or supplemental proof locator; consult the source for scope.
+393	1	7.339 Exact multiplicative fibers (R17)	24	lift	Retain every admissible lift	Historical or supplemental proof locator; consult the source for scope.
+394	1	7.340 Nested projection laws (R18)	23	carry	Carry is ordered arithmetic	Historical or supplemental proof locator; consult the source for scope.
+395	1	7.341 Signed recovery and compatible residues (R19)	24	lift	Retain every admissible lift	Historical or supplemental proof locator; consult the source for scope.
+396	1	7.342 Simultaneous Smith recovery (R20)	25	smith	Solve the simultaneous system	Historical or supplemental proof locator; consult the source for scope.
+397	1	7.343 Sharp precision loss (R21)	25	smith	Solve the simultaneous system	Historical or supplemental proof locator; consult the source for scope.
+398	1	7.344 Affine sections and the kernel defect (R22)	26	sections	Witnesses are not sections	Historical or supplemental proof locator; consult the source for scope.
+399	1	7.345 Compatible nested sections (R23)	26	sections	Witnesses are not sections	Historical or supplemental proof locator; consult the source for scope.
+400	1	7.346 Fixed-width arithmetic and reconstruction (R24)	26	sections	Witnesses are not sections	Historical or supplemental proof locator; consult the source for scope.
+401	1	7.347 The global affine fiber (R25)	27	observation	What a bundle can observe	Historical or supplemental proof locator; consult the source for scope.
+402	1	7.348 Certificates of inconsistency (R26)	27	observation	What a bundle can observe	Historical or supplemental proof locator; consult the source for scope.
+403	1	7.349 Nested affine fibers (R27)	27	observation	What a bundle can observe	Historical or supplemental proof locator; consult the source for scope.
+404	1	7.350 Minimum observation bundles (R28)	27	observation	What a bundle can observe	Historical or supplemental proof locator; consult the source for scope.
+405	1	7.351 Linear observation allocation (R29)	27	observation	What a bundle can observe	Historical or supplemental proof locator; consult the source for scope.
+406	1	7.352 Minimal incompatible support (R30)	27	observation	What a bundle can observe	Historical or supplemental proof locator; consult the source for scope.
+407	1	7.353 Faithful primary observation (R31)	28	primary	The primary detection gate	Historical or supplemental proof locator; consult the source for scope.
+408	1	7.354 Primary affine coset bound (R32)	28	primary	The primary detection gate	Historical or supplemental proof locator; consult the source for scope.
+409	1	7.355 Private terminal directions (R33)	29	flag	Private directions and height	Historical or supplemental proof locator; consult the source for scope.
+410	1	7.356 Height filtration and socle bases (R34)	29	flag	Private directions and height	Historical or supplemental proof locator; consult the source for scope.
+411	1	7.357 Flag-compatible private alignment (R35)	29	flag	Private directions and height	Historical or supplemental proof locator; consult the source for scope.
+412	1	7.358 Socle automorphism lifts (R36)	30	carrier	What counts as movement	Historical or supplemental proof locator; consult the source for scope.
+413	1	7.359 Invisible endomorphisms (R37)	30	carrier	What counts as movement	Historical or supplemental proof locator; consult the source for scope.
+414	1	7.360 Order-lowering filtration (R38)	31	filtration	Order lowering and inversion	Historical or supplemental proof locator; consult the source for scope.
+415	1	7.361 Invisible automorphism filtration (R39)	31	filtration	Order lowering and inversion	Historical or supplemental proof locator; consult the source for scope.
+416	1	7.362 Lifting a split socle action (R40)	31	filtration	Order lowering and inversion	Historical or supplemental proof locator; consult the source for scope.
+417	1	7.363 Exact group commutator (R41)	32	return	The exact ordered return	Historical or supplemental proof locator; consult the source for scope.
+418	1	7.364 Uniform maximal exponent (R42)	32	return	The exact ordered return	Historical or supplemental proof locator; consult the source for scope.
+419	1	7.365 Unique maximal exponent (R43)	32	return	The exact ordered return	Historical or supplemental proof locator; consult the source for scope.
+420	1	7.366 Penultimate group–Lie correspondence (R44)	32	return	The exact ordered return	Historical or supplemental proof locator; consult the source for scope.
+421	1	7.367 Exact invisible annihilator (R45)	33	center	The first-center scalar	Historical or supplemental proof locator; consult the source for scope.
+422	1	7.368 Scalar-plus-terminal center (R46)	33	center	The first-center scalar	Historical or supplemental proof locator; consult the source for scope.
+423	1	7.369 Uniform central stages (R47)	33	center	The first-center scalar	Historical or supplemental proof locator; consult the source for scope.
+424	1	7.370 Ordered central discrepancy bundle (R48)	34	kernels	Centrality as a family of tests	Historical or supplemental proof locator; consult the source for scope.
+425	1	7.371 Additive nested kernel and minimum tests (R49)	34	kernels	Centrality as a family of tests	Historical or supplemental proof locator; consult the source for scope.
+426	1	7.372 Associative ideal gate (R50)	34	kernels	Centrality as a family of tests	Historical or supplemental proof locator; consult the source for scope.
+427	1	7.373 Coordinate stability (R51)	34	kernels	Centrality as a family of tests	Historical or supplemental proof locator; consult the source for scope.
+428	1	7.374 Exact correction coordinates (R52)	35	terminal	Leading and terminal returns	Historical or supplemental proof locator; consult the source for scope.
+429	1	7.375 Iterated leading residue (R53)	35	terminal	Leading and terminal returns	Historical or supplemental proof locator; consult the source for scope.
+430	1	7.376 Terminal annihilation (R54)	35	terminal	Leading and terminal returns	Historical or supplemental proof locator; consult the source for scope.
+431	1	7.377 Terminal upper centers (R55)	35	terminal	Leading and terminal returns	Historical or supplemental proof locator; consult the source for scope.
+432	1	7.378 Order-p lifting obstruction (R56)	36	lifting	An order-p witness may not lift	Historical or supplemental proof locator; consult the source for scope.
+433	1	7.379 Multiplicative representative transport (R57)	36	lifting	An order-p witness may not lift	Historical or supplemental proof locator; consult the source for scope.
+434	1	7.380 Conditional central lifting (R58)	36	lifting	An order-p witness may not lift	Historical or supplemental proof locator; consult the source for scope.
+435	1	7.381 Nonsaturation and rejection (R59)	36	lifting	An order-p witness may not lift	Historical or supplemental proof locator; consult the source for scope.
+436	1	7.382 Directional and diagonal classes (R60)	37	ambient	Use the retained direction	Historical or supplemental proof locator; consult the source for scope.
+437	1	7.383 Ambient invariance (R61)	37	ambient	Use the retained direction	Historical or supplemental proof locator; consult the source for scope.
+438	1	7.384 Exact terminal reduction (R62)	38	reduction	What reduction forgets	Historical or supplemental proof locator; consult the source for scope.
+439	1	7.385 Exact information loss (R63)	38	reduction	What reduction forgets	Historical or supplemental proof locator; consult the source for scope.
+440	1	7.386 Complete lift fiber (R64)	38	reduction	What reduction forgets	Historical or supplemental proof locator; consult the source for scope.
+441	1	7.387 Jointly liftable residue classes (R65)	38	reduction	What reduction forgets	Historical or supplemental proof locator; consult the source for scope.
+442	1	7.388 Exact terminal consistency (R66)	39	consistency	Two lift equations	Historical or supplemental proof locator; consult the source for scope.
+443	1	7.389 Terminal coefficient factorization (R67)	41	rank	Terminal support and rank	Historical or supplemental proof locator; consult the source for scope.
+444	1	7.390 Exact terminal chain support (R68)	41	rank	Terminal support and rank	Historical or supplemental proof locator; consult the source for scope.
+445	1	7.391 Exact terminal correction rank (R69)	41	rank	Terminal support and rank	Historical or supplemental proof locator; consult the source for scope.
+446	1	7.392 Complete terminal factorization (R70)	42	factor	The exact compatibility test	Historical or supplemental proof locator; consult the source for scope.
+447	1	7.393 Central discrepancy map (R71)	43	central	Keep the ordered discrepancy	Historical or supplemental proof locator; consult the source for scope.
+448	1	7.394 Second additive discrepancy (R72)	43	central	Keep the ordered discrepancy	Historical or supplemental proof locator; consult the source for scope.
+449	1	7.395 Two-sided terminal test cancellation (R73)	44	handoff	The proof handoff	Historical or supplemental proof locator; consult the source for scope.
+450	1	7.396 Finite ordered test representation (R74)	44	handoff	The proof handoff	Historical or supplemental proof locator; consult the source for scope.
+451	1	7.397 Associativity and Jacobi restrictions (R75)	43	central	Keep the ordered discrepancy	Historical or supplemental proof locator; consult the source for scope.
+452	1	7.398 Second-center proof crosswalk (R76)	45	second_setup	The second-center question	Historical or supplemental proof locator; consult the source for scope.
+453	1	7.399 Ascending annihilator ideals (R77)	47	ideals	The annihilator sequence	Historical or supplemental proof locator; consult the source for scope.
+454	1	7.400 Annihilator coefficient thresholds (R78)	47	ideals	The annihilator sequence	Historical or supplemental proof locator; consult the source for scope.
+455	1	7.401 Quotient-center reconstruction (R79)	48	quot	Center is not annihilation	Historical or supplemental proof locator; consult the source for scope.
+456	1	7.402 Off-diagonal reconstruction (R80)	48	quot	Center is not annihilation	Historical or supplemental proof locator; consult the source for scope.
+457	1	7.403 Diagonal scalar reconstruction (R81)	49	diag	Read the diagonal residues	Historical or supplemental proof locator; consult the source for scope.
+458	1	7.404 Exact residue connectivity (R82)	49	diag	Read the diagonal residues	Historical or supplemental proof locator; consult the source for scope.
+459	1	Lean proof receipt | §7.318 positional translations	22	radix	Two operations on the same ternary words	Historical or supplemental proof locator; consult the source for scope.
+460	1	Lean proof receipt | §7.319 indexed convolution	23	carry	Carry is ordered arithmetic	Historical or supplemental proof locator; consult the source for scope.
+461	1	Lean proof receipt | §7.317 backward additive recovery	22	radix	Two operations on the same ternary words	Historical or supplemental proof locator; consult the source for scope.

@@ -1,0 +1,2 @@
+# Prevent publication PDFs from being treated as text diffs.
+*.pdf binary

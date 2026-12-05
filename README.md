@@ -10,11 +10,11 @@ B−A=r
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness)
 
-[![Lean build](https://img.shields.io/badge/Lean%20build-721%20jobs%20passed-444444?style=flat-square)](#verification) [![Rust regression](https://img.shields.io/badge/Rust%20regression-239%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Review draft](https://img.shields.io/badge/Review%20Draft-406--R65-B59A55?style=flat-square)](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf)
+[![Lean build](https://img.shields.io/badge/Lean%20build-721%20jobs%20passed-444444?style=flat-square)](#verification) [![Rust regression](https://img.shields.io/badge/Rust%20regression-239%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Proof manuscript](https://img.shields.io/badge/Proof%20Manuscript-R82-B59A55?style=flat-square)](publications/SignalY.pdf)
 
 [Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md)
 
-[R65 manuscript](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[Reading edition](publications/SignalY-Reading-Edition.pdf) · [Current proof manuscript](publications/SignalY.pdf) · [Evidence index](publications/READING-EDITION-EVIDENCE.md) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 </div>
 
@@ -84,13 +84,13 @@ Follow the recovered dependencies forward to the anchored endpoint. Say where th
 
 ## Research publication
 
-**[The Relational Universe: Signal Y, 406-R65 review draft (PDF)](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf)**
+- **[Reading edition (PDF)](publications/SignalY-Reading-Edition.pdf):** 59 pages spanning the whole manuscript, with a [source locator](publications/SignalY-Reading-Source-Locator.tsv) back to the original sections.
+- **[Current proof manuscript (PDF)](publications/SignalY.pdf):** Cumulative Recovery 406-R82, 461 physical pages, including the positional, convolution, and backward additive recovery proof receipts.
+- **[Reading edition evidence index](publications/READING-EDITION-EVIDENCE.md):** stable link from the reading edition to proof updates and their scope.
 
-> **Cumulative Recovery 406-R65** · 441 physical pages · Active research · [R65 verification ledger](publications/406-R65-Verification.md)
+The reading edition is a stable route through the mathematics. The proof manuscript and evidence index carry the changing verification record. A result in either PDF is not automatically a proof admitted by the public Lean build.
 
-The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
-
-[Publication notes](publications/README.md) · [Architecture and mathematical definitions](ARCHITECTURE.md)
+[Publication notes and update rotation](publications/README.md) · [Architecture and mathematical definitions](ARCHITECTURE.md)
 
 ---
 
@@ -98,7 +98,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) is **Cumulative Recovery 406-R65** and remains subject to revision.
+The repository contains Lean definitions and proofs. The [current proof manuscript](publications/SignalY.pdf) is a working draft; the [reading edition](publications/SignalY-Reading-Edition.pdf) is maintained separately.
 
 ## 01 — Affine foundation
 
@@ -251,9 +251,9 @@ Composition preservation is also instantiated for packed naturals, encoded eleme
 
 The combined R65 + R15 occurrence-identity sources on `main` passed **721 Lean build jobs** and **239 Rust tests** locally, with **0 failed and 0 ignored** Rust tests. See the [R65 claim-to-proof ledger](publications/406-R65-Verification.md) for the original proof-branch receipt and the integrated build result.
 
-**Latest proof:** Each nonempty central-lift fiber is a translate of the same terminal kernel. If additive lifts are group lifts, an additive witness forces the fibers to agree. The [Rust regression](rust/tests/exact_terminal_reduction.rs) also checks a reduced central class that has neither lift. [Lean source](SignalY/JointCentralLiftFibers.lean).
+**R65 repository proof checkpoint:** Each nonempty central-lift fiber is a translate of the same terminal kernel. If additive lifts are group lifts, an additive witness forces the fibers to agree. The [Rust regression](rust/tests/exact_terminal_reduction.rs) also checks a reduced central class that has neither lift. [Lean source](SignalY/JointCentralLiftFibers.lean).
 
-**Next open checkpoint:** §7.330, the inhomogeneous terminal obstruction and exact consistency. Formal Lean/Rust refinement and manuscript-wide certification remain open.
+**Current manuscript proof receipts:** The standalone §7.317–7.319 checks are documented in the [evidence index](publications/READING-EDITION-EVIDENCE.md). These publication updates do not change the integrated Lean/Rust sources on `main` or the historical build counts above. Formal Lean/Rust refinement and manuscript-wide certification remain open.
 
 #### Historical verification
 
