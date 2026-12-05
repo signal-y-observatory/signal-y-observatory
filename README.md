@@ -396,9 +396,3 @@ Mathematical corrections, counterexamples and reproducible verification reports 
 *James*
 
 </div>
-
-Latest Rust library checkpoint CP-SY-AUD-004.82: **153 passed, 0 failed, 1 ignored**; three new Setspace residue codec tests include exhaustive checks on 4096 finite subsets. See [verification ledger](VERIFICATION.md). This does not supersede the historical R10 Lean build receipt or establish formal implementation equivalence.
-
-R13 (383 physical pages) retains the R12 corrections and adds the finite analytical dictionary recovery supplement. CP81--85: 59 checked residue theorems, 82 registered analytical modules; finite dictionary sums agree with mathematical sums under exact-carrier and u64 hypotheses. Full analytical rerun and formal Rust refinement remain open. [R13 publication notes](publications/406-R13-Notes.md).
-
-R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). The [higher-center proof branch](https://github.com/signal-y-observatory/signal-y-observatory/commit/b7981750898b59e92dfee3af7de416a3e1c16af6) separately checks the concrete center sequence at every depth and exact scalar residue lifting. Those results followed R14 and are now included in the R65 source history. Formal Rust refinement remains open.
