@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render and verify the Signal Y proof progress card using only Python and Git."""
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -64,40 +65,63 @@ def validated(x):
             raise ValueError("Checked lines must be printable and fit the card")
     return x
 
-def render(x):
+DASHBOARD_SHA256 = "c87c2885e0365968058e07926d2f124de6add7da72c9a0b718bdae384c944c8d"
+PNG_URI = b'data:image/png;base64,'
+MAX_DASHBOARD_BYTES = 3_000_000
+
+def checked_art(data):
+    if (len(data) > MAX_DASHBOARD_BYTES or
+        hashlib.sha256(data).hexdigest() != DASHBOARD_SHA256 or
+        not data.startswith(b"\x89PNG\r\n\x1a\n") or
+        data[16:24] != (1500).to_bytes(4,"big")+(500).to_bytes(4,"big")):
+        raise ValueError("Use the approved original 1500 x 500 system overview PNG.")
+    return data
+
+def embedded_art(svg):
+    marker = svg.find(PNG_URI)
+    if marker < 0:
+        raise ValueError("Dashboard art missing; pass the original PNG with --template.")
+    rest = svg[marker+len(PNG_URI):]
+    end = rest.find(b'"')
+    if not 0 < end < MAX_DASHBOARD_BYTES*2:
+        raise ValueError("Invalid embedded dashboard artwork.")
+    return checked_art(base64.b64decode(rest[:end],validate=True))
+
+def load_art(path, svg_path):
+    return checked_art(path.read_bytes()) if path else embedded_art(svg_path.read_bytes())
+
+def render(x, original):
     validated(x)
-    def text(s,xx,y,size,color="#F6F2E8",w=400,serif=False):
-        font="Georgia,DejaVu Serif,serif" if serif else "DejaVu Sans,Arial,sans-serif"
-        # Bound longest permissible content to the space reserved for the label.
-        width=890 if xx <= 55 else 846
-        size=min(size,int(width/max(1,0.83*len(s))))
-        return (f'<text x="{xx}" y="{y}" fill="{color}" font-family="{font}" '
-                f'font-size="{size}" font-weight="{w}">{escape(s)}</text>')
-    gold="#E3BA75"
+    art = base64.b64encode(checked_art(original)).decode("ascii")
+    gold = "#ffe05e"
+    ivory = "#fff7df"
+    pale = "#d7e0e4"
+    green = "#9bea92"
+    def text(s, xx, yy, size, color, limit, bold=False, anchor="start"):
+        # Conservatively bound the line to its original panel width.
+        size = min(size, int(limit/max(1,0.65*len(s))))
+        return (f'<text x="{xx}" y="{yy}" fill="{color}" font-family="Georgia,DejaVu Serif,serif" '
+                f'font-size="{size}" font-weight="{700 if bold else 400}" '
+                f'text-anchor="{anchor}">{escape(s)}</text>')
     parts=[
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500" role="img" aria-labelledby="title desc">',
-        '<title id="title">'+escape(x["title"])+'</title>',
-        '<desc id="desc">'+escape("Signal Y "+x["revision"]+". "+" ".join(x["checked"])+" Next: "+x["next"])+'</desc>',
-        '<metadata>Signal Y proof tree SHA-256: '+x["proof_tree_sha256"]+'</metadata>',
-        '<rect width="1500" height="500" fill="#0C1425"/>',
-        '<path d="M55 76 H930 M55 430 H1445" stroke="#B98E4E" stroke-width="1"/>',
-        '<g fill="none" transform="translate(1190 247)">',
-        '<circle r="172" stroke="#4A3A31"/><circle r="140" stroke="#735636"/>',
-        '<circle r="109" stroke="#443829" stroke-dasharray="2 7"/>',
-        '<path d="M-130 -74 L130 -74 L0 152 Z" stroke="#D6A64E" stroke-width="2"/>',
-        '<path d="M-130 -74 L0 0 L130 -74 M0 0 V152" stroke="#F2C46D" stroke-width="4"/>',
-        '<circle r="20" stroke="#F3CA77" stroke-width="2"/><circle r="6" fill="#F3CA77"/>',
-        '<circle cx="-130" cy="-74" r="4" fill="#F3CA77"/><circle cx="130" cy="-74" r="4" fill="#F3CA77"/>',
-        '<circle cy="152" r="4" fill="#F3CA77"/></g>',
-        text("SIGNAL Y  /  "+x["revision"]+"  /  "+x["state"],55,55,18,gold,700),
-        text(x["title"],55,152,51,w=700,serif=True),
-        text("B − A = r",55,202,28,gold,400,True),
-        text("CHECKED IN LEAN",55,260,17,gold,700),
-        text(x["checked"][0],55,295,24),
-        text(x["checked"][1],55,329,24),
-        '<rect x="56" y="374" width="21" height="21" fill="none" stroke="#E3BA75" stroke-width="2"/>',
-        text("Next: "+x["next"],94,392,22),
-        text(x["receipt"],55,463,17,gold,700),
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="500" viewBox="0 0 1500 500" role="img" aria-labelledby="title desc">',
+        '<title id="title">Signal Y system overview | '+escape(x["revision"])+'</title>',
+        '<desc id="desc">'+escape(x["title"]+". "+" ".join(x["checked"])+" "+x["receipt"]+". Next: "+x["next"])+'</desc>',
+        '<metadata>Signal Y proof tree SHA-256: '+x["proof_tree_sha256"]+'; original artwork SHA-256: '+DASHBOARD_SHA256+'</metadata>',
+        '<image id="original-system-overview" x="0" y="0" width="1500" height="500" xlink:href="data:image/png;base64,'+art+'"/>',
+        '<g id="revision-label">',
+        '<rect x="1198" y="45" width="242" height="21" fill="#080602" rx="2"/>',
+        text(x["revision"]+" · "+x["state"],1319,61,17,gold,229,False,"middle"),
+        '</g>',
+        '<g id="verified-research-status">',
+        '<rect x="449" y="335" width="343" height="68" rx="2" fill="#080807"/>',
+        '<path d="M462 345 l3 3 l5 -6 M462 360 l3 3 l5 -6" fill="none" stroke="#9bea92" stroke-width="1.5"/>',
+        text(x["checked"][0],480,350,14,ivory,302),
+        text(x["checked"][1],480,365,14,ivory,302),
+        text(x["receipt"],480,380,13,pale,302),
+        '<rect id="next-unchecked" x="462" y="387" width="11" height="11" fill="none" stroke="#ffe05e" stroke-width="1.2"/>',
+        text("Next: "+x["next"],480,397,14,ivory,302),
+        '</g>',
         '</svg>'
     ]
     return ("\n".join(parts)+"\n").encode("utf-8")
@@ -105,22 +129,21 @@ def render(x):
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
-def generate_data(data, output):
-    output.write_bytes(render(data))
-
 def stamp(args):
     src=ROOT/MANIFEST
+    card=ROOT/CARD
     d=load(src)
     d["proof_tree_sha256"]=fingerprint(git("write-tree").decode().strip())
-    rendered=render(d)
+    rendered=render(d,load_art(args.template,card))
     src.write_bytes((json.dumps(d,indent=2,ensure_ascii=False)+"\n").encode())
-    (ROOT/CARD).write_bytes(rendered)
-    print("Stamped the staged proof tree. Stage both progress files before committing.")
+    card.write_bytes(rendered)
+    print("Stamped the staged proof tree. Stage the dashboard and its manifest before committing.")
 
 def preview(args):
     d=load(args.manifest)
-    generate_data(d,args.output)
+    args.output.write_bytes(render(d,load_art(args.template,ROOT/CARD)))
     print(args.output)
+
 
 def check(args):
     head=commit(args.after)
@@ -133,8 +156,7 @@ def check(args):
     old_svg=read_at(before,CARD,True) if before else None
     new_svg=read_at(head,CARD,True)
     if not proof_changed and old_raw==new_raw and old_svg==new_svg:
-        print("No proof or progress change.")
-        return
+        print("No proof or checkpoint change; checking the existing dashboard.")
     if new_raw is None or new_svg is None:
         raise ValueError("Proof changes need both proof-progress.json and proof-progress.svg.")
     d=validated(json.loads(new_raw))
@@ -142,14 +164,15 @@ def check(args):
         raise ValueError("Stale proof fingerprint. Stage the proofs, then run stamp again.")
     if proof_changed and old_raw and d["checkpoint"]==validated(json.loads(old_raw))["checkpoint"]:
         raise ValueError("Set a new checkpoint and describe the new proof pass.")
-    if new_svg!=render(d):
+    if new_svg!=render(d,embedded_art(new_svg)):
         raise ValueError("Stale or altered progress image. Regenerate and stage the SVG.")
     print(f"Verified progress image for {d['checkpoint']} ({d['revision']}).")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     subs=p.add_subparsers(required=True)
-    q=subs.add_parser("stamp",help="Bind the manifest and SVG to the staged proof tree")
+    q=subs.add_parser("stamp",help="Bind the manifest and dashboard to the staged proof tree")
+    q.add_argument("--template",type=Path,help="The approved original PNG, when bootstrapping")
     q.set_defaults(run=stamp)
     q=subs.add_parser("check", help="Check a committed proof update before pushing or in CI")
     q.add_argument("--before",default="origin/main")
@@ -158,6 +181,7 @@ def main():
     q=subs.add_parser("preview",help="Render an unpublished candidate card from its own manifest")
     q.add_argument("manifest",type=Path)
     q.add_argument("output",type=Path)
+    q.add_argument("--template",type=Path)
     q.set_defaults(run=preview)
     args=p.parse_args()
     try:

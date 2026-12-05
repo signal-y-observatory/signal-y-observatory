@@ -4,10 +4,10 @@
   "state": "WORKING DRAFT",
   "title": "Backward additive recovery",
   "checked": [
-    "Recover the missing addend from the sum and one known addend.",
-    "Recovery commutes with truncation at the retained width."
+    "Missing addend recovered at the retained width",
+    "Recovery commutes with truncation"
   ],
-  "receipt": "Section 7.317  /  Proof receipt p. 461",
-  "next": "Carry discarded digits into the quotient during truncation.",
+  "receipt": "Lean receipt · §7.317 · p. 461",
+  "next": "Exact quotient transfer",
   "proof_tree_sha256": "7bd5465040c5474ddc2d0446e77aab238fd8c21e508fa742d4b3e674b9858477"
 }
