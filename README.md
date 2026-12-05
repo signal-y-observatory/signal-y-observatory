@@ -10,11 +10,11 @@ B−A=r
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness)
 
-[![Proof branch Lean build](https://img.shields.io/badge/Lean%20proof%20branch-627%20jobs%20passed-444444?style=flat-square)](#proof-branch-verification) [![Proof branch Rust regression](https://img.shields.io/badge/Rust%20proof%20branch-185%20passed%20%7C%200%20ignored-444444?style=flat-square)](#proof-branch-verification) [![Proof branch review draft](https://img.shields.io/badge/Review%20Draft-406--R26-B59A55?style=flat-square)](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf)
+[![Proof branch Lean build](https://img.shields.io/badge/Lean%20proof%20branch-705%20jobs%20passed-444444?style=flat-square)](#proof-branch-verification) [![Proof branch Rust regression](https://img.shields.io/badge/Rust%20proof%20branch-236%20passed%20%7C%200%20ignored-444444?style=flat-square)](#proof-branch-verification) [![Proof branch review draft](https://img.shields.io/badge/Review%20Draft-406--R65-B59A55?style=flat-square)](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf)
 
 [Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md)
 
-[R26 review draft](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf) · [Archived manuscript](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[R65 review draft](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) · [Archived manuscript](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 </div>
 
@@ -84,11 +84,11 @@ Follow the recovered dependencies forward to the anchored endpoint. Say where th
 
 ## Research publication
 
-**[The Relational Universe: Signal Y, 406-R26 review draft (PDF)](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf)**
+**[The Relational Universe: Signal Y, 406-R65 review draft (PDF)](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf)**
 
-> Proof-branch draft · 402 physical pages · Active research · [R26 verification ledger](publications/406-R26-Verification.md)
+> Proof-branch draft · 441 physical pages · Active research · [R65 verification ledger](publications/406-R65-Verification.md)
 
-Earlier records: [R17 review draft](publications/SignalY-406-R17-Exact-Fibers-Draft.pdf) · [R17 ledger](publications/406-R17-Verification.md) · [R14 archived manuscript](publications/SignalY.pdf) · [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md).
+Earlier records: [R26 review draft](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf) · [R26 ledger](publications/406-R26-Verification.md) · [R17 review draft](publications/SignalY-406-R17-Exact-Fibers-Draft.pdf) · [R17 ledger](publications/406-R17-Verification.md) · [R14 archived manuscript](publications/SignalY.pdf) · [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md).
 
 The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
@@ -100,7 +100,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [R26 review draft](publications/SignalY-406-R26-Inconsistency-Certificates-Draft.pdf) is separate from the archived manuscript and from the default branch.
+The repository contains Lean definitions and proofs. The [R65 review draft](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) is separate from the archived manuscript and from the default branch.
 
 ## 01 — Affine foundation
 
@@ -253,11 +253,11 @@ Composition preservation is also instantiated for packed naturals, encoded eleme
 
 #### Proof-branch verification
 
-The R26 checkpoint records **627 Lean build jobs** and **185 Rust tests passed**, with zero failures or ignored Rust tests, for this proof bundle. These counts do not apply to `main`.
+The R65 checkpoint records **705 Lean build jobs** and **236 Rust tests passed**, with zero failures or ignored Rust tests. These are proof-branch results, not default-branch counts or GitHub Actions results.
 
-**Latest proof:** every pair of constraints can be feasible while the joint system is inconsistent. Over a field, Lean proves that `Mx = b` has no solution exactly when a row `λ` satisfies `λM = 0` and `λb ≠ 0`. The supplied Smith-reduction case has its own failed-row criterion. See the [source](SignalY/LinearInconsistency.lean) and [claim-to-proof ledger](publications/406-R26-Verification.md).
+**Latest proof:** every nonempty additive or group second-central lift fiber is a translate of the same terminal kernel. If additive lifts are group lifts, one additive witness makes the fibers equal. The Rust regression exhibits a reduced second-central class for which all 16 lifts fail both tests. See the [Lean source](SignalY/JointCentralLiftFibers.lean), [Rust regression](rust/tests/exact_terminal_reduction.rs), and [claim-to-proof ledger](publications/406-R65-Verification.md).
 
-**Next open checkpoint:** §7.321.3, nested affine fibers and path compatibility. Formal Lean/Rust refinement and manuscript-wide certification remain open.
+**Next open checkpoint:** §7.330, the inhomogeneous terminal obstruction and exact consistency. Formal Lean/Rust refinement and manuscript-wide certification remain open.
 
 #### Historical verification
 

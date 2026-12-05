@@ -1,5 +1,7 @@
 # Signal Y — Research publication
 
+**Proof-branch review draft:** [Cumulative Recovery 406-R65](SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) · [verification ledger](406-R65-Verification.md). This 441-page cumulative draft is separate from the archived manuscript below.
+
 **[The Relational Universe — Signal Y (PDF)](SignalY.pdf)**
 
 *Working Draft · Under Active Development*
