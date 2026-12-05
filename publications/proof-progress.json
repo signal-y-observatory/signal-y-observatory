@@ -1,13 +1,13 @@
 {
-  "checkpoint": "406-R82-additive",
+  "checkpoint": "406-R82-kernel-orbit-886",
   "revision": "406-R82",
   "state": "WORKING DRAFT",
-  "title": "Backward additive recovery",
+  "title": "Kernel-checked orbit proofs",
   "checked": [
-    "Missing addend recovered at the retained width",
-    "Recovery commutes with truncation"
+    "Niemeier and Golay: retained-witness proofs",
+    "Binary flags: diameter exactly six"
   ],
-  "receipt": "Lean receipt · §7.317 · p. 461",
-  "next": "Exact quotient transfer",
-  "proof_tree_sha256": "7bd5465040c5474ddc2d0446e77aab238fd8c21e508fa742d4b3e674b9858477"
+  "receipt": "Lean 4.36.0 · OrbitKernelAdmission",
+  "next": "Section 894: reuse the checked flag proofs",
+  "proof_tree_sha256": "51de2cb393c8bbb41612c673e8edb7e5756e7f64972c8f85f0e7659064c1548c"
 }

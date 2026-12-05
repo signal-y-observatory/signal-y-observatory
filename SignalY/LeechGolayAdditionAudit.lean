@@ -27,22 +27,6 @@ theorem golay_basis_path (c : Nat) (hc : GolayMember c) (is : List Nat)
 end SignalY.Leech
 
 namespace SignalY.Leech
-def messagePath (m : Nat) : List Nat :=
-  (List.range 12).filter (fun i => m.testBit i)
-
-theorem messagePath_bound (m i : Nat) (hi : i ∈ messagePath m) : i < 12 := by
-  have h := (List.mem_filter.mp hi).1
-  exact List.mem_range.mp h
-
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 0 in
-theorem messagePath_check : messages.all (fun m =>
-  (messagePath m).foldl (fun w i => w ^^^ encode24 (2^i)) 0 == encode24 m) = true := by native_decide
-
-theorem messagePath_encode (m : Nat) (hm : m < 4096) :
-    (messagePath m).foldl (fun w i => w ^^^ encode24 (2^i)) 0 = encode24 m :=
-  beq_iff_eq.mp (List.all_eq_true.mp messagePath_check m (by simpa [messages] using hm))
-
 theorem golay_path_translate (is : List Nat) (c d : Nat) :
     is.foldl (fun w i => w ^^^ encode24 (2^i)) (c ^^^ d) =
     c ^^^ is.foldl (fun w i => w ^^^ encode24 (2^i)) d := by

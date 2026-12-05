@@ -174,7 +174,12 @@ end SignalY.Leech
 namespace SignalY.Leech
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
-theorem golay_width_certificate : messages.all (fun m => encode24 m < 2^24) = true := by native_decide
+theorem golay_width_certificate : messages.all (fun m => encode24 m < 2^24) = true := by
+  apply List.all_eq_true.mpr
+  intro m _
+  exact decide_eq_true (KernelMovement.encode24_width m)
+
+#print axioms golay_width_certificate
 
 theorem golay_word_width (c : Nat) (hc : GolayMember c) : c < 2^24 := by
   obtain ⟨m,hm,rfl⟩ := hc
