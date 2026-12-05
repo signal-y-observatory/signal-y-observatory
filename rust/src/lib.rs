@@ -3518,4 +3518,6 @@ mod affine_horizon;
 
 pub mod setspace_residue;
 
- pub mod occurrence_identity;
+pub mod occurrence_identity;
+
+pub mod fixed_width_reconstruction;

@@ -51,7 +51,7 @@ private theorem ann_add {n : Nat} {p : Int} {a : Fin n → Nat} {A B : Matrix n}
   · rw [product_add_left]; exact Int.dvd_add (ha r v) (hb r v)
   · rw [product_add_right]; exact Int.dvd_add (ha' r v) (hb' r v)
 
-private def bundle {n : Nat} (l : List (Matrix n)) : Matrix n :=
+def bundle {n : Nat} (l : List (Matrix n)) : Matrix n :=
   l.foldr matAdd (matZero n)
 
 private theorem bundle_coord {n : Nat} (l : List (Matrix n)) (i j : Fin n) :
@@ -71,7 +71,7 @@ private theorem sum_pick {α : Type} [DecidableEq α] (l : List α)
     · subst k; simp [ih ht, hn]
     · simp [ih ht, hkj, Ne.symm hkj]
 
-private theorem bundle_recover {n : Nat} (X : Matrix n) :
+theorem bundle_recover {n : Nat} (X : Matrix n) :
     bundle ((List.finRange n).map fun i =>
       bundle ((List.finRange n).map (fun j => elementary i j (X i j)))) = X := by
   have hrow (i r v : Fin n) :

@@ -10,11 +10,11 @@ B−A=r
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)](#relational-harness)
 
-[![Merged Lean core build](https://img.shields.io/badge/Lean%20core-611%20jobs%20passed-444444?style=flat-square)](#verification) [![Rust library regression](https://img.shields.io/badge/Rust%20library-158%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Draft](https://img.shields.io/badge/Draft-406--R15-B59A55?style=flat-square)](publications/SignalY.pdf)
+[![Lean build](https://img.shields.io/badge/Lean%20build-721%20jobs%20passed-444444?style=flat-square)](#verification) [![Rust regression](https://img.shields.io/badge/Rust%20regression-239%20passed%20%7C%200%20ignored-444444?style=flat-square)](#verification) [![Review draft](https://img.shields.io/badge/Review%20Draft-406--R65-B59A55?style=flat-square)](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf)
 
 [Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md)
 
-[Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[R65 manuscript](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) · [Archived manuscript](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 </div>
 
@@ -84,9 +84,11 @@ Follow the recovered dependencies forward to the anchored endpoint. Say where th
 
 ## Research publication
 
-**[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
+**[The Relational Universe: Signal Y, 406-R65 review draft (PDF)](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf)**
 
-> **Cumulative Recovery 406-R15** · Active research · Subject to revision · [R15 occurrence verification](publications/406-R15-Verification.md) | [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md)
+> **Cumulative Recovery 406-R65** · 441 physical pages · Active research · [R65 verification ledger](publications/406-R65-Verification.md)
+
+Earlier records: [R15 archived manuscript](publications/SignalY.pdf) · [R15 occurrence verification](publications/406-R15-Verification.md) · [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md).
 
 The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
@@ -98,7 +100,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Cumulative Recovery 406-R15** and remains subject to revision.
+The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY-406-R65-Joint-Central-Lift-Fibers-Draft.pdf) is **Cumulative Recovery 406-R65** and remains subject to revision.
 
 ## 01 — Affine foundation
 
@@ -249,6 +251,14 @@ Composition preservation is also instantiated for packed naturals, encoded eleme
 
 ### Verification
 
+The combined R65 + R15 occurrence-identity sources on `main` passed **721 Lean build jobs** and **239 Rust tests** locally, with **0 failed and 0 ignored** Rust tests. See the [R65 claim-to-proof ledger](publications/406-R65-Verification.md) for the original proof-branch receipt and the integrated build result.
+
+**Latest proof:** Each nonempty central-lift fiber is a translate of the same terminal kernel. If additive lifts are group lifts, an additive witness forces the fibers to agree. The [Rust regression](rust/tests/exact_terminal_reduction.rs) also checks a reduced central class that has neither lift. [Lean source](SignalY/JointCentralLiftFibers.lean).
+
+**Next open checkpoint:** §7.330, the inhomogeneous terminal obstruction and exact consistency. Formal Lean/Rust refinement and manuscript-wide certification remain open.
+
+#### Historical verification
+
 The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies preservation of the exact stage, carrier transport and compressed transport definitions. It is imported by [Verify.lean](Verify.lean).
 
 Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). The independent clean baseline build is a separate obligation.
@@ -355,4 +365,4 @@ Latest Rust library checkpoint CP-SY-AUD-004.82: **153 passed, 0 failed, 1 ignor
 
 R13 (383 physical pages) retains the R12 corrections and adds the finite analytical dictionary recovery supplement. CP81--85: 59 checked residue theorems, 82 registered analytical modules; finite dictionary sums agree with mathematical sums under exact-carrier and u64 hypotheses. Full analytical rerun and formal Rust refinement remain open. [R13 publication notes](publications/406-R13-Notes.md).
 
-R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). The [higher-center proof branch](https://github.com/signal-y-observatory/signal-y-observatory/commit/b7981750898b59e92dfee3af7de416a3e1c16af6) separately checks the concrete center sequence at every depth and exact scalar residue lifting. Those branch results are not part of the published R14 PDF or the main-branch build counts above. Formal Rust refinement remains open.
+R14 integrates the all-primes first- and second-center proofs for the concrete row-residue matrix carrier. See [the pinned claim-to-theorem ledger](publications/406-R14-Verification.md). The [higher-center proof branch](https://github.com/signal-y-observatory/signal-y-observatory/commit/b7981750898b59e92dfee3af7de416a3e1c16af6) separately checks the concrete center sequence at every depth and exact scalar residue lifting. Those results followed R14 and are now included in the R65 source history. Formal Rust refinement remains open.
