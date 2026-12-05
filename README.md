@@ -21,6 +21,8 @@ They emit a result and call it done.
 
 Pin the thing you actually hold: the number, the claim, the file, the answer, the total. Start there. Walk backward under the affine lock. Recover the movement where the witnesses support it. Leave the edge open where they don’t.
 
+An **orbit** is the trace from a fixed result back through the steps that produced it. A witness supports each recovered step; a missing witness leaves that link open.
+
 ### Same surface result. Different orbits.
 
 | One path | Another path |
@@ -28,6 +30,8 @@ Pin the thing you actually hold: the number, the claim, the file, the answer, th
 | `60 + 40 = 100` | `70 + 30 = 100` |
 
 Both sum to **100**. If one of these bundles produced the total, only one is the original orbit. The total doesn’t tell you which.
+
+**Follow one orbit.** A run log ties the total `100` to two specific entries: `60` and `40`. That recovers which entries were added. But the receipt behind the `40` entry is missing, so its origin stays open. The `60` branch can still be traced. If you find the receipt and can tie it to that exact `40` entry, pick up from there and trace it back another step. The original `100` stays fixed.
 
 ### What the orbit keeps
 
@@ -44,6 +48,8 @@ Both sum to **100**. If one of these bundles produced the total, only one is the
 ---
 
 ## Go deeper
+
+The guide below turns the short walkthrough into step-by-step instructions for an agent.
 
 [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
