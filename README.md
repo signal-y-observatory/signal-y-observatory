@@ -8,11 +8,11 @@
 B−A=r
 ```
 
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-FFFFFF?style=flat-square&labelColor=000000)](lean-toolchain) [![Research status](https://img.shields.io/badge/Status-Active_Research-FFFFFF?style=flat-square&labelColor=000000)](#research-publication) [![Method](https://img.shields.io/badge/Method-Affine%20first-FFFFFF?style=flat-square&labelColor=000000)](#relational-harness)
+[![Lean 4.36.0](assets/badges/lean-version.svg)](lean-toolchain) [![Research status](assets/badges/research-status.svg)](#research-publication) [![Method](assets/badges/method.svg)](#relational-harness)
 
-[![Manuscript: 406-R82](https://img.shields.io/badge/Manuscript-406--R82-FFFFFF?style=flat-square&labelColor=000000)](publications/SignalY.pdf) [![Evidence index](https://img.shields.io/badge/Evidence-proof%20index-FFFFFF?style=flat-square&labelColor=000000)](publications/READING-EDITION-EVIDENCE.md)
+[![Manuscript: 406-R82](assets/badges/manuscript.svg)](publications/SignalY.pdf) [![Evidence index](assets/badges/evidence.svg)](publications/READING-EDITION-EVIDENCE.md)
 
-[![R65 Lean build: 721 jobs passed](https://img.shields.io/badge/R65%20Lean%20build-721%20jobs%20passed-FFFFFF?style=flat-square&labelColor=000000)](#verification) [![R65 Rust regression: 239 passed, 0 ignored](https://img.shields.io/badge/R65%20Rust%20regression-239%20passed%20%7C%200%20ignored-FFFFFF?style=flat-square&labelColor=000000)](#verification)
+[![R65 Lean build: 721 jobs passed](assets/badges/lean-build.svg)](#verification) [![R65 Rust regression: 239 passed, 0 ignored](assets/badges/rust-regression.svg)](#verification)
 
 [Relational harness](#relational-harness) · [Eventuality](#eventuality) · [Agent instruction](#agent-instruction) · [Standalone prompt](SIGNAL-Y.md)
 
