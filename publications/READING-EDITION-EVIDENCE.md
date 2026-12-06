@@ -24,7 +24,7 @@ Download the proof PDF and open its attachments panel for the standalone sources
 
 ## Identify this source edition
 
-- Proof manuscript: 467 physical pages, 406-R88. SHA-256: `13a1b9dff83cc9e27be9681d15ddc45a432b27ec3936bb8b8c1b7e6f65edf7d6`.
+- Proof manuscript: 467 physical pages, 406-R88. SHA-256: `8d701c7fd8edb577bd6634f3da6b9c20ca9aeab7514978afc84bb4a26792e58a`.
 - Public reading edition: 59 physical pages. SHA-256: `2c406cc4936bdd5b595d7d5abd06e50479c57afd9724645dd534785a46650e53`.
 - R65 integrated build and regression counts are dated separately in the [R65 ledger](406-R65-Verification.md). No whole-repository build or formal Rust refinement was performed by publishing these PDFs.
 
