@@ -14,7 +14,7 @@ B−A=r
 
 ---
 
-## Human cognition and language
+<a name="human-cognition-and-language"></a>
 
 **Signal Y** was developed with a starting observation in mind: working backward from something you hold is part of ordinary human thinking. You can hold a result in mind, look for what produced it, and distinguish what you remember or can verify from what you still have to reconstruct.
 
