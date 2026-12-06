@@ -2,79 +2,67 @@
 
 # Signal Y
 
-**An ongoing investigation into whether everything can be simplified into affine relational structures.**
+**How far can affine simplification go before it loses the information required for recovery?**
 
 ```math
-B - A = r
+B−A=r
 ```
 
-[The mechanism](#relational-harness) · [Read the mathematics](#research-publication)
+[The mechanism](#what-has-to-survive) · [Read the mathematics](#research-publication)
 
 </div>
 
 ---
 
-## The root of the investigation
+## Where affine simplification breaks
 
-Signal Y investigates whether increasingly complex structures, systems and observations can be reduced to, expressed within, or recovered through affine relational structures without losing the information necessary to distinguish and reconstruct them.
+The question is not whether a system can be placed in affine coordinates. It is whether the representation simplifies structure or operations **without erasing the distinctions needed to recover the original**. When distinct sources become indistinguishable, the result alone cannot identify which source produced it. Recovery is limited by the witnesses that were retained.
 
-At its root is a question: **Can complexity be understood through the relationships between things rather than through the things themselves?**
+Start with `B−A=r`. When `A` and `B` share an affine space, `r` records the net change independent of origin. It does not record the path. Signal Y asks how far this relation can support composition, nesting, and growth; where additional structure is required; and where the chosen representation makes recovery impossible.
 
-Beginning with the relation `B − A = r`, where A and B are points in a shared affine carrier and r is their displacement, Signal Y investigates identity, movement, continuity, composition, nesting, growth and emergence.
+## What has to survive
 
-Affine space is the starting point of the investigation, not its predetermined conclusion. The investigation seeks to establish where affine representation is sufficient, where additional structures become necessary, and where reduction fails. An affine encoding alone does not establish that the original structure or its dynamics are affine.
+Three checks are required:
 
-## How everything connects
+- **Affine lattice.** Fix the reference and track which changes preserve the locked relation.
+- **Exact subset lattice.** Retain the witnesses that distinguish this composition from any other that yields the same result.
+- **Residue-cylinder lattice.** After a projection discards detail, track which sources remain compatible with the observation.
 
-The mathematical architecture develops from the need to preserve relationships while changing representations.
+An **orbit** combines the three checks in one step. Chaining orbits follows continuity and shows what repeated or nested relations can construct, without treating equal outputs as identical histories.
 
-- **Affine lattice** — establishes the reference, closure and alignment of the modeled relation.
-- **Exact subset lattice** — preserves membership and witnesses that distinguish one composition from another.
-- **Residue-cylinder lattice** — tracks compatibility across projections when distinctions are lost.
-- **Locked referent** — maintains the identity of the observation across representations.
-- **Orbital mathematics** — investigates how relational steps compose, repeat, nest and can be recovered when sufficient witnesses remain.
-- **Growth and emergence** — investigate how increasingly complex structures and behaviors can arise through repeated and nested relations.
-- **Relational continuity** — investigates what remains recoverable as structures undergo transformation.
-
-These are extensions of the same foundational question.
+[Formal architecture](ARCHITECTURE.md)
 
 ## From mathematics to application
 
-The Signal Y harness is a computational application of this investigation, extending relational continuity into human–AI systems, observations, artifacts, dependencies and movement across representations.
+The harness applies the same test to human–AI work: keep a result bound to its source as it moves across tools, sessions, and representations.
 
-An eventuality anchors the result under investigation. Retained witnesses support backward recovery and forward reconstruction.
+An **eventuality** is the result held fixed while working backward. Retained witnesses are used to recover how it was produced; the recovered steps are then traced forward to determine what they reproduce.
 
-Lean checks formal statements under their specified hypotheses. Rust implements modeled operations and tests their behavior. The research manuscript records the ongoing development, established results, limitations and remaining obligations. None independently establishes the universal research hypothesis.
+[Lean](Verify.lean) verifies formal statements under their stated hypotheses. [Rust](rust/) implements the modeled operations and tests their behavior. The [manuscript](#research-publication) records development, established results, limitations, and open obligations. None of the three independently establishes the universal research hypothesis.
 
-The objective is not simplification at the expense of information, but **simplification through the preservation of relationships.**
+The objective is not simplification by discarding information. It is **simplification that preserves the relationships required for recovery**.
 
-Everything begins with the relation.
+## Same surface result, different orbits
 
-## A practical example
+| **One path** | **Another path** |
+| :----------: | :--------------: |
+| `60+40=100` | `70+30=100` |
 
-Hold an observed result fixed and trace back through its composition. An orbit brings together the supported displacement, exact witnesses and compatible alternatives after projection. A reverse trace can connect these steps without inventing missing links.
+Both yield **100**. If either bundle produced the total, only one is the original orbit. The total does not identify which.
 
-### Same surface result. Different orbits.
+A run log ties the total `100` to the entries `60` and `40`. That recovers the immediate summands. The receipt behind the `40` entry is missing, so its origin remains open. The `60` branch can still be traced. If the receipt is later found and bound to that exact entry, the trace continues from there. The original `100` stays fixed throughout.
 
-| One path | Another path |
-| :---: | :---: |
-| `60 + 40 = 100` | `70 + 30 = 100` |
+### What the orbit retains
 
-Both sum to **100**. If one of these bundles produced the total, only one is the original orbit. The total doesn’t tell you which.
+1. Lock the endpoint `B`. The result remains fixed while working backward.
+2. Recover the displacement `B−A=r` when the source is supported. The displacement is the net change; the ordered path requires its own witnesses.
+3. Keep the exact witnesses that belong to this bundle.
+4. Track what survives projection. Keep compatible sources distinct and state what evidence would separate them.
+5. Admit the gap when evidence is missing.
 
-**From one orbit to the next.** A run log ties the total `100` to two specific entries: `60` and `40`. That recovers which entries were added. But the receipt behind the `40` entry is missing, so its origin stays open. The `60` branch can still be traced. If you find the receipt and can tie it to that exact `40` entry, pick up from there and trace it back another step. The original `100` stays fixed.
+**Lean is the boundary.** A step is verified only when a checked declaration admits it and its hypotheses hold. Rust runs the regressions. The manuscript records the development.
 
-### What the orbit keeps
-
-1. **Lock the endpoint** `B`. Keep the result fixed while you work backward.
-2. **Recover the displacement** `B − A = r` when the source is supported. The displacement is the net change; the ordered path needs its own witnesses.
-3. **Keep the exact witnesses** that belong to this bundle.
-4. **Track what survives projection.** Keep compatible sources distinct, and say what evidence would separate them.
-5. **Admit the gap** if the evidence is missing.
-
-**Lean is the boundary.** A step counts as verified only when a checked declaration admits it and its hypotheses are met. Rust runs the regressions. The manuscript records the development.
-
-> **Paste a result. Force the reverse. See what the orbit still holds.**
+> *Paste a result. Force the reverse. See what the orbit still holds.*
 
 ---
 
