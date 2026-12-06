@@ -1,216 +1,4 @@
-import SignalY.AffineLockedLattice
-namespace SignalY.ExtensionIntervalAudit
--- Reuse the finite residue model from Section 880.
-def vectors : List Nat := List.range 16
-def members (s : Nat) : List Nat := vectors.filter (fun i => s.testBit i)
-def subgroup (s : Nat) : Bool :=
-  s.testBit 0 && (members s).all (fun a => (members s).all (fun b => s.testBit (a ^^^ b)))
-def subgroups : List Nat := (List.range 65536).filter subgroup
-def dimension (s : Nat) : Nat := Nat.log2 (members s).length
-def included (s t : Nat) : Bool := (s &&& t) == s
-def intermediates (s t : Nat) : List Nat :=
-  subgroups.filter (fun u => included s u && included u t && dimension u == dimension s + 1)
-def intervalOK (s t : Nat) : Bool :=
-  if included s t && dimension t == dimension s + 2 then
-    (intermediates s t).length == 3
-  else true
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-theorem three_intermediate_subgroups :
-    subgroups.all (fun s => subgroups.all (intervalOK s)) = true := by native_decide
-def maximalChains : List (Nat × Nat × Nat) :=
-  (subgroups.filter (fun s => dimension s == 1)).flatMap (fun a =>
-    (subgroups.filter (fun s => dimension s == 2 && included a s)).flatMap (fun b =>
-      (subgroups.filter (fun s => dimension s == 3 && included b s)).map (fun c => (a,b,c))))
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-theorem maximal_chain_count : maximalChains.length = 315 := by native_decide
-#print axioms three_intermediate_subgroups
-#print axioms maximal_chain_count
-end SignalY.ExtensionIntervalAudit
-namespace SignalY.ExtensionIntervalAudit
-abbrev Chain := Nat × Nat × Nat
-def adjacent (a b : Chain) : Bool :=
-  (if a.1 == b.1 then 0 else 1) +
-  (if a.2.1 == b.2.1 then 0 else 1) +
-  (if a.2.2 == b.2.2 then 0 else 1) == (1 : Nat)
-def grow (all reached : List Chain) : List Chain :=
-  all.filter (fun c => reached.contains c || reached.any (fun d => adjacent d c))
-def reach (all : List Chain) : Nat → List Chain → List Chain
-  | 0, reached => reached
-  | n+1, reached => reach all n (grow all reached)
-def rootChain : Chain := (3,15,255)
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-theorem root_valid : maximalChains.contains rootChain = true := by native_decide
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-theorem chain_connectivity_certificate :
-    maximalChains.all (fun c => (reach maximalChains 6 [rootChain]).contains c) = true := by native_decide
-theorem adjacency_symmetric (a b : Chain) : adjacent a b = adjacent b a := by
-  simp [adjacent, BEq.comm]
-#print axioms root_valid
-#print axioms chain_connectivity_certificate
-#print axioms adjacency_symmetric
-end SignalY.ExtensionIntervalAudit
-
-namespace SignalY.ExtensionIntervalAudit
--- A path retains its individual transitions, not merely its terminal carrier.
-inductive History : Chain → Chain → Nat → Prop
-  | nil (a : Chain) : History a a 0
-  | step {a b c : Chain} {n : Nat} :
-      History a b n → adjacent b c = true → History a c (n+1)
-
-theorem history_append {a b c : Chain} {n m : Nat}
-    (p : History a b n) (q : History b c m) : History a c (n+m) := by
-  induction q with
-  | nil => simpa using p
-  | step q h ih => exact History.step ih h
-
-theorem history_reverse {a b : Chain} {n : Nat}
-    (p : History a b n) : History b a n := by
-  induction p with
-  | nil => exact History.nil _
-  | @step b c n p h ih =>
-    have hr : adjacent c b = true := by rw [adjacency_symmetric, h]
-    have one : History c b 1 := History.step (History.nil c) hr
-    have e := history_append one ih
-    simpa [Nat.add_comm] using e
-
-theorem grow_sound (all reached : List Chain) (a : Chain) (n : Nat)
-    (h : ∀ b, b ∈ reached → ∃ k, k ≤ n ∧ History a b k)
-    (c : Chain) (hc : c ∈ grow all reached) :
-    ∃ k, k ≤ n+1 ∧ History a c k := by
-  unfold grow at hc
-  have he := (List.mem_filter.mp hc).2
-  rw [Bool.or_eq_true] at he
-  rcases he with he | he
-  · obtain ⟨k,hk,hp⟩ := h c (List.contains_iff_mem.mp he)
-    exact ⟨k,by omega,hp⟩
-  · obtain ⟨b,hb,hadj⟩ := List.any_eq_true.mp he
-    obtain ⟨k,hk,hp⟩ := h b hb
-    exact ⟨k+1,by omega,History.step hp hadj⟩
-#print axioms history_append
-#print axioms history_reverse
-#print axioms grow_sound
-end SignalY.ExtensionIntervalAudit
-
-namespace SignalY.ExtensionIntervalAudit
-theorem reach_sound (all : List Chain) (a : Chain) (n : Nat)
-    (c : Chain) (hc : c ∈ reach all n [a]) :
-    ∃ k, k ≤ n ∧ History a c k := by
-  have general : ∀ m (reached : List Chain) (j : Nat),
-      (∀ b, b ∈ reached → ∃ k, k ≤ j ∧ History a b k) →
-      ∀ b, b ∈ reach all m reached → ∃ k, k ≤ j+m ∧ History a b k := by
-    intro m
-    induction m with
-    | zero =>
-      intro reached j h b hb
-      simpa [reach] using h b hb
-    | succ m ih =>
-      intro reached j h b hb
-      have e := ih (grow all reached) (j+1) (fun c hc => grow_sound all reached a j h c hc) b hb
-      obtain ⟨k,hk,hp⟩ := e
-      exact ⟨k,by omega,hp⟩
-  simpa only [Nat.zero_add] using general n [a] 0 (by
-    intro b hb
-    simp at hb
-    subst b
-    exact ⟨0,Nat.le_refl _,History.nil a⟩) c hc
-
-theorem grow_retains (all reached : List Chain) (c : Chain)
-    (ha : c ∈ all) (hr : c ∈ reached) : c ∈ grow all reached := by
-  apply List.mem_filter.mpr
-  exact ⟨ha, by rw [Bool.or_eq_true]; exact Or.inl (List.contains_iff_mem.mpr hr)⟩
-
-theorem grow_moves (all reached : List Chain) (b c : Chain)
-    (ha : c ∈ all) (hb : b ∈ reached) (h : adjacent b c = true) :
-    c ∈ grow all reached := by
-  apply List.mem_filter.mpr
-  exact ⟨ha,by rw [Bool.or_eq_true]; exact Or.inr (List.any_eq_true.mpr ⟨b,hb,h⟩)⟩
-
-#print axioms reach_sound
-#print axioms grow_retains
-#print axioms grow_moves
-end SignalY.ExtensionIntervalAudit
-
-namespace SignalY.ExtensionIntervalAudit
-theorem reach_succ (all : List Chain) (n : Nat) (s : List Chain) :
-    reach all (n+1) s = grow all (reach all n s) := by
-  induction n generalizing s with
-  | zero => rfl
-  | succ n ih =>
-    change reach all (n+1) (grow all s) = grow all (reach all n (grow all s))
-    exact ih (grow all s)
-
-inductive ValidHistory (all : List Chain) : Chain → Chain → Nat → Prop
-  | nil (a : Chain) : a ∈ all → ValidHistory all a a 0
-  | step {a b c : Chain} {n : Nat} :
-      ValidHistory all a b n → c ∈ all → adjacent b c = true →
-      ValidHistory all a c (n+1)
-
-theorem valid_reach {all : List Chain} {a b : Chain} {n : Nat}
-    (h : ValidHistory all a b n) : b ∈ reach all n [a] := by
-  induction h with
-  | nil => simp [reach]
-  | step p hc hadj ih =>
-    rw [reach_succ]
-    exact grow_moves _ _ _ _ hc ih hadj
-#print axioms reach_succ
-#print axioms valid_reach
-end SignalY.ExtensionIntervalAudit
-
-namespace SignalY.ExtensionIntervalAudit
-theorem valid_grow_sound (all reached : List Chain) (a : Chain) (n : Nat)
-    (h : ∀ b, b ∈ reached → ∃ k, k ≤ n ∧ ValidHistory all a b k)
-    (c : Chain) (hc : c ∈ grow all reached) :
-    ∃ k, k ≤ n+1 ∧ ValidHistory all a c k := by
-  unfold grow at hc
-  obtain ⟨ha,he⟩ := List.mem_filter.mp hc
-  rw [Bool.or_eq_true] at he
-  rcases he with he | he
-  · obtain ⟨k,hk,hp⟩ := h c (List.contains_iff_mem.mp he)
-    exact ⟨k,by omega,hp⟩
-  · obtain ⟨b,hb,hadj⟩ := List.any_eq_true.mp he
-    obtain ⟨k,hk,hp⟩ := h b hb
-    exact ⟨k+1,by omega,ValidHistory.step hp ha hadj⟩
-
-theorem valid_reach_sound (all : List Chain) (a : Chain) (ha : a ∈ all)
-    (n : Nat) (c : Chain) (hc : c ∈ reach all n [a]) :
-    ∃ k, k ≤ n ∧ ValidHistory all a c k := by
-  induction n generalizing c with
-  | zero =>
-    simp [reach] at hc
-    subst c
-    exact ⟨0,Nat.le_refl _,ValidHistory.nil a ha⟩
-  | succ n ih =>
-    rw [reach_succ] at hc
-    exact valid_grow_sound all (reach all n [a]) a n (fun b hb => ih b hb) c hc
-
-theorem valid_terminal {all : List Chain} {a b : Chain} {n : Nat}
-    (p : ValidHistory all a b n) : b ∈ all := by
-  cases p with
-  | nil h => exact h
-  | step _ h _ => exact h
-
-theorem reach_pad (all : List Chain) (a b : Chain) (hb : b ∈ all)
-    (n m : Nat) (h : b ∈ reach all n [a]) :
-    b ∈ reach all (n+m) [a] := by
-  induction m with
-  | zero => exact h
-  | succ m ih =>
-    rw [Nat.add_succ,reach_succ]
-    exact grow_retains _ _ _ hb ih
-
-theorem bounded_reach_iff (all : List Chain) (a b : Chain) (ha : a ∈ all) (n : Nat) :
-    b ∈ reach all n [a] ↔ ∃ k, k ≤ n ∧ ValidHistory all a b k := by
-  constructor
-  · exact valid_reach_sound all a ha n b
-  · rintro ⟨k,hk,p⟩
-    have h := reach_pad all a b (valid_terminal p) k (n-k) (valid_reach p)
-    rwa [Nat.add_sub_of_le hk] at h
-#print axioms bounded_reach_iff
-end SignalY.ExtensionIntervalAudit
+import AuditRepoSection894
 
 namespace SignalY.ExtensionIntervalAudit
 -- Each free binary coordinate doubles the number of recoverable assignments.
@@ -636,12 +424,36 @@ def pivotPermutations : List (List Nat) :=
 def allCanonicalBases : List (List Nat) :=
   pivotPermutations.flatMap (basisChoices [])
 def generatedChains : List Chain := allCanonicalBases.map basisChain
-theorem generated_chain_count : generatedChains.length = 315 := by native_decide
-theorem generated_chain_unique : generatedChains.Nodup := by native_decide
+-- Check each generated flag against the existing exact root orbit; derive
+-- coverage from distinctness and the previously proved carrier size.
+set_option maxRecDepth 8192 in
+theorem generated_chain_count : generatedChains.length = 315 := by decide
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
+theorem generated_chain_unique : generatedChains.Nodup := by decide
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
+private theorem generated_orbit_check :
+    generatedChains.all (FlagReplay.rootPrefix 6).contains = true := by decide
+
+private theorem generated_member (c : Chain) (hc : c ∈ generatedChains) :
+    c ∈ maximalChains :=
+  (FlagReplay.root_catalogue c).mp
+    (List.contains_iff_mem.mp (List.all_eq_true.mp generated_orbit_check c hc))
+
 theorem generated_chain_sound :
-    generatedChains.all (fun c => maximalChains.contains c) = true := by native_decide
+    generatedChains.all (fun c => maximalChains.contains c) = true :=
+  List.all_eq_true.mpr (fun c hc => List.contains_iff_mem.mpr (generated_member c hc))
+
+private theorem generated_cover (c : Chain) (hc : c ∈ maximalChains) :
+    c ∈ generatedChains :=
+  FlagReplay.equal_length_cover generated_chain_unique generated_member
+    FlagReplay.maximalChains_nodup (generated_chain_count.trans maximal_chain_count.symm) c hc
+
 theorem generated_chain_complete :
-    maximalChains.all (fun c => generatedChains.contains c) = true := by native_decide
+    maximalChains.all (fun c => generatedChains.contains c) = true :=
+  List.all_eq_true.mpr (fun c hc => List.contains_iff_mem.mpr (generated_cover c hc))
 #print axioms generated_chain_count
 #print axioms generated_chain_unique
 #print axioms generated_chain_sound
@@ -651,12 +463,49 @@ end SignalY.ExtensionIntervalAudit
 namespace SignalY.ExtensionIntervalAudit
 def recoverBasis (c : Chain) : Option (List Nat) :=
   allCanonicalBases.find? (fun b => basisChain b == c)
+private theorem distinct_map_injective {α β : Type} (f : α → β) (xs : List α)
+    (h : (xs.map f).Nodup) (a b : α) (ha : a ∈ xs) (hb : b ∈ xs)
+    (he : f a = f b) : a = b := by
+  induction xs with
+  | nil => simp at ha
+  | cons x xs ih =>
+    have hn := List.nodup_cons.mp h
+    rcases List.mem_cons.mp ha with ea | ha
+    · subst a
+      rcases List.mem_cons.mp hb with eb | hb
+      · exact eb.symm
+      · exact False.elim (hn.1 (List.mem_map.mpr ⟨b,hb,he.symm⟩))
+    · rcases List.mem_cons.mp hb with eb | hb
+      · subst b
+        exact False.elim (hn.1 (List.mem_map.mpr ⟨a,ha,he⟩))
+      · exact ih hn.2 ha hb
+
+private theorem basis_of_found (c : Chain) (hc : c ∈ generatedChains) :
+    ∃ b, recoverBasis c = some b ∧ b ∈ allCanonicalBases ∧ basisChain b = c := by
+  obtain ⟨b,hb,he⟩ := List.mem_map.mp hc
+  have h : (recoverBasis c).isSome := List.find?_isSome.mpr ⟨b,hb,beq_iff_eq.mpr he⟩
+  cases hx : recoverBasis c with
+  | none => simp [hx] at h
+  | some d =>
+    have hf : allCanonicalBases.find? (fun b => basisChain b == c) = some d := hx
+    have hd : (basisChain d == c) = true := List.find?_some (p := fun b => basisChain b == c) hf
+    exact ⟨d,rfl,List.mem_of_find?_eq_some hf,beq_iff_eq.mp hd⟩
+
 theorem recovery_roundtrip_certificate :
     allCanonicalBases.all (fun b => recoverBasis (basisChain b) == some b) = true := by
-  native_decide
+  apply List.all_eq_true.mpr
+  intro b hb
+  obtain ⟨d,hd,hm,he⟩ := basis_of_found (basisChain b) (List.mem_map.mpr ⟨b,hb,rfl⟩)
+  rw [hd, distinct_map_injective basisChain allCanonicalBases generated_chain_unique d b hm hb he]
+  exact beq_iff_eq.mpr rfl
+
 theorem carrier_roundtrip_certificate :
     maximalChains.all (fun c => (recoverBasis c).map basisChain == some c) = true := by
-  native_decide
+  apply List.all_eq_true.mpr
+  intro c hc
+  obtain ⟨b,hb,_,he⟩ := basis_of_found c (generated_cover c hc)
+  rw [hb]
+  exact beq_iff_eq.mpr (congrArg some he)
 theorem recover_basis (b : List Nat) (hb : b ∈ allCanonicalBases) :
     recoverBasis (basisChain b) = some b := by
   have h := List.all_eq_true.mp recovery_roundtrip_certificate b hb
@@ -688,10 +537,18 @@ def recoverDirectAux : List Nat → Nat → List Nat → Option (List Nat)
     pure (v::tail)
 def recoverDirect (c : Chain) : Option (List Nat) :=
   recoverDirectAux [c.1,c.2.1,c.2.2,65535] 1 []
+-- Check only the four successive retained carriers of each generated basis.
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
 theorem direct_basis_roundtrip :
-    allCanonicalBases.all (fun b => recoverDirect (basisChain b) == some b) = true := by native_decide
+    allCanonicalBases.all (fun b => recoverDirect (basisChain b) == some b) = true := by decide
 theorem direct_carrier_roundtrip :
-    maximalChains.all (fun c => (recoverDirect c).map basisChain == some c) = true := by native_decide
+    maximalChains.all (fun c => (recoverDirect c).map basisChain == some c) = true := by
+  apply List.all_eq_true.mpr
+  intro c hc
+  obtain ⟨b,hb,rfl⟩ := List.mem_map.mp (generated_cover c hc)
+  rw [beq_iff_eq.mp (List.all_eq_true.mp direct_basis_roundtrip b hb)]
+  exact beq_iff_eq.mpr rfl
 theorem direct_recover_basis (b : List Nat) (hb : b ∈ allCanonicalBases) :
     recoverDirect (basisChain b) = some b := by
   exact beq_iff_eq.mp (List.all_eq_true.mp direct_basis_roundtrip b hb)

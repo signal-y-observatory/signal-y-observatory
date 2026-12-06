@@ -1,58 +1,4 @@
-import SignalY.AffineLockedLattice
-namespace SignalY.ExtensionIntervalAudit
--- Reuse the finite residue model from Section 880.
-def vectors : List Nat := List.range 16
-def members (s : Nat) : List Nat := vectors.filter (fun i => s.testBit i)
-def subgroup (s : Nat) : Bool :=
-  s.testBit 0 && (members s).all (fun a => (members s).all (fun b => s.testBit (a ^^^ b)))
-def subgroups : List Nat := (List.range 65536).filter subgroup
-def dimension (s : Nat) : Nat := Nat.log2 (members s).length
-def included (s t : Nat) : Bool := (s &&& t) == s
-def intermediates (s t : Nat) : List Nat :=
-  subgroups.filter (fun u => included s u && included u t && dimension u == dimension s + 1)
-def intervalOK (s t : Nat) : Bool :=
-  if included s t && dimension t == dimension s + 2 then
-    (intermediates s t).length == 3
-  else true
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-theorem three_intermediate_subgroups :
-    subgroups.all (fun s => subgroups.all (intervalOK s)) = true := by native_decide
-def maximalChains : List (Nat × Nat × Nat) :=
-  (subgroups.filter (fun s => dimension s == 1)).flatMap (fun a =>
-    (subgroups.filter (fun s => dimension s == 2 && included a s)).flatMap (fun b =>
-      (subgroups.filter (fun s => dimension s == 3 && included b s)).map (fun c => (a,b,c))))
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-theorem maximal_chain_count : maximalChains.length = 315 := by native_decide
-#print axioms three_intermediate_subgroups
-#print axioms maximal_chain_count
-end SignalY.ExtensionIntervalAudit
-namespace SignalY.ExtensionIntervalAudit
-abbrev Chain := Nat × Nat × Nat
-def adjacent (a b : Chain) : Bool :=
-  (if a.1 == b.1 then 0 else 1) +
-  (if a.2.1 == b.2.1 then 0 else 1) +
-  (if a.2.2 == b.2.2 then 0 else 1) == (1 : Nat)
-def grow (all reached : List Chain) : List Chain :=
-  all.filter (fun c => reached.contains c || reached.any (fun d => adjacent d c))
-def reach (all : List Chain) : Nat → List Chain → List Chain
-  | 0, reached => reached
-  | n+1, reached => reach all n (grow all reached)
-def rootChain : Chain := (3,15,255)
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-theorem root_valid : maximalChains.contains rootChain = true := by native_decide
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
-theorem chain_connectivity_certificate :
-    maximalChains.all (fun c => (reach maximalChains 6 [rootChain]).contains c) = true := by native_decide
-theorem adjacency_symmetric (a b : Chain) : adjacent a b = adjacent b a := by
-  simp [adjacent, BEq.comm]
-#print axioms root_valid
-#print axioms chain_connectivity_certificate
-#print axioms adjacency_symmetric
-end SignalY.ExtensionIntervalAudit
+import AuditRepoSection886
 
 namespace SignalY.ExtensionIntervalAudit
 -- A path retains its individual transitions, not merely its terminal carrier.
@@ -253,10 +199,23 @@ def reachesAll (n : Nat) (a : Chain) : Bool :=
   maximalChains.all (fun b => reached.contains b)
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 0 in
-theorem direct_upper_six : maximalChains.all (reachesAll 6) = true := by native_decide
+theorem direct_upper_six : maximalChains.all (reachesAll 6) = true := by
+  apply List.all_eq_true.mpr
+  intro a ha
+  apply List.all_eq_true.mpr
+  intro b hb
+  exact List.contains_iff_mem.mpr (every_pair_reachable_six a ha b hb)
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 0 in
-theorem direct_lower_six : maximalChains.any (fun a => !reachesAll 5 a) = true := by native_decide
+theorem direct_lower_six : maximalChains.any (fun a => !reachesAll 5 a) = true := by
+  apply List.any_eq_true.mpr
+  refine ⟨rootChain,List.contains_iff_mem.mp root_valid,?_⟩
+  cases h : reachesAll 5 rootChain with
+  | false => rfl
+  | true =>
+    have hv := (FlagReplay.rootShell_sound 6 (by decide) _ RootDistance.sixthWitness_requires_six.1).1
+    have hm := List.contains_iff_mem.mp (List.all_eq_true.mp h _ hv)
+    exact False.elim (RootDistance.sixthWitness_exact.2 5 (by decide) hm)
 theorem diameter_upper (a b : Chain) (ha : a ∈ maximalChains) (hb : b ∈ maximalChains) :
     ∃ k, k ≤ 6 ∧ ValidHistory maximalChains a b k := by
   have h := List.all_eq_true.mp direct_upper_six a ha
@@ -322,14 +281,115 @@ def layerCounts (all : List Chain) : Nat → List Chain → List Nat
   | 0, s => [s.length]
   | n+1, s => s.length :: layerCounts all n (grow all s)
 def expectedCumulative : List Nat := [1,7,27,75,155,251,315]
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
+theorem reach_valid (a : Chain) (ha : a ∈ maximalChains) (n : Nat) :
+    ∀ c ∈ reach maximalChains n [a], c ∈ maximalChains := by
+  intro c hc
+  obtain ⟨k,hk,h⟩ := (bounded_reach_iff maximalChains a c ha n).mp hc
+  exact valid_terminal h
+
+theorem reach_nodup (a : Chain) (n : Nat) : (reach maximalChains n [a]).Nodup := by
+  cases n with
+  | zero => simp [reach.eq_1]
+  | succ n => rw [reach_succ]; exact FlagReplay.maximalChains_nodup.filter _
+
+theorem root_reach_prefix (n : Nat) (hn : n ≤ 6) :
+    (reach maximalChains n [rootChain]).Perm (FlagReplay.rootPrefix n) := by
+  apply (List.perm_ext_iff_of_nodup (reach_nodup rootChain n) (FlagReplay.prefix_nodup n hn)).mpr
+  intro c
+  constructor
+  · intro hc
+    obtain ⟨i,hi,hm⟩ := RootDistance.reach_bound n 0 [rootChain]
+      (fun c hc => ⟨0,by omega,hc⟩) c hc
+    exact List.mem_flatMap.mpr ⟨i,List.mem_range.mpr (by omega : i < n+1),hm⟩
+  · exact fun hc => (FlagReplay.prefix_sound n hn c hc).2
+
+theorem nodup_map_on {α β : Type} (f : α → β) {xs : List α}
+    (h : xs.Nodup) (hi : ∀ x ∈ xs, ∀ y ∈ xs, f x = f y → x = y) :
+    (xs.map f).Nodup := by
+  apply List.pairwise_map.mpr
+  apply List.pairwise_iff_forall_sublist.mpr
+  intro x y hs he
+  have e := hi x (hs.subset (by simp)) y (hs.subset (by simp)) he
+  exact (List.pairwise_iff_forall_sublist.mp h hs) e
+
+theorem relabel_reach_perm (e : FlagTransport.Relabeling) (a : Chain)
+    (ha : a ∈ maximalChains) (n : Nat) :
+    (reach maximalChains n [e.send a]).Perm ((reach maximalChains n [a]).map e.send) := by
+  have hon := reach_valid a ha n
+  apply (List.perm_ext_iff_of_nodup (reach_nodup _ n)
+    (nodup_map_on e.send (reach_nodup a n)
+      (fun x hx y hy => e.injectiveOn x (hon x hx) y (hon y hy)))).mpr
+  intro c
+  constructor
+  · intro hc
+    have hr := FlagTransport.preimage e c (reach_valid _ (e.valid a ha) n c hc)
+    obtain ⟨x,hx,rfl⟩ := hr
+    obtain ⟨k,hk,p⟩ := (bounded_reach_iff _ _ _ (e.valid a ha) n).mp hc
+    have pull : ∀ {y z j}, ValidHistory maximalChains (e.send a) y j →
+        z ∈ maximalChains → e.send z = y → ValidHistory maximalChains a z j := by
+      intro y z j q
+      induction q generalizing z with
+      | nil h =>
+        intro hz he
+        rw [e.injectiveOn z hz a ha he]
+        exact .nil a ha
+      | @step u v j q hv huv ih =>
+        intro hz he
+        obtain ⟨w,hw,ew⟩ := FlagTransport.preimage e u (valid_terminal q)
+        apply ValidHistory.step (ih hw ew) hz
+        rw [← e.preserves w hw z hz, ew, he]
+        exact huv
+    exact List.mem_map.mpr ⟨x,(bounded_reach_iff _ _ _ ha n).mpr ⟨k,hk,pull p hx rfl⟩,rfl⟩
+  · intro hc
+    obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hc
+    exact FlagTransport.reach_transport e n [a] [e.send a]
+      (fun z hz => (List.mem_singleton.mp hz).symm ▸ ha)
+      (fun z hz => (List.mem_singleton.mp hz).symm ▸ List.mem_singleton_self _) x hx
+
+private theorem layerCounts_eq (n k : Nat) (s : List Chain) :
+    layerCounts maximalChains n (reach maximalChains k s) =
+      (List.range (n+1)).map (fun i => (reach maximalChains (k+i) s).length) := by
+  induction n generalizing k with
+  | zero => simp [layerCounts]
+  | succ n ih =>
+    rw [layerCounts, ← reach_succ, ih, (List.range_succ_eq_map (n := n+1)), List.map_cons, List.map_map]
+    congr 1
+    apply List.map_congr_left
+    intro i _
+    simp only [Function.comp_apply, Nat.succ_eq_add_one]
+    rw [show k+1+i = k+(i+1) by omega]
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 theorem reference_distribution :
-    layerCounts maximalChains 6 [rootChain] = expectedCumulative := by native_decide
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 0 in
+    layerCounts maximalChains 6 [rootChain] = expectedCumulative := by
+  rw [← reach.eq_1 maximalChains [rootChain], layerCounts_eq]
+  change (List.range 7).map (fun i => (reach maximalChains i [rootChain]).length) = _
+  have h : (List.range 7).map (fun i => (reach maximalChains i [rootChain]).length) =
+      (List.range 7).map (fun i => (FlagReplay.rootPrefix i).length) := by
+    apply List.map_congr_left
+    intro i hi
+    exact (root_reach_prefix i (by have := List.mem_range.mp hi; omega)).length_eq
+  rw [h]
+  decide
+
 theorem uniform_distribution :
-    maximalChains.all (fun a => layerCounts maximalChains 6 [a] == expectedCumulative) = true := by native_decide
+    maximalChains.all (fun a => layerCounts maximalChains 6 [a] == expectedCumulative) = true := by
+  apply List.all_eq_true.mpr
+  intro a ha
+  apply beq_iff_eq.mpr
+  obtain ⟨e,he⟩ := FlagTransport.root_orbit_covers a ha
+  rw [← he, ← reference_distribution]
+  calc
+    layerCounts maximalChains 6 [e.send rootChain] =
+      (List.range 7).map (fun i => (reach maximalChains i [e.send rootChain]).length) :=
+      layerCounts_eq 6 0 [e.send rootChain]
+    _ = (List.range 7).map (fun i => (reach maximalChains i [rootChain]).length) := by
+      apply List.map_congr_left
+      intro i _
+      exact (relabel_reach_perm e rootChain (List.contains_iff_mem.mp root_valid) i).length_eq.trans
+        (List.length_map _)
+    _ = layerCounts maximalChains 6 [rootChain] := (layerCounts_eq 6 0 [rootChain]).symm
 #print axioms reference_distribution
 #print axioms uniform_distribution
 end SignalY.ExtensionIntervalAudit

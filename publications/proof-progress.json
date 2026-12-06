@@ -1,13 +1,13 @@
 {
-  "checkpoint": "406-R82-kernel-orbit-886",
+  "checkpoint": "406-R82-kernel-orbit-915",
   "revision": "406-R82",
   "state": "WORKING DRAFT",
-  "title": "Kernel-checked orbit proofs",
+  "title": "All 28 remaining shortcuts removed",
   "checked": [
-    "Niemeier and Golay: retained-witness proofs",
-    "Binary flags: diameter exactly six"
+    "Sections 894 and 900: flag and cell orbits",
+    "Section 915: exact basis recovery in both directions"
   ],
-  "receipt": "Lean 4.36.0 · OrbitKernelAdmission",
-  "next": "Section 894: reuse the checked flag proofs",
-  "proof_tree_sha256": "51de2cb393c8bbb41612c673e8edb7e5756e7f64972c8f85f0e7659064c1548c"
+  "receipt": "Lean 4.36.0 · 725 build jobs · 125 proof admissions",
+  "next": "Resume manuscript claim-to-proof verification",
+  "proof_tree_sha256": "81b471a19eb4afcc0b44ce7e2aa0b4dd41323863a7f9d66c4a8027f9c7dfa7e3"
 }

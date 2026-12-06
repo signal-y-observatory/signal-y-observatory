@@ -4,7 +4,8 @@ import SignalY.NiemeierGlue
 import SignalY.NiemeierBinding
 import SignalY.LeechParameterAudit
 import SignalY.LeechGolayAdditionAudit
-import AuditRepoSection886
+import AuditRepoSection900
+import AuditRepoSection915
 
 open Lean Elab Command
 
@@ -124,5 +125,28 @@ run_cmd
                ``SignalY.ExtensionIntervalAudit.FlagTransport.root_neighbors_relabel,
                ``SignalY.ExtensionIntervalAudit.FlagTransport.root_orbit_covers,
                ``SignalY.ExtensionIntervalAudit.every_pair_reachable_six,
-               ``SignalY.ExtensionIntervalAudit.distance_upper_six] do
+               ``SignalY.ExtensionIntervalAudit.distance_upper_six,
+               ``SignalY.ExtensionIntervalAudit.FlagReplay.prefix_sound,
+               ``SignalY.ExtensionIntervalAudit.FlagReplay.shell_reachable,
+               ``SignalY.ExtensionIntervalAudit.FlagReplay.root_catalogue,
+               ``SignalY.ExtensionIntervalAudit.FlagTransport.image_meet,
+               ``SignalY.ExtensionIntervalAudit.FlagTransport.root_linear_orbit,
+               ``SignalY.ExtensionIntervalAudit.relabel_reach_perm,
+               ``SignalY.ExtensionIntervalAudit.direct_upper_six,
+               ``SignalY.ExtensionIntervalAudit.direct_lower_six,
+               ``SignalY.ExtensionIntervalAudit.reference_distribution,
+               ``SignalY.ExtensionIntervalAudit.uniform_distribution,
+               ``SignalY.ExtensionIntervalAudit.relative_cell_counts,
+               ``SignalY.ExtensionIntervalAudit.relative_length_reference,
+               ``SignalY.ExtensionIntervalAudit.relative_cells_all,
+               ``SignalY.ExtensionIntervalAudit.relative_local_all,
+               ``SignalY.ExtensionIntervalAudit.relative_distance_exact,
+               ``SignalY.ExtensionIntervalAudit.generated_chain_count,
+               ``SignalY.ExtensionIntervalAudit.generated_chain_unique,
+               ``SignalY.ExtensionIntervalAudit.generated_chain_sound,
+               ``SignalY.ExtensionIntervalAudit.generated_chain_complete,
+               ``SignalY.ExtensionIntervalAudit.recovery_roundtrip_certificate,
+               ``SignalY.ExtensionIntervalAudit.carrier_roundtrip_certificate,
+               ``SignalY.ExtensionIntervalAudit.direct_basis_roundtrip,
+               ``SignalY.ExtensionIntervalAudit.direct_carrier_roundtrip] do
     admitProof decl

@@ -117,7 +117,7 @@ private theorem replay_sound (layers : List (List (Chain × Chain))) (past reach
 
 -- Count completeness from a duplicate-free subset of the same cardinality,
 -- without running the legacy graph search in the kernel.
-private theorem equal_length_cover {l r : List Chain} (hN : l.Nodup)
+theorem equal_length_cover {l r : List Chain} (hN : l.Nodup)
     (hs : ∀ x ∈ l, x ∈ r) (hr : r.Nodup) (he : l.length = r.length) :
     ∀ x ∈ r, x ∈ l := by
   let p := fun x : Chain => l.contains x
@@ -554,6 +554,40 @@ theorem rootShell_sound (i : Nat) (hi : i < 7) (c : Chain) (hc : c ∈ rootShell
   apply root_replay_sound_all
   rw [rootSeen_shells]
   exact List.mem_flatMap.mpr ⟨i,List.mem_range.mpr hi,hc⟩
+
+/-- Replay prefixes preserve the exact witnesses introduced so far. -/
+def rootPrefix (n : Nat) : List Chain := (List.range (n+1)).flatMap rootShell
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
+private theorem prefix_certificate (n : Nat) (hn : n ≤ 6) :
+    replay [rootChain] (rootLayers.take n) = rootPrefix n ∧
+    replayOK [rootChain] (rootLayers.take n) = true ∧
+    (rootLayers.take n).length = n ∧ (rootPrefix n).Nodup := by
+  have h : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 := by omega
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+theorem prefix_nodup (n : Nat) (hn : n ≤ 6) : (rootPrefix n).Nodup :=
+  (prefix_certificate n hn).2.2.2
+
+theorem prefix_sound (n : Nat) (hn : n ≤ 6) (c : Chain) (hc : c ∈ rootPrefix n) :
+    c ∈ maximalChains ∧ c ∈ reach maximalChains n [rootChain] := by
+  obtain ⟨hr,hok,hl,_⟩ := prefix_certificate n hn
+  have h := replay_sound (rootLayers.take n) [rootChain] [rootChain]
+    (fun x hx => (List.mem_singleton.mp hx).symm ▸ root_member)
+    (fun _ hx => hx) hok c (hr.symm ▸ hc)
+  rwa [hl] at h
+
+theorem shell_reachable (i : Nat) (hi : i ≤ 6) (c : Chain) (hc : c ∈ rootShell i) :
+    c ∈ reach maximalChains i [rootChain] :=
+  (prefix_sound i hi c (List.mem_flatMap.mpr ⟨i,List.mem_range.mpr (by omega),hc⟩)).2
+
+theorem root_catalogue (c : Chain) : c ∈ rootPrefix 6 ↔ c ∈ maximalChains := by
+  constructor
+  · exact fun h => (prefix_sound 6 (by omega) c h).1
+  · intro h
+    obtain ⟨i,hi,hm⟩ := rootShell_covers c h
+    exact List.mem_flatMap.mpr ⟨i,List.mem_range.mpr hi,hm⟩
 
 #print axioms maximalChains_nodup
 #print axioms root_replay_complete
@@ -1183,7 +1217,7 @@ structure LinearCodes where
   inj : ∀ x < 16, ∀ y < 16, send x = send y → x = y
   add : ∀ x < 16, ∀ y < 16, send (x ^^^ y) = send x ^^^ send y
 
-private def imageMask (f : Nat → Nat) (s : Nat) : Nat :=
+def imageMask (f : Nat → Nat) (s : Nat) : Nat :=
   (members s).foldl (fun a x => a ||| (1 <<< f x)) 0
 
 private theorem image_bit (f : Nat → Nat) (s y : Nat) :
@@ -1320,8 +1354,8 @@ private def rootImages : List Chain :=
 private theorem images_unique : rootImages.Nodup := by decide
 private theorem images_edges : rootImages.all (adjacent rootChain) = true := by decide
 
-theorem root_neighbors_relabel (t : Chain) (ht : t ∈ maximalChains)
-    (ha : adjacent rootChain t = true) : ∃ e : Relabeling, e.send rootChain = t := by
+theorem root_neighbors_linear (t : Chain) (ht : t ∈ maximalChains)
+    (ha : adjacent rootChain t = true) : ∃ f : LinearCodes, (linearRelabeling f).send rootChain = t := by
   have hl : rootImages.length = (maximalChains.filter (adjacent rootChain)).length :=
     (show rootImages.length = 6 by decide).trans
       (FlagNeighbors.exactly_six_neighbors rootChain root_member).symm
@@ -1333,7 +1367,12 @@ theorem root_neighbors_relabel (t : Chain) (ht : t ∈ maximalChains)
   have hm := FlagReplay.equal_length_cover images_unique hs
     (FlagReplay.maximalChains_nodup.filter _) hl t (List.mem_filter.mpr ⟨ht,ha⟩)
   obtain ⟨k,hk,he⟩ := List.mem_map.mp hm
-  exact ⟨stepRelabeling k hk,he⟩
+  exact ⟨ofCheck _ (List.all_eq_true.mp six_codes k hk),he⟩
+
+theorem root_neighbors_relabel (t : Chain) (ht : t ∈ maximalChains)
+    (ha : adjacent rootChain t = true) : ∃ e : Relabeling, e.send rootChain = t := by
+  obtain ⟨f,hf⟩ := root_neighbors_linear t ht ha
+  exact ⟨linearRelabeling f,hf⟩
 
 private def identity : Relabeling :=
   ⟨id, fun _ h => h, fun _ _ _ _ h => h, fun _ _ _ _ => rfl⟩
@@ -1380,6 +1419,113 @@ private theorem orbit_reach (n : Nat) (seen : List Chain)
 theorem root_orbit_covers (t : Chain) (ht : t ∈ maximalChains) :
     ∃ e : Relabeling, e.send rootChain = t :=
   orbit_reach 6 [rootChain] (fun _ h => ⟨identity,(List.mem_singleton.mp h).symm⟩)
+    t (FlagReplay.root_replay_complete t ht)
+
+/-- Linear image preserves exact intersection, not only flag adjacency. -/
+theorem image_meet (f : LinearCodes) (s t : Nat) :
+    imageMask f.send (s &&& t) = imageMask f.send s &&& imageMask f.send t := by
+  have hm (x : Nat) : x ∈ members (s &&& t) ↔ x ∈ members s ∧ x ∈ members t := by
+    constructor
+    · intro h
+      have hb := Bool.and_eq_true_iff.mp (Nat.testBit_and .. ▸ member_bit h)
+      exact ⟨mem_of_bit (member_width h) hb.1,mem_of_bit (member_width h) hb.2⟩
+    · rintro ⟨hs,ht⟩
+      exact mem_of_bit (member_width hs) (by rw [Nat.testBit_and,member_bit hs,member_bit ht]; rfl)
+  apply Nat.eq_of_testBit_eq
+  intro i
+  rw [Bool.eq_iff_iff, Nat.testBit_and, Bool.and_eq_true_iff, image_bit, image_bit, image_bit]
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    exact ⟨⟨x,((hm x).mp hx).1,rfl⟩,⟨x,((hm x).mp hx).2,rfl⟩⟩
+  · rintro ⟨⟨x,hx,ex⟩,⟨y,hy,ey⟩⟩
+    have e := f.inj x (member_width hx) y (member_width hy) (ex.trans ey.symm)
+    exact ⟨x,(hm x).mpr ⟨hx,e.symm ▸ hy⟩,ex⟩
+
+theorem image_bottom (f : LinearCodes) : imageMask f.send 1 = 1 := by
+  have h : members 1 = [0] := by decide
+  simp [imageMask, h, f.zero]
+
+theorem image_top (f : LinearCodes) : imageMask f.send 65535 = 65535 := by
+  have hlen : (members (imageMask f.send 65535)).length = 16 := by
+    have hp := (List.perm_ext_iff_of_nodup (members_nodup _) (image_map_nodup f 65535)).mpr
+      (fun x => (image_member f 65535 x).trans List.mem_map.symm)
+    rw [hp.length_eq,List.length_map]
+    decide
+  apply equal_of_contained_size _ _ (image_subgroup f _ top_subgroup) top_subgroup
+  · exact contained_top _
+  · rw [hlen]; decide
+
+private def linearIdentity : LinearCodes :=
+  ⟨id,rfl,fun _ h => h,fun _ _ _ _ h => h,fun _ _ _ _ => rfl⟩
+
+private def linearCompose (f g : LinearCodes) : LinearCodes :=
+  ⟨fun x => f.send (g.send x), by rw [g.zero,f.zero],
+    fun x hx => f.width _ (g.width x hx),
+    fun x hx y hy h => g.inj x hx y hy (f.inj _ (g.width x hx) _ (g.width y hy) h),
+    fun x hx y hy => by rw [g.add x hx y hy,f.add _ (g.width x hx) _ (g.width y hy)]⟩
+
+private theorem image_id (s : Nat) (hs : s ∈ subgroups) :
+    imageMask linearIdentity.send s = s := by
+  apply Nat.eq_of_testBit_eq
+  intro i
+  rw [Bool.eq_iff_iff, image_bit]
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    exact member_bit hx
+  · intro h
+    exact ⟨i,mem_of_bit (bits_below s i hs h) h,rfl⟩
+
+private theorem image_comp (f g : LinearCodes) (s : Nat) :
+    imageMask (linearCompose f g).send s = imageMask f.send (imageMask g.send s) := by
+  apply Nat.eq_of_testBit_eq
+  intro i
+  rw [Bool.eq_iff_iff, image_bit, image_bit]
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    exact ⟨g.send x,(image_member ..).mpr ⟨x,hx,rfl⟩,rfl⟩
+  · rintro ⟨y,hy,rfl⟩
+    obtain ⟨x,hx,rfl⟩ := (image_member ..).mp hy
+    exact ⟨x,hx,rfl⟩
+
+private theorem linear_extend (x y : Chain) (hy : y ∈ maximalChains)
+    (h : adjacent x y = true) (he : ∃ f : LinearCodes, (linearRelabeling f).send rootChain = x) :
+    ∃ f : LinearCodes, (linearRelabeling f).send rootChain = y := by
+  obtain ⟨f,ex⟩ := he
+  let e := linearRelabeling f
+  obtain ⟨u,hu,eu⟩ := preimage e y hy
+  have ha : adjacent rootChain u = true := by
+    rw [← e.preserves rootChain root_member u hu, ex, eu]
+    exact h
+  obtain ⟨g,hg⟩ := root_neighbors_linear u hu ha
+  refine ⟨linearCompose f g, ?_⟩
+  have hcomp : (linearRelabeling (linearCompose f g)).send rootChain =
+      e.send ((linearRelabeling g).send rootChain) := by
+    change onRanks (imageMask (linearCompose f g).send) rootChain =
+      onRanks (imageMask f.send) (onRanks (imageMask g.send) rootChain)
+    simp only [onRanks,image_comp]
+  exact hcomp.trans ((congrArg e.send hg).trans eu)
+
+theorem root_linear_orbit (t : Chain) (ht : t ∈ maximalChains) :
+    ∃ f : LinearCodes, (linearRelabeling f).send rootChain = t := by
+  have hi : (linearRelabeling linearIdentity).send rootChain = rootChain := by
+    obtain ⟨h1,h2,h3⟩ := rank_fields rootChain root_member
+    change onRanks (imageMask linearIdentity.send) rootChain = rootChain
+    simp only [onRanks,image_id _ h1,image_id _ h2,image_id _ h3,Prod.eta]
+  have hreach (n : Nat) (seen : List Chain)
+      (hr : ∀ t ∈ seen, ∃ f : LinearCodes, (linearRelabeling f).send rootChain = t) :
+      ∀ t ∈ reach maximalChains n seen, ∃ f : LinearCodes, (linearRelabeling f).send rootChain = t := by
+    induction n generalizing seen with
+    | zero => exact hr
+    | succ n ih =>
+      simp only [reach.eq_2]
+      apply ih
+      intro y hy
+      obtain ⟨hv,h⟩ := List.mem_filter.mp hy
+      rcases Bool.or_eq_true_iff.mp h with h | h
+      · exact hr y (List.contains_iff_mem.mp h)
+      · obtain ⟨x,hx,ha⟩ := List.any_eq_true.mp h
+        exact linear_extend x y hv ha (hr x hx)
+  exact hreach 6 [rootChain] (fun x hx => ⟨linearIdentity,hi.trans (List.mem_singleton.mp hx).symm⟩)
     t (FlagReplay.root_replay_complete t ht)
 
 end SignalY.ExtensionIntervalAudit.FlagTransport
