@@ -16,6 +16,7 @@ The short edition is stable while this index tracks proof-manuscript updates. So
 | §7.318.4 · Exact quotient transfer | p. 462 | The retained quotient and its stated truncation maps agree under the hypotheses in the standalone receipt. |
 | §§7.336.5–6 · Abstract cyclic-sum and scalar layers | pp. 463–466 | Checked reconstruction, transport, scalar decomposition, and exact scalar-class comparison under the hypotheses of each receipt. |
 | §§7.336.5–6 · Canonical scalar residue | [Lean source](SignalYCanonicalScalar.lean); receipt p. 467 | `canonical_scalar_eq_iff`, `canonical_scalar_exists_unique`, and `canonical_scalar_saturates` identify and recover the unique bounded representative for either sign of a nonzero base and prove it is zero at saturation. This does not certify the representative as an admissible decomposition witness. |
+| §§7.336.5–6 · Scalar projection across depths | [Lean source](SignalYScalarProjection.lean); receipt p. 468 | `canonical_scalar_project`, `canonical_scalar_project_compose`, and `scalar_class_coarsens` show that projection agrees with direct reduction, composes through increasing depths, and preserves class equality. The later residue does not recover the earlier residue on its own. |
 | §3402 · Scope correction | p. 380, applied to the preserved extract | The unrestricted implication is false. Read the off-diagonal restriction alongside the proof. |
 | Chapter 7 · Setspace | pp. 330–338 and 382–383 | The divisor and convergence identities and the bounded dictionary are separate from the center argument and do not establish a Rust refinement. |
 | Chapters 8–9 · Modeling and evidence | pp. 339–366 | Physical examples are applications with supplied assumptions, not independently certified empirical claims. |
@@ -24,7 +25,7 @@ Download the proof PDF and open its attachments panel for the standalone sources
 
 ## Identify this source edition
 
-- Proof manuscript: 467 physical pages, 406-R88. SHA-256: `8d701c7fd8edb577bd6634f3da6b9c20ca9aeab7514978afc84bb4a26792e58a`.
+- Proof manuscript: 468 physical pages, 406-R89. SHA-256: `df3070d20147d19fc5f1ae0bd03290a4ae10808c7bd551f2bb80df1f30cd061f`.
 - Public reading edition: 59 physical pages. SHA-256: `2c406cc4936bdd5b595d7d5abd06e50479c57afd9724645dd534785a46650e53`.
 - R65 integrated build and regression counts are dated separately in the [R65 ledger](406-R65-Verification.md). No whole-repository build or formal Rust refinement was performed by publishing these PDFs.
 

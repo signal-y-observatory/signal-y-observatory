@@ -1,7 +1,7 @@
 # Signal Y — Research publication
 
 - [Whole-manuscript reading edition](SignalY-Reading-Edition.pdf), 59 pages. The [source locator](SignalY-Reading-Source-Locator.tsv) maps the original source bookmarks to the nearest reading section.
-- [Current proof manuscript](SignalY.pdf), 406-R88, 467 physical pages. This is a working draft, not a manuscript-wide verification claim.
+- [Current proof manuscript](SignalY.pdf), 406-R89, 468 physical pages. This is a working draft, not a manuscript-wide verification claim.
 - [Reading edition evidence index](READING-EDITION-EVIDENCE.md): the stable destination for proof links from the reading edition.
 
 Formal definitions and proofs are maintained in [SignalY](../SignalY/) and [Audit.lean](../Audit.lean).
