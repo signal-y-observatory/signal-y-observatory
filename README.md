@@ -16,7 +16,7 @@ B−A=r
 
 ## Human cognition and language
 
-**Signal Y** is a formal verification and relational-continuity framework developed to make recoverable reasoning explicit and checkable. It starts from human cognition: we can hold a result in mind, work backward to infer what produced it, and distinguish what we remember or can verify from what we have to reconstruct. Those are ordinary cognitive abilities. The difficulty is making their structure explicit in language. We can communicate a conclusion without communicating where it came from, what evidence supports it, or which parts of its history are still uncertain.
+**Signal Y** is a formal verification and relational-continuity framework developed to help people stop fighting over language by making clear what their words refer to. It starts from human cognition: we can hold a result in mind, work backward to infer what produced it, and distinguish what we remember or can verify from what we have to reconstruct. Those are ordinary cognitive abilities. The difficulty is making their structure explicit in language. We can communicate a conclusion without communicating where it came from, what evidence supports it, or which parts of its history are still uncertain.
 
 Signal Y gives that cognitive practice a linguistic and mathematical form. The aim is to preserve enough of the reasoning that another person, a later session, or an AI system can pick it up, check what follows, and leave unsupported links open. It formalizes the practice of working backward from what we hold, not the neural mechanism that makes it possible.
 
