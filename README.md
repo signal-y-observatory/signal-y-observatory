@@ -2,15 +2,11 @@
 
 # Signal Y
 
-**Reverse anything with orbital math.**
+**An ongoing investigation into whether everything can be simplified into affine relational structures.**
 
 ```math
 B - A = r
 ```
-
-**Affine lock (B) − Exact membership (A) = Residue compatibility (r)**
-
-Hold the result fixed. Keep the exact witnesses that belong to the step. If a projection drops a detail, keep the possibilities that still fit what remains.
 
 [The mechanism](#relational-harness) · [Read the mathematics](#research-publication)
 
@@ -18,11 +14,45 @@ Hold the result fixed. Keep the exact witnesses that belong to the step. If a pr
 
 ---
 
-Signal Y is a relational continuity architecture for human–AI systems.
+## The root of the investigation
 
-Start with what you have: a number, a scientific finding, a program’s output, an idea, or even a dream. Whatever the composition, hold the result fixed and trace back through what went into it. Recover only what the evidence supports. Leave any missing link open.
+Signal Y investigates whether increasingly complex structures, systems and observations can be reduced to, expressed within, or recovered through affine relational structures without losing the information necessary to distinguish and reconstruct them.
 
-An **orbit** is one step where three things come together: what changed from the starting point to the result you hold fixed, exactly what went into that step, and which possibilities still fit when some details are lost. A reverse trace can link one orbit to the next. If a witness is missing, leave that link open.
+At its root is a question: **Can complexity be understood through the relationships between things rather than through the things themselves?**
+
+Beginning with the relation `B − A = r`, where A and B are points in a shared affine carrier and r is their displacement, Signal Y investigates identity, movement, continuity, composition, nesting, growth and emergence.
+
+Affine space is the starting point of the investigation, not its predetermined conclusion. The investigation seeks to establish where affine representation is sufficient, where additional structures become necessary, and where reduction fails. An affine encoding alone does not establish that the original structure or its dynamics are affine.
+
+## How everything connects
+
+The mathematical architecture develops from the need to preserve relationships while changing representations.
+
+- **Affine lattice** — establishes the reference, closure and alignment of the modeled relation.
+- **Exact subset lattice** — preserves membership and witnesses that distinguish one composition from another.
+- **Residue-cylinder lattice** — tracks compatibility across projections when distinctions are lost.
+- **Locked referent** — maintains the identity of the observation across representations.
+- **Orbital mathematics** — investigates how relational steps compose, repeat, nest and can be recovered when sufficient witnesses remain.
+- **Growth and emergence** — investigate how increasingly complex structures and behaviors can arise through repeated and nested relations.
+- **Relational continuity** — investigates what remains recoverable as structures undergo transformation.
+
+These are extensions of the same foundational question.
+
+## From mathematics to application
+
+The Signal Y harness is a computational application of this investigation, extending relational continuity into human–AI systems, observations, artifacts, dependencies and movement across representations.
+
+An eventuality anchors the result under investigation. Retained witnesses support backward recovery and forward reconstruction.
+
+Lean checks formal statements under their specified hypotheses. Rust implements modeled operations and tests their behavior. The research manuscript records the ongoing development, established results, limitations and remaining obligations. None independently establishes the universal research hypothesis.
+
+The objective is not simplification at the expense of information, but **simplification through the preservation of relationships.**
+
+Everything begins with the relation.
+
+## A practical example
+
+Hold an observed result fixed and trace back through its composition. An orbit brings together the supported displacement, exact witnesses and compatible alternatives after projection. A reverse trace can connect these steps without inventing missing links.
 
 ### Same surface result. Different orbits.
 
@@ -57,7 +87,7 @@ The guide below turns the short walkthrough into step-by-step instructions for a
 <details>
 <summary><strong>Relational continuity guide</strong> · The harness, eventuality, and agent instructions</summary>
 
-Signal Y is a relational continuity architecture for human–AI systems. It keeps an observation tied to the evidence that lets a person or agent recover what it refers to, even when the result moves across sessions, tools, or agents.
+As an application of the foundational affine investigation, the Signal Y relational continuity architecture for human–AI systems keeps an observation tied to the evidence that lets a person or agent recover what it refers to, even when the result moves across sessions, tools, or agents.
 
 **Same result, different source.** Two runs return a total of 100. One used records worth 60 and 40; the other used 70 and 30. The total survives the handoff, but the originating records do not. Signal Y keeps those possibilities distinct unless the retained record IDs and source revision establish which bundle produced the result. A match at the output is not a recovery of the source.
 
@@ -95,7 +125,7 @@ Start from the result to explain: an output, a state change, an artifact, or a c
 
 #### Recover the movement
 
-**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and the ordered movement `r`. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
+**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and displacement `r`. Recover the ordered movement separately from its witnesses. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
 
 From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
 
