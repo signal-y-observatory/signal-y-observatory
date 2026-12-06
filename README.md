@@ -8,11 +8,19 @@
 B−A=r
 ```
 
-[The mechanism](#what-has-to-survive) · [Read the mathematics](#research-publication)
+[Human cognition](#human-cognition-and-language) · [The mechanism](#what-has-to-survive) · [Read the mathematics](#research-publication)
 
 </div>
 
 ---
+
+## Human cognition and language
+
+**Signal Y** is a formal verification and relational-continuity framework developed by James (`signal-y-observatory`). It starts from human cognition: we can hold a result in mind, work backward to infer what produced it, and distinguish what we remember or can verify from what we have to reconstruct. Those are ordinary cognitive abilities. The difficulty is making their structure explicit in language. We can communicate a conclusion without communicating where it came from, what evidence supports it, or which parts of its history are still uncertain.
+
+Signal Y gives that cognitive practice a linguistic and mathematical form. The aim is to preserve enough of the reasoning that another person, a later session, or an AI system can pick it up, check what follows, and leave unsupported links open. It formalizes the practice of working backward from what we hold, not the neural mechanism that makes it possible.
+
+Research on [source memory](https://pubmed.ncbi.nlm.nih.gov/12372291/) distinguishes recognizing something from retrieving the context in which it was encountered. That distinction motivates the design. The formal work starts where the handoff can be made explicit: hold the result fixed, retain the witnesses that support its source, and trace the recovered steps forward.
 
 ## Where affine simplification breaks
 
@@ -140,7 +148,7 @@ Follow the recovered dependencies forward to the anchored endpoint. Say where th
 ## Research publication
 
 - **[Reading edition (PDF)](publications/SignalY-Reading-Edition.pdf):** 59 pages spanning the whole manuscript, with a [source locator](publications/SignalY-Reading-Source-Locator.tsv) back to the original sections.
-- **[Current proof manuscript (PDF)](publications/SignalY.pdf):** 406-R89, 468 physical pages, through the scalar projection proof receipt on p. 468.
+- **[Current proof manuscript (PDF)](publications/SignalY.pdf):** 406-R130, 509 physical pages. The [evidence index](publications/READING-EDITION-EVIDENCE.md) separates Lean proofs, Rust regressions, and bounded verifier results.
 - **[Reading edition evidence index](publications/READING-EDITION-EVIDENCE.md):** stable link from the reading edition to proof updates and their scope.
 
 The reading edition is a stable route through the mathematics. The proof manuscript and evidence index carry the changing verification record. A result in either PDF is not automatically a proof admitted by the public Lean build.
