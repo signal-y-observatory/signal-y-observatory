@@ -1,13 +1,13 @@
 {
-  "checkpoint": "406-R82-kernel-orbit-915",
-  "revision": "406-R82",
-  "state": "WORKING DRAFT",
-  "title": "All 28 remaining shortcuts removed",
+  "checkpoint": "406-R88-canonical-scalar",
+  "revision": "406-R88",
+  "state": "WORKING CANDIDATE",
+  "title": "Canonical scalar residue",
   "checked": [
-    "Sections 894 and 900: flag and cell orbits",
-    "Section 915: exact basis recovery in both directions"
+    "Unique scalar residue proved in Lean",
+    "Signed base and saturation covered"
   ],
-  "receipt": "Lean 4.36.0 · 725 build jobs · 125 proof admissions",
-  "next": "Resume manuscript claim-to-proof verification",
-  "proof_tree_sha256": "81b471a19eb4afcc0b44ce7e2aa0b4dd41323863a7f9d66c4a8027f9c7dfa7e3"
+  "receipt": "Lean receipt · §7.336.5–6 · p. 467",
+  "next": "Prove projection across depths",
+  "proof_tree_sha256": "0281d10571b28c07b917341be562cd07c1016ad8aaa5223520ceea307711680e"
 }

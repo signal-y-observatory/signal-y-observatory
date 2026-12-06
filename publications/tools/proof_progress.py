@@ -65,7 +65,7 @@ def validated(x):
             raise ValueError("Checked lines must be printable and fit the card")
     return x
 
-DASHBOARD_SHA256 = "c87c2885e0365968058e07926d2f124de6add7da72c9a0b718bdae384c944c8d"
+DASHBOARD_SHA256 = "e6a053c3b2c41fa52f508180da6fd3fa1a995ddefbe317d77a65d7124d24c23f"
 PNG_URI = b'data:image/png;base64,'
 MAX_DASHBOARD_BYTES = 3_000_000
 

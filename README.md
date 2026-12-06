@@ -122,7 +122,7 @@ Follow the recovered dependencies forward to the anchored endpoint. Say where th
 ## Research publication
 
 - **[Reading edition (PDF)](publications/SignalY-Reading-Edition.pdf):** 59 pages spanning the whole manuscript, with a [source locator](publications/SignalY-Reading-Source-Locator.tsv) back to the original sections.
-- **[Current proof manuscript (PDF)](publications/SignalY.pdf):** Cumulative Recovery 406-R82, 461 physical pages, including the positional, convolution, and backward additive recovery proof receipts.
+- **[Current proof manuscript (PDF)](publications/SignalY.pdf):** 406-R88, 467 physical pages, through the canonical scalar residue proof receipt on p. 467.
 - **[Reading edition evidence index](publications/READING-EDITION-EVIDENCE.md):** stable link from the reading edition to proof updates and their scope.
 
 The reading edition is a stable route through the mathematics. The proof manuscript and evidence index carry the changing verification record. A result in either PDF is not automatically a proof admitted by the public Lean build.

@@ -13,15 +13,18 @@ The short edition is stable while this index tracks proof-manuscript updates. So
 | §7.319 · Indexed convolution | §7.319.1–2, p. 301; receipt and embedded `SignalYIndexedConvolution.lean`, p. 460 | The indexed sum agrees coefficient by coefficient with the existing recursive convolution, including the zeros outside support. |
 | §§7.319–7.334 · Residues and center development | Receipts pp. 390–458 | Exact-lift, fiber, observation, and center statements under their stated hypotheses. These are separate claims; the twelve historical finite Python cases are not a proof chain. |
 | §7.336 · Concrete all-depth correspondence | pp. 384–389; [Lean source on the public base](../SignalY/AllDepthCenter.lean) | Group and Lie upper centers agree at all depths for the admitted concrete row-residue matrices. Independent abstract cyclic-sum transport is separate. |
+| §7.318.4 · Exact quotient transfer | p. 462 | The retained quotient and its stated truncation maps agree under the hypotheses in the standalone receipt. |
+| §§7.336.5–6 · Abstract cyclic-sum and scalar layers | pp. 463–466 | Checked reconstruction, transport, scalar decomposition, and exact scalar-class comparison under the hypotheses of each receipt. |
+| §§7.336.5–6 · Canonical scalar residue | [Lean source](SignalYCanonicalScalar.lean); receipt p. 467 | `canonical_scalar_eq_iff`, `canonical_scalar_exists_unique`, and `canonical_scalar_saturates` identify and recover the unique bounded representative for either sign of a nonzero base and prove it is zero at saturation. This does not certify the representative as an admissible decomposition witness. |
 | §3402 · Scope correction | p. 380, applied to the preserved extract | The unrestricted implication is false. Read the off-diagonal restriction alongside the proof. |
 | Chapter 7 · Setspace | pp. 330–338 and 382–383 | The divisor and convergence identities and the bounded dictionary are separate from the center argument and do not establish a Rust refinement. |
 | Chapters 8–9 · Modeling and evidence | pp. 339–366 | Physical examples are applications with supplied assumptions, not independently certified empirical claims. |
 
-Download the proof PDF and open its attachments panel for the three standalone sources. The standalone receipts name the local source baseline they were checked against; they do not assert that every later manuscript declaration is integrated into the current public Lean build.
+Download the proof PDF and open its attachments panel for the standalone sources. The standalone receipts name the local source baseline they were checked against; they do not assert that every later manuscript declaration is integrated into the current public Lean build.
 
 ## Identify this source edition
 
-- Proof manuscript: 461 physical pages, Cumulative Recovery 406-R82. SHA-256: `061d5f2d351a99e70a8ffc3bb95bb70ae00785374e00efa84353da5c59cc3052`.
+- Proof manuscript: 467 physical pages, 406-R88. SHA-256: `13a1b9dff83cc9e27be9681d15ddc45a432b27ec3936bb8b8c1b7e6f65edf7d6`.
 - Public reading edition: 59 physical pages. SHA-256: `2c406cc4936bdd5b595d7d5abd06e50479c57afd9724645dd534785a46650e53`.
 - R65 integrated build and regression counts are dated separately in the [R65 ledger](406-R65-Verification.md). No whole-repository build or formal Rust refinement was performed by publishing these PDFs.
 
