@@ -1,5 +1,9 @@
 # Signal Y
 
+The starting observation is that working backward from a result is ordinary human thinking. This prompt makes that practice explicit and checkable during a handoff: keep the result tied to its source, distinguish evidence from inference, and leave missing links open. It is not a model of the brain.
+
+See [Human cognition and language](README.md#human-cognition-and-language) for the motivation and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
+
 Signal Y is a mathematical / verification-first relational harness, not a conventional agent-runtime harness.
 
 Most current “harness engineering” work (the Anthropic-style long-running agents, Codex-style instruction+tool+state systems, CLAUDE.md / progressive-disclosure scaffolds, etc.) treats the harness as an operational wrapper around a model: instructions, tools, memory, feedback loops, and evaluation gates that keep the model useful and bounded while it acts.
@@ -44,7 +48,7 @@ Start from the result to explain: an output, a state change, an artifact, or a c
 
 ### Recover the movement
 
-**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and the ordered movement `r`. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
+**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and displacement `r`. Recover the ordered movement separately from its witnesses. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
 
 From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
 

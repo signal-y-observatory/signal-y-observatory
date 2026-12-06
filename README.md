@@ -16,11 +16,13 @@ B−A=r
 
 ## Human cognition and language
 
-**Signal Y** is a formal verification and relational-continuity framework developed to help people stop fighting over language by making clear what their words refer to. It starts from human cognition: we can hold a result in mind, work backward to infer what produced it, and distinguish what we remember or can verify from what we have to reconstruct. Those are ordinary cognitive abilities. The difficulty is making their structure explicit in language. We can communicate a conclusion without communicating where it came from, what evidence supports it, or which parts of its history are still uncertain.
+**Signal Y** was developed with a starting observation in mind: working backward from something you hold is part of ordinary human thinking. You can hold a result in mind, look for what produced it, and distinguish what you remember or can verify from what you still have to reconstruct.
 
-Signal Y gives that cognitive practice a linguistic and mathematical form. The aim is to preserve enough of the reasoning that another person, a later session, or an AI system can pick it up, check what follows, and leave unsupported links open. It formalizes the practice of working backward from what we hold, not the neural mechanism that makes it possible.
+The project asks how to put that practice into a form someone else can check. Language can preserve a conclusion without preserving what it refers to, what supports it, or which parts were inferred. Signal Y gives the reverse trace a linguistic and mathematical form so another person, a later session, or an AI system can pick it up without filling in missing links. It formalizes the practice, not the neural mechanism behind it.
 
-Research on [source memory](https://pubmed.ncbi.nlm.nih.gov/12372291/) distinguishes recognizing something from retrieving the context in which it was encountered. That distinction motivates the design. The formal work starts where the handoff can be made explicit: hold the result fixed, retain the witnesses that support its source, and trace the recovered steps forward.
+Research on [source memory](https://pubmed.ncbi.nlm.nih.gov/12372291/) distinguishes recognizing something from retrieving the context in which it was encountered. That distinction motivates the design. When words become a point of disagreement, the same approach helps locate the difference: are we talking about the same result, tracing it to the same source, or relying on different evidence?
+
+The method makes those distinctions explicit. Fix the result, record the change the evidence supports, retain the exact witnesses, and keep the remaining possibilities open. Then trace forward to see what the recovered steps actually reproduce.
 
 ## Where affine simplification breaks
 
@@ -59,6 +61,8 @@ The objective is not simplification by discarding information. It is **simplific
 Both yield **100**. If either bundle produced the total, only one is the original orbit. The total does not identify which.
 
 A run log ties the total `100` to the entries `60` and `40`. That recovers the immediate summands. The receipt behind the `40` entry is missing, so its origin remains open. The `60` branch can still be traced. If the receipt is later found and bound to that exact entry, the trace continues from there. The original `100` stays fixed throughout.
+
+The total is the fixed result. The log is the witness for the split. The missing receipt leaves the source of one entry unresolved. Those are three different things the trace has to keep separate.
 
 ### What the orbit retains
 
