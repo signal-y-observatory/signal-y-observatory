@@ -14,45 +14,37 @@ B−A=r
 
 ---
 
-Start with the result you need to explain, not the whole system around it. Keep the evidence that lets you trace it back.
+**Signal Y controls how big the problem is by putting the comparison in a fixed affine space.** Start with the result you need to explain, not the whole system around it. Hold that result fixed as `B`. State which starting points `A` are admissible in the same space. Then `B − A = r` gives the change from a starting point to the result, not the path that produced it.
+
+The space sets which comparisons make sense. The admissible starting points set what is in scope. The evidence determines which of those starting points and paths you can actually recover. Follow what you need to explain the held result. If more than one source fits, leave those possibilities open rather than widening the problem or guessing.
 
 <a name="human-cognition-and-language"></a>
 
-**Signal Y** was developed with a starting observation in mind: working backward from something you hold is part of ordinary human thinking. You can hold a result in mind, look for what produced it, and distinguish what you remember or can verify from what you still have to reconstruct.
+Signal Y starts from an ordinary practice: holding a result in mind and working backward to see what produced it. You can distinguish what you remember or can verify from what you still have to reconstruct. The project puts that practice into a form another person, a later session, or an AI system can check.
 
-The project asks how to put that practice into a form someone else can check. Language can preserve a conclusion without preserving what it refers to, what supports it, or which parts were inferred. Signal Y gives the reverse trace a linguistic and mathematical form so another person, a later session, or an AI system can pick it up without filling in missing links. It formalizes the practice, not the neural mechanism behind it.
-
-Research on [source memory](https://pubmed.ncbi.nlm.nih.gov/12372291/) distinguishes recognizing something from retrieving the context in which it was encountered. That distinction motivates the design. When words become a point of disagreement, the same approach helps locate the difference: are we talking about the same result, tracing it to the same source, or relying on different evidence?
-
-The method makes those distinctions explicit. Fix the result, record the change the evidence supports, retain the exact witnesses, and keep the remaining possibilities open. Then trace forward to see what the recovered steps actually reproduce.
+Research on [source memory](https://pubmed.ncbi.nlm.nih.gov/12372291/) distinguishes recognizing something from retrieving the context in which it was encountered. That distinction motivates the design. When words become a point of disagreement, ask whether the result, the source, or the evidence has changed. Signal Y makes those distinctions explicit. It formalizes the practice, not the neural mechanism behind it.
 
 ## Where affine simplification breaks
 
-The question is not whether a system can be placed in affine coordinates. It is whether the representation simplifies structure or operations **without erasing the distinctions needed to recover the original**. When distinct sources become indistinguishable, the result alone cannot identify which source produced it. Recovery is limited by the witnesses that were retained.
+In a shared affine space, shifting the origin changes the coordinates of `A` and `B` but not their displacement `r`. That is what the affine comparison gives you. It does not tell you which starting point was used or in what order things happened. If a step moves between spaces, name the map and keep its input and output. Do not subtract points from unlike spaces.
 
-Start with `B−A=r`. When `A` and `B` share an affine space, `r` records the net change independent of origin. It does not record the path. Signal Y asks how far this relation can support composition, nesting, and growth; where additional structure is required; and where the chosen representation makes recovery impossible.
+The research question is how far affine simplification can go without losing the distinctions needed for recovery. A representation that makes different sources look the same cannot recover the original source on its own. An affine encoding does not make the whole system affine.
 
 ## What has to survive
 
-Three checks are required:
+- **Affine lattice.** Keep the result fixed and track which changes preserve the relation.
+- **Exact subset lattice.** Keep the exact records, inputs, or other witnesses that distinguish the original composition from another one with the same result.
+- **Residue-cylinder lattice.** When a projection drops detail, keep track of which sources still fit and what evidence would separate them.
 
-- **Affine lattice.** Fix the reference and track which changes preserve the locked relation.
-- **Exact subset lattice.** Retain the witnesses that distinguish this composition from any other that yields the same result.
-- **Residue-cylinder lattice.** After a projection discards detail, track which sources remain compatible with the observation.
-
-An **orbit** combines the three checks in one step. Chaining orbits follows continuity and shows what repeated or nested relations can construct, without treating equal outputs as identical histories.
+An **orbit** is one step where all three checks come together. A reverse trace can link one orbit to the next. If resolving one link raises a new question, nest it under the result it explains instead of replacing the original question. This is how composition, nesting, and growth can extend the work while keeping its starting result fixed.
 
 [Formal architecture](ARCHITECTURE.md)
 
 ## From mathematics to application
 
-The harness applies the same test to human–AI work: keep a result bound to its source as it moves across tools, sessions, and representations.
+An **eventuality** is the result you hold fixed while working backward. Use the retained witnesses to recover the steps that produced it, then trace those steps forward to see what they reproduce. In human–AI work, the harness keeps that relationship intact as the result moves across people, tools, sessions, or representations. Where the evidence stops, the trace stays open.
 
-An **eventuality** is the result held fixed while working backward. Retained witnesses are used to recover how it was produced; the recovered steps are then traced forward to determine what they reproduce.
-
-[Lean](Verify.lean) verifies formal statements under their stated hypotheses. [Rust](rust/) implements the modeled operations and tests their behavior. The [manuscript](#research-publication) records development, established results, limitations, and open obligations. None of the three independently establishes the universal research hypothesis.
-
-The objective is not simplification by discarding information. It is **simplification that preserves the relationships required for recovery**.
+[Lean](Verify.lean) checks what follows from the stated assumptions and witnesses. It does not authenticate an external observation. [Rust](rust/) implements the modeled operations and runs regressions. The [manuscript](#research-publication) records what has been established, what is limited to a model or test, and what remains open. None of the three independently establishes the universal research hypothesis.
 
 ## Same surface result, different orbits
 
@@ -60,21 +52,17 @@ The objective is not simplification by discarding information. It is **simplific
 | :----------: | :--------------: |
 | `60+40=100` | `70+30=100` |
 
-Both yield **100**. If either bundle produced the total, only one is the original orbit. The total does not identify which.
-
-A run log ties the total `100` to the entries `60` and `40`. That recovers the immediate summands. The receipt behind the `40` entry is missing, so its origin remains open. The `60` branch can still be traced. If the receipt is later found and bound to that exact entry, the trace continues from there. The original `100` stays fixed throughout.
-
-The total is the fixed result. The log is the witness for the split. The missing receipt leaves the source of one entry unresolved. Those are three different things the trace has to keep separate.
+The question is **which entries produced this total?** Fix the total at `100`. The number alone fits both bundles. A run log ties this particular total to the entries `60` and `40`, so the immediate split is recoverable. The receipt for the `40` entry is missing, so its origin is still open. Finding that receipt is a separate, nested question. It does not change the total or require reconstructing the entire ledger.
 
 ### What the orbit retains
 
-1. Lock the endpoint `B`. The result remains fixed while working backward.
-2. Recover the displacement `B−A=r` when the source is supported. The displacement is the net change; the ordered path requires its own witnesses.
-3. Keep the exact witnesses that belong to this bundle.
-4. Track what survives projection. Keep compatible sources distinct and state what evidence would separate them.
-5. Admit the gap when evidence is missing.
+1. Lock the endpoint `B` and state which comparisons belong in the problem.
+2. Recover the displacement `B−A=r` where the source is supported. Recover the ordered path from its own witnesses.
+3. Keep the exact witnesses that belong to the original bundle.
+4. Track which sources still fit after projection and what would distinguish them.
+5. Leave unsupported links open and trace the supported steps forward.
 
-**Lean is the boundary.** A step is verified only when a checked declaration admits it and its hypotheses hold. Rust runs the regressions. The manuscript records the development.
+**Lean is the boundary.** A step counts as verified only when a checked declaration admits it and its hypotheses hold. Rust runs the regressions. The manuscript records the development.
 
 > *Paste a result. Force the reverse. See what the orbit still holds.*
 
@@ -82,7 +70,7 @@ The total is the fixed result. The log is the witness for the split. The missing
 
 ## Go deeper
 
-The guide below turns the short walkthrough into step-by-step instructions for an agent.
+The guide below turns the bounded problem into step-by-step instructions for an agent. The technical reference gives the definitions, proofs, and limits behind those steps.
 
 [Eventuality](#eventuality) · [Run the Signal Y prompt](SIGNAL-Y.md) · [Agent instruction](#agent-instruction) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
