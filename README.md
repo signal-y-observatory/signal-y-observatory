@@ -4,9 +4,7 @@
 
 **Problems seem bigger than they appear**.
 
-```math
-B−A=r
-```
+**B − A = r**
 
 [Where it came from](#where-it-came-from) · [The mechanism](#what-has-to-survive) · [Read the mathematics](#research-publication)
 
