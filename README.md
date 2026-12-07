@@ -307,19 +307,22 @@ Composition preservation is also instantiated for packed naturals, encoded eleme
 
 ### Verification
 
-The combined R65 + R15 occurrence-identity sources on `main` passed **721 Lean build jobs** and **239 Rust tests** locally, with **0 failed and 0 ignored** Rust tests. See the [R65 claim-to-proof ledger](publications/406-R65-Verification.md) for the original proof-branch receipt and the integrated build result.
+At the recorded R65 + R15 integrated checkpoint, the combined occurrence-identity sources passed **721 Lean build jobs** and **239 Rust tests** locally, with **0 failed and 0 ignored** Rust tests. See the [R65 claim-to-proof ledger](publications/406-R65-Verification.md) for the original proof-branch receipt and the integrated build result.
 
 **R65 repository proof checkpoint:** Each nonempty central-lift fiber is a translate of the same terminal kernel. If additive lifts are group lifts, an additive witness forces the fibers to agree. The [Rust regression](rust/tests/exact_terminal_reduction.rs) also checks a reduced central class that has neither lift. [Lean source](SignalY/JointCentralLiftFibers.lean).
 
-**Current manuscript proof receipts:** The standalone §7.317–7.319 checks are documented in the [evidence index](publications/READING-EDITION-EVIDENCE.md). These publication updates do not change the integrated Lean/Rust sources on `main` or the historical build counts above. Formal Lean/Rust refinement and manuscript-wide certification remain open.
+**Current manuscript proof receipts (406-R130):** The [evidence index](publications/READING-EDITION-EVIDENCE.md) records standalone Lean checks, witness recovery, checked arithmetic, modeled checker contracts and bounded direct Rust verification. Publication does not itself integrate candidate code into the public libraries or extend the recorded build counts above. Formal Lean/Rust refinement, unrestricted Rust output verification and manuscript-wide certification remain open.
 
-#### Historical verification
+The integrated receipt used `lake build Verify StandaloneVerification` and `cargo test --manifest-path rust/Cargo.toml --locked --release`. These are recorded results, not a fresh HEAD build; Lean build jobs are not theorem counts.
+
+<details>
+<summary><strong>Historical verification</strong></summary>
 
 [R15 occurrence verification](publications/406-R15-Verification.md) · [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md).
 
 The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies preservation of the exact stage, carrier transport and compressed transport definitions. It is imported by [Verify.lean](Verify.lean).
 
-Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). The independent clean baseline build is a separate obligation.
+Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). Later independent clean baseline receipts are recorded below; a fresh clean build of the current revision is a separate obligation.
 
 Independent R8 baseline (`15405dc675080a8ad79aa4857088b310b283ac89`): 475 Lean build jobs completed successfully (clean worktree, 736.27 s); Rust library regression 128 passed, 1 ignored, 0 failed. Recorded R10 combined local checkpoint: **577 Lean build jobs completed successfully (local incremental build including concurrent verification work); 150 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). The optional Setspace Mathlib lane additionally registers 70 analytical modules; the 69 recovered originals and five new master-identity theorems have separate compilation receipts. R11 integrates those results, ternary behavior and the affine determinant bridge. The full 70-module rerun was outstanding at R11; the current 82-module lane is documented in the verification ledger and has not been rerun end-to-end for R14. These results do not certify all manuscript claims or implementation equivalence.
 
@@ -339,6 +342,8 @@ Reproduce the Rust library regression with `cargo test --manifest-path rust/Carg
 
 The historical checkpoint is evidence for its source revision only. The November 30, 2026 local source integration was built against [commit `126c001`](https://github.com/birdiewildesings-web/1/commit/126c001fdd3928fd67fe16fb5bcfc052736834a1); this is a local Lean build, not a GitHub Actions or CI assertion. Some finite computational certificates use `native_decide`, and Lean reports standard axiom dependencies for other declarations. Rust implementation equivalence remains unverified by these Lean builds.
 
+</details>
+
 <details>
 <summary><strong>Build from source</strong></summary>
 
@@ -351,9 +356,10 @@ git clone https://github.com/signal-y-observatory/signal-y-observatory.git signa
 cd signal-y
 lake build
 lake env lean Audit.lean
+cargo test --manifest-path rust/Cargo.toml --locked --release
 ```
 
-The default Lake targets are the core and external Lean libraries; `Audit.lean` is checked separately.
+The default Lake targets are `Verify` and `StandaloneVerification`; `Audit.lean` can also be checked explicitly.
 
 </details>
 

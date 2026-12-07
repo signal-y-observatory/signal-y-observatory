@@ -1,5 +1,14 @@
 # Signal Y verification checkpoint
 
+## Evidence navigation
+
+- [R65 integrated checkpoint](publications/406-R65-Verification.md): 721 Lean build jobs and 239 Rust tests passed (0 failed, 0 ignored), at the recorded integrated source state.
+- [Current manuscript evidence index](publications/READING-EDITION-EVIDENCE.md): later standalone and bounded verification receipts, with their scope.
+
+The historical checkpoints below remain revision-specific. Neither publication updates nor these receipts establish a fresh HEAD build or formal Lean/Rust refinement.
+
+## Historical baseline
+
 Lean 4.36.0; combined candidate build: 392 jobs, exit 0.
 Rust library regression: 126 passed, 0 failed, 1 ignored; exit 0.
 Active core imports: 169; external proof modules: 22.
