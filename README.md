@@ -2,7 +2,7 @@
 
 # Signal Y
 
-**Why make your problems bigger than they need to?**
+**Problems seem bigger than they appear**.
 
 ```math
 B−A=r
