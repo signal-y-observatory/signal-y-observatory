@@ -234,6 +234,12 @@ Works through relational questions using algebra, logic, programming, probabilit
 
 Uses `A/B` as an unresolved notation for a pair before an operation has been chosen. The slash is not division by default. The draft leaves the relation open until the question and its setting determine whether a difference, ratio, order, or another operation is appropriate.
 
+#### [`Signal-Y-The-AI-Side-Historical-Account.md`](historical-artifacts/Signal-Y-The-AI-Side-Historical-Account.md)
+
+**Creation date:** 2026-12-07 (document date)
+
+ChatGPT's retrospective account of 30 examples from Signal Y's development: what James was trying to preserve, what the assistant changed or lost, and how those corrections became working requirements. It distinguishes checked exchanges, surviving artifacts, and later interpretations. It is not James's own account, a neuroscientific claim, or a verification receipt.
+
 #### Patent working drafts
 
 These files are preserved as historical artifacts. Original labels such as ?private,? ?confidential,? and ?not filed? are retained as part of the drafts. The catalog does not establish that anything was filed or granted.
