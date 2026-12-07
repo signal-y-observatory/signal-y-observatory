@@ -5,16 +5,16 @@
 **Problems seem bigger than they appear**.
 
 ```math
-B?A=r
+B−A=r
 ```
 
-[Where it came from](#where-it-came-from) ? [The mechanism](#what-has-to-survive) ? [Read the mathematics](#research-publication)
+[Where it came from](#where-it-came-from) · [The mechanism](#what-has-to-survive) · [Read the mathematics](#research-publication)
 
 </div>
 
 ---
 
-**Signal Y controls how big the problem is by putting the comparison in a fixed affine space.** Start with the result you need to explain, not the whole system around it. Hold that result fixed as `B`. State which starting points `A` are admissible in the same space. Then `B ? A = r` gives the change from a starting point to the result, not the path that produced it.
+**Signal Y controls how big the problem is by putting the comparison in a fixed affine space.** Start with the result you need to explain, not the whole system around it. Hold that result fixed as `B`. State which starting points `A` are admissible in the same space. Then `B − A = r` gives the change from a starting point to the result, not the path that produced it.
 
 The space sets which comparisons make sense. The admissible starting points set what is in scope. The evidence determines which of those starting points and paths you can actually recover. Follow what you need to explain the held result. If more than one source fits, leave those possibilities open rather than widening the problem or guessing.
 
@@ -22,7 +22,7 @@ The space sets which comparisons make sense. The admissible starting points set 
 
 ## Where it came from
 
-Signal Y grew out of James?s practice of holding a result fixed and working backward from what the evidence still supports. It formalizes the practice, not a neural mechanism.
+Signal Y grew out of James’s practice of holding a result fixed and working backward from what the evidence still supports. It formalizes the practice, not a neural mechanism.
 
 ## Where affine simplification breaks
 
@@ -42,7 +42,7 @@ An **orbit** is one step where all three checks come together. A reverse trace c
 
 ## From mathematics to application
 
-An **eventuality** is the result you hold fixed while working backward. Use the retained witnesses to recover the steps that produced it, then trace those steps forward to see what they reproduce. In human?AI work, the harness keeps that relationship intact as the result moves across people, tools, sessions, or representations. Where the evidence stops, the trace stays open.
+An **eventuality** is the result you hold fixed while working backward. Use the retained witnesses to recover the steps that produced it, then trace those steps forward to see what they reproduce. In human–AI work, the harness keeps that relationship intact as the result moves across people, tools, sessions, or representations. Where the evidence stops, the trace stays open.
 
 [Lean](Verify.lean) checks what follows from the stated assumptions and witnesses. It does not authenticate an external observation. [Rust](rust/) implements the modeled operations and runs regressions. The [manuscript](#research-publication) records what has been established, what is limited to a model or test, and what remains open. None of the three independently establishes the universal research hypothesis.
 
@@ -57,7 +57,7 @@ The question is **which entries produced this total?** Fix the total at `100`. T
 ### What the orbit retains
 
 1. Lock the endpoint `B` and state which comparisons belong in the problem.
-2. Recover the displacement `B?A=r` where the source is supported. Recover the ordered path from its own witnesses.
+2. Recover the displacement `B−A=r` where the source is supported. Recover the ordered path from its own witnesses.
 3. Keep the exact witnesses that belong to the original bundle.
 4. Track which sources still fit after projection and what would distinguish them.
 5. Leave unsupported links open and trace the supported steps forward.
@@ -72,12 +72,12 @@ The question is **which entries produced this total?** Fix the total at `100`. T
 
 The guide below turns the bounded problem into step-by-step instructions for an agent. The technical reference gives the definitions, proofs, and limits behind those steps.
 
-[Eventuality](#eventuality) ? [Run the Signal Y prompt](SIGNAL-Y.md) ? [Agent instruction](#agent-instruction) ? [Formal architecture](ARCHITECTURE.md) ? [Verification](#verification) ? [Sources](#source-index) ? [Historical artifacts](#historical-artifacts)
+[Eventuality](#eventuality) · [Run the Signal Y prompt](SIGNAL-Y.md) · [Agent instruction](#agent-instruction) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index) · [Historical artifacts](#historical-artifacts)
 
 <details>
-<summary><strong>Relational continuity guide</strong> ? The harness, eventuality, and agent instructions</summary>
+<summary><strong>Relational continuity guide</strong> · The harness, eventuality, and agent instructions</summary>
 
-As an application of the foundational affine investigation, the Signal Y relational continuity architecture for human?AI systems keeps an observation tied to the evidence that lets a person or agent recover what it refers to, even when the result moves across sessions, tools, or agents.
+As an application of the foundational affine investigation, the Signal Y relational continuity architecture for human–AI systems keeps an observation tied to the evidence that lets a person or agent recover what it refers to, even when the result moves across sessions, tools, or agents.
 
 **Same result, different source.** Two runs return a total of 100. One used records worth 60 and 40; the other used 70 and 30. The total survives the handoff, but the originating records do not. Signal Y keeps those possibilities distinct unless the retained record IDs and source revision establish which bundle produced the result. A match at the output is not a recovery of the source.
 
@@ -87,7 +87,7 @@ An agent runtime coordinates actions; retrieval supplies context. Neither, by it
 
 ### What has to remain recoverable
 
-1. **Affine lock.** Fix the observed endpoint `B`. Where the originating state `A` and `B` share an affine carrier, `B ? A = r` gives the displacement without depending on a choice of origin. The endpoint alone determines neither the source nor the movement.
+1. **Affine lock.** Fix the observed endpoint `B`. Where the originating state `A` and `B` share an affine carrier, `B − A = r` gives the displacement without depending on a choice of origin. The endpoint alone determines neither the source nor the movement.
 2. **Exact membership.** Retain which witnesses belong to the original bundle. Equal aggregates do not make their bundles interchangeable.
 3. **Residue compatibility.** Track what survives each projection. If distinct sources become indistinguishable, keep the alternatives open and identify what evidence would separate them.
 
@@ -115,7 +115,7 @@ Start from the result to explain: an output, a state change, an artifact, or a c
 
 #### Recover the movement
 
-**B ? A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and displacement `r`. Recover the ordered movement separately from its witnesses. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
+**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and displacement `r`. Recover the ordered movement separately from its witnesses. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
 
 From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
 
@@ -123,7 +123,7 @@ Nest each recovered dependency under the result it explains. Retain its own orig
 
 #### Keep the inverse honest
 
-For an observation `b = ?(x)`, retain the admissible preimage `{x in X_adm : ?(x) = b}`. Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
+For an observation `b = π(x)`, retain the admissible preimage `{x in X_adm : π(x) = b}`. Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
 
 #### Admit the step
 
@@ -135,7 +135,7 @@ In the [formal architecture](ARCHITECTURE.md), the affine lock comes first. Exac
 
 Follow the recovered dependencies forward to the anchored endpoint. Say where the reconstruction reaches it, where it only matches a projection, and where an edge is still missing. Return the ordered chain with its witnesses, not a summary in their place. When a step is not allowed, say so and stop at that boundary.
 
-[Standalone Signal Y prompt](SIGNAL-Y.md) ? [Formal architecture](ARCHITECTURE.md)
+[Standalone Signal Y prompt](SIGNAL-Y.md) · [Formal architecture](ARCHITECTURE.md)
 
 </details>
 
