@@ -2,7 +2,7 @@
 
 # Signal Y
 
-**How far can affine simplification go before it loses the information required for recovery?**
+**Why make your problems bigger than they need to?**
 
 ```math
 B−A=r
@@ -13,6 +13,8 @@ B−A=r
 </div>
 
 ---
+
+Start with the result you need to explain, not the whole system around it. Keep the evidence that lets you trace it back.
 
 <a name="human-cognition-and-language"></a>
 
