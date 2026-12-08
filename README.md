@@ -14,11 +14,13 @@
 
 ## What is Signal Y?
 
-**Signal Y asks how far an observation can be simplified into an affine relation without losing the information needed to recover its source.**
+**Signal Y develops a theory of recoverable observation.** It asks how far an observation can be simplified into an affine relation without losing the information needed to recover its source.
 
 Start with a concrete result and hold it fixed as `B`. Specify the admissible starting points `A` in the same affine space. For each candidate, `B − A = r` gives its displacement to the result. A shift of origin leaves that displacement unchanged. The equation alone does not tell you which candidate produced the result or what path it took.
 
-The investigation asks when the affine relation is enough, what evidence must travel with it, and where recovery stops. Whether every observation can be faithfully represented this way remains open. Signal Y is not a finished theory or a conventional agent runtime.
+**The conjecture.** Every observation can be faithfully represented as an endpoint `B` in an affine carrier. The locked displacement, the exact witnesses, and the residue of compatible sources together are enough to account for what can and cannot be recovered through composition, nesting, and changes of representation. No fourth structure is needed.
+
+This is a conjecture about the completeness of the three structures, not a guarantee that every source can be recovered. If the retained evidence leaves more than one source possible, recovery stays open. The Lean results establish specific claims under stated hypotheses; they do not establish the conjecture.
 
 <a name="what-has-to-survive"></a>
 
