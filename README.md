@@ -1,426 +1,497 @@
-<div align="center">
+# Signal Y: Layer and Layer Traversal Ledger
 
-# Signal Y
+## 1. What is a layer?
 
-**Affine relations · Exact witnesses · Residue compatibility**
+A layer is a bounded space in which a referent can be observed, represented, compared and moved without losing the conditions that establish what it is.
 
-**B − A = r**
+A layer is not necessarily a level of complexity, a physical dimension, a step in time, or a particular programming language. Those are possible properties of a layer, not its definition.
 
-[The three structures](#what-has-to-survive) · [Worked example](#same-surface-result-different-orbits) · [Read the mathematics](#research-publication)
+What establishes a layer is its boundary and the relationships that remain valid inside that boundary.
 
-</div>
+For Signal Y, the purpose of establishing a layer is to control how big the problem is allowed to become. Instead of carrying everything that could possibly relate to an observation, we establish the space necessary to account for the observation itself.
 
----
+A layer must distinguish between:
 
-## What is Signal Y?
+* What is being held fixed.
+* What is allowed to change.
+* What belongs inside the space.
+* What can be recovered from the space.
+* What remains outside the available evidence.
 
-**Signal Y is a theory of recoverable observation.**
+Without those distinctions, the layer is merely a grouping of information.
 
-*The proposed theory is stated here at full scope. Its completeness is a claim of the theory, not a result established by the public Lean build.*
+## 2. The anatomy of a layer
 
-Every observation is an endpoint `B` in an affine carrier. Its origin is recoverable if and only if three structures are retained together:
+![Two comparable states in a bounded affine layer. The arrow is displacement, not the path.](assets/layer-traversal/01-anatomy.png)
 
-- The **locked displacement** `r = B − A`.
-- The **exact witnesses** that distinguish this composition from every other composition with the same result.
-- The **residue of sources** that remain possible after any projection.
+*Two comparable states in a bounded affine layer. The arrow is displacement, not the path.*
 
-No further structure is required. Composition, nesting, and representation change are admissible precisely when they preserve these three. Where any of them is lost, recovery is impossible by construction.
+| Component | Function |
+| --- | --- |
+| Referent | The thing being accounted for. |
+| Anchor | Establishes the reference against which movement is recovered. |
+| Carrier | Contains the admissible elements of the layer. |
+| Boundary | Establishes the scope of the observation. |
+| A | One observed state. |
+| B | Another observed state. |
+| r | The recoverable difference between the states. |
+| Witness | Evidence establishing a relationship. |
+| Address | Identifies where an element or witness can be recovered. |
+| Receipt | Records an established movement or relationship. |
+| Gate | Determines whether a movement is admissible. |
+| Residue | Accounts for what remains under a specified comparison or projection. |
+| Eventuality | The result held fixed while its supporting movement is recovered. |
 
-The Lean development defines the boundary of what has been admitted under this account. The manuscript records the development. The claim is that the boundary is complete.
+The layer contains more than the states themselves. It contains the conditions under which those states can legitimately be compared.
 
-<a name="what-has-to-survive"></a>
+## 3. The affine foundation
 
-## What structures does it work with?
+Within a suitable affine space:
 
-| Structure | What it keeps |
-| :--- | :--- |
-| [Affine lattice](SignalY/AffineLattice.lean) | Affine closure on a shared carrier, where the locked displacement `r = B − A` is independent of the choice of origin. |
-| [Exact subset lattice](SignalY/ExactSubset.lean) | Which inputs, records, or other witnesses belong to the original bundle, even when different bundles give the same result. |
-| [Residue-cylinder lattice](SignalY/ResidueCylinder.lean) | Which sources still fit after successive projections discard detail, and where further evidence is needed to tell them apart. |
-
-An **eventuality** is the result held fixed while working backward. An **orbit** is one step where all three checks come together: compare the source and result in a common space, retain the exact evidence for the step, and record any sources that still fit. If a missing witness raises a new question, nest it under the result it explains.
-
-**When is the source recoverable?** Within a stated model, the retained evidence identifies a unique source exactly when one admissible source fits it. If several fit, keep them distinct. If none fit, the evidence and the model disagree. This identifies the original source only insofar as the model includes it and the evidence is accurate.
-
-This is the recovery test inside a given model. The broader claim above is that the three structures always suffice to express and check that boundary. The current formal results do not establish that universal claim.
-
-[Formal architecture](ARCHITECTURE.md) · [Maps between the structures](SignalY/ThreeLatticeSequence.lean)
-
-<a name="where-affine-simplification-breaks"></a>
-
-## Same surface result, different orbits
-
-| One bundle | Another bundle |
-| :---: | :---: |
-| `60 + 40 = 100` | `70 + 30 = 100` |
-
-Hold `100` fixed as `B`. If the running total was `60` before the last entry, the displacement for that step was `40`. But the total alone also fits a starting subtotal of `70` and a displacement of `30`. Both remain possible after projecting the bundle to its total.
-
-The exact run log ties this total to the ordered entries `60` and `40`, so the immediate split is recoverable. If the receipt behind `40` is missing, its origin stays open. Finding that receipt is a nested question; it doesn’t change the locked total or reopen the `60` branch.
-
-<a name="from-mathematics-to-application"></a>
-<a name="what-the-orbit-retains"></a>
-
-[Lean](Verify.lean) defines the structures and checks statements about closure, composition, nesting, projection, and recovery under stated hypotheses. [Rust](rust/) implements modeled operations and runs regressions. The [manuscript](#research-publication) records the results and open obligations. A checked statement does not authenticate an external witness, and passing regressions do not establish Lean–Rust equivalence.
-
----
-
-## Go deeper
-
-The guide below turns the bounded problem into step-by-step instructions for an agent. The technical reference gives the definitions, proofs, and limits behind those steps.
-
-[Eventuality](#eventuality) · [Run the Signal Y prompt](SIGNAL-Y.md) · [Agent instruction](#agent-instruction) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index) · [Historical artifacts](#historical-artifacts)
-
-<details>
-<summary><strong>Relational continuity guide</strong> · The harness, eventuality, and agent instructions</summary>
-
-As an application of the foundational affine investigation, the Signal Y relational continuity architecture for human–AI systems keeps an observation tied to the evidence that lets a person or agent recover what it refers to, even when the result moves across sessions, tools, or agents.
-
-**Same result, different source.** Two runs return a total of 100. One used records worth 60 and 40; the other used 70 and 30. The total survives the handoff, but the originating records do not. Signal Y keeps those possibilities distinct unless the retained record IDs and source revision establish which bundle produced the result. A match at the output is not a recovery of the source.
-
-An agent runtime coordinates actions; retrieval supplies context. Neither, by itself, establishes that a handoff preserved the original referent. That is the job of the Signal Y harness.
-
-## Relational harness
-
-### What has to remain recoverable
-
-1. **Affine lock.** Fix the observed endpoint `B`. Where the originating state `A` and `B` share an affine carrier, `B − A = r` gives the displacement without depending on a choice of origin. The endpoint alone determines neither the source nor the movement.
-2. **Exact membership.** Retain which witnesses belong to the original bundle. Equal aggregates do not make their bundles interchangeable.
-3. **Residue compatibility.** Track what survives each projection. If distinct sources become indistinguishable, keep the alternatives open and identify what evidence would separate them.
-
-At a tool or session boundary, retain the map, its input, and its output. Nest a dependency under the observation it explains rather than replacing that observation. If a handoff changes the referent, return to the last supported witness, repair the link, and trace it forward again. If the evidence is missing, leave the gap open.
-
-### Eventuality
-
-An **eventuality** is the concrete result you hold fixed while working backward: an output, state change, claim, or artifact. It does not have to be the end of the work. Start with the result itself, pin its context, and recover the producer, inputs, and dependencies from retained witnesses.
-
-The displacement `r` is the net difference, not the ordered route. Recover the route from its own witnesses, then follow it forward. State whether the reconstruction reaches the original, matches only a projection, or stops at an unsupported link. The recovered artifact can then become the eventuality for the next inquiry.
-
-### What the proofs admit
-
-[Recovery and composition](Audit.lean) state what follows from injective transport and what requires a shared intermediate witness. [Locked transitions](SignalY/ThreeLatticeSequence.lean) carry the root relation through a modeled step. The [projection boundary](SignalY/ProjectionBoundary.lean) shows why two sources can agree after projection without sharing an original witness.
-
-A movement enters the verified chain only when the applicable declaration's hypotheses are established. If the evidence is missing, leave the link open. Lean is the boundary for what can be claimed as a verified movement. It checks what follows from the supplied witnesses; it does not authenticate an external observation or control an agent's tools. The manuscript, Lean proofs, and Rust regressions are separate forms of evidence.
-
-<!-- The agent instructions below mirror SIGNAL-Y.md. Keep the two copies in sync. -->
-
-### Agent instruction
-
-#### Start at the eventuality
-
-Start from the result to explain: an output, a state change, an artifact, or a claim. Retain the original observation. In a repository, pin the revision and any relevant working-tree changes. Identify the entry point, input, and configuration behind the observed result when they are known. If no target was supplied, take one primary entry point or published artifact and state which one. Do not begin with a directory tour or take the README as proof.
-
-#### Recover the movement
-
-**B − A = r.** Keep the endpoint `B` fixed while working backward to its originating state `A` and displacement `r`. Recover the ordered movement separately from its witnesses. In an affine carrier this means `A + r = B`. If an edge changes carriers, name the map and retain its input and output; do not subtract unlike objects.
-
-From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
-
-Nest each recovered dependency under the result it explains. Retain its own origin, movement, endpoint, and witness. Mark observed evidence, deductions, and open links separately. Do not replace the originating witness with your account of it.
-
-#### Keep the inverse honest
-
-For an observation `b = π(x)`, retain the admissible preimage `{x in X_adm : π(x) = b}`. Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
-
-#### Admit the step
-
-Name the carrier, its operations, and the assumptions in force. Before claiming that a move preserves the lock, identify the Lean declaration that gives the required invariant and show why its hypotheses hold for this move. A similar theorem name, an equal output, or a plausible trace is not enough. If the claim does not fit a checked declaration, leave that edge open; do not advance it as a verified step.
-
-In the [formal architecture](ARCHITECTURE.md), the affine lock comes first. Exact membership retains which witnesses belong. Residue compatibility tracks what survives successive projections. Neither of the latter two substitutes for the lock.
-
-#### Close forward
-
-Follow the recovered dependencies forward to the anchored endpoint. Say where the reconstruction reaches it, where it only matches a projection, and where an edge is still missing. Return the ordered chain with its witnesses, not a summary in their place. When a step is not allowed, say so and stop at that boundary.
-
-[Standalone Signal Y prompt](SIGNAL-Y.md) · [Formal architecture](ARCHITECTURE.md)
-
-</details>
-
-<a name="human-cognition-and-language"></a>
-<a name="where-it-came-from"></a>
-
-### Historical artifacts
-
-Signal Y grew out of James’s practice of holding a result fixed and working backward from what the evidence still supports. It formalizes the practice, not a neural mechanism.
-
-[Browse the full catalog](historical-artifacts/README.md) | [Read the AI-side historical account](historical-artifacts/Signal-Y-The-AI-Side-Historical-Account.md)
-
-The catalog groups early practice and language, technical drafts, and patent working drafts. Each entry keeps the filename, creation date, and description together.
-
-## Research publication
-
-- **[Reading edition (PDF)](publications/SignalY-Reading-Edition.pdf):** 59 pages spanning the whole manuscript, with a [source locator](publications/SignalY-Reading-Source-Locator.tsv) back to the original sections.
-- **[Current proof manuscript (PDF)](publications/SignalY.pdf):** 406-R130, 509 physical pages. The [evidence index](publications/READING-EDITION-EVIDENCE.md) separates Lean proofs, Rust regressions, and bounded verifier results.
-- **[Reading edition evidence index](publications/READING-EDITION-EVIDENCE.md):** stable link from the reading edition to proof updates and their scope.
-
-The reading edition is a stable route through the mathematics. The proof manuscript and evidence index carry the changing verification record. A result in either PDF is not automatically a proof admitted by the public Lean build.
-
-[Publication notes and update rotation](publications/README.md) · [Architecture and mathematical definitions](ARCHITECTURE.md)
-
-<details>
-<summary><strong>Technical reference</strong> · Mathematical foundations, verification, and source index</summary>
-
-## Overview
-
-Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
-
-The repository contains Lean definitions and proofs. The [current proof manuscript](publications/SignalY.pdf) is a working draft; the [reading edition](publications/SignalY-Reading-Edition.pdf) is maintained separately.
-
-## 01 — Affine foundation
-
-The foundational unit is **A / B / R**: distinguish the related structures and retain their relation.
-
-Let $G$ be an additive abelian group. The locked displacement relation is
-
-$$
-B-A=r,\qquad L_r=\{(A,B)\in G^2:B-A=r\}.
-$$
-
-Common translation preserves the displacement:
-
-$$
-(B+t)-(A+t)=r.
-$$
-
-The associated affine ternary operation is
-
-$$
-[a,b,c]=a-b+c.
-$$
-
-It admits identity, repeated movement, nesting, and backward recovery:
-
-$$
-\begin{aligned}
-[a,b,b]&=[b,b,a]=a,\\
-[a,b,a]&=2a-b,\\
-[[a,b,c],d,e]&=[a,b,[c,d,e]].
-\end{aligned}
-$$
-
-For $x=[a,b,c]$:
-
-$$
-a=x-c+b,\qquad b=a+c-x,\qquad c=x-a+b.
-$$
-
-These are algebraic consequences of the stated additive assumptions; this summary does not assert a new public Lean verification of these formulas.
-
----
-
-## 02 — Locked referent and three-lattice architecture
-
-The root relation remains fixed as carrier membership advances across the affine, exact-subset, and residue representations.
-
-```mermaid
-flowchart TD
-    Root["Locked root relation · B − A = r"]
-    A["Affine closure / hull"]
-    E["Exact image and membership"]
-    C["Compatible residue representation"]
-    P["Projected affine closure"]
-    N["Next aligned state"]
-    Root --- A
-    Root --- P
-    A --> E --> C --> P --> N
-    N -. "History retained; recovery when justified" .-> A
+```math
+B-A=r
 ```
 
-| Structure | Role | Lean source |
-| :--- | :--- | :--- |
-| Affine lattice | Closure, intersection, affine join | [`AffineLattice`](SignalY/AffineLattice.lean) |
-| Exact subset | Membership, union, intersection, image | [`ExactSubset`](SignalY/ExactSubset.lean) |
-| Residue cylinder | Nested residues and projection compatibility | [`ResidueCylinder`](SignalY/ResidueCylinder.lean) |
-| Locked referent | Root identity and stage alignment | [`AffineLockedLattice`](SignalY/AffineLockedLattice.lean) |
-| Three-lattice sequencing | Movement between the structures | [`ThreeLatticeSequence`](SignalY/ThreeLatticeSequence.lean) |
+The significance is that the displacement does not depend on an arbitrary choice of coordinate origin.
 
-For the defined ternary-word carriers, the affine hull commutes with projection:
+If both states undergo the same translation:
 
-$$
-\pi(\mathrm{Hull}(S))=\mathrm{Hull}(\pi(S)).
-$$
-
-**Lean:** [`hull_projection`](SignalY/AffineProjection.lean)
-
-The declaration [`locked_exact_affine`](SignalY/AffineLockedLattice.lean) connects root identity, exact-stage membership and projected affine membership. Dimension parameters are suppressed here; see the [formal architecture](ARCHITECTURE.md#5-locked-referent).
-
----
-
-## 03 — Relational composition and preservation
-
-**Relation lift.** Given $f:A\to X$, $g:B\to Y$, and $R\subseteq A\times B$:
-
-$$
-L_{f,g}(R)(x,y)\iff\exists a,b,\ R(a,b)\land f(a)=x\land g(b)=y.
-$$
-
-When $f$ and $g$ are injective,
-
-$$
-L_{f,g}(R)(f(a),g(b))\iff R(a,b).
-$$
-
-**Lean:** [`SignalY.Audit.recovery`](Audit.lean)
-
-**Composition across different domains.** For $R\subseteq A\times B$, $S\subseteq B\times C$, and an injective intermediate map $g:B\to Y$:
-
-$$
-L_{f,h}(R;S)=L_{f,g}(R);L_{g,h}(S).
-$$
-
-Neither endpoint map is required to be injective for this identity.
-
-**Lean:** [`SignalY.Audit.composition`](Audit.lean)
-
-**Universal composition criterion.** With $L_f=L_{f,f}$ and $(R;S)(a,c)\iff\exists b,\ R(a,b)\land S(b,c)$:
-
-$$
-f\text{ injective}\iff
-\forall R,S,a,c,\quad
-\bigl((L_f(R);L_f(S))(f(a),f(c))\iff(R;S)(a,c)\bigr).
-$$
-
-**Lean:** [`SignalY.Audit.universal`](Audit.lean)
-
-## 04 — Recovery and its boundaries
-
-Not every map retains enough information for backward recovery. In particular, direct image preserves inclusion but need not preserve intersections as equality:
-
-$$
-\pi(S\cap T)\subseteq\pi(S)\cap\pi(T).
-$$
-
-The public proof provides a counterexample in which distinct children share the same projected parent.
-
-**Lean:** [`projection_not_meet`](SignalY/ProjectionBoundary.lean), [`projection_rejection`](Audit.lean)
-
-By contrast, exact packing of natural numbers has a round trip:
-
-$$
-\mathrm{unpack}(\mathrm{pack}(z))=z.
-$$
-
-Composition preservation is also instantiated for packed naturals, encoded elements, and bundled atom states in [`Audit.lean`](Audit.lean). These are mathematical models, not experimental claims about physical systems.
-
----
-
-## 05 — Implementation and verification
-
-| Layer | Responsibility |
-| :--- | :--- |
-| **Signal Y** | Mathematical definitions and relationships |
-| **Lean** | Checking stated formal declarations |
-| **Rust** | Native implementation; equivalence is a separate verification obligation |
-| **Ledger** | Retained observation, ancestry, and recovery information |
-
-### Verification
-
-At the recorded R65 + R15 integrated checkpoint, the combined occurrence-identity sources passed **721 Lean build jobs** and **239 Rust tests** locally, with **0 failed and 0 ignored** Rust tests. See the [R65 claim-to-proof ledger](publications/406-R65-Verification.md) for the original proof-branch receipt and the integrated build result.
-
-**R65 repository proof checkpoint:** Each nonempty central-lift fiber is a translate of the same terminal kernel. If additive lifts are group lifts, an additive witness forces the fibers to agree. The [Rust regression](rust/tests/exact_terminal_reduction.rs) also checks a reduced central class that has neither lift. [Lean source](SignalY/JointCentralLiftFibers.lean).
-
-**Current manuscript proof receipts (406-R130):** The [evidence index](publications/READING-EDITION-EVIDENCE.md) records standalone Lean checks, witness recovery, checked arithmetic, modeled checker contracts and bounded direct Rust verification. Publication does not itself integrate candidate code into the public libraries or extend the recorded build counts above. Formal Lean/Rust refinement, unrestricted Rust output verification and manuscript-wide certification remain open.
-
-The integrated receipt used `lake build Verify StandaloneVerification` and `cargo test --manifest-path rust/Cargo.toml --locked --release`. These are recorded results, not a fresh HEAD build; Lean build jobs are not theorem counts.
-
-<details>
-<summary><strong>Historical verification</strong></summary>
-
-[R15 occurrence verification](publications/406-R15-Verification.md) · [R14 center proof ledger](publications/406-R14-Verification.md) · [R12 errata](publications/406-R12-Errata.md).
-
-The [migration equivalence module](SignalY/MigrationEquivalence.lean) certifies preservation of the exact stage, carrier transport and compressed transport definitions. It is imported by [Verify.lean](Verify.lean).
-
-Integrated migration build at commit `eaea41c`: 394 jobs, exit 0 (existing dependencies reused). Later independent clean baseline receipts are recorded below; a fresh clean build of the current revision is a separate obligation.
-
-Independent R8 baseline (`15405dc675080a8ad79aa4857088b310b283ac89`): 475 Lean build jobs completed successfully (clean worktree, 736.27 s); Rust library regression 128 passed, 1 ignored, 0 failed. Recorded R10 combined local checkpoint: **577 Lean build jobs completed successfully (local incremental build including concurrent verification work); 150 Rust library tests passed, 1 ignored, 0 failed.** See [verification record](VERIFICATION.md). The optional Setspace Mathlib lane additionally registers 70 analytical modules; the 69 recovered originals and five new master-identity theorems have separate compilation receipts. R11 integrates those results, ternary behavior and the affine determinant bridge. The full 70-module rerun was outstanding at R11; the current 82-module lane is documented in the verification ledger and has not been rerun end-to-end for R14. These results do not certify all manuscript claims or implementation equivalence.
-
-Reproduce the Rust library regression with `cargo test --manifest-path rust/Cargo.toml --lib`.
-
-| Evidence | Status and boundary |
-| :--- | :--- |
-| Historical published-source build | 213 jobs; exit code 0 at its recorded checkpoint |
-| Local integration build (Lean 4.36.0) | **287 jobs, exit 0** for the source sync commit |
-| Additional six standalone Lean modules | **201 jobs, exit 0** for the six explicit targets |
-| Universal composition theorem | Axiom-free **at the recorded audit** |
-| External Lean library | 20 direct imports |
-| Rust / Lean equivalence | Separate obligation; not certified by the historical Lean build |
-| Exceptional Euclidean lattice integration | Not asserted complete in the public README |
-
-[Recorded build checkpoint (`040fa1f`)](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29) · [Verification notes](ARCHITECTURE.md#12-verification-and-source)
-
-The historical checkpoint is evidence for its source revision only. The November 30, 2026 local source integration was built against [commit `126c001`](https://github.com/birdiewildesings-web/1/commit/126c001fdd3928fd67fe16fb5bcfc052736834a1); this is a local Lean build, not a GitHub Actions or CI assertion. Some finite computational certificates use `native_decide`, and Lean reports standard axiom dependencies for other declarations. Rust implementation equivalence remains unverified by these Lean builds.
-
-</details>
-
-<details>
-<summary><strong>Build from source</strong></summary>
-
-
-
-Install [Lean through Elan](https://lean-lang.org/install/) and Git. The repository pins Lean 4.36.0 in [`lean-toolchain`](lean-toolchain).
-
-```sh
-git clone https://github.com/signal-y-observatory/signal-y-observatory.git signal-y
-cd signal-y
-lake build
-lake env lean Audit.lean
-cargo test --manifest-path rust/Cargo.toml --locked --release
+```math
+A'=A+t,\qquad B'=B+t
 ```
 
-The default Lake targets are `Verify` and `StandaloneVerification`; `Audit.lean` can also be checked explicitly.
+Then:
 
-</details>
+```math
+B'-A'=B-A=r
+```
 
----
+The representation has changed, but the displacement has not.
 
-## Source index
+This is foundational to layer traversal because Signal Y is concerned with whether a relationship survives a change of representation.
+
+A thing can be renamed, readdressed, translated, nested or represented differently without necessarily becoming a different thing.
+
+However, that continuity must be established. It cannot simply be assumed because two representations appear similar.
+
+## 4. A relationship becomes a layer
+
+This is where recursive nesting begins.
+
+At the foundational level, we have:
+
+```math
+(A_0,B_0,r_0)
+```
+
+Once that relationship is established, the entire relationship can become an object of observation within another layer.
+
+```math
+L_0=(A_0,B_0,r_0)
+```
+
+Two established relationships can now be compared:
+
+```math
+A_1=L_0,\qquad B_1=L'_0
+```
+
+Their comparison establishes another relationship, provided an appropriate comparison operation exists.
+
+The important distinction is that the previous layer has not disappeared. It has become an addressable object within the next layer.
+
+Recursive nesting preserves the internal relationships while allowing them to participate in larger relationships.
+
+![An outer layer compares two relationships as objects without losing their retained internal records.](assets/layer-traversal/02-nesting.png)
+
+*An outer layer compares two relationships as objects without losing their retained internal records.*
+
+This allows Signal Y to account for growth without continuously expanding the original problem.
+
+Instead of carrying every internal operation into the next comparison, the established relationship can be treated as a single object with recoverable ancestry.
+
+Nesting is not the destruction of detail. It is the relocation of detail behind a recoverable boundary.
+
+## 5. What is layer traversal?
+
+Layer traversal is the movement between bounded representations while maintaining an accountable relationship to the referent.
+
+It is not simply moving from one level to another.
+
+It involves determining what survives the movement, what changes, what becomes inaccessible, and what evidence permits recovery.
+
+There are several forms of traversal.
+
+![Internal, inward, outward, lateral, and backward traversal. A backward trace stops at the first unsupported link.](assets/layer-traversal/03-directions.png)
+
+*Internal, inward, outward, lateral, and backward traversal. A backward trace stops at the first unsupported link.*
+
+### Internal traversal
+
+Movement between states within the same bounded layer. The governing representation remains fixed.
+
+### Inward traversal
+
+Entering an established object to recover its internal relationships, dependencies and witnesses.
+
+### Outward traversal
+
+Taking an established relationship and making it available as an object in a containing layer.
+
+### Lateral traversal
+
+Changing representations while retaining an established relationship. For example, moving from a linguistic representation into a mathematical representation.
+
+### Backward traversal
+
+Holding the eventuality fixed and recovering the relationships necessary to account for it.
+
+These directions can be combined. A traversal may enter a layer, move backward through its ancestry, change representations, and return outward with a newly established relationship.
+
+The ledger accounts for that entire movement.
+
+## 6. The three lattices during traversal
+
+The three lattices must remain distinct. They are not three names for the same operation, nor are they necessarily three successive levels of abstraction.
+
+They provide complementary ways of accounting for a bounded problem.
+
+![Affine structure, exact membership, and residue compatibility account for the same locked referent.](assets/layer-traversal/04-three-lattices.png)
+
+*Affine structure, exact membership, and residue compatibility account for the same locked referent.*
+
+### 6.1 Affine lattice — establish the shape first
+
+The affine lattice establishes the relevant space before unnecessary detail is introduced.
+
+It asks:
+
+What is the relationship? What is being held? What transformations preserve it? What is the smallest suitable space in which the problem can be expressed?
+
+Its operations may include affine span, intersection, containment and projection.
+
+This is why the sequencing is affine first. The shape of the problem must be established before attempting to populate it.
+
+### 6.2 Exact-subset lattice — establish what belongs
+
+Once the relevant space is established, the exact-subset lattice accounts for membership.
+
+It distinguishes what is actually present from what merely could be present.
+
+An element can be compatible with the affine space without being an established member of the exact subset.
+
+This distinction prevents an assistant or computational system from filling a plausible shape with invented evidence.
+
+### 6.3 Residue-cylinder lattice — establish compatibility and remainder
+
+The residue-cylinder lattice accounts for residue information, compatibility and recoverable distinctions under its specified operations.
+
+It determines whether representations agree under the relevant residue conditions and where differences remain.
+
+A residue is not necessarily an error. It may represent a distinction that another representation does not expose.
+
+The three lattices together allow movement without confusing structural compatibility, exact membership and residue compatibility.
+
+## 7. What the ledger actually holds
+
+The ledger is the continuity mechanism of Signal Y.
+
+It does not merely store conclusions. It stores the relationships necessary to account for how conclusions became available.
+
+| Ledger entry | What must remain recoverable |
+| --- | --- |
+| Observation | What was actually encountered. |
+| Referent | What the observation concerns. |
+| Boundary | Where the observation begins and ends. |
+| Eventuality | What is being held fixed. |
+| Layer address | Where the relationship currently resides. |
+| Parent address | The containing relationship. |
+| Source address | Where the evidence originated. |
+| Affine lock | The structural conditions being preserved. |
+| Exact membership | The elements actually established. |
+| Residue conditions | The remaining compatibility obligations. |
+| Traversal | How one representation was reached from another. |
+| Witness | What establishes the traversal. |
+| Receipt | The record of the established operation. |
+| Open obligation | What has not yet been established. |
+| Failed traversal | What was attempted and why it did not close. |
+| Compression | How detail was nested without destroying recoverability. |
+| Verification | Which claims were checked and under what conditions. |
+
+The ledger should preserve the difference between an observation, an inference, a proposed relationship and an established relationship.
+
+Otherwise, repeated traversal gradually converts assumptions into apparent facts.
+
+## 8. Language itself contains layers
+
+This is particularly important because Signal Y was developed through observing and externalizing relational movement in human reasoning.
+
+Consider the sentence:
+
+The door is open.
+
+At the linguistic layer, this is a sentence.
+
+At the observational layer, it describes a state.
+
+At the relational layer, the door’s current position can be compared with another position.
+
+At the geometric layer, that relationship may be represented by an angular displacement.
+
+At the computational layer, that displacement may be represented by a numerical value.
+
+Language
+
+The door is open.
+
+Observation
+
+A door occupies a particular position.
+
+Relationship
+
+Closed position compared with observed position.
+
+Geometry
+
+Angular displacement relative to the hinge.
+
+Computation
+
+A measured or encoded angle.
+
+Each layer exposes something different.
+
+But notice what happens when we traverse backward from the numerical representation.
+
+A numerical angle alone does not establish that we are talking about a door. It could represent thousands of other objects.
+
+The ledger must preserve the connection to the original observation.
+
+A representation cannot recover information that was discarded unless that information remains available through another established relationship.
+
+This is why the ledger cannot be reduced to embeddings, summaries, coordinates or mathematical expressions alone.
+
+Words must remain connected to the relationships that gave them meaning.
+
+## 9. Partial entry into a layer
+
+A person does not need to observe the beginning of a movement to begin tracing it.
+
+Suppose a relationship contains:
+
+```math
+A_0\rightarrow A_1\rightarrow A_2\rightarrow A_3\rightarrow A_4
+```
+
+The first available observation might be `A₃`.
+
+![A₃ is the entry point. A₀ through A₂ are unrecovered; A₃ and A₄ are observed.](assets/layer-traversal/05-partial-entry.png)
+
+*A₃ is the entry point. A₀ through A₂ are unrecovered; A₃ and A₄ are observed.*
+
+The start of the investigation is `A₃`. That does not make `A₃` the beginning of the movement.
+
+This distinction is fundamental to backward solving. The observation establishes where tracing starts, not where existence starts.
+
+The ledger leaves unavailable ancestry open until sufficient witnesses become available.
+
+It does not invent intermediate states simply to make the history continuous.
+
+## 10. Layer traversal and the orbit
+
+An orbit is not merely repeated movement or a circular path.
+
+Within Signal Y’s established framing, an orbit accounts for a step in which the three lattice relationships come together under the locked referent.
+
+A traversal can contribute to an orbit when the necessary relationships are established.
+
+![The referent stays fixed in both diagrams. A missing witness leaves one connection open.](assets/layer-traversal/06-orbit.png)
+
+*The referent stays fixed in both diagrams. A missing witness leaves one connection open.*
+
+If one connection is missing, the orbit remains open.
+
+If the referent changes, the ledger must account for that change rather than silently treating the new referent as the original.
+
+If the relationship closes, the resulting orbit may itself become an object within another layer.
+
+This creates the possibility of nested orbits without requiring all lower-level movements to be recomputed.
+
+## 11. Compression and expansion
+
+Compression is a form of outward traversal.
+
+Expansion is a form of inward traversal.
+
+Suppose a layer contains 100 established operations. A containing layer may only need their resulting relationship.
+
+It can carry that relationship as one addressable object.
+
+![One nested ledger object retains access to 100 illustrative receipts.](assets/layer-traversal/07-ledger-object.png)
+
+*One nested ledger object retains access to 100 illustrative receipts.*
 
 <details>
-<summary><strong>Mathematical modules</strong></summary>
+<summary>Expand ledger object L₀: 100 illustrative receipts</summary>
 
-| Subject | Source |
-| :--- | :--- |
-| Affine lattice | [`AffineLattice`](SignalY/AffineLattice.lean) |
-| Exact subset lattice | [`ExactSubset`](SignalY/ExactSubset.lean) |
-| Residue cylinder lattice | [`ResidueCylinder`](SignalY/ResidueCylinder.lean) |
-| Locked referent and three-lattice sequencing | [`AffineLockedLattice`](SignalY/AffineLockedLattice.lean) · [`ThreeLatticeSequence`](SignalY/ThreeLatticeSequence.lean) |
-| Affine Euclidean recovery | [`AffineEuclideanRecovery`](SignalY/AffineEuclideanRecovery.lean) |
-| Relational continuity and tetracode | [`RelationalContinuity`](SignalY/RelationalContinuity.lean) |
-| Affine projection and backward alignment | [`AffineProjection`](SignalY/AffineProjection.lean) · [`AffineBackwardAlignment`](SignalY/AffineBackwardAlignment.lean) |
-| Movement and composition | [`MovementAdjunction`](SignalY/MovementAdjunction.lean) · [`MovementComposition`](SignalY/MovementComposition.lean) |
-| Projection boundaries | [`ProjectionBoundary`](SignalY/ProjectionBoundary.lean) |
-| Recovery and replay | [`RelationRecovery`](SignalY/RelationRecovery.lean) · [`RelationReplay`](SignalY/RelationReplay.lean) |
-| Exact compression | [`FastRecovery`](SignalY/FastRecovery.lean) · [`CompressedTransport`](SignalY/CompressedTransport.lean) |
-| Bundled relationships | [`TelescopingBundle`](SignalY/TelescopingBundle.lean) |
-| Affine heap and observation | [`AffineHeap`](SignalY/AffineHeap.lean) · [`AffineObservationNest`](SignalY/AffineObservationNest.lean) |
-| Affine-linear recovery | [`AffineLinearCarrier`](SignalY/AffineLinearCarrier.lean) · [`AffineLinearReconstruction`](SignalY/AffineLinearReconstruction.lean) |
-| Guarded history and witnesses | [`GuardedHistory`](SignalY/GuardedHistory.lean) · [`GuardedWitness`](SignalY/GuardedWitness.lean) |
+The containing layer carries one result: on this example’s integer carrier, A = 0, B = 100, and r = 100. The original steps are kept at addresses under L₀. The total alone does not recover them.
+
+| Receipt address | A | B | r |
+| --- | ---: | ---: | ---: |
+| `L0/receipt-001` | 0 | 1 | 1 |
+| `L0/receipt-002` | 1 | 2 | 1 |
+| … | … | … | … |
+| `L0/receipt-100` | 99 | 100 | 1 |
+
+[Inspect all 100 example receipts](assets/layer-traversal/07-example-receipts.tsv). These are demonstration data, not a Tracework run or a proof receipt.
 
 </details>
 
-<details>
-<summary><strong>Repository layout</strong></summary>
+The containing layer does not need to actively carry every detail.
 
-| Path | Purpose |
-| :--- | :--- |
-| [`SignalY.lean`](SignalY.lean) | Core library entry |
-| [`SignalY/`](SignalY/) | Definitions and proofs |
-| [`SignalYExternal.lean`](SignalYExternal.lean) | External library entry |
-| [`SignalYExternal/`](SignalYExternal/) | External modules |
-| [`Audit.lean`](Audit.lean) | Transport and composition audit |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Formal structure |
-| [`publications/`](publications/) | Manuscript and accompanying material |
-| [`lakefile.toml`](lakefile.toml) | Build configuration |
-| [Historical Birdie repository](https://github.com/birdiewildesings-web/1) | Original source and historical material |
+However, compression must not falsely imply that the underlying operations have been deleted, verified or made reversible.
 
-</details>
+Recoverability requires actual retained evidence and valid addresses.
 
-</details>
+This is the distinction between ledger compression and ordinary summarization.
 
-## Licensing and review
+## 12. Layer traversal across programming languages
 
-The software, formal proof sources, and technical documentation are provided under the [MIT License](LICENSE). The research manuscript has a separate [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license; see the [publication notice](publications/README.md#license).
+Consider an operation represented in Lean, Rust and C++.
 
-Copyright © 2026 James.
+The language changes. The intended relationship may remain the same.
 
-Mathematical corrections, counterexamples and reproducible verification reports are welcome through [GitHub issues](https://github.com/signal-y-observatory/signal-y-observatory/issues). Include the declaration, source revision and reproduction steps.
+| Layer | Representation |
+| --- | --- |
+| Natural language | Describes the intended relationship. |
+| Mathematics | Establishes its formal structure. |
+| Lean | Expresses definitions, propositions and checked proofs. |
+| Rust | Expresses executable operations and state. |
+| C++ | Expresses another executable representation. |
+| Observatory | Exposes the state, relationships and evidence for inspection. |
+
+The objective is not to make these languages identical.
+
+The objective is to establish an underlying relationship that can be transported between them.
+
+For example, a verified Lean theorem and a Rust implementation are not automatically equivalent because they use the same names. Their correspondence requires its own witness.
+
+This is important for the reconstruction of Tracework.
+
+The kernels should account for their respective lattice operations. Language-specific representations should be bound to those operations through explicit interfaces and correspondence conditions.
+
+The observatory should expose those relationships rather than becoming another independent source of truth.
+
+## 13. Tracework as the traversal mechanism
+
+The architectural distinction is:
+
+| Component | Responsibility |
+| --- | --- |
+| Signal Y | Relational foundation and ongoing investigation. |
+| Affine kernel | Establish and constrain the relevant structure. |
+| Exact-subset kernel | Account for established membership. |
+| Residue-cylinder kernel | Account for residue operations and compatibility. |
+| Ledger | Preserve continuity, ancestry and recoverability. |
+| Tracework | Execute and account for traversal. |
+| Lean | Formally verify specified mathematical obligations. |
+| Observatory | Make the established and unresolved relationships visible. |
+
+![Conceptual Tracework architecture. The three kernels feed the ledger; Lean verification and Observatory inspection have separate roles.](assets/layer-traversal/08-tracework-architecture.png)
+
+*Conceptual Tracework architecture. The three kernels feed the ledger; Lean verification and Observatory inspection have separate roles.*
+
+## 14. How James uses layer traversal
+
+The recurring pattern in James’s development of Signal Y is that he does not necessarily begin with the lowest-level representation of a problem.
+
+He begins with something he can hold.
+
+When a problem becomes too large, he changes the boundary of the observation. When language becomes ambiguous, he attempts to recover the relationship underneath the language. When an established relationship becomes too cumbersome to carry, he artifacts it and makes it available as an object.
+
+This produces several recognizable operations:
+
+| James’s language | Operational meaning |
+| --- | --- |
+| Hold it | Preserve the referent. |
+| Bind the problem | Establish its boundary and conditions. |
+| Find the shape | Recover the relevant relational structure. |
+| Work backward | Traverse from the held eventuality. |
+| Artifact it | Externalize a relationship into a recoverable representation. |
+| Nest it | Make an established relationship available within another layer. |
+| Zoom out | Establish a containing space. |
+| Go back in | Recover internal relationships. |
+| Gate it | Establish the conditions for admissible movement. |
+| Orbit it | Account for the connections between the three lattice representations. |
+| Next open box | Select the next unresolved obligation. |
+
+The significance is not that these words constitute new mathematical operations by themselves.
+
+It is that the words identify recurring operations which can be isolated, formalized, implemented and inspected.
+
+The ledger provides a way to preserve that connection between human language and mathematical structure.
+
+## 15. Fundamental traversal contracts
+
+A complete traversal system should maintain the following distinctions.
+
+| Contract | Requirement |
+| --- | --- |
+| Identity | A renamed object is not automatically a new object. |
+| Continuity | Every established transition has an accountable relationship. |
+| Boundary | Movement cannot silently enlarge the problem. |
+| Membership | Possibility is not evidence of presence. |
+| Compatibility | Agreement under one representation does not establish complete equivalence. |
+| Ancestry | A nested object retains its recoverable origins. |
+| Recovery | Information loss must be explicitly accounted for. |
+| Composition | Established traversals may be composed when their interfaces and conditions agree. |
+| Verification | A claim cannot inherit verification merely through proximity to a verified claim. |
+| Openness | Missing witnesses remain missing. |
+| Growth | New layers can be established without rewriting established ancestry. |
+| Independence | Changing the representation does not silently change the held problem. |
+
+These are proposed ledger-level contracts. Their formal implementation and verification must be established individually.
+
+## 16. The root relationship
+
+The larger purpose of layer traversal is to investigate how far relational simplification can go.
+
+If a relationship can be established within a bounded affine space, and that relationship can be preserved while changing representations, then the original problem does not necessarily need to be solved again in every representation.
+
+The work shifts toward establishing the correspondence.
+
+This is what makes layers useful.
+
+A layer allows the problem to remain bounded.
+
+Traversal allows the representation to change.
+
+Nesting allows established relationships to participate in larger relationships.
+
+The ledger allows the movement to remain recoverable.
+
+Tracework makes that movement executable.
+
+The observatory makes it inspectable.
+
+The objective is not to carry everything everywhere. It is to carry what is necessary, preserve access to what established it, and account for what changes during movement.
+
+## Ledger status
+
+This is a conceptual consolidation of Signal Y’s established direction, James’s terminology, the three-lattice architecture and the current Tracework reconstruction.
+
+The traversal directions and ledger contracts are proposed descriptions. They are not claims that the current source implements each contract or that Lean has checked it.
+
+The root investigation remains open. Establishing particular affine representations and verified traversals does not establish that every possible relationship admits such a representation.
+
+## Repository references
+
+- [Formal architecture](ARCHITECTURE.md) and [maps between the three lattices](SignalY/ThreeLatticeSequence.lean)
+- [Standalone Signal Y prompt](SIGNAL-Y.md)
+- [Proof manuscript](publications/SignalY.pdf) and [reading edition](publications/SignalY-Reading-Edition.pdf)
+- [Evidence index](publications/READING-EDITION-EVIDENCE.md) and [verification record](VERIFICATION.md)
+- [Historical artifacts](historical-artifacts/README.md) and [AI-side historical account](historical-artifacts/Signal-Y-The-AI-Side-Historical-Account.md)
+- [MIT license](LICENSE) for software and proof sources; [manuscript license](publications/README.md#license)
+
+A claim appearing in a PDF is not necessarily admitted by the public Lean build. Rust regressions are not a proof of Lean–Rust equivalence.
