@@ -2,67 +2,52 @@
 
 # Signal Y
 
-**Problems seem bigger than they appear**.
+**An open investigation into the limits of affine simplification**
 
 **B − A = r**
 
-[Where it came from](#where-it-came-from) · [The mechanism](#what-has-to-survive) · [Read the mathematics](#research-publication)
+[The three structures](#what-has-to-survive) · [Worked example](#same-surface-result-different-orbits) · [Read the mathematics](#research-publication)
 
 </div>
 
 ---
 
-**Signal Y controls how big the problem is by putting the comparison in a fixed affine space.** Start with the result you need to explain, not the whole system around it. Hold that result fixed as `B`. State which starting points `A` are admissible in the same space. Then `B − A = r` gives the change from a starting point to the result, not the path that produced it.
+## What is Signal Y?
 
-The space sets which comparisons make sense. The admissible starting points set what is in scope. The evidence determines which of those starting points and paths you can actually recover. Follow what you need to explain the held result. If more than one source fits, leave those possibilities open rather than widening the problem or guessing.
+**Signal Y asks how far an observation can be simplified into an affine relation without losing the information needed to recover its source.**
 
-<a name="human-cognition-and-language"></a>
+Start with a concrete result and hold it fixed as `B`. Specify the admissible starting points `A` in the same affine space. For each candidate, `B − A = r` gives its displacement to the result. A shift of origin leaves that displacement unchanged. The equation alone does not tell you which candidate produced the result or what path it took.
 
-## Where it came from
+The investigation asks when the affine relation is enough, what evidence must travel with it, and where recovery stops. Signal Y is not a finished theory or a conventional agent runtime, and it does not assume that every system is affine.
 
-Signal Y grew out of James’s practice of holding a result fixed and working backward from what the evidence still supports. It formalizes the practice, not a neural mechanism.
+<a name="what-has-to-survive"></a>
 
-## Where affine simplification breaks
+## What structures does it work with?
 
-In a shared affine space, shifting the origin changes the coordinates of `A` and `B` but not their displacement `r`. That is what the affine comparison gives you. It does not tell you which starting point was used or in what order things happened. If a step moves between spaces, name the map and keep its input and output. Do not subtract points from unlike spaces.
+| Structure | What it keeps |
+| :--- | :--- |
+| [Affine lattice](SignalY/AffineLattice.lean) | Affine closure on a shared carrier, where the locked displacement `r = B − A` is independent of the choice of origin. |
+| [Exact subset lattice](SignalY/ExactSubset.lean) | Which inputs, records, or other witnesses belong to the original bundle, even when different bundles give the same result. |
+| [Residue-cylinder lattice](SignalY/ResidueCylinder.lean) | Which sources still fit after successive projections discard detail, and where further evidence is needed to tell them apart. |
 
-The research question is how far affine simplification can go without losing the distinctions needed for recovery. A representation that makes different sources look the same cannot recover the original source on its own. An affine encoding does not make the whole system affine.
+An **orbit** is one step where all three checks come together. An **eventuality** is the result held fixed while working backward. If a missing witness raises a new question, nest that question under the result it explains.
 
-## What has to survive
+[Formal architecture](ARCHITECTURE.md) · [Maps between the structures](SignalY/ThreeLatticeSequence.lean)
 
-- **Affine lattice.** Keep the result fixed and track which changes preserve the relation.
-- **Exact subset lattice.** Keep the exact records, inputs, or other witnesses that distinguish the original composition from another one with the same result.
-- **Residue-cylinder lattice.** When a projection drops detail, keep track of which sources still fit and what evidence would separate them.
-
-An **orbit** is one step where all three checks come together. A reverse trace can link one orbit to the next. If resolving one link raises a new question, nest it under the result it explains instead of replacing the original question. This is how composition, nesting, and growth can extend the work while keeping its starting result fixed.
-
-[Formal architecture](ARCHITECTURE.md)
-
-## From mathematics to application
-
-An **eventuality** is the result you hold fixed while working backward. Use the retained witnesses to recover the steps that produced it, then trace those steps forward to see what they reproduce. In human–AI work, the harness keeps that relationship intact as the result moves across people, tools, sessions, or representations. Where the evidence stops, the trace stays open.
-
-[Lean](Verify.lean) checks what follows from the stated assumptions and witnesses. It does not authenticate an external observation. [Rust](rust/) implements the modeled operations and runs regressions. The [manuscript](#research-publication) records what has been established, what is limited to a model or test, and what remains open. None of the three independently establishes the universal research hypothesis.
+<a name="where-affine-simplification-breaks"></a>
 
 ## Same surface result, different orbits
 
-| **One path** | **Another path** |
-| :----------: | :--------------: |
-| `60+40=100` | `70+30=100` |
+| One bundle | Another bundle |
+| :---: | :---: |
+| `60 + 40 = 100` | `70 + 30 = 100` |
 
-The question is **which entries produced this total?** Fix the total at `100`. The number alone fits both bundles. A run log ties this particular total to the entries `60` and `40`, so the immediate split is recoverable. The receipt for the `40` entry is missing, so its origin is still open. Finding that receipt is a separate, nested question. It does not change the total or require reconstructing the entire ledger.
+Hold `100` fixed. The total alone fits both bundles. A run log that ties this total to `60` and `40` recovers the immediate split. If the receipt for `40` is missing, its origin stays open. Finding that receipt is a nested question; it doesn’t change the total or reopen the `60` branch.
 
-### What the orbit retains
+<a name="from-mathematics-to-application"></a>
+<a name="what-the-orbit-retains"></a>
 
-1. Lock the endpoint `B` and state which comparisons belong in the problem.
-2. Recover the displacement `B−A=r` where the source is supported. Recover the ordered path from its own witnesses.
-3. Keep the exact witnesses that belong to the original bundle.
-4. Track which sources still fit after projection and what would distinguish them.
-5. Leave unsupported links open and trace the supported steps forward.
-
-**Lean is the boundary.** A step counts as verified only when a checked declaration admits it and its hypotheses hold. Rust runs the regressions. The manuscript records the development.
-
-> *Paste a result. Force the reverse. See what the orbit still holds.*
+[Lean](Verify.lean) defines the structures and checks statements about closure, composition, nesting, projection, and recovery under stated hypotheses. [Rust](rust/) implements modeled operations and runs regressions. The [manuscript](#research-publication) records the results and open obligations. A checked statement does not authenticate an external witness, and passing regressions do not establish Lean–Rust equivalence.
 
 ---
 
@@ -137,7 +122,12 @@ Follow the recovered dependencies forward to the anchored endpoint. Say where th
 
 </details>
 
+<a name="human-cognition-and-language"></a>
+<a name="where-it-came-from"></a>
+
 ### Historical artifacts
+
+Signal Y grew out of James’s practice of holding a result fixed and working backward from what the evidence still supports. It formalizes the practice, not a neural mechanism.
 
 [Browse the full catalog](historical-artifacts/README.md) | [Read the AI-side historical account](historical-artifacts/Signal-Y-The-AI-Side-Historical-Account.md)
 
