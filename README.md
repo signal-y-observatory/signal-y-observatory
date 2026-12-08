@@ -1,4 +1,4 @@
-# Signal Y: Layer and Layer Traversal Ledger
+# Signal Y: Bounded Layers and Recoverable Traversal
 
 ## 1. What is a layer?
 
