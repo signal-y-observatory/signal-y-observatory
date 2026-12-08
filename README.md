@@ -18,7 +18,7 @@
 
 Start with a concrete result and hold it fixed as `B`. Specify the admissible starting points `A` in the same affine space. For each candidate, `B − A = r` gives its displacement to the result. A shift of origin leaves that displacement unchanged. The equation alone does not tell you which candidate produced the result or what path it took.
 
-The investigation asks when the affine relation is enough, what evidence must travel with it, and where recovery stops. Signal Y is not a finished theory or a conventional agent runtime, and it does not assume that every system is affine.
+The investigation asks when the affine relation is enough, what evidence must travel with it, and where recovery stops. Whether every observation can be faithfully represented this way remains open. Signal Y is not a finished theory or a conventional agent runtime.
 
 <a name="what-has-to-survive"></a>
 
@@ -31,6 +31,10 @@ The investigation asks when the affine relation is enough, what evidence must tr
 | [Residue-cylinder lattice](SignalY/ResidueCylinder.lean) | Which sources still fit after successive projections discard detail, and where further evidence is needed to tell them apart. |
 
 An **orbit** is one step where all three checks come together. An **eventuality** is the result held fixed while working backward. If a missing witness raises a new question, nest that question under the result it explains.
+
+**When is the source recoverable?** Within a stated model, the retained evidence identifies a unique source exactly when one admissible source fits it. If several fit, keep them distinct. If none fit, the evidence and the model disagree. This identifies the original source only insofar as the model includes it and the evidence is accurate.
+
+The three structures let us check recovery; they do not guarantee it. If a known projection is injective on the admissible sources, its output identifies the source without a separate residue record. If two sources remain compatible, retaining the residue records the ambiguity without resolving it.
 
 [Formal architecture](ARCHITECTURE.md) · [Maps between the structures](SignalY/ThreeLatticeSequence.lean)
 
