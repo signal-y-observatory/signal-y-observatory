@@ -2,7 +2,7 @@
 
 # Signal Y
 
-**An open investigation into the limits of affine simplification**
+**Affine relations · Exact witnesses · Residue compatibility**
 
 **B − A = r**
 
@@ -14,13 +14,19 @@
 
 ## What is Signal Y?
 
-**Signal Y develops a theory of recoverable observation.** It asks how far an observation can be simplified into an affine relation without losing the information needed to recover its source.
+**Signal Y is a theory of recoverable observation.**
 
-Start with a concrete result and hold it fixed as `B`. Specify the admissible starting points `A` in the same affine space. For each candidate, `B − A = r` gives its displacement to the result. A shift of origin leaves that displacement unchanged. The equation alone does not tell you which candidate produced the result or what path it took.
+*The proposed theory is stated here at full scope. Its completeness is a claim of the theory, not a result established by the public Lean build.*
 
-**The conjecture.** Every observation can be faithfully represented as an endpoint `B` in an affine carrier. The locked displacement, the exact witnesses, and the residue of compatible sources together are enough to account for what can and cannot be recovered through composition, nesting, and changes of representation. No fourth structure is needed.
+Every observation is an endpoint `B` in an affine carrier. Its origin is recoverable if and only if three structures are retained together:
 
-This is a conjecture about the completeness of the three structures, not a guarantee that every source can be recovered. If the retained evidence leaves more than one source possible, recovery stays open. The Lean results establish specific claims under stated hypotheses; they do not establish the conjecture.
+- The **locked displacement** `r = B − A`.
+- The **exact witnesses** that distinguish this composition from every other composition with the same result.
+- The **residue of sources** that remain possible after any projection.
+
+No further structure is required. Composition, nesting, and representation change are admissible precisely when they preserve these three. Where any of them is lost, recovery is impossible by construction.
+
+The Lean development defines the boundary of what has been admitted under this account. The manuscript records the development. The claim is that the boundary is complete.
 
 <a name="what-has-to-survive"></a>
 
@@ -32,11 +38,11 @@ This is a conjecture about the completeness of the three structures, not a guara
 | [Exact subset lattice](SignalY/ExactSubset.lean) | Which inputs, records, or other witnesses belong to the original bundle, even when different bundles give the same result. |
 | [Residue-cylinder lattice](SignalY/ResidueCylinder.lean) | Which sources still fit after successive projections discard detail, and where further evidence is needed to tell them apart. |
 
-An **orbit** is one step where all three checks come together. An **eventuality** is the result held fixed while working backward. If a missing witness raises a new question, nest that question under the result it explains.
+An **eventuality** is the result held fixed while working backward. An **orbit** is one step where all three checks come together: compare the source and result in a common space, retain the exact evidence for the step, and record any sources that still fit. If a missing witness raises a new question, nest it under the result it explains.
 
 **When is the source recoverable?** Within a stated model, the retained evidence identifies a unique source exactly when one admissible source fits it. If several fit, keep them distinct. If none fit, the evidence and the model disagree. This identifies the original source only insofar as the model includes it and the evidence is accurate.
 
-The three structures let us check recovery; they do not guarantee it. If a known projection is injective on the admissible sources, its output identifies the source without a separate residue record. If two sources remain compatible, retaining the residue records the ambiguity without resolving it.
+This is the recovery test inside a given model. The broader claim above is that the three structures always suffice to express and check that boundary. The current formal results do not establish that universal claim.
 
 [Formal architecture](ARCHITECTURE.md) · [Maps between the structures](SignalY/ThreeLatticeSequence.lean)
 
@@ -48,7 +54,9 @@ The three structures let us check recovery; they do not guarantee it. If a known
 | :---: | :---: |
 | `60 + 40 = 100` | `70 + 30 = 100` |
 
-Hold `100` fixed. The total alone fits both bundles. A run log that ties this total to `60` and `40` recovers the immediate split. If the receipt for `40` is missing, its origin stays open. Finding that receipt is a nested question; it doesn’t change the total or reopen the `60` branch.
+Hold `100` fixed as `B`. If the running total was `60` before the last entry, the displacement for that step was `40`. But the total alone also fits a starting subtotal of `70` and a displacement of `30`. Both remain possible after projecting the bundle to its total.
+
+The exact run log ties this total to the ordered entries `60` and `40`, so the immediate split is recoverable. If the receipt behind `40` is missing, its origin stays open. Finding that receipt is a nested question; it doesn’t change the locked total or reopen the `60` branch.
 
 <a name="from-mathematics-to-application"></a>
 <a name="what-the-orbit-retains"></a>
