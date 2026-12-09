@@ -404,21 +404,21 @@ The architectural distinction is:
 
 *Conceptual Tracework architecture. The three kernels feed the ledger; Lean verification and Observatory inspection have separate roles.*
 
-## 14. Why looping stays fluid across layers
+## 14. How the design lets work loop across layers
 
-Pin the observation as `B`. It establishes what the work has to account for. Build the affine layer around that problem: name what stays fixed, what can change, and which states can actually be compared. A question that comes up along the way can get its own layer without becoming the new problem. This is what makes the loop fluid: each pass starts from what the previous pass established, not from a fresh explanation of the whole thing.
+A loop crosses layers when a result in one representation raises a question that can only be answered in another. A total may be enough to report a result, but not enough to explain which entries produced it. Signal Y keeps the total fixed as the **eventuality** while the question about its source gets its own bounded layer. That layer can be investigated without changing the result or expanding the original problem to include everything about the source.
 
-The math separates the movement from the story about it. In one affine carrier, if the recorded steps meet at the same intermediate state `C`, their displacements compose:
+The **affine lock** states what is being compared and on which carrier. In one affine carrier, if two witnessed steps meet at the same intermediate state `C`, their displacements compose:
 
 ```math
 (C-A)+(B-C)=B-A=r
 ```
 
-That equation lets the containing layer carry one displacement instead of repeating both steps. It does not recover `C` from `r`. A different path could produce the same result. **The affine lock** preserves the comparison, **exact membership** keeps the witnesses that belong to this path, and **residue compatibility** shows which alternatives still fit when a projection hides a distinction. One step where all three come together under the lock is an **orbit**. The loop follows and revisits these steps; it does not make a step an orbit just by repeating it.
+The containing layer can use the net displacement without carrying every intermediate step in its working view. But the equation does not recover `C` from `r`. Two paths can produce the same result. **Exact membership** records which witnesses belong to the path under examination. **Residue compatibility** keeps the other paths that still fit after a projection hides a distinction. An **orbit** is one step where those three accounts meet under the same lock. Repeating or revisiting a step does not establish an orbit.
 
-Nesting makes that distinction usable across layers. A containing layer can carry the established relationship by its address. To go inward, follow that address back to the original observation, the math, and the exact witnesses. To go lateral, name the map into the new representation and show what it preserves. The ledger carries the connection between them, so changing the words does not silently change the referent.
+For example, hold the reported total `100`. A run log ties it to `60+40`, but the receipt behind the `40` entry is missing. The sum can be checked in the arithmetic layer. The run log distinguishes this bundle from another sum such as `70+30`. Neither the arithmetic nor the log establishes where that particular `40` came from. The **gate** names the missing receipt and the condition it must meet: it must belong to that exact entry. The gate blocks that claim about the source, not the arithmetic check or the supported trace behind `60`.
 
-Work backward only through witnessed links, then replay the recovered movement forward to check that it reaches the held result. If the next step is gated, record the condition and the witness that would let it proceed. You can work on that one requirement without reopening the rest. **There are fewer places for drift because there is less to reconstruct from memory or wording on each pass.** What was established travels by address; what was lost or never established stays visible at its gate.
+This is how the design lets the work move. Follow an address inward to inspect a witness, move laterally by naming what the new representation preserves, and return outward with the relationship that the evidence supports. The ledger keeps those connections so the next pass can resume at the exact question that changed. If the receipt arrives, check it against the gated entry and replay the recovered steps to the same held total. If it does not, carry forward the supported relationship and leave that source gated. There is less room for drift because neither the words nor the format have to re-establish what the result is, which evidence belongs to it, or where the evidence stops.
 
 ## 15. Fundamental traversal contracts
 
