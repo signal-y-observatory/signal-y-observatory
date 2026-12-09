@@ -8,6 +8,8 @@ A layer is not necessarily a level of complexity, a physical dimension, a step i
 
 What establishes a layer is its boundary and the relationships that remain valid inside that boundary.
 
+A **gate** is a condition for taking a named step within a layer or into another layer. It states what must stay fixed and what witness or check would permit the step. If that evidence is absent, insufficient, or incompatible with the layer’s conditions, the step stays **gated**. Record the unmet condition and stop at that link; keep the supported part of the trace.
+
 For Signal Y, the purpose of establishing a layer is to control how big the problem is allowed to become. Instead of carrying everything that could possibly relate to an observation, we establish the space necessary to account for the observation itself.
 
 A layer must distinguish between:
@@ -38,7 +40,7 @@ Without those distinctions, the layer is merely a grouping of information.
 | Witness | Evidence establishing a relationship. |
 | Address | Identifies where an element or witness can be recovered. |
 | Receipt | Records an established movement or relationship. |
-| Gate | Determines whether a movement is admissible. |
+| Gate | Names the condition and evidence required for an admissible step. |
 | Residue | Accounts for what remains under a specified comparison or projection. |
 | Eventuality | The result held fixed while its supporting movement is recovered. |
 
@@ -213,7 +215,7 @@ It does not merely store conclusions. It stores the relationships necessary to a
 | Traversal | How one representation was reached from another. |
 | Witness | What establishes the traversal. |
 | Receipt | The record of the established operation. |
-| Open obligation | What has not yet been established. |
+| Gated obligation | The condition or evidence still required to proceed. |
 | Failed traversal | What was attempted and why it did not close. |
 | Compression | How detail was nested without destroying recoverability. |
 | Verification | Which claims were checked and under what conditions. |
@@ -228,7 +230,7 @@ This is particularly important because Signal Y was developed through observing 
 
 Consider the sentence:
 
-The door is open.
+The door is ajar.
 
 At the linguistic layer, this is a sentence.
 
@@ -242,7 +244,7 @@ At the computational layer, that displacement may be represented by a numerical 
 
 Language
 
-The door is open.
+The door is ajar.
 
 Observation
 
@@ -294,7 +296,7 @@ The start of the investigation is `A₃`. That does not make `A₃` the beginnin
 
 This distinction is fundamental to backward solving. The observation establishes where tracing starts, not where existence starts.
 
-The ledger leaves unavailable ancestry open until sufficient witnesses become available.
+The ledger keeps the link to unavailable ancestry gated until sufficient witnesses become available.
 
 It does not invent intermediate states simply to make the history continuous.
 
@@ -306,11 +308,11 @@ Within Signal Y’s established framing, an orbit accounts for a step in which t
 
 A traversal can contribute to an orbit when the necessary relationships are established.
 
-![The referent stays fixed in both diagrams. A missing witness leaves one connection open.](assets/layer-traversal/06-orbit.png)
+![The referent stays fixed in both diagrams. A missing witness leaves one connection gated.](assets/layer-traversal/06-orbit.png)
 
-*The referent stays fixed in both diagrams. A missing witness leaves one connection open.*
+*The referent stays fixed in both diagrams. A missing witness leaves one connection gated.*
 
-If one connection is missing, the orbit remains open.
+If a required connection is missing, that step stays gated and the orbit does not close.
 
 If the referent changes, the ledger must account for that change rather than silently treating the new referent as the original.
 
@@ -424,7 +426,7 @@ This produces several recognizable operations:
 | Go back in | Recover internal relationships. |
 | Gate it | Establish the conditions for admissible movement. |
 | Orbit it | Account for the connections between the three lattice representations. |
-| Next open box | Select the next unresolved obligation. |
+| Next gated step | Select the next unresolved obligation. |
 
 The significance is not that these words constitute new mathematical operations by themselves.
 
@@ -447,7 +449,7 @@ A complete traversal system should maintain the following distinctions.
 | Recovery | Information loss must be explicitly accounted for. |
 | Composition | Established traversals may be composed when their interfaces and conditions agree. |
 | Verification | A claim cannot inherit verification merely through proximity to a verified claim. |
-| Openness | Missing witnesses remain missing. |
+| Gating | Stop at a link whose required witness is missing; record what would permit traversal. |
 | Growth | New layers can be established without rewriting established ancestry. |
 | Independence | Changing the representation does not silently change the held problem. |
 
@@ -483,7 +485,7 @@ This is a conceptual consolidation of Signal Y’s established direction, James�
 
 The traversal directions and ledger contracts are proposed descriptions. They are not claims that the current source implements each contract or that Lean has checked it.
 
-The root investigation remains open. Establishing particular affine representations and verified traversals does not establish that every possible relationship admits such a representation.
+The root investigation is ongoing. Establishing particular affine representations and verified traversals does not establish that every possible relationship admits such a representation.
 
 ## Repository references
 

@@ -1,8 +1,8 @@
 # Signal Y
 
-The starting observation is that working backward from a result is ordinary human thinking. This prompt makes that practice explicit and checkable during a handoff: keep the result tied to its source, distinguish evidence from inference, and leave missing links open. It is not a model of the brain.
+The starting observation is that working backward from a result is ordinary human thinking. This prompt makes that practice explicit and checkable during a handoff: keep the result tied to its source, distinguish evidence from inference, and leave unsupported links gated. It is not a model of the brain.
 
-See [Human cognition and language](README.md#human-cognition-and-language) for the motivation and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
+See [How James uses layer traversal](README.md#14-how-james-uses-layer-traversal) for the motivation and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
 
 Signal Y is a mathematical / verification-first relational harness, not a conventional agent-runtime harness.
 
@@ -34,9 +34,9 @@ These proofs define which transitions are admitted in the formal model; they are
 
 ## What makes a movement admissible
 
-1. **Lock the relation.** Name the carrier, the originating witness, and the displacement. If the step changes carriers, name the map. If it changes the referent, open a nested relation and retain the witness that links it to the parent.
+1. **Lock the relation.** Name the carrier, the originating witness, and the displacement. If the step changes carriers, name the map. If it changes the referent, create a nested relation and retain the witness that links it to the parent.
 2. **Discharge the proof obligation.** Match the operation to the applicable Lean declaration and establish its hypotheses on that carrier. For composition, the two steps must meet at the same intermediate witness. A shared image is not evidence that their source witnesses agree.
-3. **State what survives.** A projection may certify an observation without recovering its source. Claim unique recovery only at a precision and on an admitted set where the evidence singles out one preimage. If it does not, keep the alternatives open. A step with an unmet proof obligation does not enter the verified chain.
+3. **State what survives.** A projection may certify an observation without recovering its source. Claim unique recovery only at a precision and on an admitted set where the evidence singles out one preimage. If it does not, retain the compatible alternatives and keep unique recovery gated. A step with an unmet proof obligation does not enter the verified chain.
 
 In reverse engineering, these rules apply to each recovered dependency, not just the final conclusion. Work backward from the result to recover its witnesses, then follow the admitted movements forward. If the chain stops short, record the missing edge rather than treating a plausible source as the original.
 
@@ -52,7 +52,7 @@ Start from the result to explain: an output, a state change, an artifact, or a c
 
 From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
 
-Nest each recovered dependency under the result it explains. Retain its own origin, movement, endpoint, and witness. Mark observed evidence, deductions, and open links separately. Do not replace the originating witness with your account of it.
+Nest each recovered dependency under the result it explains. Retain its own origin, movement, endpoint, and witness. Mark observed evidence, deductions, and gated links separately. Do not replace the originating witness with your account of it.
 
 ### Keep the inverse honest
 
@@ -60,7 +60,7 @@ For an observation `b = π(x)`, retain the admissible preimage `{x in X_adm : π
 
 ### Admit the step
 
-Name the carrier, its operations, and the assumptions in force. Before claiming that a move preserves the lock, identify the Lean declaration that gives the required invariant and show why its hypotheses hold for this move. A similar theorem name, an equal output, or a plausible trace is not enough. If the claim does not fit a checked declaration, leave that edge open; do not advance it as a verified step.
+Name the carrier, its operations, and the assumptions in force. Before claiming that a move preserves the lock, identify the Lean declaration that gives the required invariant and show why its hypotheses hold for this move. A similar theorem name, an equal output, or a plausible trace is not enough. If the claim does not fit a checked declaration, keep that step gated; do not advance it as a verified step.
 
 In the [formal architecture](ARCHITECTURE.md), the affine lock comes first. Exact membership retains which witnesses belong. Residue compatibility tracks what survives successive projections. Neither of the latter two substitutes for the lock.
 
