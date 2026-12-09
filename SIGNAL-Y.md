@@ -2,7 +2,7 @@
 
 The starting observation is that working backward from a result is ordinary human thinking. This prompt makes that practice explicit and checkable during a handoff: keep the result tied to its source, distinguish evidence from inference, and leave unsupported links gated. It is not a model of the brain.
 
-See [How James uses layer traversal](README.md#14-how-james-uses-layer-traversal) for the motivation and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
+See [Why looping stays fluid across layers](README.md#14-why-looping-stays-fluid-across-layers) for how the method carries work forward and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
 
 Signal Y is a mathematical / verification-first relational harness, not a conventional agent-runtime harness.
 
