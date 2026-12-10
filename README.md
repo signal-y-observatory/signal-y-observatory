@@ -2,13 +2,13 @@
 
 ## 1. What is a layer?
 
-A layer is a bounded space in which a referent can be observed, represented, compared and moved without losing the conditions that establish what it is.
+A **layer** is a bounded space for observing a referent. It holds the locked relation `B − A = r` where an affine comparison applies, the witnesses that establish it, and the conditions for comparing or moving it. When a layer is nested, it is the **inner subspace** of a **containing layer**. The containing layer can refer to, compare, or move the inner layer as a single addressable object without flattening its internal relations.
 
 A layer is not necessarily a level of complexity, a physical dimension, a step in time, or a particular programming language. Those are possible properties of a layer, not its definition.
 
-What establishes a layer is its boundary and the relationships that remain valid inside that boundary.
+The boundary fixes the scope of the observation, not a metric bound. Here **subspace** names a nested layer in the architecture. Use **affine subspace** only when an affine inclusion into the containing carrier is established. An address alone does not establish that inclusion.
 
-A **gate** is a condition for taking a named step within a layer or into another layer. It states what must stay fixed and what witness or check would permit the step. If that evidence is absent, insufficient, or incompatible with the layer’s conditions, the step stays **gated**. Record the unmet condition and stop at that link; keep the supported part of the trace.
+A **gate** is the condition for taking a named step within a layer or across a layer boundary. For a step between an inner subspace and its containing layer, it names what must remain invariant, including the locked relation where applicable, and the witness or check that establishes the link. If that evidence is absent, insufficient, or incompatible with the layer’s conditions, the step stays **gated**. Record the unmet condition and stop at that link; keep the supported part of the trace.
 
 For Signal Y, the purpose of establishing a layer is to control how big the problem is allowed to become. Instead of carrying everything that could possibly relate to an observation, we establish the space necessary to account for the observation itself.
 
@@ -78,7 +78,7 @@ However, that continuity must be established. It cannot simply be assumed becaus
 
 ## 4. A relationship becomes a layer
 
-This is where recursive nesting begins.
+**Nesting** is the inclusion of an inner layer in a containing layer. The containing layer can work with the inner layer through one address while its retained relations and witnesses remain available at their own addresses. This is where recursive nesting begins.
 
 At the foundational level, we have:
 
@@ -100,9 +100,7 @@ A_1=L_0,\qquad B_1=L'_0
 
 Their comparison establishes another relationship, provided an appropriate comparison operation exists.
 
-The important distinction is that the previous layer has not disappeared. It has become an addressable object within the next layer.
-
-Recursive nesting preserves the internal relationships while allowing them to participate in larger relationships.
+The containing layer compares `L₀` and `L′₀` as addressable objects. It does not replace either inner layer with the result of that comparison. Each inner layer retains its own lock and witnesses. If the containing layer uses a different carrier, establish how it represents the inner layer before making a recovery claim.
 
 ![An outer layer compares two relationships as objects without losing their retained internal records.](assets/layer-traversal/02-nesting.png)
 
@@ -116,7 +114,7 @@ Nesting is not the destruction of detail. It is the relocation of detail behind 
 
 ## 5. What is layer traversal?
 
-Layer traversal is the movement between bounded representations while maintaining an accountable relationship to the referent.
+**Traversal** is a witnessed move within a layer or across layer boundaries. **Recovery** is the work of following retained addresses and witnesses back to an earlier state or an inner subspace while keeping the eventuality fixed. A gate determines whether a particular move or recovery claim is supported.
 
 It is not simply moving from one level to another.
 
@@ -134,19 +132,19 @@ Movement between states within the same bounded layer. The governing representat
 
 ### Inward traversal
 
-Entering an established object to recover its internal relationships, dependencies and witnesses.
+Moving from the containing layer into an inner subspace through its retained address to recover internal relationships, dependencies, and witnesses.
 
 ### Outward traversal
 
-Taking an established relationship and making it available as an object in a containing layer.
+Making an established inner subspace available as one addressable object in its containing layer. The outer representation need not carry every internal record, but it must retain the link needed to recover any record it claims to preserve.
 
 ### Lateral traversal
 
-Changing representations while retaining an established relationship. For example, moving from a linguistic representation into a mathematical representation.
+Changing representations while retaining an established relationship. A move from language to mathematics, for example, needs a witnessed correspondence; it does not require one carrier to contain the other.
 
 ### Backward traversal
 
-Holding the eventuality fixed and recovering the relationships necessary to account for it.
+Holding the eventuality fixed and following established links back toward its source. A backward trace can cross a layer boundary, but it is not an inverse of a projection that discarded witnesses.
 
 These directions can be combined. A traversal may enter a layer, move backward through its ancestry, change representations, and return outward with a newly established relationship.
 
@@ -207,7 +205,7 @@ It does not merely store conclusions. It stores the relationships necessary to a
 | Boundary | Where the observation begins and ends. |
 | Eventuality | What is being held fixed. |
 | Layer address | Where the relationship currently resides. |
-| Parent address | The containing relationship. |
+| Parent address | The address of the containing layer. |
 | Source address | Where the evidence originated. |
 | Affine lock | The structural conditions being preserved. |
 | Exact membership | The elements actually established. |
@@ -316,15 +314,15 @@ If a required connection is missing, that step stays gated and the orbit does no
 
 If the referent changes, the ledger must account for that change rather than silently treating the new referent as the original.
 
-If the relationship closes, the resulting orbit may itself become an object within another layer.
+If the relationship closes, its orbit can be carried as one addressable object in a containing layer, with its own witnesses still available inside.
 
 This creates the possibility of nested orbits without requiring all lower-level movements to be recomputed.
 
 ## 11. Compression and expansion
 
-Compression is a form of outward traversal.
+**Compression** is outward traversal: the containing layer works with one addressable object rather than every operation in the inner subspace.
 
-Expansion is a form of inward traversal.
+**Expansion** is inward traversal: follow that address to inspect the retained internal records. An address names where to look; it does not supply a missing witness.
 
 Suppose a layer contains 100 established operations. A containing layer may only need their resulting relationship.
 
@@ -455,7 +453,7 @@ A layer allows the problem to remain bounded.
 
 Traversal allows the representation to change.
 
-Nesting allows established relationships to participate in larger relationships.
+Nesting lets the containing layer use an inner subspace without replacing its internal relationships.
 
 The ledger allows the movement to remain recoverable.
 

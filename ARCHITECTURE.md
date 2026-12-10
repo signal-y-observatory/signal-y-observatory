@@ -25,6 +25,12 @@ A and B retain their distinction. R specifies their connection. Movement changes
 | Tracework | Execution and integration |
 | Ledger | Observation, ancestry and recovery |
 
+### Nested layers and carriers
+
+A **layer** scopes the referent, its carrier, its lock, and the witnesses that establish the observed relation. **Nesting** places that layer as an addressable inner subspace of a containing layer. Outward traversal uses the inner layer as one object; inward traversal follows its address back to retained relations and witnesses. The gate states the invariant and evidence required for the particular crossing or recovery claim.
+
+This is architectural terminology. A nested layer counts as an **affine subspace** only when its inclusion into the containing affine carrier is established. If the carriers differ, specify the representation map and its applicable hypotheses rather than treating an address or an encoding as an affine inclusion. The terminology adds no new formal results.
+
 ## 2. Relational transport
 
 For maps $f:A\to X$ and $g:B\to Y$, the transported relation is
