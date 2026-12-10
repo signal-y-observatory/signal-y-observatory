@@ -52,7 +52,7 @@ Start from the result to explain: an output, a state change, an artifact, or a c
 
 From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
 
-Nest each recovered dependency as an addressable inner subspace of the layer containing the result it explains. Keep its own origin, movement, endpoint, and witness. The containing layer can use the dependency as a unit; inward traversal follows its address back to the evidence. If the link is unsupported, leave that crossing gated. Mark observed evidence, deductions, and gated links separately. Do not replace the originating witness with your account of it.
+Nest each recovered dependency under the result it explains. Where the dependency is observed in a subspace, call that subspace its layer. Keep the layer’s address, origin, movement, endpoint, and witness. The containing layer can use a record of the dependency as a unit; inward traversal follows the address back to the evidence. The address does not establish mathematical inclusion. If the link is unsupported, leave the crossing gated. Mark observed evidence, deductions, and gated links separately. Do not replace the originating witness with your account of it.
 
 ### Keep the inverse honest
 

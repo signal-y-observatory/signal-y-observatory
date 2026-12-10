@@ -2,11 +2,11 @@
 
 ## 1. What is a layer?
 
-A **layer** is a bounded space for observing a referent. It holds the locked relation `B − A = r` where an affine comparison applies, the witnesses that establish it, and the conditions for comparing or moving it. When a layer is nested, it is the **inner subspace** of a **containing layer**. The containing layer can refer to, compare, or move the inner layer as a single addressable object without flattening its internal relations.
+A **layer** is the name Signal Y gives to a **subspace** when that subspace is used to bound an observation. The subspace is the mathematical object. Calling it a layer describes how the work is organized within it: what referent is held fixed, what can vary, and which evidence supports a move. When the comparison is affine, the locked displacement is `B − A = r`.
 
 A layer is not necessarily a level of complexity, a physical dimension, a step in time, or a particular programming language. Those are possible properties of a layer, not its definition.
 
-The boundary fixes the scope of the observation, not a metric bound. Here **subspace** names a nested layer in the architecture. Use **affine subspace** only when an affine inclusion into the containing carrier is established. An address alone does not establish that inclusion.
+The boundary fixes the scope of the observation, not a metric bound. **Affine subspace** keeps its standard mathematical meaning: a subset of an affine carrier closed under affine combinations. The ledger records where to recover the subspace, its lock, and its witnesses. An address does not establish that the subspace exists or that one subspace is included in another.
 
 A **gate** is the condition for taking a named step within a layer or across a layer boundary. For a step between an inner subspace and its containing layer, it names what must remain invariant, including the locked relation where applicable, and the witness or check that establishes the link. If that evidence is absent, insufficient, or incompatible with the layer’s conditions, the step stays **gated**. Record the unmet condition and stop at that link; keep the supported part of the trace.
 
@@ -78,7 +78,7 @@ However, that continuity must be established. It cannot simply be assumed becaus
 
 ## 4. A relationship becomes a layer
 
-**Nesting** is the inclusion of an inner layer in a containing layer. The containing layer can work with the inner layer through one address while its retained relations and witnesses remain available at their own addresses. This is where recursive nesting begins.
+**Nesting** is inclusion when one subspace lies inside another. A containing layer can also carry a record of an inner layer as one addressable object. That record preserves access to the inner layer and its witnesses; it is not the mathematical inclusion itself.
 
 At the foundational level, we have:
 
@@ -86,7 +86,7 @@ At the foundational level, we have:
 (A_0,B_0,r_0)
 ```
 
-Once that relationship is established, the entire relationship can become an object of observation within another layer.
+Once that relationship is established, its record can become an object of observation in a containing layer. Here `L₀` names the record of the relationship, not the subspace of points in which the comparison was made.
 
 ```math
 L_0=(A_0,B_0,r_0)
@@ -224,7 +224,7 @@ Otherwise, repeated traversal gradually converts assumptions into apparent facts
 
 ## 8. Language itself contains layers
 
-This is particularly important because Signal Y was developed through observing and externalizing relational movement in human reasoning.
+Language can describe what is held and what moves in a layer. A sentence, an observation, and an encoded value are different representations; naming them does not establish an affine inclusion between them.
 
 Consider the sentence:
 
