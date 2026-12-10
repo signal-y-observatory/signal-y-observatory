@@ -224,7 +224,11 @@ Otherwise, repeated traversal gradually converts assumptions into apparent facts
 
 ## 8. Language itself contains layers
 
-Language can describe what is held and what moves in a layer. A sentence, an observation, and an encoded value are different representations; naming them does not establish an affine inclusion between them.
+Every character, letter, or word can be the starting point of a new observation. In Signal Y, observing it establishes a subspace for that observation: what the mark refers to, what is held fixed, and what can be compared. A character can be observed on its own or as part of a word without those two observations becoming the same.
+
+Take `A`. As a letter, it can be compared with another letter by its shape. In `B − A = r`, it names a source point. Even inside that equation, two uses of `A` need not name the same point: the reference position of a door and the starting value in a ledger belong to different carriers. Same mark, different subspaces. A shared name is not evidence that the referent or the comparison carried over.
+
+Before moving a word or symbol across layers, identify what it refers to in each subspace and what witness connects the two. If that link is missing, keep the crossing gated. The mark alone does not establish an affine carrier or an inclusion between carriers.
 
 Consider the sentence:
 

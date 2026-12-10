@@ -54,6 +54,10 @@ From the endpoint, recover the immediate producer, then what selected and suppli
 
 Nest each recovered dependency under the result it explains. Where the dependency is observed in a subspace, call that subspace its layer. Keep the layer’s address, origin, movement, endpoint, and witness. The containing layer can use a record of the dependency as a unit; inward traversal follows the address back to the evidence. The address does not establish mathematical inclusion. If the link is unsupported, leave the crossing gated. Mark observed evidence, deductions, and gated links separately. Do not replace the originating witness with your account of it.
 
+### Check the subspace behind a word
+
+Treat every observed character, letter, or word in the subspace established by that observation. The same spelling is not proof of the same referent or carrier. Before carrying a symbol into another layer, name what it refers to on each side and retain the witness that connects them. Keep the crossing gated if no witness supports it.
+
 ### Keep the inverse honest
 
 For an observation `b = π(x)`, retain the admissible preimage `{x in X_adm : π(x) = b}`. Equal outputs need not have the same source. If multiple origins remain possible, state what would distinguish them. If a projection loses ordering, membership, or state, do not fill the loss by assumption.
