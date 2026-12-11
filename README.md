@@ -6,7 +6,7 @@ This is an independent observational and operational framework, not a completed 
 
 ## Abstract
 
-This report describes a metacognitive practice centered on observing cognitive movement and preserving relationships across representational layers. It distinguishes originating observation from language, representation, and output. Through externalization (artifacting), nesting, gating, tracing, and backward recovery, cognitive activity is made externally inspectable without requiring direct control of outputs. AI, language, mathematics, and computation function as external layers rather than originating observers. The system is intended as a repeatable observational method that individuals can apply to their own cognition; its integrated effectiveness has not been established by controlled experiment.
+This report describes a metacognitive practice centered on observing cognitive movement and preserving relationships as their representation changes. It distinguishes originating observation from language, representation, and output. Through externalization (artifacting), nesting, gating, tracing, and backward recovery, cognitive activity is made externally inspectable without requiring direct control of outputs. AI, language, mathematics, and computation supply external representations, not originating observers. A new representation is not yet a layer: that depends on whether the three lattices close under the same locked relation. The system is intended as a repeatable observational method that individuals can apply to their own cognition; its integrated effectiveness has not been established by controlled experiment.
 
 <details>
 <summary>Historical artifacts and development records</summary>
@@ -21,20 +21,21 @@ This report describes a metacognitive practice centered on observing cognitive m
 
 The basic unit is two distinguishable states and the relationship between them (A/B/R). In a shared affine carrier, the particular relation $B - A = r$ expresses a displacement independent of the choice of origin. The capital $R$ names the relation under observation; the lower-case $r$ names the displacement in this affine case. When the investigation begins with an observed result $B$, the fact that it is the starting point of the investigation does not make it the beginning of the movement. A candidate $A$ still needs a witness. Relationships can themselves become elements of further relationships, allowing complexity via nesting rather than new primitives at every layer.
 
+**Subspace math.** The three lattices collide under the locked relation and create the bounded subspace. The affine lattice fixes the shape of the comparison, the exact-subset lattice fixes what is witnessed, and the residue-cylinder lattice tracks what still fits after projection. They must account for the same relation without substituting one kind of evidence for another. A **layer** is that subspace once the collision has closed it. If required evidence is missing, the step stays **gated** and no new subspace is created for it. Keep the candidate, the evidence already retained, and the missing condition.
 <details>
 <summary>Detailed ledger: observations, affine structure, and the three lattices</summary>
 
 ### 1. What is a layer?
 
-A **layer** is the name Signal Y gives to a **subspace** when that subspace is used to bound an observation. The subspace is the mathematical object. Calling it a layer describes how the work is organized within it: what referent is held fixed, what can vary, and which evidence supports a move. When the comparison is affine, the locked displacement is `B − A = r`.
+A **layer** is the bounded subspace created when the three-lattice collision closes under one locked relation. A referent can already be held and a candidate boundary can already be drawn before closure; neither creates a layer on its own. When the comparison is affine, the locked displacement is `B - A = r`.
 
 A layer is not necessarily a level of complexity, a physical dimension, a step in time, or a particular programming language. Those are possible properties of a layer, not its definition.
 
-The boundary fixes the scope of the observation, not a metric bound. **Affine subspace** keeps its standard mathematical meaning: a subset of an affine carrier closed under affine combinations. The ledger records where to recover the subspace, its lock, and its witnesses. An address does not establish that the subspace exists or that one subspace is included in another.
+The boundary fixes the scope of the observation, not a metric bound. **Affine subspace** keeps its standard mathematical meaning: a subset of an affine carrier closed under affine combinations. Here **collision** means that the three lattice accounts close together under a lock; it does not mean taking a set intersection of three lattices or that every bounded layer is itself an affine subspace in that technical sense. The ledger records where to recover the established subspace, its lock, and its witnesses. An address alone does not establish existence or inclusion.
 
-A **gate** is the condition for taking a named step within a layer or across a layer boundary. For a step between an inner subspace and its containing layer, it names what must remain invariant, including the locked relation where applicable, and the witness or check that establishes the link. If that evidence is absent, insufficient, or incompatible with the layer’s conditions, the step stays **gated**. Record the unmet condition and stop at that link; keep the supported part of the trace.
+A **gate** names the invariant and the evidence required for a particular step. At formation, a failed gate means the collision has not closed and the proposed layer does not exist. At traversal, a failed gate blocks the proposed move without undoing a layer that already closed. In either case, retain the evidence already established and record what is missing.
 
-For Signal Y, the purpose of establishing a layer is to control how big the problem is allowed to become. Instead of carrying everything that could possibly relate to an observation, we establish the space necessary to account for the observation itself.
+Set a candidate boundary to control the size of the problem. The collision must close within that scope; resemblance to another case is not a reason to add states or witnesses.
 
 A layer must distinguish between:
 
@@ -44,7 +45,7 @@ A layer must distinguish between:
 * What can be recovered from the space.
 * What remains outside the available evidence.
 
-Without those distinctions, the layer is merely a grouping of information.
+These distinctions specify what a candidate must account for. The candidate becomes a layer only at closure.
 
 ### 2. The anatomy of a layer
 
@@ -100,7 +101,7 @@ A thing can be renamed, readdressed, translated, nested or represented different
 
 However, that continuity must be established. It cannot simply be assumed because two representations appear similar.
 
-### 4. A relationship becomes a layer
+### 4. A relationship can become an input to another layer
 
 **Nesting** is inclusion when one subspace lies inside another. A containing layer can also carry a record of an inner layer as one addressable object. That record preserves access to the inner layer and its witnesses; it is not the mathematical inclusion itself.
 
@@ -110,7 +111,7 @@ At the foundational level, we have:
 (A_0,B_0,r_0)
 ```
 
-Once that relationship is established, its record can become an object of observation in a containing layer. Here `L₀` names the record of the relationship, not the subspace of points in which the comparison was made.
+Once that relationship is established, its record can become an object of a new comparison. Here `L0` names the record, not the subspace of points in which the comparison was made. A comparison between records supplies a candidate relation for a containing layer; that layer still needs its own three-lattice closure.
 
 ```math
 L_0=(A_0,B_0,r_0)
@@ -140,7 +141,7 @@ Nesting is not the destruction of detail. It is the relocation of detail behind 
 
 The three lattices must remain distinct. They are not three names for the same operation, nor are they necessarily three successive levels of abstraction.
 
-They provide complementary ways of accounting for a bounded problem.
+Each lattice answers a different question about the same locked relation. Their collision closes only when the affine shape, witnessed membership, and residue conditions account for that relation together.
 
 ![Affine structure, exact membership, and residue compatibility account for the same locked referent.](assets/layer-traversal/04-three-lattices.png)
 
@@ -148,7 +149,7 @@ They provide complementary ways of accounting for a bounded problem.
 
 #### 6.1 Affine lattice — establish the shape first
 
-The affine lattice establishes the relevant space before unnecessary detail is introduced.
+The affine lattice establishes the candidate shape before unnecessary detail is introduced. An affine carrier or span alone does not create a layer.
 
 It asks:
 
@@ -156,11 +157,11 @@ What is the relationship? What is being held? What transformations preserve it? 
 
 Its operations may include affine span, intersection, containment and projection.
 
-This is why the sequencing is affine first. The shape of the problem must be established before attempting to populate it.
+This is why the sequencing is affine first: establish what can be compared before deciding what has actually been witnessed.
 
 #### 6.2 Exact-subset lattice — establish what belongs
 
-Once the relevant space is established, the exact-subset lattice accounts for membership.
+Within the candidate shape, the exact-subset lattice accounts for membership. It does not assume the collision has already closed.
 
 It distinguishes what is actually present from what merely could be present.
 
@@ -176,7 +177,7 @@ It determines whether representations agree under the relevant residue condition
 
 A residue is not necessarily an error. It may represent a distinction that another representation does not expose.
 
-The three lattices together allow movement without confusing structural compatibility, exact membership and residue compatibility.
+The collision closes only when each account supports the same locked step. A compatible residue cannot stand in for an exact witness, and a valid displacement cannot stand in for either. Closure creates the bounded subspace; a missing required connection leaves the proposed step gated.
 
 </details>
 
@@ -184,9 +185,9 @@ The three lattices together allow movement without confusing structural compatib
 
 The framework consists of interlocking operations that support externalization, regulation, and recovery:
 
-- **Artifacting:** Externalizing an observation as language, a drawing, a mathematical expression, a conversation, or a computational structure adds a layer without replacing the originating observation.
+- **Artifacting:** Externalizing an observation as language, a drawing, a mathematical expression, a conversation, or a computational structure supplies an artifact for a new comparison without replacing the originating observation. The artifact can be retained even when the step that would establish a layer is gated.
 - **Nesting and bundling:** Containing or grouping structures while retaining their internal identity and distinctions. Compression changes what the outer layer carries directly; it does not delete what is needed to recover the nested structure.
-- **Bounding and gating:** Establishing scope and regulating movement between layers. If the evidence required for a move is missing, the move stays gated and the unresolved relationship remains available for inspection.
+- **Bounding and gating:** Set the scope for a proposed layer and name the evidence required to close it. For an existing layer, gate any proposed traversal on the evidence it requires. A gated attempt remains available for inspection.
 - **Tracing and recovery:** Retaining transitions, corrections, and evidence so an eventuality can be investigated backward. Recovery is not undoing. If several histories fit the held result, sufficient witnesses are needed to distinguish the actual one.
 - **Auditing:** Comparing states against retained evidence to distinguish what remained invariant, what changed, what was introduced, and what remains unresolved.
 
@@ -291,19 +292,19 @@ It does not invent intermediate states simply to make the history continuous.
 
 An orbit is not merely repeated movement or a circular path.
 
-Within Signal Y’s established framing, an orbit accounts for a step in which the three lattice relationships come together under the locked referent.
+An **orbit** is a step in which the three lattice accounts are brought together under one locked relation. They collide over the same step, not over whichever observations happen to share a label or result.
 
-A traversal can contribute to an orbit when the necessary relationships are established.
+When the collision closes, it creates the bounded subspace. That subspace is the layer; the orbit accounts for the step that established it.
 
 ![The referent stays fixed in both diagrams. A missing witness leaves one connection gated.](assets/layer-traversal/06-orbit.png)
 
 *The referent stays fixed in both diagrams. A missing witness leaves one connection gated.*
 
-If a required connection is missing, that step stays gated and the orbit does not close.
+If a required connection is missing, the step stays gated, the orbit does not close, and no new subspace is created. The offered pins and the missing obligation remain available.
 
 If the referent changes, the ledger must account for that change rather than silently treating the new referent as the original.
 
-If the relationship closes, its orbit can be carried as one addressable object in a containing layer, with its own witnesses still available inside.
+A closed orbit can be carried as one addressable object in a containing layer, with its own witnesses still available. Using that object in a new comparison does not close the outer collision on its own.
 
 This creates the possibility of nested orbits without requiring all lower-level movements to be recomputed.
 
@@ -361,7 +362,7 @@ A complete traversal system should maintain the following distinctions.
 | Composition | Established traversals may be composed when their interfaces and conditions agree. |
 | Verification | A claim cannot inherit verification merely through proximity to a verified claim. |
 | Gating | Stop at a link whose required witness is missing; record what would permit traversal. |
-| Growth | New layers can be established without rewriting established ancestry. |
+| Growth | New layers form through their own witnessed closure without rewriting established ancestry. |
 | Independence | Changing the representation does not silently change the held problem. |
 
 These are proposed ledger-level contracts. Their formal implementation and verification must be established individually.
@@ -377,7 +378,7 @@ The system separates controlling an output from regulating the conditions under 
 
 ### 14. How the design lets work loop across layers
 
-A loop crosses layers when a result in one representation raises a question that can only be answered in another. A total may be enough to report a result, but not enough to explain which entries produced it. Signal Y keeps the total fixed as the **eventuality** while the question about its source gets its own bounded layer. That layer can be investigated without changing the result or expanding the original problem to include everything about the source.
+A loop crosses layers when a result in one representation raises a question that can only be answered in another. A total may be enough to report a result, but not enough to explain which entries produced it. Signal Y keeps the total fixed as the **eventuality** and bounds the candidate comparison around its source. The source layer forms only if the three lattices close that comparison under the lock. Until then, the question and the evidence can be kept without changing the result or claiming a layer was created.
 
 The **affine lock** states what is being compared and on which carrier. In one affine carrier, if two witnessed steps meet at the same intermediate state `C`, their displacements compose:
 
@@ -387,40 +388,40 @@ The **affine lock** states what is being compared and on which carrier. In one a
 
 The containing layer can use the net displacement without carrying every intermediate step in its working view. But the equation does not recover `C` from `r`. Two paths can produce the same result. **Exact membership** records which witnesses belong to the path under examination. **Residue compatibility** keeps the other paths that still fit after a projection hides a distinction. An **orbit** is one step where those three accounts meet under the same lock. Repeating or revisiting a step does not establish an orbit.
 
-For example, hold the reported total `100`. A run log ties it to `60+40`, but the receipt behind the `40` entry is missing. The sum can be checked in the arithmetic layer. The run log distinguishes this bundle from another sum such as `70+30`. Neither the arithmetic nor the log establishes where that particular `40` came from. The **gate** names the missing receipt and the condition it must meet: it must belong to that exact entry. The gate blocks that claim about the source, not the arithmetic check or the supported trace behind `60`.
+For example, hold the reported total `100`. A run log ties it to `60+40`, but the receipt behind the `40` entry is missing. The arithmetic checks out, and the run log distinguishes this bundle from `70+30`. Neither establishes where that particular `40` came from. The **gate** names the missing receipt: it must belong to that exact entry. The collision for the source of `40` does not close, so no layer is created for that step. The arithmetic and the supported trace behind `60` remain intact.
 
 This is how the design lets the work move. Follow an address inward to inspect a witness, move laterally by naming what the new representation preserves, and return outward with the relationship that the evidence supports. The ledger keeps those connections so the next pass can resume at the exact question that changed. If the receipt arrives, check it against the gated entry and replay the recovered steps to the same held total. If it does not, carry forward the supported relationship and leave that source gated. There is less room for drift because neither the words nor the format have to re-establish what the result is, which evidence belongs to it, or where the evidence stops.
 
 </details>
 
-## Human–AI as an external layer
+## Human-AI as an external mirror
 
-AI is treated as a mirror layer, not an originating observer. Discrepancies between an originating observation and an AI-generated representation become additional observable relationships that can be corrected and retained as further artifacts. A fluent response can repeat the same words while changing what they refer to. Working backward from the response means recovering the observation and locating that change rather than accepting the response as the source.
+AI supplies a mirror representation, not an originating observer. Discrepancies between an originating observation and an AI-generated representation become candidates for comparison that can be corrected and retained as artifacts. A fluent response can repeat the same words while changing what they refer to. Working backward means recovering the observation and locating that change; the response is not the source and does not by itself establish a layer.
 
 <details>
 <summary>Detailed ledger: language, characters, and the originating referent</summary>
 
-### 8. Language itself contains layers
+### 8. Language can start a new observation
 
-Every character, letter, or word can be the starting point of a new observation. In Signal Y, observing it establishes a subspace for that observation: what the mark refers to, what is held fixed, and what can be compared. A character can be observed on its own or as part of a word without those two observations becoming the same.
+Any character, letter, or word can start an observation. Placing a mark in a string establishes where it was seen, not what it refers to. That observation supplies a candidate comparison. A layer is created only if the three lattices close the comparison under a locked relation to the referent. Observing a character on its own and observing it as part of a word need not establish the same subspace.
 
-Take `A`. As a letter, it can be compared with another letter by its shape. In `B − A = r`, it names a source point. Even inside that equation, two uses of `A` need not name the same point: the reference position of a door and the starting value in a ledger belong to different carriers. Same mark, different subspaces. A shared name is not evidence that the referent or the comparison carried over.
+Take `A`. It can be compared as a letter by its shape. In `B - A = r`, it marks a source point. Even inside that equation, two uses of `A` need not name the same point: the closed position of a door and the starting value in a ledger belong to different carriers. The same mark is not evidence that the two comparisons share a referent or a subspace.
 
-Before moving a word or symbol across layers, identify what it refers to in each subspace and what witness connects the two. If that link is missing, keep the crossing gated. The mark alone does not establish an affine carrier or an inclusion between carriers.
+Before carrying a word or symbol across layers, recover the referent in each comparison and identify the witness that connects them. If that link is missing, the crossing stays gated. The mark alone does not establish an affine carrier, a layer, or an inclusion between carriers.
 
 Consider the sentence:
 
 The door is ajar.
 
-At the linguistic layer, this is a sentence.
+In language, this is a sentence.
 
-At the observational layer, it describes a state.
+As an observation, it records a door in a particular position.
 
-At the relational layer, the door’s current position can be compared with another position.
+The relational comparison asks how that position differs from a reference position.
 
-At the geometric layer, that relationship may be represented by an angular displacement.
+Geometry can represent that difference by an angular displacement.
 
-At the computational layer, that displacement may be represented by a numerical value.
+Computation can encode the measured displacement as a number.
 
 Language
 
@@ -442,7 +443,7 @@ Computation
 
 A measured or encoded angle.
 
-Each layer exposes something different.
+Each representation exposes something different. None becomes a new layer merely by being named.
 
 But notice what happens when we traverse backward from the numerical representation.
 
@@ -478,7 +479,7 @@ This is an observational and operational model. Individual practices can be docu
 
 ### Proof layers and the academic review gate
 
-Each layer answers a different question about the same held result. Evidence can be carried from one layer to the next only when the correspondence is established. Start at the claim, work backward to the exact statement and its witnesses, and stop where the required evidence is absent. A result in one layer does not close a gate in another.
+These proof layers are distinct settings in which an obligation about the same held result can be examined. The headings identify kinds of evidence, not claims that all their gates have closed. To carry a result between them, start at the claim, work backward to the exact statement and its witnesses, and stop at the missing correspondence. A Lean check does not close an implementation, manuscript, or independent-review gate by itself.
 
 <details>
 <summary>Follow a result through the observational, mathematical, executable, publication, and academic layers</summary>
@@ -495,7 +496,7 @@ A positive recovery case has a different gate. For [`recover_relation`](SignalY/
 
 #### 3. Lean proof and trust: Which exact statement was checked?
 
-Lean checks declarations against their stated types, hypotheses, and dependencies. In the [three-lattice sequence](SignalY/ThreeLatticeSequence.lean), `advance_locked` proves that the modeled advance retains the root relation. `affine_locked_repeat` also establishes alignment with a target predicate after two advances, under the stated closure and source conditions. These are obligations on a formal model, not observations about a person.
+Lean checks declarations against their stated types, hypotheses, and dependencies. In the [three-lattice sequence](SignalY/ThreeLatticeSequence.lean), `advance_locked` proves that the modeled advance retains the root relation. `affine_locked_repeat` also establishes alignment with a target predicate after two advances, under the stated closure and source conditions. These checks support specific parts of the sequence. They do not certify a general layer-formation theorem for every observation or make the operational framework an empirical result.
 
 Use the declaration and its [audit](Audit.lean), toolchain, source revision, and axiom report to identify what was checked. A successful build establishes the checked targets at that state. It does not by itself establish that all declarations are axiom-free or kernel-only; the [verification record](VERIFICATION.md) distinguishes standard Lean axioms from historical certificates that rely on native computation. Nor does Lean decide whether a formal statement adequately represents the originating observation.
 
@@ -509,7 +510,7 @@ Locate the wording in the [proof manuscript](publications/SignalY.pdf) or [readi
 
 #### 6. Independent academic review: Can another observer examine the same work and its limits?
 
-This is the layer the project is seeking to have observed. It asks for independent scrutiny of the work, not an endorsement of the entire framework. A reviewer can start with one held claim and a pinned revision, read the formal statement and the manuscript wording side by side, reproduce the relevant check, inspect its hypotheses and dependencies, and try a case where a witness is missing. For the recovery example, one question is whether the prose carries the injectivity condition all the way to its conclusion. The ternary collision supplies a case in which replacing that condition with agreement of projected outputs would fail.
+Independent academic review is the proof layer the project seeks to have observed; it is not yet established by publishing the work. A reviewer can start with one held claim and a pinned revision, read the formal statement and manuscript wording side by side, reproduce the relevant check, inspect its hypotheses and dependencies, and try a case where a witness is missing. For the recovery example, one question is whether the prose carries injectivity all the way to its conclusion. The ternary projection example shows why agreement of projected outputs is not a substitute for injectivity.
 
 An independent report could record what the reviewer reproduced, what the formal model captures, where the claim is stronger than the evidence, and how the result relates to prior research. Record the scope and the reviewer's actual findings rather than marking the entire framework as reviewed. Public availability, an internal rerun, and a machine-checked theorem do not establish external academic review. No independent academic review is claimed here.
 
@@ -526,7 +527,7 @@ Consider an operation represented in Lean, Rust and C++.
 
 The language changes. The intended relationship may remain the same.
 
-| Layer | Representation |
+| Medium | Representation |
 | --- | --- |
 | Natural language | Describes the intended relationship. |
 | Mathematics | Establishes its formal structure. |
@@ -593,7 +594,7 @@ The work shifts toward establishing the correspondence.
 
 This is what makes layers useful.
 
-A layer allows the problem to remain bounded.
+The three lattices collide under a locked relation. Their closure creates the bounded subspace that is called a layer. If the required evidence is missing, the step remains gated, and no new layer is created.
 
 Traversal allows the representation to change.
 
