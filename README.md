@@ -1,4 +1,4 @@
-# Signal Y: Bounded Layers and Recoverable Traversal
+# Signal Y: Bounded Layers, Locked Relations, Recoverable Movement
 
 ## Disclaimer
 
