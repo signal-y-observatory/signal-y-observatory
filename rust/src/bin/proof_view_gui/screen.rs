@@ -29,7 +29,9 @@ use crossterm::{
 use std::{sync::{Arc, atomic::{AtomicBool, Ordering}, mpsc::{self, Receiver}}, thread, time::{Duration, Instant}};
 use unicode_width::UnicodeWidthChar;
 
+#[cfg(test)]
 const WALKTHROUGH_BUNDLE: &str = "Signal Y starter.sybundle";
+#[cfg(test)]
 const WALKTHROUGH_REPORT: &str = "walkthrough-comparison.txt";
 
 const INK: Color = Color::Rgb { r: 234, g: 235, b: 250 };
@@ -4202,9 +4204,16 @@ mod tests {
         use std::fs;
         let root = repo_root();
         let paths = ["proof-view-projection-boundary.tsv","proof-view-shared-parent.tsv","proof-view-recovery-fiber.tsv"];
+        let canonical_root = root.canonicalize().unwrap();
         for (_, path, anchor) in PROOF_VIEW_LAYERS {
-            assert!(repo_layer_text(root, path).unwrap().contains(anchor), "unresolved viewer pin: {path}");
+            assert!(repo_layer_text(&canonical_root, path).unwrap().contains(anchor), "unresolved viewer pin: {path}");
         }
+        let denied = env::temp_dir().join(format!("finite-scope-{}-{}.tsv", std::process::id(),
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        fs::write(&denied, format!("signal-y-repo-layers-v1\nresult=Out of scope\nmath={}\n", tracework_certificate::NAME)).unwrap();
+        let rejection = RepoLayers::from_manifest(denied.to_str().unwrap(), None).err();
+        fs::remove_file(denied).unwrap();
+        assert_eq!(rejection.as_deref(), Some("Tracework certificates are outside this finite replay release."));
         assert!(registered_handoff::find("SignalY.RepositoryOriginShift.origin_shift").is_none());
         assert!(registered_handoff::find("SignalY.PositionalCarryLoopContract.accepted_loop_contract").is_none());
         assert!(registered_handoff::find("SignalY.BackwardAdditiveRecovery.recovery_spec").is_none());

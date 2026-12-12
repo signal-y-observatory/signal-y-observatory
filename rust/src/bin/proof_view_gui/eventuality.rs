@@ -1147,6 +1147,7 @@ fn require_build(p: &PortableStep, build: &Fingerprint) -> io::Result<()> {
     Ok(())
 }
 
+#[cfg(test)]
 pub(super) fn match_walkthrough_pair(bundle: &str, inputs: &[String;2]) -> Result<(Vec<String>,String),String> {
     let held = parse_reverse_path(&inputs[0]).map_err(|e|format!("Invalid held receipt: {e}"))?;
     let pasted = parse_reverse_path(&inputs[1]).map_err(|e|format!("Invalid pasted receipt: {e}"))?;
