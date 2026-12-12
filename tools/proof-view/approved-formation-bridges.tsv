@@ -1,0 +1,3 @@
+projection	distinctness
+SignalY.ProjectionBoundary.shared_parent	SignalY.ProjectionBoundary.distinct_children
+SignalY.RepositoryRecoveryCase.shared_parent_nonzero	SignalY.RepositoryRecoveryCase.distinct_children_nonzero

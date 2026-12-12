@@ -1,0 +1,5 @@
+HISTORICAL RUST REPLAY: 1701 comparisons passed.
+Tested source revision: ee59a1bb8a52c659d41618ee0a88eeaf88eaa5b9
+From rust/: cargo test --locked --target-dir target/layer-evidence --test backward_positional_correspondence -- --ignored --nocapture
+Compared Rust complete words and lower prefixes against the exact embedded Lean source at sampled widths 0, 1, 2, 4, 8, 39.
+Opening this pin does not rerun Rust. The finite comparison is not an implementation proof.

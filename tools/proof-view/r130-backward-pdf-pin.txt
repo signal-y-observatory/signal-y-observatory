@@ -1,0 +1,6 @@
+R130 proof-link edition: section 7.317, physical p.297, linked receipt p.461.
+Every projection preserves this recovery.
+The original integer is not determined by one finite residue.
+PDF object: 6e8a97c493778cee6757c35e710ab6726f62f858:publications/SignalY.pdf
+PDF SHA-256: a7424b1875c9a87aa724efe4d491e8dd1a4f46712d6cc7a1a49326eab6140b6b
+Embedded Lean SHA-256: 63330ee8498d1af2ee27e3e1bdbc247e72745e0ffe134f5f0cfe52655e5cb678

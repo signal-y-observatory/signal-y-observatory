@@ -1,0 +1,4 @@
+signal-y-repo-layers-v1
+result=The words decoded from 0 and 3 share the same one-digit projection.
+math=registered:SignalY.ProjectionBoundary.shared_parent
+Lean declaration	SignalY/ProjectionBoundary.lean	theorem shared_parent :

@@ -1,0 +1,12 @@
+import SignalY.ProofViewRepositoryProjection
+@REVIEWED_SOURCE@
+open SignalY.ProofView.RepositoryProjection
+def source_pinned_projection_gate := apply_collision @CHECKED@ @DISTINCT@
+#eval do
+  let (w,n,original,substitute,parent) := caseIndices @CHECKED@
+  IO.println s!"SYREPO|CASE|{w}|{n}|{original}|{substitute}|{parent}"
+  let (admitted, formedSubstitute) := caseVerdicts @CHECKED@
+  match admitted with
+  | none => throw (IO.userError "exact witness unexpectedly gated")
+  | some a => IO.println s!"SYREPO|VERDICT|{a}|{formedSubstitute}"
+#print axioms source_pinned_projection_gate
