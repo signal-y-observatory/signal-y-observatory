@@ -204,8 +204,8 @@ struct RepoIntake {
 const PROOF_VIEW_LAYERS: [(&str,&str,&str);5] = [
     ("Repository documentation","tools/proof-view/LAYER-EVIDENCE.md","--bin proof_view -- --gui"),
     ("Rust entry point","rust/src/bin/proof_view.rs","return gui::run(target);"),
-    ("Rust to Lean boundary","rust/src/bin/proof_view_gui/eventuality.rs","run_checker(&[\"lean\",\"--trust=0\",\"tools/proof-view/eventuality_run.lean\"]"),
-    ("Lean execution","tools/proof-view/eventuality_run.lean","have newSupport : child.carrier newWord := (step_from"),
+    ("Rust to Lean boundary","rust/src/bin/proof_view_gui/eventuality.rs","let (out,elapsed) = run_checker(&[\"lean\",\"--trust=0\",\"tools/proof-view/eventuality_run.lean\"]"),
+    ("Lean execution","tools/proof-view/eventuality_run.lean","tape.extend (current.formHop next drop h (index != withhold))"),
     ("Lean declaration","SignalY/ProofViewEventuality.lean","theorem step_from"),
 ];
 
@@ -4206,7 +4206,7 @@ mod tests {
         let paths = ["proof-view-projection-boundary.tsv","proof-view-shared-parent.tsv","proof-view-recovery-fiber.tsv"];
         let canonical_root = root.canonicalize().unwrap();
         for (_, path, anchor) in PROOF_VIEW_LAYERS {
-            assert!(repo_layer_text(&canonical_root, path).unwrap().contains(anchor), "unresolved viewer pin: {path}");
+            repo_layer_witness(&canonical_root, path, anchor).expect("unresolved finite viewer pin");
         }
         let denied = env::temp_dir().join(format!("finite-scope-{}-{}.tsv", std::process::id(),
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
