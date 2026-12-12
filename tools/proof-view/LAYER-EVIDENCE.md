@@ -1,9 +1,9 @@
 # Evidence for the witnessed finite layer
 
-[Clean-checkout acceptance audit for f45ec09](LAYER-ACCEPTANCE-f45ec09.md).
-
-[Manuscript companion and exact PDF locator](../../publications/Finite-Layer-Formation-Supplement.md).
-[Claim audit and checked residue-to-gate bridge](../../publications/Finite-Layer-Claim-Audit.md).
+This checkout packages the finite layer replay, not the full Observatory
+feature set or a manuscript release. Use Windows, Git with the public
+baseline in history, the pinned Lean toolchain through Lake, and Rust
+with Cargo.
 
 The held claim is deliberately narrower than the README's general
 architecture: in the finite ternary model, a bounded layer forms only
@@ -36,8 +36,7 @@ completed receipt. The regular Rust suite also runs; the seven named
 live checks are additional. The parent-only archive drill verifies that
 a reopen makes a fresh Lean check, keeps both saved files unchanged,
 and rejects a record that attempts to add a witness. The signed Lean replay and the signed intake
-have their own logs. The version-2 receipt supplements, rather than
-replaces, the version-1 record and the earlier manuscript companion.
+have their own logs. The receipt certifies the checks in this run, not the other viewer panels.
 
 **Boundary:** Lean proves the stated finite propositions under their
 formal inputs. The Rust tests exercise the viewer and its handling of
