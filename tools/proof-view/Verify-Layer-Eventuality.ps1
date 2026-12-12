@@ -10,6 +10,15 @@ try {
     $status = @(& git status --porcelain)
     if ($LASTEXITCODE -ne 0 -or $status.Count) { throw 'This verification record requires a clean checkout.' }
 
+    # The viewer reads these exact public blobs, not the working copies.
+    $readmeBase = '6e8a97c493778cee6757c35e710ab6726f62f858'
+    foreach ($source in @('README.md', 'SignalY/Recovery.lean')) {
+        & git --no-replace-objects cat-file -e ('{0}:{1}' -f $readmeBase, $source)
+        if ($LASTEXITCODE -ne 0) {
+            throw "Public README pin needs $source from $readmeBase. Fetch full main history and retry."
+        }
+    }
+
     $suffix = '{0}-{1}' -f [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ'), $PID
     $bundle = Join-Path '.lake/build/proof-view' "layer-evidence-$suffix"
     New-Item -ItemType Directory -Path $bundle -Force | Out-Null
@@ -45,8 +54,8 @@ try {
         })
     }
 
-    Invoke-RecordedCheck -Name lean_build -Program lake -Arguments @('build','+SignalY.ProofViewEventuality','+SignalY.ProofViewNestedGate','+SignalY.ProofViewSignedFiber') -Expected 'Build completed successfully'
-    $modulePaths = @('SignalY/ProofViewEventuality','SignalY/ProofViewNestedGate','SignalY/ProofViewManuscriptLink','SignalY/ProofViewSignedWindow','SignalY/ProofViewSignedFiber') | ForEach-Object {
+    Invoke-RecordedCheck -Name lean_build -Program lake -Arguments @('build','+SignalY.ProofViewEventuality','+SignalY.ProofViewNestedGate','+SignalY.ProofViewSignedFiber','+SignalY.RepositoryRecoveryCase','+SignalY.ProofViewRepositoryProjection') -Expected 'Build completed successfully'
+    $modulePaths = @('SignalY/ProofViewEventuality','SignalY/ProofViewNestedGate','SignalY/ProofViewManuscriptLink','SignalY/ProofViewSignedWindow','SignalY/ProofViewSignedFiber','SignalY/RepositoryRecoveryCase','SignalY/ProofViewRepositoryProjection') | ForEach-Object {
         ".lake/build/lib/lean/$_.olean"
     }
     $modules = [ordered]@{}
@@ -87,6 +96,14 @@ try {
         )
         signed_parent_archive_reopens_gated_without_rewriting = 'PARENT ARCHIVE PASSED:'
         terminal_eventuality_writes_bound_receipts = @()
+        readme_claim_windows_receipt = @(
+            "README_REF|$readmeBase|README.md:358",
+            'VERDICT|parent=4|retained=4|substitute=13|GATED',
+            'ADDRESS|exact|Ok(())',
+            'ADDRESS|absent|Err("Missing or unreadable source: SignalY/Recovery.lean Lean was not run.")',
+            'ADDRESS|substituted|Err("Changed input: SignalY/Recovery.lean; Lean was not run.")',
+            'ADDRESS|restored|Ok(())'
+        )
     }
     foreach ($case in $cases.GetEnumerator()) {
         Invoke-RecordedCheck -Name $case.Key -Program cargo -Arguments ($cargo + @($case.Key,'--','--ignored','--nocapture')) -Expected (@($case.Value) + @('test result: ok. 1 passed;'))
@@ -107,6 +124,7 @@ try {
         toolchain = (Get-Content lean-toolchain -Raw).Trim()
         scope = 'Finite ternary layer formation, exact witness, nested replay and bounded signed-window encoding in Lean, and Windows terminal checks through the Rust viewer.'
         excluded = @('Arbitrary observations or proof of their encodings','Signed coordinates outside the stated windows; displacement preservation after truncation','Lean/Rust semantic equivalence','Manuscript-wide certification','Independent academic or empirical validation')
+        public_readme_pin = [ordered]@{ revision = $readmeBase; path = 'README.md'; line = 358 }
         compiled_artifacts = $modules
         checks = @($checks.ToArray())
     }

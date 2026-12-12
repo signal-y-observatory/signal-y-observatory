@@ -32,8 +32,12 @@ A successful run writes a new `receipt.json` and the individual logs
 under `.lake/build/proof-view/layer-evidence-*/`. It binds the checks to
 the source revision, pinned toolchain, compiled Lean artifact hashes,
 and individual log hashes. A failure leaves logs but does not write a
-completed receipt. The regular Rust suite also runs; the seven named
-live checks are additional. The parent-only archive drill verifies that
+completed receipt. The regular Rust suite also runs; the eight named
+live checks are additional. The public README membership check reads
+the pinned README and recovery theorem from Git history. It checks that
+source 4 forms the layer while 13, which shares its parent, stays gated.
+Missing or changed source bytes gate the replay before Lean runs;
+restoring the original bytes lets the archived receipt recheck. The parent-only archive drill verifies that
 a reopen makes a fresh Lean check, keeps both saved files unchanged,
 and rejects a record that attempts to add a witness. The signed Lean replay and the signed intake
 have their own logs. The receipt certifies the checks in this run, not the other viewer panels.
