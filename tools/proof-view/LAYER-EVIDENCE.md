@@ -32,7 +32,7 @@ A successful run writes a new `receipt.json` and the individual logs
 under `.lake/build/proof-view/layer-evidence-*/`. It binds the checks to
 the source revision, pinned toolchain, compiled Lean artifact hashes,
 and individual log hashes. A failure leaves logs but does not write a
-completed receipt. The regular Rust suite also runs; the eight named
+completed receipt. The regular Rust suite also runs; the nine named
 live checks are additional. The public README membership check reads
 the pinned README and recovery theorem from Git history. It checks that
 source 4 forms the layer while 13, which shares its parent, stays gated.
@@ -41,6 +41,20 @@ restoring the original bytes lets the archived receipt recheck. The parent-only 
 a reopen makes a fresh Lean check, keeps both saved files unchanged,
 and rejects a record that attempts to add a witness. The signed Lean replay and the signed intake
 have their own logs. The receipt certifies the checks in this run, not the other viewer panels.
+
+The supported interactive entry is:
+
+~~~powershell
+cargo run --locked --manifest-path rust/Cargo.toml --bin proof_view -- --gui
+~~~
+
+Run the replay first to build the Lean obligations. For repository handoffs,
+use the three checked fixtures at the checkout root:
+[projection boundary](../../proof-view-projection-boundary.tsv),
+[shared parent](../../proof-view-shared-parent.tsv), and
+[recovery fiber](../../proof-view-recovery-fiber.tsv). The full walkthrough,
+Tracework certificates, and manuscript-specific viewer handoffs are not
+part of this release.
 
 **Boundary:** Lean proves the stated finite propositions under their
 formal inputs. The Rust tests exercise the viewer and its handling of

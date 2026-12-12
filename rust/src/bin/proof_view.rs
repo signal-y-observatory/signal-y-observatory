@@ -391,10 +391,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut smoke = false;
     let mut args = env::args().skip(1).peekable();
     if args.peek().is_some_and(|arg|arg=="--walkthrough") {
-        args.next();
-        let folder = args.next().filter(|p|!p.is_empty()).ok_or("Usage: proof_view --walkthrough <sample-folder>")?;
-        if args.next().is_some() {return Err("Expected one walkthrough sample folder".into());}
-        return gui::run_walkthrough(Path::new(&folder));
+        return Err("GATED: The full walkthrough is outside this finite replay release.".into());
     }
     if args.peek().is_some_and(|arg|arg=="--repo-container") {
         args.next();
@@ -418,7 +415,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             "--gui-smoke" => smoke = true,
             "--catalog" => forced_menu = true,
             "--help" | "-h" => {
-                println!("proof_view [--gui|--list|--catalog|--once] [short name or qualified Lean theorem]\nproof_view --walkthrough <sample-folder>\nproof_view --repo-container <absolute-manifest.tsv>\nproof_view --recheck-reverse-path <receipt.txt|->\nBuild the theorem module with Lake first.");
+                println!("proof_view [--gui|--list|--catalog|--once] [short name or qualified Lean theorem]\nproof_view --repo-container <absolute-manifest.tsv>\nproof_view --recheck-reverse-path <receipt.txt|->\nBuild the theorem module with Lake first.");
                 return Ok(());
             }
             _ if !arg.starts_with('-') && target.is_none() => target = Some(arg),

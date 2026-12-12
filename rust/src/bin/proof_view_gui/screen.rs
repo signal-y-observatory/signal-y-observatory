@@ -200,8 +200,8 @@ struct RepoIntake {
 // The first bounded repository container follows the viewer's own
 // documented entry point to the exact Lean obligation used by a move.
 const PROOF_VIEW_LAYERS: [(&str,&str,&str);5] = [
-    ("Repository documentation","tools/proof-view/README.md","--bin proof_view -- --walkthrough"),
-    ("Rust entry point","rust/src/bin/proof_view.rs","gui::run_walkthrough(Path::new(&folder))"),
+    ("Repository documentation","tools/proof-view/LAYER-EVIDENCE.md","--bin proof_view -- --gui"),
+    ("Rust entry point","rust/src/bin/proof_view.rs","return gui::run(target);"),
     ("Rust to Lean boundary","rust/src/bin/proof_view_gui/eventuality.rs","run_checker(&[\"lean\",\"--trust=0\",\"tools/proof-view/eventuality_run.lean\"]"),
     ("Lean execution","tools/proof-view/eventuality_run.lean","have newSupport : child.carrier newWord := (step_from"),
     ("Lean declaration","SignalY/ProofViewEventuality.lean","theorem step_from"),
@@ -328,7 +328,10 @@ impl RepoLayers {
             .ok_or("A bounded result= statement is required.")?.to_owned();
         let math = lines.next().and_then(|line|line.strip_prefix("math="));
         let linked = math == Some(eventuality::STEP);
-        let certificate = math == Some(tracework_certificate::NAME);
+        if math == Some(tracework_certificate::NAME) {
+            return Err("Tracework certificates are outside this finite replay release.".into());
+        }
+        let certificate = false;
         let registered = math.and_then(|s|s.strip_prefix("registered:")).and_then(registered_handoff::find);
         if !linked && !certificate && registered.is_none() && math != Some("gated") {
             return Err("Set math=gated or name a supported exact Lean handoff.".into());
@@ -1567,6 +1570,7 @@ impl App {
         Ok(())
     }
 
+    #[cfg(test)]
     fn start_walkthrough(&mut self,folder: &Path) -> Result<(),String> {
         let bundle = folder.join(WALKTHROUGH_BUNDLE);
         let bundle_path = Self::local_checked_bundle_path(bundle.to_str().ok_or("Expected a UTF-8 starter bundle path.")?)
@@ -3992,10 +3996,6 @@ pub(super) fn run(target: &str) -> Result<(), Box<dyn std::error::Error>> {
     run_app(|app| {app.pin(target.into()); Ok(())})
 }
 
-pub(super) fn run_walkthrough(folder: &Path) -> Result<(), Box<dyn std::error::Error>> {
-    run_app(|app| app.start_walkthrough(folder))
-}
-
 pub(super) fn run_repo_container(manifest: &str) -> Result<(), Box<dyn std::error::Error>> {
     run_app(|app|app.start_repo_container(manifest))
 }
@@ -4202,6 +4202,12 @@ mod tests {
         use std::fs;
         let root = repo_root();
         let paths = ["proof-view-projection-boundary.tsv","proof-view-shared-parent.tsv","proof-view-recovery-fiber.tsv"];
+        for (_, path, anchor) in PROOF_VIEW_LAYERS {
+            assert!(repo_layer_text(root, path).unwrap().contains(anchor), "unresolved viewer pin: {path}");
+        }
+        assert!(registered_handoff::find("SignalY.RepositoryOriginShift.origin_shift").is_none());
+        assert!(registered_handoff::find("SignalY.PositionalCarryLoopContract.accepted_loop_contract").is_none());
+        assert!(registered_handoff::find("SignalY.BackwardAdditiveRecovery.recovery_spec").is_none());
         let results = [
             ("SignalY.ProjectionBoundary.projection_not_meet", None),
             ("SignalY.ProjectionBoundary.shared_parent", Some((2,1,0,0,3))),

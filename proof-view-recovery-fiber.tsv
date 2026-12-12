@@ -1,0 +1,5 @@
+signal-y-repo-layers-v1
+result=The three-digit words 4 and 13 share the two-digit parent 4.
+math=registered:SignalY.RepositoryRecoveryCase.shared_parent_nonzero
+General recovery theorem	SignalY/Recovery.lean	theorem truncate_decode :
+Finite Lean declaration	SignalY/RepositoryRecoveryCase.lean	theorem shared_parent_nonzero :

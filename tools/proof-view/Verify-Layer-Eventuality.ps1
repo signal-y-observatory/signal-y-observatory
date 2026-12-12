@@ -96,6 +96,7 @@ try {
         )
         signed_parent_archive_reopens_gated_without_rewriting = 'PARENT ARCHIVE PASSED:'
         terminal_eventuality_writes_bound_receipts = @()
+        registered_handoffs_windows_viewer = @()
         readme_claim_windows_receipt = @(
             "README_REF|$readmeBase|README.md:358",
             'VERDICT|parent=4|retained=4|substitute=13|GATED',

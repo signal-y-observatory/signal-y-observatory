@@ -1,0 +1,5 @@
+signal-y-repo-layers-v1
+result=A shared projected image need not have a shared original witness.
+math=registered:SignalY.ProjectionBoundary.projection_not_meet
+Method statement	SIGNAL-Y.md	shows why a shared projected image need not have a shared original witness.
+Lean declaration	SignalY/ProjectionBoundary.lean	theorem projection_not_meet :
