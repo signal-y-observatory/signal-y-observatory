@@ -6,7 +6,9 @@ Only the two external source line-range ends on physical pp. 510 and 512 changed
 
 These ten standalone supplements are also embedded in the PDF. Their receipts distinguish native Signal Y dependencies pinned at `2adb1081dd8caa84802fc35c2f1c1cc8473a8f1b` from the supplements that use Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. They were checked with Lean 4.36.0 at trust level zero. This is a claim-to-proof update, not a declaration of whole-manuscript coverage, default Lake target admission, or Lean–Rust implementation equivalence.
 
-PDF SHA-256 (519-page link-audited copy): `919135cbde9b3acc6d9fa7513d570ab5610e0bc0cbba7063803c7915326f0c19`
+Current 519-page PDF SHA-256 (reader-path update): `6c6ee9b16a637383b8bf1029a5bb9caa5a7c11e7864da7aa1722e5667bfb4ab9`
+
+Prior 519-page link-audited PDF SHA-256 (standalone replay baseline, preserved as a byte prefix): `919135cbde9b3acc6d9fa7513d570ab5610e0bc0cbba7063803c7915326f0c19`
 
 December 11 replay: all ten attached sources checked again with Lean 4.36.0 at trust level zero: six native, three Mathlib, and one with both dependency sets. The targeted native import build completed 103 jobs. The [declaration-level replay receipt](standalone-replay-2026-12-11.json) records both the embedded source digest and the Windows checkout digest (only line endings differ). This rerun is standalone; it does not recheck the 519-page manuscript as one theorem, integrate these supplements into the default build, or rerun Rust.
 

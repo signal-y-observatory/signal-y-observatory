@@ -51,9 +51,12 @@ The manuscript body and the older §7 receipts still use the locators above. The
 - The reading edition and its source locator are unchanged. Its in-PDF links point to this index so readers can reach the new receipts without changing the stable edition's pagination.
 - The historical tests and bounded verifier receipts concern the revisions, domains, and harnesses they name. Publishing the PDF does not install the candidate checker in the public crate or change the public Lean build.
 
+The front-matter update adds a clickable reader path to physical p. 2 and updates the cover and PDF title. The page order, manuscript body, proof links, and attachments are unchanged. The previous link-audited PDF is retained byte-for-byte as the prefix.
+
 ## Identify this source edition
 
-- Proof manuscript: 519 physical pages, 406-R130 proof-link PDF with two source anchors repaired. SHA-256: `919135cbde9b3acc6d9fa7513d570ab5610e0bc0cbba7063803c7915326f0c19`.
+- Current manuscript: 519 physical pages, 406-R130 reader-path update. SHA-256: `6c6ee9b16a637383b8bf1029a5bb9caa5a7c11e7864da7aa1722e5667bfb4ab9`.
+- Prior link-audited source edition (the one named in the standalone Lean replay): SHA-256: `919135cbde9b3acc6d9fa7513d570ab5610e0bc0cbba7063803c7915326f0c19`.
 - Public reading edition: 59 physical pages. SHA-256: `2c406cc4936bdd5b595d7d5abd06e50479c57afd9724645dd534785a46650e53`.
 - R65 integrated build and regression counts are dated separately in the [R65 ledger](406-R65-Verification.md). No whole-repository build or formal Rust refinement was performed by publishing these PDFs.
 

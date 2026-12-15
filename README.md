@@ -677,7 +677,7 @@ The objective is not to carry everything everywhere. It is to carry what is nece
 
 - [Formal architecture](ARCHITECTURE.md) and [maps between the three lattices](SignalY/ThreeLatticeSequence.lean)
 - [Standalone Signal Y prompt](SIGNAL-Y.md)
-- [406-R130 proof manuscript (519 pages)](publications/SignalY.pdf) and [reading edition (59 pages)](publications/SignalY-Reading-Edition.pdf)
+- [406-R130 proof manuscript: Nested Relations Through Quantum Geometry](publications/SignalY.pdf), 519 pages; [start with the reader path](publications/SignalY.pdf#page=2). The [59-page reading edition](publications/SignalY-Reading-Edition.pdf) is separate.
 - [Chapter 2 and 3 proof map](publications/READING-EDITION-EVIDENCE.md#chapter-2-and-chapter-3-proof-link-pages) and [standalone Lean replay](publications/r130-lean/README.md)
 - [Evidence index](publications/READING-EDITION-EVIDENCE.md) and [verification record](VERIFICATION.md)
 - [Historical artifacts](historical-artifacts/README.md) and [AI-side historical account](historical-artifacts/Signal-Y-The-AI-Side-Historical-Account.md)
