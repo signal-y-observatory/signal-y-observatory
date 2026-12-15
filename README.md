@@ -1,22 +1,24 @@
 # Signal Y: Bounded Layers, Locked Relations, Recoverable Movement
 
-Signal Y is an independent observational and operational framework. Its primary constraint is **recoverable relational continuity**: when an observation changes representation, the established relation and the evidence that connects it to its source must remain recoverable.
+Start with a result. What movement produced it, and what evidence lets you trace that movement back?
 
-The framework starts from one mathematical primitive, the locked affine relation:
+Signal Y is an independent observational and operational framework for keeping a relationship recoverable as its representation changes. In a shared affine carrier, the lock is:
 
 ```math
 B - A = r
 ```
 
-Here $A$ and $B$ are points in a shared affine carrier, and $r$ is their displacement. Moving the coordinate origin leaves $r$ unchanged. A different representation may express $r$ in different coordinates; the gate requires a justified way back to the original displacement and witnesses. Equal projected values alone do not provide that way back.
+$A$ and $B$ are points; $r$ is their displacement. Move both points by the same amount and the difference stays fixed. Keep the lock and its witnesses together: the difference can survive a change of representation even when the new view no longer identifies the source.
+
+**Start here:** [When a layer forms](#when-a-layer-forms) · [Replay a checked example](tools/proof-view/LAYER-EVIDENCE.md) · [Inspect the verification record](VERIFICATION.md)
 
 ## Disclaimer
 
-Core relational structures, including the A/B/R unit in its formal settings and specified nested recovery operations, have been machine-checked in Lean 4. These proofs state which transitions are admissible under their stated hypotheses. The source, artifacts, and continuity records are public for inspection; verification applies to named declarations, tests, and receipts. Full equivalence between the Lean statements, the native implementations, and the prose is not claimed. Signal Y is not a completed cognitive theory and makes no empirical or neurological claim.
+Lean 4 checks specified affine and recovery results under their stated hypotheses. The [verification record](VERIFICATION.md) separates those declarations from executable tests and historical receipts. Full Lean–Rust equivalence and manuscript-wide verification are not established. Signal Y is not a completed cognitive theory and makes no neurological or empirical claim.
 
 ## Abstract
 
-Signal Y describes a metacognitive practice for observing movement and retaining the relationships through which it can be inspected. Artifacting gives an observation an external form. Nesting lets an established relation become an object of further observation; gates, traces, and backward recovery keep the connection to its source inspectable. Language, AI, mathematics, and computation can serve as external representations. In this practice the human remains the originating observer. The integrated practice has not been validated by controlled experiment.
+The practice starts with human observation. Giving an observation an external form creates an artifact that can be inspected. Nesting lets a witnessed relation become an input to another comparison while preserving access to its source. Work backward from the held result, carrying forward each supported link and recording what is missing where the trace stops. Language, AI, mathematics, and computation can help inspect a record; none supplies the originating observation. The integrated practice has not been tested in controlled studies.
 
 <details>
 <summary>Historical artifacts and development records</summary>
@@ -29,27 +31,29 @@ Signal Y describes a metacognitive practice for observing movement and retaining
 
 ## Core observational unit
 
-The basic unit is two distinguishable states and the relation between them (A/B/R). Capital $R$ names the observed relation; lower-case $r$ is the displacement in the affine case. When the investigation begins with an observed result $B$, that fixes where the investigation starts. A candidate $A$ still needs a witness that ties it to the movement that produced the result.
-
-### From one displacement to every finite dimension
-
-On the affine line over $\mathbb{F}_3$, the displacements $0,1,2$ give exactly the additive translations $x\mapsto x+r$, with $r=0$ the identity. This is ordinary arithmetic modulo three. [Galois's 1830 *Sur la théorie des nombres*](https://rcin.org.pl/Content/71219/PDF/WA35_13871_5162_Aeuvres.pdf#page=31) is historical context for finite fields; it is not a source for Signal Y's recovery rule.
-
-In the finite ternary model, the same lock applies in every finite dimension $n$. A move in $\mathbb{F}_3^{n+1}\cong\mathbb{F}_3^n\times\mathbb{F}_3$ can be written as a move of the first $n$ coordinates and a move of the added coordinate. Its displacement is the pair of those differences, so the next dimension uses the same operation rather than a new primitive. The recovery code uses this recursive product explicitly: a zero-width word has one state, and a word of width $n+1$ consists of one ternary digit and a word of width $n$. A common translation leaves the displacement unchanged. For an affine map $f(x)=Mx+t$ in the ternary model, Lean checks $f(B)-f(A)=M(B-A)$ for every finite $n$. The translation $t$ cancels; the linear part $M$ transforms the displacement. If different candidate displacements have the same image under $M$, the mapped result alone cannot recover the original.
-
-The framework's additional requirement is **recovery through the composition**. For instance, with $A=(0,0)$, the moves to $(1,0)$ and $(1,2)$ have the same first-coordinate projection. The visible displacement $1$ does not identify which full displacement occurred. A retained witness must distinguish the original move and satisfy the gate. Without it, the two possibilities stay compatible rather than becoming established members. The recursion extends the finite construction and its witness-preserving records, not the claim that every projection is reversible or every observation has an affine model.
-
-Separate machine-checked results for the finite ternary model: [displacement under affine evaluation](AuditTernaryKernel.lean) (`eval_displacement`), [affine composition](AuditTernaryGroup.lean) (`compose_eval`), [full-width ternary recovery and the projected residue](SignalY/Recovery.lean) (`recover`, `connected_parent`), [orbit recovery with the rule and origin retained](AuditTernaryDigitOrbit.lean) (`digit_orbit_recover`), and [exact nested handoff](SignalY/ProofViewNestedGate.lean) (`join_iff`, `chain_keeps_origin`). The [finite replay evidence](tools/proof-view/LAYER-EVIDENCE.md) shows what the public implementation actually exercises.
+Two distinguishable states and the relation between them form the observational unit (A/B/R). Capital $R$ names the observed relation; lowercase $r$ names the displacement in an affine comparison. If you enter at $B$, that is the start of the investigation, not necessarily the start of the movement. An earlier state $A$ needs a witness that ties it to this result.
 
 ### When a layer forms
 
-The three lattices collide under the same locked relation:
+Each incoming record is accounted for through all three lattices under the same locked relation:
 
-- The **affine lattice** establishes the carrier and the displacement being compared.
-- The **exact-subset lattice** establishes exact membership by identifying which source or composition is witnessed, rather than treating a compatible candidate as the source.
-- The **residue-cylinder lattice** records compatibility by tracking what still fits after projection or truncation, including what the visible result no longer distinguishes.
+| Lattice | What it establishes or retains |
+| --- | --- |
+| **Affine** | The shared carrier and the displacement being compared. |
+| **Exact-subset** | Which source or composition the retained witness establishes. |
+| **Residue-cylinder** | Which candidates still fit after projection and what the visible result no longer distinguishes. |
 
-A **layer** is the bounded subspace formed when all three accounts close under the same lock with the required witnesses. When any witness is missing, the step stays **gated** and no new layer forms. The existing record and the unmet condition remain available. A containing layer can address a completed relation as an object without replacing the lower layer's lock, witnesses, or internal record.
+The three lattices collide under the locked relation. When all three accounts agree and the required witnesses are present, the collision closes and forms a bounded subspace: the **layer**. The boundary limits the scope of the comparison. If a required witness is missing, the proposed step stays **gated** and no new layer forms. Keep the existing record, the compatible candidates, and the exact missing condition. A failed move does not erase a layer that already closed.
+
+**Check the distinction.** In $\mathbb{F}_3^2$, fix $A=(0,0)$ and project onto the first coordinate. Displacements $(1,0)$, $(1,1)$, and $(1,2)$ all project to $1$. The affine comparison states how the projection acts on the locked displacement. The residue retains all three candidates. Exact membership requires a witness for the actual move: if the witness identifies $(1,2)$, the other two still fit the projection but cannot take its place. The [public replay](tools/proof-view/LAYER-EVIDENCE.md) exercises this distinction in a separate, pinned ternary-word case: source 4 is admitted and same-parent source 13 is refused.
+
+### From one displacement to every finite dimension
+
+On the affine line over $\mathbb{F}_3$, the three displacements $0,1,2$ act as translations $x\mapsto x+r$, with $r=0$ the identity. [Galois's 1830 *Sur la théorie des nombres*](https://rcin.org.pl/Content/71219/PDF/WA35_13871_5162_Aeuvres.pdf#page=31) is historical context for finite fields, not a source for Signal Y's recovery rule.
+
+In the finite ternary model, the step from $n$ to $n+1$ pairs an $n$-coordinate displacement with the displacement of one added coordinate. The recovery code uses the same product structure: a zero-width word has one state, and a word of width $n+1$ consists of one ternary digit and a word of width $n$. For an affine map $f(x)=Mx+t$ in this model, Lean checks $f(B)-f(A)=M(B-A)$ for arbitrary finite $n$. The shift $t$ cancels. The matrix $M$ can merge different displacements, so the projected result may need a separate witness to identify the source. Extending the ternary construction does not make every projection reversible or give every observation an affine model.
+
+Separate machine-checked results: [displacement under affine evaluation](AuditTernaryKernel.lean) (`eval_displacement`), [affine composition](AuditTernaryGroup.lean) (`compose_eval`), [full-width recovery and projected residue](SignalY/Recovery.lean) (`recover`, `connected_parent`), [orbit recovery with the rule and origin retained](AuditTernaryDigitOrbit.lean) (`digit_orbit_recover`), and [exact nested handoff](SignalY/ProofViewNestedGate.lean) (`join_iff`, `chain_keeps_origin`).
 
 <details>
 <summary>Detailed ledger: observations, affine structure, and the three lattices</summary>
