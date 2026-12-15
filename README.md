@@ -35,7 +35,11 @@ Two distinguishable states and the relation between them form the observational 
 
 ### When a layer forms
 
-Each incoming record is accounted for through all three lattices under the same locked relation:
+Signal Y follows one relational structure through three unfoldings. The **three relational manifolds** are the affine, exact-subset, and residue-cylinder unfoldings of the same structure. What changes is what each unfolding exposes; the locked relation to the same referent is what connects them.
+
+Here *relational manifold* names an unfolding of that structure. The term does not assert that the three lattices have a smooth-manifold structure.
+
+Each incoming record is accounted for through all three lattices under the same lock:
 
 | Lattice | What it establishes or retains |
 | --- | --- |
