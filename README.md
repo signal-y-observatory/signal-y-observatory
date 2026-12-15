@@ -8,7 +8,7 @@ Signal Y is an independent observational and operational framework for keeping a
 B - A = r
 ```
 
-$A$ and $B$ are points; $r$ is their displacement. Move both points by the same amount and the difference stays fixed. Keep the lock and its witnesses together: the difference can survive a change of representation even when the new view no longer identifies the source.
+$A$ and $B$ are points; $r$ is their displacement. Move both points by the same amount and the difference stays fixed. Keep the lock and its witnesses together. A new view may preserve all or part of the displacement without identifying the original source or the path.
 
 **Design premise.** Signal Y proposes that the same relational structure unfolds recursively throughout reality. An established relation can itself become the referent of another comparison. At each step the same three unfoldings apply: affine, exact-subset, and residue-cylinder. Three describes how the structure unfolds, not how many times it can unfold. The Lean results establish specified constructions and recovery conditions; they do not establish that every relation in reality is covered.
 
@@ -45,13 +45,15 @@ Each incoming record is accounted for through all three lattices under the same 
 
 | Lattice | What it establishes or retains |
 | --- | --- |
-| **Affine** | The shared carrier and the displacement being compared. |
+| **Affine** | The shared carrier, the displacement, and any affine flat containing the comparison. |
 | **Exact-subset** | Which source or composition the retained witness establishes. |
-| **Residue-cylinder** | Which candidates still fit after projection and what the visible result no longer distinguishes. |
+| **Residue-cylinder** | The fiber of compatible candidates after projection and what the visible result no longer distinguishes. |
 
 The three lattices collide under the locked relation. When all three accounts agree and the required witnesses are present, the collision closes and forms a bounded subspace: the **layer**. The boundary limits the scope of the comparison. If a required witness is missing, the proposed step stays **gated** and no new layer forms. Keep the existing record, the compatible candidates, and the exact missing condition. A failed move does not erase a layer that already closed.
 
-**Check the distinction.** In $\mathbb{F}_3^2$, fix $A=(0,0)$ and project onto the first coordinate. Displacements $(1,0)$, $(1,1)$, and $(1,2)$ all project to $1$. The affine comparison states how the projection acts on the locked displacement. The residue retains all three candidates. Exact membership requires a witness for the actual move: if the witness identifies $(1,2)$, the other two still fit the projection but cannot take its place. The [public replay](tools/proof-view/LAYER-EVIDENCE.md) exercises this distinction in a separate, pinned ternary-word case: source 4 is admitted and same-parent source 13 is refused.
+**Flat, fiber, layer.** A **flat** is an affine subspace, written $p+V$ in coordinates, where $V$ is a linear space of directions. A **fiber** is the set of inputs that give one specified output. For an affine map $P(x)=Mx+t$, a nonempty fiber through $p$ is the flat $p+\ker M$: $P(x)=P(p)$ exactly when $M(x-p)=0$. An empty fiber supplies no candidate. The [affine-fiber formalization](SignalY/GlobalAffineFiber.lean) expresses the corresponding recovery through a common-kernel correction for a bundle of additive observations.
+
+In $\mathbb{F}_3^2$, fix $A=(0,0)$ and let $P(x,y)=x$. The observed first coordinate $1$ has fiber $P^{-1}(\{1\})=\{(1,0),(1,1),(1,2)\}$. As geometry, this is the flat $(1,0)+\operatorname{span}\{(0,1)\}$. As residue, it is the set of candidate displacements still compatible with the observation. Exact membership requires a witness for the actual move: if the witness establishes $(1,2)$, the other two still fit the projection but cannot take its place. The **layer** holds the locked move and its witnesses together with these compatibility conditions. The flat and fiber can be the same point set without being the whole layer. The [public replay](tools/proof-view/LAYER-EVIDENCE.md) exercises this distinction in a separate, pinned ternary-word case: source 4 is admitted and same-parent source 13 is refused.
 
 ### From one displacement to every finite dimension
 
@@ -70,7 +72,7 @@ A **layer** is the bounded subspace created when the three-lattice collision clo
 
 A layer is not necessarily a level of complexity, a physical dimension, a step in time, or a particular programming language. Those are possible properties of a layer, not its definition.
 
-The boundary fixes the scope of the observation, not a metric bound. **Affine subspace** keeps its standard mathematical meaning: a subset of an affine carrier closed under affine combinations. Here **collision** means that the three lattice accounts close together under a lock; it does not mean taking a set intersection of three lattices or that every bounded layer is itself an affine subspace in that technical sense. The ledger records where to recover the established subspace, its lock, and its witnesses. An address alone does not establish existence or inclusion.
+The boundary fixes the scope of the observation, not a metric bound. **Flat** and **affine subspace** name the affine geometry; a flat is closed under affine combinations. A scope boundary or an arbitrary subset of a flat need not itself be a flat. Here **collision** means that the three lattice accounts close together under a lock; it does not mean taking a set intersection of three lattices or that every bounded layer is itself an affine subspace in that technical sense. The ledger records where to recover the established subspace, its lock, and its witnesses. An address alone does not establish existence or inclusion.
 
 A **gate** names the invariant and the evidence required for a particular step. At formation, a failed gate means the collision has not closed and the proposed layer does not exist. At traversal, a failed gate blocks the proposed move without undoing a layer that already closed. In either case, retain the evidence already established and record what is missing.
 
@@ -627,7 +629,7 @@ Signal Y is an affine-first, proof-bounded harness for recoverable relational mo
 
 The larger purpose of layer traversal is to investigate how far relational simplification can go.
 
-If a relationship can be established within a bounded affine space, and that relationship can be preserved while changing representations, then the original problem does not necessarily need to be solved again in every representation.
+If the comparison is scoped within an affine carrier and its relationship is preserved across representations, the original problem need not be solved again in every representation.
 
 The work shifts toward establishing the correspondence.
 
