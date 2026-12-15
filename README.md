@@ -10,6 +10,8 @@ B - A = r
 
 $A$ and $B$ are points; $r$ is their displacement. Move both points by the same amount and the difference stays fixed. Keep the lock and its witnesses together: the difference can survive a change of representation even when the new view no longer identifies the source.
 
+**Design premise.** Signal Y proposes that the same relational structure unfolds recursively throughout reality. An established relation can itself become the referent of another comparison. At each step the same three unfoldings apply: affine, exact-subset, and residue-cylinder. Three describes how the structure unfolds, not how many times it can unfold. The Lean results establish specified constructions and recovery conditions; they do not establish that every relation in reality is covered.
+
 **Start here:** [When a layer forms](#when-a-layer-forms) · [Replay a checked example](tools/proof-view/LAYER-EVIDENCE.md) · [Inspect the verification record](VERIFICATION.md)
 
 ## Disclaimer
