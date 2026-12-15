@@ -2,13 +2,13 @@
 
 The starting observation is that working backward from a result is ordinary human thinking. This prompt makes that practice explicit and checkable during a handoff: keep the result tied to its source, distinguish evidence from inference, and leave unsupported links gated. It is not a model of the brain.
 
-See [How the design lets work loop across layers](README.md#14-how-the-design-lets-work-loop-across-layers) for how the method carries work forward and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
+See [How the design lets work loop across flats](README.md#14-how-the-design-lets-work-loop-across-flats) for how the method carries work forward and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
 
 Signal Y is a mathematical / verification-first relational harness, not a conventional agent-runtime harness.
 
 Most current “harness engineering” work (the Anthropic-style long-running agents, Codex-style instruction+tool+state systems, CLAUDE.md / progressive-disclosure scaffolds, etc.) treats the harness as an operational wrapper around a model: instructions, tools, memory, feedback loops, and evaluation gates that keep the model useful and bounded while it acts.
 
-Signal Y is different in kind. It is built around a single mathematical primitive—the locked affine relation (B - A = r)—and then layers exact membership and residue compatibility on top of it. The Lean developments are not optional checks or post-hoc tests; they are the guardrails. An admissible movement is one that preserves the locked relation (or an explicitly nested successor of it) under the proved transport, recovery, and projection properties. Everything else is outside the harness by construction.
+Signal Y is different in kind. It is built around a single mathematical primitive—the locked affine relation (B - A = r)—and checks exact membership and residue compatibility under the same lock. The Lean developments are not optional checks or post-hoc tests; they are the guardrails. An admissible movement is one that preserves the locked relation (or an explicitly nested successor of it) under the proved transport, recovery, and projection properties. Everything else is outside the harness by construction.
 
 So the closest description is:
 
@@ -52,11 +52,11 @@ Start from the result to explain: an output, a state change, an artifact, or a c
 
 From the endpoint, recover the immediate producer, then what selected and supplied it. Follow the actual dependency: caller, configuration, input, generator, definition, or prior result. For each edge, retain direct evidence at the pinned revision. A name, comment, or possible call path is not evidence that the edge was taken.
 
-Nest each recovered dependency under the result it explains. Where the dependency is observed in a subspace, call that subspace its layer. Keep the layer’s address, origin, movement, endpoint, and witness. The containing layer can use a record of the dependency as a unit; inward traversal follows the address back to the evidence. The address does not establish mathematical inclusion. If the link is unsupported, leave the crossing gated. Mark observed evidence, deductions, and gated links separately. Do not replace the originating witness with your account of it.
+Nest each recovered dependency under the result it explains. Where the dependency is represented in an affine subspace, identify that flat. Keep the flat’s address, origin, movement, endpoint, and witness. The containing flat can use a record of the dependency as a unit; inward traversal follows the address back to the evidence. The address does not establish mathematical inclusion. If the link is unsupported, leave the crossing gated. Mark observed evidence, deductions, and gated links separately. Do not replace the originating witness with your account of it.
 
 ### Check the subspace behind a word
 
-Treat every observed character, letter, or word in the subspace established by that observation. The same spelling is not proof of the same referent or carrier. Before carrying a symbol into another layer, name what it refers to on each side and retain the witness that connects them. Keep the crossing gated if no witness supports it.
+Treat every observed character, letter, or word in the subspace established by that observation. The same spelling is not proof of the same referent or carrier. Before carrying a symbol into another flat, name what it refers to on each side and retain the witness that connects them. Keep the crossing gated if no witness supports it.
 
 ### Keep the inverse honest
 

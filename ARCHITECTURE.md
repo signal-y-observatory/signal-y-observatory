@@ -25,11 +25,13 @@ A and B retain their distinction. R specifies their connection. Movement changes
 | Tracework | Execution and integration |
 | Ledger | Observation, ancestry and recovery |
 
-### Nested layers and carriers
+<a name="nested-layers-and-carriers"></a>
 
-A **layer** is a subspace used to scope an observation. **Subspace** names the mathematical object; **layer** names its role in the work. Inward traversal follows a retained address to the subspace and its witnesses. Outward traversal lets a containing layer use a record of the inner layer as one object. A gate states the invariant and evidence needed for the crossing or recovery claim.
+### Nested flats and carriers
 
-An **affine subspace** is closed under affine combinations in its ambient carrier. Mathematical nesting is inclusion of subspaces; carrying an address for an inner layer is not proof of that inclusion. For different carriers, specify the representation map and its applicable hypotheses. This vocabulary does not change the formal definitions below.
+A **flat** is an affine subspace used to scope a comparison. Inward traversal follows a retained address to the flat and its witnesses. Outward traversal lets a containing flat use a record of the inner flat as one object. A gate states the invariant and evidence needed for the crossing or recovery claim.
+
+An **affine subspace** is closed under affine combinations in its ambient carrier. Mathematical nesting is inclusion of subspaces; carrying an address for an inner flat is not proof of that inclusion. For different carriers, specify the representation map and its applicable hypotheses. This vocabulary does not change the formal definitions below.
 
 ## 2. Relational transport
 
@@ -229,7 +231,7 @@ Related development directions:
 | Ledger | Retain and exchange recoverable observations and ancestry |
 | Domain integration | Introduce additional structures through explicit carrier mappings and relationships |
 
-The Lean repository contains the mathematical layer. Rust execution, the proof container and Ledger integration are separate development work.
+The Lean repository contains the formal mathematics. Rust execution, the proof container and Ledger integration are separate development work.
 
 ## 12. Verification and source
 

@@ -1,4 +1,4 @@
-# Signal Y: Bounded Layers, Locked Relations, Recoverable Movement
+# Signal Y: Bounded Flats, Locked Relations, Recoverable Movement
 
 Start with a result. What movement produced it, and what evidence lets you trace that movement back?
 
@@ -12,7 +12,7 @@ $A$ and $B$ are points; $r$ is their displacement. Move both points by the same 
 
 **Design premise.** Signal Y proposes that the same relational structure unfolds recursively throughout reality. An established relation can itself become the referent of another comparison. At each step the same three unfoldings apply: affine, exact-subset, and residue-cylinder. Three describes how the structure unfolds, not how many times it can unfold. The Lean results establish specified constructions and recovery conditions; they do not establish that every relation in reality is covered.
 
-**Start here:** [When a layer forms](#when-a-layer-forms) · [Replay a checked example](tools/proof-view/LAYER-EVIDENCE.md) · [Inspect the verification record](VERIFICATION.md)
+**Start here:** [When a step through a flat is admitted](#when-a-step-through-a-flat-is-admitted) · [Replay a checked example](tools/proof-view/LAYER-EVIDENCE.md) · [Inspect the verification record](VERIFICATION.md)
 
 ## Disclaimer
 
@@ -35,7 +35,9 @@ The practice starts with human observation. Giving an observation an external fo
 
 Two distinguishable states and the relation between them form the observational unit (A/B/R). Capital $R$ names the observed relation; lowercase $r$ names the displacement in an affine comparison. If you enter at $B$, that is the start of the investigation, not necessarily the start of the movement. An earlier state $A$ needs a witness that ties it to this result.
 
-### When a layer forms
+<a name="when-a-layer-forms"></a>
+
+### When a step through a flat is admitted
 
 Signal Y follows one relational structure through three unfoldings. The **three relational manifolds** are the affine, exact-subset, and residue-cylinder unfoldings of the same structure. What changes is what each unfolding exposes; the locked relation to the same referent is what connects them.
 
@@ -49,11 +51,11 @@ Each incoming record is accounted for through all three lattices under the same 
 | **Exact-subset** | Which source or composition the retained witness establishes. |
 | **Residue-cylinder** | The fiber of compatible candidates after projection and what the visible result no longer distinguishes. |
 
-The three lattices collide under the locked relation. When all three accounts agree and the required witnesses are present, the collision closes and forms a bounded subspace: the **layer**. The boundary limits the scope of the comparison. If a required witness is missing, the proposed step stays **gated** and no new layer forms. Keep the existing record, the compatible candidates, and the exact missing condition. A failed move does not erase a layer that already closed.
+The three lattices must agree under the same locked relation before a step through a bounded flat is admitted. The affine geometry gives the flat; the exact witness establishes the move; the residue tracks which alternatives still fit. If required evidence is missing, the step stays **gated**. Keep the existing record, the compatible candidates, and the missing condition. This does not erase any previously admitted step.
 
-**Flat, fiber, layer.** A **flat** is an affine subspace, written $p+V$ in coordinates, where $V$ is a linear space of directions. A **fiber** is the set of inputs that give one specified output. For an affine map $P(x)=Mx+t$, a nonempty fiber through $p$ is the flat $p+\ker M$: $P(x)=P(p)$ exactly when $M(x-p)=0$. An empty fiber supplies no candidate. The [affine-fiber formalization](SignalY/GlobalAffineFiber.lean) expresses the corresponding recovery through a common-kernel correction for a bundle of additive observations.
+**Flat and fiber.** A **flat** is an affine subspace, written $p+V$ in coordinates, where $V$ is a linear space of directions. A **fiber** is the set of inputs that give one specified output. For an affine map $P(x)=Mx+t$, a nonempty fiber through $p$ is the flat $p+\ker M$: $P(x)=P(p)$ exactly when $M(x-p)=0$. An empty fiber supplies no candidate. The [affine-fiber formalization](SignalY/GlobalAffineFiber.lean) expresses the corresponding recovery through a common-kernel correction for a bundle of additive observations.
 
-In $\mathbb{F}_3^2$, fix $A=(0,0)$ and let $P(x,y)=x$. The observed first coordinate $1$ has fiber `{(1,0), (1,1), (1,2)}`. This is also the flat `x = 1`: start at `(1,0)` and add any scalar multiple of `(0,1)`. As residue, it is the set of candidate displacements still compatible with the observation. Exact membership requires a witness for the actual move: if the witness establishes $(1,2)$, the other two still fit the projection but cannot take its place. The **layer** holds the locked move and its witnesses together with these compatibility conditions. The flat and fiber can be the same point set without being the whole layer. The [public replay](tools/proof-view/LAYER-EVIDENCE.md) exercises this distinction in a separate, pinned ternary-word case: source 4 is admitted and same-parent source 13 is refused.
+In $\mathbb{F}_3^2$, fix $A=(0,0)$ and let $P(x,y)=x$. The observed first coordinate $1$ has fiber `{(1,0), (1,1), (1,2)}`. This is also the flat `x = 1`: start at `(1,0)` and add any scalar multiple of `(0,1)`. As residue, it is the set of candidate displacements still compatible with the observation. Exact membership requires a witness for the actual move: if the witness establishes $(1,2)$, the other two still fit the projection but cannot take its place. The ledger binds the locked move and its witnesses to the flat and its compatibility conditions. The flat and fiber can be the same point set without identifying the witnessed move. The [public replay](tools/proof-view/LAYER-EVIDENCE.md) exercises this distinction in a separate, pinned ternary-word case: source 4 is admitted and same-parent source 13 is refused.
 
 ### From one displacement to every finite dimension
 
@@ -66,19 +68,21 @@ Separate machine-checked results: [displacement under affine evaluation](AuditTe
 <details>
 <summary>Detailed ledger: observations, affine structure, and the three lattices</summary>
 
-### 1. What is a layer?
+<a name="1-what-is-a-layer"></a>
 
-A **layer** is the bounded subspace created when the three-lattice collision closes under one locked relation. A referent can already be held and a candidate boundary can already be drawn before closure; neither creates a layer on its own. When the comparison is affine, the locked displacement is `B - A = r`.
+### 1. What is a flat?
 
-A layer is not necessarily a level of complexity, a physical dimension, a step in time, or a particular programming language. Those are possible properties of a layer, not its definition.
+A **bounded flat** is an affine subspace used to scope a comparison under a locked displacement, `B - A = r`. Drawing the candidate geometry does not admit a move through it. Admission requires the three lattice accounts and the required witnesses.
 
-The boundary fixes the scope of the observation, not a metric bound. **Flat** and **affine subspace** name the affine geometry; a flat is closed under affine combinations. A scope boundary or an arbitrary subset of a flat need not itself be a flat. Here **collision** means that the three lattice accounts close together under a lock; it does not mean taking a set intersection of three lattices or that every bounded layer is itself an affine subspace in that technical sense. The ledger records where to recover the established subspace, its lock, and its witnesses. An address alone does not establish existence or inclusion.
+The flat describes which points can be compared; it does not specify a time step, a level of complexity, or a programming language.
 
-A **gate** names the invariant and the evidence required for a particular step. At formation, a failed gate means the collision has not closed and the proposed layer does not exist. At traversal, a failed gate blocks the proposed move without undoing a layer that already closed. In either case, retain the evidence already established and record what is missing.
+The boundary fixes the scope of the observation, not a metric bound. A flat is closed under affine combinations; an arbitrary subset of a flat need not be a flat. **Collision** means that the three accounts agree under the lock. It is not a set intersection of three lattices. The ledger retains addresses for the flat, its lock, and its witnesses. An address alone does not establish inclusion or admission.
+
+A **gate** names the invariant and the evidence required for a step. If a first step fails, no admission is recorded for the candidate flat. If a later traversal fails, the earlier accepted record remains intact. In either case, keep the evidence already established and record what is missing.
 
 Set a candidate boundary to control the size of the problem. The collision must close within that scope; resemblance to another case is not a reason to add states or witnesses.
 
-A layer must distinguish between:
+The record for an admitted step must distinguish between:
 
 * What is being held fixed.
 * What is allowed to change.
@@ -86,19 +90,21 @@ A layer must distinguish between:
 * What can be recovered from the space.
 * What remains outside the available evidence.
 
-These distinctions specify what a candidate must account for. The candidate becomes a layer only at closure.
+These distinctions specify what a candidate must account for. The step through the candidate flat is admitted only at closure.
 
-### 2. The anatomy of a layer
+<a name="2-the-anatomy-of-a-layer"></a>
 
-![Two comparable states in a bounded affine layer. The arrow is displacement, not the path.](assets/layer-traversal/01-anatomy.png)
+### 2. The anatomy of a flat
 
-*Two comparable states in a bounded affine layer. The arrow is displacement, not the path.*
+![Two comparable states in a bounded affine flat. The arrow is displacement, not the path.](assets/layer-traversal/01-anatomy.png)
+
+*Two comparable states in a bounded affine flat. The arrow is displacement, not the path.*
 
 | Component | Function |
 | --- | --- |
 | Referent | The thing being accounted for. |
 | Anchor | Establishes the reference against which movement is recovered. |
-| Carrier | Contains the admissible elements of the layer. |
+| Carrier | Contains the admissible elements of the flat. |
 | Boundary | Establishes the scope of the observation. |
 | A | One observed state. |
 | B | Another observed state. |
@@ -110,7 +116,7 @@ These distinctions specify what a candidate must account for. The candidate beco
 | Residue | Accounts for what remains under a specified comparison or projection. |
 | Eventuality | The result held fixed while its supporting movement is recovered. |
 
-The layer contains more than the states themselves. It contains the conditions under which those states can legitimately be compared.
+The flat contains the states. The ledger records the conditions under which those states can legitimately be compared.
 
 ### 3. The affine foundation
 
@@ -136,15 +142,17 @@ B'-A'=B-A=r
 
 The representation has changed, but the displacement has not.
 
-This is foundational to layer traversal because Signal Y is concerned with whether a relationship survives a change of representation.
+This is foundational to flat traversal because Signal Y is concerned with whether a relationship survives a change of representation.
 
 A thing can be renamed, readdressed, translated, nested or represented differently without necessarily becoming a different thing.
 
 However, that continuity must be established. It cannot simply be assumed because two representations appear similar.
 
-### 4. A relationship can become an input to another layer
+<a name="4-a-relationship-can-become-an-input-to-another-layer"></a>
 
-**Nesting** is inclusion when one subspace lies inside another. A containing layer can also carry a record of an inner layer as one addressable object. That record preserves access to the inner layer and its witnesses; it is not the mathematical inclusion itself.
+### 4. A relationship can become an input to another flat
+
+**Nesting** is inclusion when one subspace lies inside another. A containing flat can also carry a record of an inner flat as one addressable object. That record preserves access to the inner flat and its witnesses; it is not the mathematical inclusion itself.
 
 At the foundational level, we have:
 
@@ -152,7 +160,7 @@ At the foundational level, we have:
 (A_0,B_0,r_0)
 ```
 
-Once that relationship is established, its record can become an object of a new comparison. Here `L0` names the record, not the subspace of points in which the comparison was made. A comparison between records supplies a candidate relation for a containing layer; that layer still needs its own three-lattice closure.
+Once that relationship is established, its record can become an object of a new comparison. Here `L0` names the record, not the subspace of points in which the comparison was made. A comparison between records supplies a candidate relation for a containing flat; that flat still needs its own three-lattice closure.
 
 ```math
 L_0=(A_0,B_0,r_0)
@@ -166,11 +174,11 @@ A_1=L_0,\qquad B_1=L'_0
 
 Their comparison establishes another relationship, provided an appropriate comparison operation exists.
 
-The containing layer compares `L₀` and `L′₀` as addressable objects. It does not replace either inner layer with the result of that comparison. Each inner layer retains its own lock and witnesses. If the containing layer uses a different carrier, establish how it represents the inner layer before making a recovery claim.
+The containing flat compares `L₀` and `L′₀` as addressable objects. It does not replace either inner flat with the result of that comparison. Each inner flat retains its own lock and witnesses. If the containing flat uses a different carrier, establish how it represents the inner flat before making a recovery claim.
 
-![An outer layer compares two relationships as objects without losing their retained internal records.](assets/layer-traversal/02-nesting.png)
+![An outer flat compares two relationships as objects without losing their retained internal records.](assets/layer-traversal/02-nesting.png)
 
-*An outer layer compares two relationships as objects without losing their retained internal records.*
+*An outer flat compares two relationships as objects without losing their retained internal records.*
 
 This allows Signal Y to account for growth without continuously expanding the original problem.
 
@@ -190,7 +198,7 @@ Each lattice answers a different question about the same locked relation. Their 
 
 #### 6.1 Affine lattice — establish the shape first
 
-The affine lattice establishes the candidate shape before unnecessary detail is introduced. An affine carrier or span alone does not create a layer.
+The affine lattice establishes the candidate shape before unnecessary detail is introduced. An affine carrier or span alone does not establish an admissible step.
 
 It asks:
 
@@ -218,7 +226,7 @@ It determines whether representations agree under the relevant residue condition
 
 A residue is not necessarily an error. It may represent a distinction that another representation does not expose.
 
-The collision closes only when each account supports the same locked step. A compatible residue cannot stand in for an exact witness, and a valid displacement cannot stand in for either. Closure creates the bounded subspace; a missing required connection leaves the proposed step gated.
+The collision closes only when each account supports the same locked step. A compatible residue cannot stand in for an exact witness, and a valid displacement cannot stand in for either. Closure admits the step through the bounded flat; a missing required connection leaves it gated.
 
 </details>
 
@@ -226,9 +234,9 @@ The collision closes only when each account supports the same locked step. A com
 
 The framework consists of interlocking operations that support externalization, regulation, and recovery:
 
-- **Artifacting:** Externalizing an observation as language, a drawing, a mathematical expression, a conversation, or a computational structure supplies an artifact for a new comparison without replacing the originating observation. The artifact can be retained even when the step that would establish a layer is gated.
-- **Nesting and bundling:** Containing or grouping structures while retaining their internal identity and distinctions. Compression changes what the outer layer carries directly; it does not delete what is needed to recover the nested structure.
-- **Bounding and gating:** Set the scope for a proposed layer and name the evidence required to close it. For an existing layer, gate any proposed traversal on the evidence it requires. A gated attempt remains available for inspection.
+- **Artifacting:** Externalizing an observation as language, a drawing, a mathematical expression, a conversation, or a computational structure supplies an artifact for a new comparison without replacing the originating observation. The artifact can be retained even when the step that would establish a flat is gated.
+- **Nesting and bundling:** Containing or grouping structures while retaining their internal identity and distinctions. Compression changes what the outer flat carries directly; it does not delete what is needed to recover the nested structure.
+- **Bounding and gating:** Set the scope for a proposed flat and name the evidence required to close it. For an existing flat, gate any proposed traversal on the evidence it requires. A gated attempt remains available for inspection.
 - **Tracing and recovery:** Retaining transitions, corrections, and evidence so an eventuality can be investigated backward. Recovery is not undoing. If several histories fit the held result, sufficient witnesses are needed to distinguish the actual one.
 - **Auditing:** Comparing states against retained evidence to distinguish what remained invariant, what changed, what was introduced, and what remains unresolved.
 
@@ -237,9 +245,11 @@ These operations are recursive: any component can itself become an object of obs
 <details>
 <summary>Detailed ledger: traversal, witnesses, orbits, and contracts</summary>
 
-### 5. What is layer traversal?
+<a name="5-what-is-layer-traversal"></a>
 
-**Traversal** is a witnessed move within a layer or across layer boundaries. **Recovery** is the work of following retained addresses and witnesses back to an earlier state or an inner subspace while keeping the eventuality fixed. A gate determines whether a particular move or recovery claim is supported.
+### 5. What is flat traversal?
+
+**Traversal** is a witnessed move within a flat or across flat boundaries. **Recovery** is the work of following retained addresses and witnesses back to an earlier state or an inner subspace while keeping the eventuality fixed. A gate determines whether a particular move or recovery claim is supported.
 
 It is not simply moving from one level to another.
 
@@ -253,15 +263,15 @@ There are several forms of traversal.
 
 #### Internal traversal
 
-Movement between states within the same bounded layer. The governing representation remains fixed.
+Movement between states within the same bounded flat. The governing representation remains fixed.
 
 #### Inward traversal
 
-Moving from the containing layer into an inner subspace through its retained address to recover internal relationships, dependencies, and witnesses.
+Moving from the containing flat into an inner subspace through its retained address to recover internal relationships, dependencies, and witnesses.
 
 #### Outward traversal
 
-Making an established inner subspace available as one addressable object in its containing layer. The outer representation need not carry every internal record, but it must retain the link needed to recover any record it claims to preserve.
+Making an established inner subspace available as one addressable object in its containing flat. The outer representation need not carry every internal record, but it must retain the link needed to recover any record it claims to preserve.
 
 #### Lateral traversal
 
@@ -269,9 +279,9 @@ Changing representations while retaining an established relationship. A move fro
 
 #### Backward traversal
 
-Holding the eventuality fixed and following established links back toward its source. A backward trace can cross a layer boundary, but it is not an inverse of a projection that discarded witnesses.
+Holding the eventuality fixed and following established links back toward its source. A backward trace can cross a flat boundary, but it is not an inverse of a projection that discarded witnesses.
 
-These directions can be combined. A traversal may enter a layer, move backward through its ancestry, change representations, and return outward with a newly established relationship.
+These directions can be combined. A traversal may enter a flat, move backward through its ancestry, change representations, and return outward with a newly established relationship.
 
 The ledger accounts for that entire movement.
 
@@ -287,8 +297,8 @@ It does not merely store conclusions. It stores the relationships necessary to a
 | Referent | What the observation concerns. |
 | Boundary | Where the observation begins and ends. |
 | Eventuality | What is being held fixed. |
-| Layer address | Where the relationship currently resides. |
-| Parent address | The address of the containing layer. |
+| Flat address | Where the relationship currently resides. |
+| Parent address | The address of the containing flat. |
 | Source address | Where the evidence originated. |
 | Affine lock | The structural conditions being preserved. |
 | Exact membership | The elements actually established. |
@@ -305,7 +315,9 @@ The ledger should preserve the difference between an observation, an inference, 
 
 Otherwise, repeated traversal gradually converts assumptions into apparent facts.
 
-### 9. Partial entry into a layer
+<a name="9-partial-entry-into-a-layer"></a>
+
+### 9. Partial entry into a flat
 
 A person does not need to observe the beginning of a movement to begin tracing it.
 
@@ -329,13 +341,15 @@ The ledger keeps the link to unavailable ancestry gated until sufficient witness
 
 It does not invent intermediate states simply to make the history continuous.
 
-### 10. Layer traversal and the orbit
+<a name="10-layer-traversal-and-the-orbit"></a>
+
+### 10. Flat traversal and the orbit
 
 An orbit is not merely repeated movement or a circular path.
 
 An **orbit** is a step in which the three lattice accounts are brought together under one locked relation. They collide over the same step, not over whichever observations happen to share a label or result.
 
-When the collision closes, it creates the bounded subspace. That subspace is the layer; the orbit accounts for the step that established it.
+When the collision closes, the orbit records the admitted step through the bounded flat and the evidence that supports it.
 
 ![The referent stays fixed in both diagrams. A missing witness leaves one connection gated.](assets/layer-traversal/06-orbit.png)
 
@@ -345,17 +359,17 @@ If a required connection is missing, the step stays gated, the orbit does not cl
 
 If the referent changes, the ledger must account for that change rather than silently treating the new referent as the original.
 
-A closed orbit can be carried as one addressable object in a containing layer, with its own witnesses still available. Using that object in a new comparison does not close the outer collision on its own.
+A closed orbit can be carried as one addressable object in a containing flat, with its own witnesses still available. Using that object in a new comparison does not close the outer collision on its own.
 
 This creates the possibility of nested orbits without requiring all lower-level movements to be recomputed.
 
 ### 11. Compression and expansion
 
-**Compression** is outward traversal: the containing layer works with one addressable object rather than every operation in the inner subspace.
+**Compression** is outward traversal: the containing flat works with one addressable object rather than every operation in the inner subspace.
 
 **Expansion** is inward traversal: follow that address to inspect the retained internal records. An address names where to look; it does not supply a missing witness.
 
-Suppose a layer contains 100 established operations. A containing layer may only need their resulting relationship.
+Suppose a flat contains 100 established operations. A containing flat may only need their resulting relationship.
 
 It can carry that relationship as one addressable object.
 
@@ -366,7 +380,7 @@ It can carry that relationship as one addressable object.
 <details>
 <summary>Expand ledger object L₀: 100 illustrative receipts</summary>
 
-The containing layer carries one result: on this example’s integer carrier, A = 0, B = 100, and r = 100. The original steps are kept at addresses under L₀. The total alone does not recover them.
+The containing flat carries one result: on this example’s integer carrier, A = 0, B = 100, and r = 100. The original steps are kept at addresses under L₀. The total alone does not recover them.
 
 | Receipt address | A | B | r |
 | --- | ---: | ---: | ---: |
@@ -379,7 +393,7 @@ The containing layer carries one result: on this example’s integer carrier, A 
 
 </details>
 
-The containing layer does not need to actively carry every detail.
+The containing flat does not need to actively carry every detail.
 
 However, compression must not falsely imply that the underlying operations have been deleted, verified or made reversible.
 
@@ -403,23 +417,27 @@ A complete traversal system should maintain the following distinctions.
 | Composition | Established traversals may be composed when their interfaces and conditions agree. |
 | Verification | A claim cannot inherit verification merely through proximity to a verified claim. |
 | Gating | Stop at a link whose required witness is missing; record what would permit traversal. |
-| Growth | New layers form through their own witnessed closure without rewriting established ancestry. |
+| Growth | New steps through nested flats require their own witnesses without rewriting established ancestry. |
 | Independence | Changing the representation does not silently change the held problem. |
 
 These are proposed ledger-level contracts. Their formal implementation and verification must be established individually.
 
 </details>
 
-## Regulation between layers
+<a name="regulation-between-layers"></a>
+
+## Regulation between flats
 
 The system separates controlling an output from regulating the conditions under which it emerges: attention, movement, representation, environmental interaction, and the organization of existing artifacts. Intermediate conditions are made available for investigation even when direct output control is not possible.
 
 <details>
 <summary>Detailed ledger: looping without replacing the held result</summary>
 
-### 14. How the design lets work loop across layers
+<a name="14-how-the-design-lets-work-loop-across-layers"></a>
 
-A loop crosses layers when a result in one representation raises a question that can only be answered in another. A total may be enough to report a result, but not enough to explain which entries produced it. Signal Y keeps the total fixed as the **eventuality** and bounds the candidate comparison around its source. The source layer forms only if the three lattices close that comparison under the lock. Until then, the question and the evidence can be kept without changing the result or claiming a layer was created.
+### 14. How the design lets work loop across flats
+
+A loop crosses flats when a result in one representation raises a question that can only be answered in another. A total may be enough to report a result, but not enough to explain which entries produced it. Signal Y keeps the total fixed as the **eventuality** and bounds the candidate comparison around its source. The proposed step to the source is admitted only if the three lattices close that comparison under the lock. Until then, keep the question and supporting evidence without changing the result.
 
 The **affine lock** states what is being compared and on which carrier. In one affine carrier, if two witnessed steps meet at the same intermediate state `C`, their displacements compose:
 
@@ -427,9 +445,9 @@ The **affine lock** states what is being compared and on which carrier. In one a
 (C-A)+(B-C)=B-A=r
 ```
 
-The containing layer can use the net displacement without carrying every intermediate step in its working view. But the equation does not recover `C` from `r`. Two paths can produce the same result. **Exact membership** records which witnesses belong to the path under examination. **Residue compatibility** keeps the other paths that still fit after a projection hides a distinction. An **orbit** is one step where those three accounts meet under the same lock. Repeating or revisiting a step does not establish an orbit.
+The containing flat can use the net displacement without carrying every intermediate step in its working view. But the equation does not recover `C` from `r`. Two paths can produce the same result. **Exact membership** records which witnesses belong to the path under examination. **Residue compatibility** keeps the other paths that still fit after a projection hides a distinction. An **orbit** is one step where those three accounts meet under the same lock. Repeating or revisiting a step does not establish an orbit.
 
-For example, hold the reported total `100`. A run log ties it to `60+40`, but the receipt behind the `40` entry is missing. The arithmetic checks out, and the run log distinguishes this bundle from `70+30`. Neither establishes where that particular `40` came from. The **gate** names the missing receipt: it must belong to that exact entry. The collision for the source of `40` does not close, so no layer is created for that step. The arithmetic and the supported trace behind `60` remain intact.
+For example, hold the reported total `100`. A run log ties it to `60+40`, but the receipt behind the `40` entry is missing. The arithmetic checks out, and the run log distinguishes this bundle from `70+30`. Neither establishes where that particular `40` came from. The **gate** names the missing receipt: it must belong to that exact entry. The collision for the source of `40` does not close, so that step is not admitted. The arithmetic and the supported trace behind `60` remain intact.
 
 This is how the design lets the work move. Follow an address inward to inspect a witness, move laterally by naming what the new representation preserves, and return outward with the relationship that the evidence supports. The ledger keeps those connections so the next pass can resume at the exact question that changed. If the receipt arrives, check it against the gated entry and replay the recovered steps to the same held total. If it does not, carry forward the supported relationship and leave that source gated. There is less room for drift because neither the words nor the format have to re-establish what the result is, which evidence belongs to it, or where the evidence stops.
 
@@ -437,18 +455,18 @@ This is how the design lets the work move. Follow an address inward to inspect a
 
 ## Human-AI as an external mirror
 
-AI supplies a mirror representation, not an originating observer. Discrepancies between an originating observation and an AI-generated representation become candidates for comparison that can be corrected and retained as artifacts. A fluent response can repeat the same words while changing what they refer to. Working backward means recovering the observation and locating that change; the response is not the source and does not by itself establish a layer.
+AI supplies a mirror representation, not an originating observer. Discrepancies between an originating observation and an AI-generated representation become candidates for comparison that can be corrected and retained as artifacts. A fluent response can repeat the same words while changing what they refer to. Working backward means recovering the observation and locating that change; the response is not the source and does not by itself establish a move through a flat.
 
 <details>
 <summary>Detailed ledger: language, characters, and the originating referent</summary>
 
 ### 8. Language can start a new observation
 
-Any character, letter, or word can start an observation. Placing a mark in a string establishes where it was seen, not what it refers to. That observation supplies a candidate comparison. A layer is created only if the three lattices close the comparison under a locked relation to the referent. Observing a character on its own and observing it as part of a word need not establish the same subspace.
+Any character, letter, or word can start an observation. Placing a mark in a string establishes where it was seen, not what it refers to. That observation supplies a candidate comparison. A step through a flat is admitted only if the three lattices close the comparison under a locked relation to the referent. Observing a character on its own and observing it as part of a word need not establish the same subspace.
 
 Take `A`. It can be compared as a letter by its shape. In `B - A = r`, it marks a source point. Even inside that equation, two uses of `A` need not name the same point: the closed position of a door and the starting value in a ledger belong to different carriers. The same mark is not evidence that the two comparisons share a referent or a subspace.
 
-Before carrying a word or symbol across layers, recover the referent in each comparison and identify the witness that connects them. If that link is missing, the crossing stays gated. The mark alone does not establish an affine carrier, a layer, or an inclusion between carriers.
+Before carrying a word or symbol across flats, recover the referent in each comparison and identify the witness that connects them. If that link is missing, the crossing stays gated. The mark alone does not establish an affine carrier, a flat, or an inclusion between carriers.
 
 Consider the sentence:
 
@@ -484,7 +502,7 @@ Computation
 
 A measured or encoded angle.
 
-Each representation exposes something different. None becomes a new layer merely by being named.
+Each representation exposes something different. Naming a representation does not establish a flat or admit a traversal.
 
 But notice what happens when we traverse backward from the numerical representation.
 
@@ -507,7 +525,7 @@ These are correspondences for comparison, not claims of equivalence, derivation,
 | Research area | Practice to compare |
 | --- | --- |
 | Metacognitive monitoring | Continuous observation |
-| Metacognitive regulation | Gating and regulation between layers |
+| Metacognitive regulation | Gating and regulation between flats |
 | Cognitive offloading | Artifacting and the continuity ledger |
 | Embodied and extended cognition | Physical movement and external artifacts |
 | Source monitoring | Tracing and witness retention |
@@ -516,14 +534,16 @@ These are correspondences for comparison, not claims of equivalence, derivation,
 
 ## Research status and limitations
 
-This is an observational and operational model. Individual practices can be documented and compared. The integrated system has not been tested in controlled studies. Potential directions include measuring recovery accuracy, referent preservation across layers, effects of physical movement on cognitive regulation, and the relationship between preverbal recognition and subsequent linguistic articulation. Historical components whose full specifications remain unrecovered have not been expanded by speculation.
+This is an observational and operational model. Individual practices can be documented and compared. The integrated system has not been tested in controlled studies. Potential directions include measuring recovery accuracy, referent preservation across flats, effects of physical movement on cognitive regulation, and the relationship between preverbal recognition and subsequent linguistic articulation. Historical components whose full specifications remain unrecovered have not been expanded by speculation.
 
-### Proof layers and the academic review gate
+<a name="proof-layers-and-the-academic-review-gate"></a>
 
-These proof layers are distinct settings in which an obligation about the same held result can be examined. The headings identify kinds of evidence, not claims that all their gates have closed. To carry a result between them, start at the claim, work backward to the exact statement and its witnesses, and stop at the missing correspondence. A Lean check does not close an implementation, manuscript, or independent-review gate by itself.
+### Proof contexts and the academic review gate
+
+These proof contexts are distinct settings in which an obligation about the same held result can be examined. The headings identify kinds of evidence, not claims that all their gates have closed. To carry a result between them, start at the claim, work backward to the exact statement and its witnesses, and stop at the missing correspondence. A Lean check does not close an implementation, manuscript, or independent-review gate by itself.
 
 <details>
-<summary>Follow a result through the observational, mathematical, executable, publication, and academic layers</summary>
+<summary>Follow a result through the observational, mathematical, executable, publication, and academic contexts</summary>
 
 #### 1. Observation and provenance: What was actually retained?
 
@@ -537,7 +557,7 @@ A positive recovery case has a different gate. For [`recover_relation`](SignalY/
 
 #### 3. Lean proof and trust: Which exact statement was checked?
 
-Lean checks declarations against their stated types, hypotheses, and dependencies. In the [three-lattice sequence](SignalY/ThreeLatticeSequence.lean), `advance_locked` proves that the modeled advance retains the root relation. `affine_locked_repeat` also establishes alignment with a target predicate after two advances, under the stated closure and source conditions. These checks support specific parts of the sequence. They do not certify a general layer-formation theorem for every observation or make the operational framework an empirical result.
+Lean checks declarations against their stated types, hypotheses, and dependencies. In the [three-lattice sequence](SignalY/ThreeLatticeSequence.lean), `advance_locked` proves that the modeled advance retains the root relation. `affine_locked_repeat` also establishes alignment with a target predicate after two advances, under the stated closure and source conditions. These checks support specific parts of the sequence. They do not certify a general flat-formation theorem for every observation or make the operational framework an empirical result.
 
 Use the declaration and its [audit](Audit.lean), toolchain, source revision, and axiom report to identify what was checked. A successful build establishes the checked targets at that state. It does not by itself establish that all declarations are axiom-free or kernel-only; the [verification record](VERIFICATION.md) distinguishes standard Lean axioms from historical certificates that rely on native computation. Nor does Lean decide whether a formal statement adequately represents the originating observation.
 
@@ -551,7 +571,7 @@ Locate the wording in the [proof manuscript](publications/SignalY.pdf) or [readi
 
 #### 6. Independent academic review: Can another observer examine the same work and its limits?
 
-Independent academic review is the proof layer the project seeks to have observed; it is not yet established by publishing the work. A reviewer can start with one held claim and a pinned revision, read the formal statement and manuscript wording side by side, reproduce the relevant check, inspect its hypotheses and dependencies, and try a case where a witness is missing. For the recovery example, one question is whether the prose carries injectivity all the way to its conclusion. The ternary projection example shows why agreement of projected outputs is not a substitute for injectivity.
+Independent academic review is the proof context the project seeks to have observed; it is not yet established by publishing the work. A reviewer can start with one held claim and a pinned revision, read the formal statement and manuscript wording side by side, reproduce the relevant check, inspect its hypotheses and dependencies, and try a case where a witness is missing. For the recovery example, one question is whether the prose carries injectivity all the way to its conclusion. The ternary projection example shows why agreement of projected outputs is not a substitute for injectivity.
 
 An independent report could record what the reviewer reproduced, what the formal model captures, where the claim is stronger than the evidence, and how the result relates to prior research. Record the scope and the reviewer's actual findings rather than marking the entire framework as reviewed. Public availability, an internal rerun, and a machine-checked theorem do not establish external academic review. No independent academic review is claimed here.
 
@@ -562,7 +582,9 @@ Empirical evaluation is a separate question, even if it is conducted by academic
 <details>
 <summary>Technical reference: language boundaries, Tracework, and ledger status</summary>
 
-### 12. Layer traversal across programming languages
+<a name="12-layer-traversal-across-programming-languages"></a>
+
+### 12. Flat traversal across programming languages
 
 Consider an operation represented in Lean, Rust and C++.
 
@@ -627,19 +649,19 @@ Signal Y is an affine-first, proof-bounded harness for recoverable relational mo
 
 ### 16. The root relationship
 
-The larger purpose of layer traversal is to investigate how far relational simplification can go.
+The larger purpose of flat traversal is to investigate how far relational simplification can go.
 
 If the comparison is scoped within an affine carrier and its relationship is preserved across representations, the original problem need not be solved again in every representation.
 
 The work shifts toward establishing the correspondence.
 
-This is what makes layers useful.
+This is what makes flats useful.
 
-The three lattices collide under a locked relation. Their closure creates the bounded subspace that is called a layer. If the required evidence is missing, the step remains gated, and no new layer is created.
+The three lattices have to agree under one locked relation. A bounded flat scopes the comparison. When required evidence is missing, the proposed step remains gated.
 
 Traversal allows the representation to change.
 
-Nesting lets the containing layer use an inner subspace without replacing its internal relationships.
+Nesting lets the containing flat use an inner subspace without replacing its internal relationships.
 
 The ledger allows the movement to remain recoverable.
 
