@@ -27,17 +27,36 @@ The short edition is stable while this index tracks proof-manuscript updates. So
 
 Download the proof PDF and open its attachments panel for the standalone sources. The standalone receipts name the local source baseline they were checked against; they do not assert that every later manuscript declaration is integrated into the current public Lean build.
 
+### Chapter 2 and Chapter 3 proof-link pages
+
+The manuscript body and the older §7 receipts still use the locators above. The ten proof-link pages on physical pp. 510–519 add selected Chapter 2 and 3 coverage; they do not make either chapter fully certified. Their [standalone Lean sources](r130-lean/) match the embedded attachments.
+
+| Manuscript claim or boundary | Physical pages (body → proof link) | Checked scope |
+| --- | --- | --- |
+| §2.10: bounded exact recovery, quotient and residue operations | 21–24 → [510](SignalY.pdf#page=510) | Bounded carrier recovery, cylinder adjunction, and related quotient statements; the bounded-tree audit is a separate pinned source. |
+| §§2.10.9–11: ternary operation boundary | 26–27 → [511](SignalY.pdf#page=511) | Coordinatewise projection and signed positional residues use distinct operations. The older positional shift receipt remains at p. 459. |
+| §§3.1.1–3: rules, periods and occurrences | 28 → [512](SignalY.pdf#page=512) | Affine-map count, trajectory period, and occurrence multiplicity are separate claims. |
+| §§3.2–4: growth and projection | 29 → [513–514](SignalY.pdf#page=513) | Nine-point hull stages and the checked direction-space projection theorem. Page 514 supersedes the earlier partial dimension note on p. 513. |
+| §3.5: fixed-translation reachability | 29–30 → [515](SignalY.pdf#page=515) | Coset reachability, component counts, and ordered histories; no arbitrary affine-rule equivalence. |
+| §3.5.1: rule order and termination | 30 → [516](SignalY.pdf#page=516) | Affine commutation conditions and finite-graph termination under the stated assumptions. |
+| §3.5.2: perturbation and stable image | 30, 35 → [517](SignalY.pdf#page=517) | Separation of two histories under the same updates, and the stable kernel/image split; the same lock need not identify the histories. |
+| Derivation II: transient bound | 35 → [518](SignalY.pdf#page=518) | Stabilization of collisions and the sharp transient example for the native ternary evaluator. |
+| Derivation III: orbit signature and exact phase recovery | 36–37 → [519](SignalY.pdf#page=519) | Bounded canonical signature and lookup in a retained history for a fixed rule. This is not arbitrary recovery after projection or a Rust equivalence proof. |
+
 ## Publication audit
 
 - The README presents the cognitive and language motivation. The three-lattice architecture and the eventuality workflow define the recovery task; they do not claim a neural mechanism.
 - The proof manuscript retains R89's body and receipts and adds 41 pages. The cover and the p. 468 navigation link were updated. Local machine paths in embedded logs were normalized for publication; verdicts and proof sources were retained.
+- The 519-page proof-link PDF adds ten pages of Chapter 2 and 3 evidence to the older 509-page file. The link-only audit corrected two GitHub line-range ends (pp. 510 and 512); manuscript text, page order, reading links, and attachments are unchanged.
 - The reading edition and its source locator are unchanged. Its in-PDF links point to this index so readers can reach the new receipts without changing the stable edition's pagination.
 - The historical tests and bounded verifier receipts concern the revisions, domains, and harnesses they name. Publishing the PDF does not install the candidate checker in the public crate or change the public Lean build.
 
 ## Identify this source edition
 
-- Proof manuscript: 509 physical pages, 406-R130. SHA-256: `2550d34b23d27ad55c89cf92ceb3dc92e6434d59c569bab13f3ab7ac2825820a`.
+- Proof manuscript: 519 physical pages, 406-R130 proof-link PDF with two source anchors repaired. SHA-256: `919135cbde9b3acc6d9fa7513d570ab5610e0bc0cbba7063803c7915326f0c19`.
 - Public reading edition: 59 physical pages. SHA-256: `2c406cc4936bdd5b595d7d5abd06e50479c57afd9724645dd534785a46650e53`.
 - R65 integrated build and regression counts are dated separately in the [R65 ledger](406-R65-Verification.md). No whole-repository build or formal Rust refinement was performed by publishing these PDFs.
+
+For the [proof-link audit](tools/audit_r130_proof_links.py), run it from a checkout with PyMuPDF and the historical source commit 2adb108 available. It checks the exact PDF identity, source ranges, and embedded Lean files; it does not rerun their proofs.
 
 For the recurring publication checklist, see the [proof update rotation](README.md#proof-update-rotation).

@@ -2,9 +2,13 @@
 
 [Open the R130 proof manuscript](../SignalY.pdf). Use the **LEAN** margin links to find the checked declarations and their scope. The 509-page R130 baseline is retained byte-for-byte at the start of the PDF; the incremental proof-link edition has 519 physical pages. The reading edition is unchanged.
 
+Only the two external source line-range ends on physical pp. 510 and 512 changed in the link audit. The original 519-page proof-link file is preserved as the byte-for-byte prefix of the link-audited copy.
+
 These ten standalone supplements are also embedded in the PDF. Their receipts distinguish native Signal Y dependencies pinned at `2adb1081dd8caa84802fc35c2f1c1cc8473a8f1b` from the supplements that use Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. They were checked with Lean 4.36.0 at trust level zero. This is a claim-to-proof update, not a declaration of whole-manuscript coverage, default Lake target admission, or Lean–Rust implementation equivalence.
 
-PDF SHA-256: `a7424b1875c9a87aa724efe4d491e8dd1a4f46712d6cc7a1a49326eab6140b6b`
+PDF SHA-256 (519-page link-audited copy): `919135cbde9b3acc6d9fa7513d570ab5610e0bc0cbba7063803c7915326f0c19`
+
+December 11 replay: all ten attached sources checked again with Lean 4.36.0 at trust level zero: six native, three Mathlib, and one with both dependency sets. The targeted native import build completed 103 jobs. The [declaration-level replay receipt](standalone-replay-2026-12-11.json) records both the embedded source digest and the Windows checkout digest (only line endings differ). This rerun is standalone; it does not recheck the 519-page manuscript as one theorem, integrate these supplements into the default build, or rerun Rust.
 
 | Exact embedded source | SHA-256 |
 | --- | --- |

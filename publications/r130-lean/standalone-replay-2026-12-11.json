@@ -1,0 +1,964 @@
+{
+  "date": "2026-12-11",
+  "scope": "Fresh standalone replay of the ten embedded sources, not default Lake integration or Rust equivalence.",
+  "source_relation": "Git checkout and replay copies differ from the embedded sources only by CRLF in place of LF. Both digests recorded.",
+  "lean": "4.36.0",
+  "trust": 0,
+  "proof_link_audit_commit": "6df0e86",
+  "manuscript_sha256": "919135cbde9b3acc6d9fa7513d570ab5610e0bc0cbba7063803c7915326f0c19",
+  "native_revision": "2adb1081dd8caa84802fc35c2f1c1cc8473a8f1b",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "targeted_native_build_jobs": 103,
+  "supplements": [
+    {
+      "source": "ManuscriptR130DirectionRank.lean",
+      "embedded_source_sha256": "6a0fb79bd88c341d05163529b070d9e7afe3538cd12697f1bc91601afc7fe0bd",
+      "windows_replayed_source_sha256": "b24a47ef3b22d69dcf6df506a406e63d31e2b8ff13ac778b633d6704ded437bf",
+      "environment": "native + Mathlib",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.Manuscript.R130.Dimensions.direction_insert_same",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Dimensions.direction_insert_add_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Dimensions.prefix_is_truncate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Dimensions.projected_direction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Dimensions.projected_rank_from_seeds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Dimensions.direction_describes_original_hull",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Dimensions.outside_hull_dimension_inc",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Dimensions.inside_hull_dimension_same",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "aaa4db116629764c27abb20f4e71b8be7cd789cbe63f86c2edcf2fc02da78985"
+    },
+    {
+      "source": "ManuscriptR130HullGrowth.lean",
+      "embedded_source_sha256": "ed9ee42e504660b04ee9134e128d7fc6ed0e350b3fb35c0b5a5e1d291cb40ffa",
+      "windows_replayed_source_sha256": "f7725b0ae35a149a913069a6e88b2113fdeaa751510be566d1e50e3e70fd294c",
+      "environment": "native",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.Manuscript.R130.HullGrowth.hull_insert_eq_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.HullGrowth.characteristic_translation",
+          "axioms": []
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.HullGrowth.ternary_third_power",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.HullGrowth.stage_correspondence",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.HullGrowth.stage_counts",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.HullGrowth.full_hull",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.HullGrowth.projection_loses_direction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "84e02f51ef955468eb58781e80f28e236944408ed7ca78e88d8b0cddee14559d"
+    },
+    {
+      "source": "ManuscriptR130OrbitSignature.lean",
+      "embedded_source_sha256": "fd907dec0d8ec84e844ffc3b7e9f77b93f6080508c25fd7b36ab75020f401cc3",
+      "windows_replayed_source_sha256": "731ccf999c8c0e85dd9b63e32fcc7f52ef28eeb03ecce3750872a323df0cd0a7",
+      "environment": "native",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.signature_exists_bounded",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.unique_signature",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.signature_repeats",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.exact_history_size",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.history_lookup",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.same_observation_iff_same_index",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.finite_history_admission",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.origin_and_rule_determine_witness",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.plusOne_eval",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.plusOne_signature_all_origins",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130OrbitSignature.signature_does_not_recover_origin",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "68316bfa277591acc53fa84aa65d174b9e4dcfaf26778892384fc14269e72e84"
+    },
+    {
+      "source": "ManuscriptR130Reachability.lean",
+      "embedded_source_sha256": "e3b2476d73965bd144f991ffd4cb7eb73c8131e34639dbcdd0b44bb9660222d5",
+      "windows_replayed_source_sha256": "5b6c8e54f4219798e4f940346e116db90167e1e7bb28e222b549b2dbb6cb4bc8",
+      "environment": "Mathlib",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.coefficient_history",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.inverse_in_two",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.reachable_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.strongly_connected_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.component_surjective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.reachable_card",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.components_card",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.insert_inside",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.insert_outside_rank",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.merged_labels",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.three_way_merge",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.reachable_from_set",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.reached_directions",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.reached_hull",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.hull_strict_example",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Reachability.locked_history",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "ad312b9f53b0c94e0c0f2cb4045685bd205e7f4056d391c59dcbe66d3806111b"
+    },
+    {
+      "source": "ManuscriptR130RuleOrbits.lean",
+      "embedded_source_sha256": "58f033e0d5fa491d0ae92985ba6ce08941d6466f7dd8c7a3da5f17abbd34cfac",
+      "windows_replayed_source_sha256": "95825a84b34c1a21486373955934af6e429b36bced11d4024a053cc92126703e",
+      "environment": "native",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.Manuscript.R130.RuleOrbits.line_eval",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.RuleOrbits.line_all_rules",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.RuleOrbits.parameters_detected",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.RuleOrbits.nonzero_translation_least_three",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.RuleOrbits.reflection_unique_fixed",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.RuleOrbits.reflection_remaining_pair",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.RuleOrbits.orbit_rule_counts",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "1e1e16bc76814c269942493ced3617492b5e6b2654dc393e42727df5f360d614"
+    },
+    {
+      "source": "ManuscriptR130RuleOrder.lean",
+      "embedded_source_sha256": "37f45e47ab45107fdef9d58717ec80a9e9665c97a51e392a4cfdac146b212963",
+      "windows_replayed_source_sha256": "187f87e4ef36df070bb90844300b029839daaeec18482fc83f3ffe2fdd813a4f",
+      "environment": "Mathlib",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.affine_orders",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.translations_commute",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.lift_preserves_r",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.order_counterexample",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.termination_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.no_terminal",
+          "axioms": []
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.total_rule_never_terminates",
+          "axioms": [
+            "Classical.choice"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.acyclic_length_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.max_length_attained",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.max_length_upper",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.rank_decreases_on_reachable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130RuleOrder.decreasing_rank_terminates",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "00f8436cc6232247c71a3b67fe7c13d2f319b00d24da48a1403febea62223944"
+    },
+    {
+      "source": "ManuscriptR130Section210Quotients.lean",
+      "embedded_source_sha256": "91e8a3831ce2976478d70333be732f6e450e1c5dc6d2d6f019b8548e1e8f2849",
+      "windows_replayed_source_sha256": "752efb6db18944aa5ad61b7f7120daaa69899fa07d3c5ddb77940b90abf31eb9",
+      "environment": "native",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.observe_inj_on_bounded",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.bounded_recovery_moves",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.move_is_image",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.replay_eq_shift",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.unified_triple_lattice",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.residue_adjoint",
+          "axioms": []
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.saturate_fixed_iff_cylinder",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.finer_after_coarser",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.coarser_after_finer",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.finite_separation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.punctured_refinement_misses",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.residueOpen_inter",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.residueClosure_iff_refineLimit",
+          "axioms": []
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.residueClosed_iff_fixed",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.Observation.sat_commutes_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.AnchorQuotient.quotientObs_eq_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.AnchorQuotient.related_iff_difference",
+          "axioms": []
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.AnchorQuotient.translation_both_coordinates",
+          "axioms": []
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.AnchorQuotient.locked_translation_compatible",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.AnchorQuotient.locked_automorphism_compatible",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.Section210.AnchorQuotient.auto_same_lock_iff",
+          "axioms": []
+        }
+      ],
+      "local_raw_log_sha256": "0296a07fc1956af27cc11ef64c5ccfd74ccd62798237822e5170a7114e52f72b"
+    },
+    {
+      "source": "ManuscriptR130SharpTransient.lean",
+      "embedded_source_sha256": "798ba2aa0e0c18787758d48954d0d0337cbd68237e94fa65cc3dd2be11a4c2a0",
+      "windows_replayed_source_sha256": "980bbd475096affff226a7db4fe945ebae3898daff329ac4cc473edbfa785d20",
+      "environment": "native",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.kernel_preimage_and_stability",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.independent_before_decay",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.affine_collision_stabilizes",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.affine_stable_image_bijective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.affine_images_stabilize",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.affine_period_from_dimension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.affine_transient_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.shift_eval",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.last_basis_exact",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.shift_from_last",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.shift_zero_after",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.shift_no_early_return",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130SharpTransient.shift_attains_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "7f35768ceff30d1e19d86c8b1170148287754f7cc5ad3d6c82115d590a7f46e4"
+    },
+    {
+      "source": "ManuscriptR130Stability.lean",
+      "embedded_source_sha256": "2e2f91ae4800f6d817b49bbfd87717e24df181bb6ac953c7a4a3bdd070f7fb9f",
+      "windows_replayed_source_sha256": "96caf8fa6b4899ec6aa2545ccfe847e9e245cbe319c39eb904b69e2460188862",
+      "environment": "Mathlib",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.separation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.both_remain_locked",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.stabilized_kernel",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.stabilized_image",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.fitting_split",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.nilpotent_on_kernel",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.kernel_invariant",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.image_step_bijective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.disappears_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.ternary_loss_count",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.eventually_nonzero_periodic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.reversible_no_loss",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.example_formula",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.example_vertical_collision",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.example_three_cycle",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.ManuscriptR130Stability.recover_example_with_witness",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "2ec6f8d4a3a4456c0862c8b7839d705498e85fb38c9adb43e63bcba4d05d115e"
+    },
+    {
+      "source": "ManuscriptR130WordBoundary.lean",
+      "embedded_source_sha256": "355219111876af857ded55cdf7bf0fa4493392157dea9e2c25c88eb60ffb7df1",
+      "windows_replayed_source_sha256": "9922540018a8d5e2acc73a1095d778246f12f8e5af4f1c72f465436d2f30d3f1",
+      "environment": "native",
+      "exit_code": 0,
+      "axiom_reports": [
+        {
+          "declaration": "SignalY.Manuscript.R130.WordBoundary.reduction_preserves_third",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.WordBoundary.reduction_not_injective",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.WordBoundary.integer_translation_commutes",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.WordBoundary.locked_common_translation",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "SignalY.Manuscript.R130.WordBoundary.two_digit_operations_differ",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "local_raw_log_sha256": "a30ab437eeb4c8411cf0b953f1610a9d8121910c88e8bfb43f1739a4e7a765b8"
+    }
+  ]
+}

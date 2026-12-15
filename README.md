@@ -569,6 +569,8 @@ The [Rust sources](rust/) and [verification records](VERIFICATION.md) describe e
 
 Locate the wording in the [proof manuscript](publications/SignalY.pdf) or [reading edition](publications/SignalY-Reading-Edition.pdf), then use the [evidence index](publications/READING-EDITION-EVIDENCE.md) to recover the corresponding declaration, source revision, or bounded receipt. Compare the statement and its hypotheses, not only the title or section number. A tested example, an embedded standalone proof, and a declaration included in the public aggregate build are different records. Where the index supplies only a receipt, a conditional application, or no map, the stronger claim remains gated. Publication does not fill an unmapped link.
 
+In 406-R130, the [proof-link pages (510 to 519)](publications/SignalY.pdf#page=510) connect selected Chapter 2 and 3 claims to ten embedded Lean sources. All ten passed a standalone replay in Lean 4.36.0 at trust level zero. That receipt does not certify either chapter in full, add the supplements to the default Lake build, or establish Lean-Rust equivalence. The 59-page reading edition is unchanged.
+
 #### 6. Independent academic review: Can another observer examine the same work and its limits?
 
 Independent academic review is the proof context the project seeks to have observed; it is not yet established by publishing the work. A reviewer can start with one held claim and a pinned revision, read the formal statement and manuscript wording side by side, reproduce the relevant check, inspect its hypotheses and dependencies, and try a case where a witness is missing. For the recovery example, one question is whether the prose carries injectivity all the way to its conclusion. The ternary projection example shows why agreement of projected outputs is not a substitute for injectivity.
@@ -675,7 +677,8 @@ The objective is not to carry everything everywhere. It is to carry what is nece
 
 - [Formal architecture](ARCHITECTURE.md) and [maps between the three lattices](SignalY/ThreeLatticeSequence.lean)
 - [Standalone Signal Y prompt](SIGNAL-Y.md)
-- [Proof manuscript](publications/SignalY.pdf) and [reading edition](publications/SignalY-Reading-Edition.pdf)
+- [406-R130 proof manuscript (519 pages)](publications/SignalY.pdf) and [reading edition (59 pages)](publications/SignalY-Reading-Edition.pdf)
+- [Chapter 2 and 3 proof map](publications/READING-EDITION-EVIDENCE.md#chapter-2-and-chapter-3-proof-link-pages) and [standalone Lean replay](publications/r130-lean/README.md)
 - [Evidence index](publications/READING-EDITION-EVIDENCE.md) and [verification record](VERIFICATION.md)
 - [Historical artifacts](historical-artifacts/README.md) and [AI-side historical account](historical-artifacts/Signal-Y-The-AI-Side-Historical-Account.md)
 - [MIT license](LICENSE) for software and proof sources; [manuscript license](publications/README.md#license)
