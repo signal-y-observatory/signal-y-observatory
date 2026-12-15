@@ -120,33 +120,25 @@ The flat contains the states. The ledger records the conditions under which thos
 
 ### 3. The affine foundation
 
-Within a suitable affine space:
+Affine geometry studies what affine isomorphisms preserve: incidence, parallel directions, and affine combinations. An affine space has a vector space of translations acting freely and transitively: for points `A` and `B`, exactly one vector `r` moves `A` to `B`. That is what `B - A = r` means. No origin has to be chosen.
 
 ```math
-B-A=r
+(B+t)-(A+t)=B-A,\qquad f(B)-f(A)=M(B-A)\quad\text{for }f(x)=Mx+t.
 ```
 
-The significance is that the displacement does not depend on an arbitrary choice of coordinate origin.
+A common translation leaves `r` unchanged. Under a general affine map the shift still cancels, but the linear part `M` transports the displacement; it can also erase components when it has a kernel. For a given image, recovery from that image alone requires exactly one compatible candidate. To guarantee recovery for every image of a given candidate set, `M` must be injective on that set. If several candidates remain, a witness must distinguish the original. The finite ternary case is checked in [`eval_displacement`](AuditTernaryKernel.lean).
 
-If both states undergo the same translation:
+A flat is a nonempty affine subspace: it is closed under finite affine combinations whose coefficients sum to `1`. The flats, ordered by inclusion with the empty set adjoined, form a complete lattice. The meet is the intersection, including the empty set for disjoint flats; the join is the affine hull of their union. This is the geometry of the carrier, not the evidence that a particular move occurred. Over the reals, an ordered non-collinear triple and its image determine a unique affine isomorphism of the plane when the image triple is also non-collinear. That affine-frame fact is distinct from the [fundamental theorem of affine geometry](https://revista-em.unex.es/index.php/EM/article/view/2605-5686.38.2.221), which identifies line-preserving bijections of real affine space in dimension at least two as affine isomorphisms.
 
-```math
-A'=A+t,\qquad B'=B+t
-```
+#### Projective completion: parallelism becomes incidence
 
-Then:
+Over a field, an affine space sits in its projective completion as the patch `w != 0` in homogeneous coordinates `[x:w]`. Deleting `w = 0`, the hyperplane at infinity, recovers the affine patch. Each parallel direction gives one point at infinity. A `k`-dimensional affine flat completes to a projective `k`-dimensional subspace; for `k >= 1`, its intersection with `w = 0` has dimension `k - 1`. Parallel affine hyperplanes share that ideal subspace. In a projective plane, any two distinct lines meet. In higher dimensions, skew lines can still be disjoint.
 
-```math
-B'-A'=B-A=r
-```
+The projective subspaces, including the empty subspace, form a complete, atomistic, modular lattice under intersection and projective span. Affine flats correspond to the projective subspaces not contained at infinity, with a bottom element for the empty affine flat. If two completed flats meet only at infinity, their affine meet is empty. The projective incidence survives the deletion as parallelism; modularity does not in general carry to the affine lattice.
 
-The representation has changed, but the displacement has not.
+The [fundamental theorem of projective geometry](https://arxiv.org/abs/2204.10594) identifies line-preserving bijections of projective spaces of dimension at least two over division rings with maps induced by semilinear isomorphisms. If such a map preserves the hyperplane at infinity, its restriction is an affine-semilinear isomorphism, affine-linear when there is no scalar twist. Over a field, an invertible affine-linear map `x -> Mx + t` extends to a projective-linear map `[x:w] -> [Mx + wt:w]` that preserves the ideal hyperplane. A singular affine map is not a projective automorphism.
 
-This is foundational to flat traversal because Signal Y is concerned with whether a relationship survives a change of representation.
-
-A thing can be renamed, readdressed, translated, nested or represented differently without necessarily becoming a different thing.
-
-However, that continuity must be established. It cannot simply be assumed because two representations appear similar.
+For Signal Y, passing to homogeneous coordinates in the same patch does not lose a point: normalize to `w = 1` to recover its affine coordinates. Keeping only an ideal direction is different. Over the ternary field, the parallel lines `x = 0` and `x = 1` meet at the same ideal point `[0:1:0]`. The displacements `(0,1)` and `(0,2)` also have that same projective direction. The ideal point records their shared direction, not their signed displacement, the line used, or the originating endpoints. The geometry specifies the comparison; exact recovery still needs the information that was dropped. This projective discussion is mathematical background, not a claim that the repository machine-checks the projective theorems.
 
 <a name="4-a-relationship-can-become-an-input-to-another-layer"></a>
 
