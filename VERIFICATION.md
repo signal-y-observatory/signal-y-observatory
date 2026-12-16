@@ -2,6 +2,10 @@
 
 ## Evidence navigation
 
+- [Three-pane viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md): live Lean checks of a submitted integer displacement before and after a common shift.
+- [Witnessed finite flat replay](tools/proof-view/LAYER-EVIDENCE.md): a separate Windows replay for the exact witness and projection boundary in the ternary model.
+- [Discrete-ball proofs](BALL-GRAPH.md#replay-the-proofs) and [Buckyball proofs](BUCKYBALL.md#replay-and-scope): standalone Lean checks for the specified additive graph and ideal cage models. These are not checks of every Rust or manuscript claim.
+
 - [R65 integrated checkpoint](publications/406-R65-Verification.md): 721 Lean build jobs and 239 Rust tests passed (0 failed, 0 ignored), at the recorded integrated source state.
 - [Current manuscript evidence index](publications/READING-EDITION-EVIDENCE.md): later standalone and bounded verification receipts, with their scope.
 

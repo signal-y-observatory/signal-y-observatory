@@ -1,7 +1,7 @@
 # Signal Y — Research publication
 
-- [Whole-manuscript reading edition](SignalY-Reading-Edition.pdf), 59 pages. The [source locator](SignalY-Reading-Source-Locator.tsv) maps the original source bookmarks to the nearest reading section.
-- [Current proof manuscript: Nested Relations Through Quantum Geometry](SignalY.pdf), 406-R130, 519 physical pages. [Start with the reader path](SignalY.pdf#page=2). This is a working draft, not a manuscript-wide verification claim.
+- [Reading edition based on R82](SignalY-Reading-Edition.pdf), 59 pages. This is the shorter editorial route, not the current proof draft. The [source locator](SignalY-Reading-Source-Locator.tsv) maps the original source bookmarks to the nearest reading section.
+- [Current proof manuscript: Nested Relations Through Quantum Geometry](SignalY.pdf), 406-R130, 519 physical pages. [Start with the reader path on physical page 2](SignalY.pdf#page=2), or jump directly to [discrete-ball construction on physical page 79](SignalY.pdf#page=79). This is a working draft, not a manuscript-wide verification claim.
 - [Reading edition evidence index](READING-EDITION-EVIDENCE.md): the stable destination for proof links from the reading edition.
 
 Formal definitions and proofs are maintained in [SignalY](../SignalY/) and [Audit.lean](../Audit.lean).

@@ -2,11 +2,15 @@
 
 Signal Y keeps an affine relation recoverable through three lattice checks: affine, exact-subset, and residue-cylinder. A **discrete ball** is one construction built on that foundation: the anchors reachable from a pinned lock within a finite move budget. Changing the permitted moves can change the ball; changing the representation can merge distinct states. The displacement stays pinned at the source, and the retained witnesses determine whether a new view can be traced back to it.
 
-**Start here:** [One ball, two movement rules](#one-ball-two-movement-rules) · [Increasing rank or radius](#how-the-construction-keeps-going) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
+## Start here: one relation, five stops
 
-For the construction map, expansion diagram, and standalone Lean replay, see [Discrete-ball guide](BALL-GRAPH.md).
+1. **[Lock a relation](#build-a-ball-around-a-locked-relation).** Start with two points and their displacement, B - A = r. A move budget gives a discrete ball of reachable anchors.
+2. **[Move the pair in the three-pane viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md).** On Windows, state what you want to track and enter your own integers. Lean checks the displacement before and after one common shift. It does not check membership or residues here.
+3. **[Project the movement](#one-ball-two-movement-rules), then [replay exact recovery](tools/proof-view/LAYER-EVIDENCE.md).** Two right steps and one left step can give the same ternary address. In a separate checked ternary case, source 4 is admitted and same-parent source 13 is rejected. A matching projection is not a source witness.
+4. **[Follow the lock into the Buckyball fold](BUCKYBALL.md).** The ideal C60 cage gives a different geometry. See what the affine fold preserves and why a projected coordinate still cannot identify a corner on its own.
+5. **[Read the manuscript and follow the evidence](publications/README.md).** Choose the 59-page R82 reading edition or the 519-page R130 proof draft. In R130, [physical page 2](publications/SignalY.pdf#page=2) is the reader guide and [physical page 79](publications/SignalY.pdf#page=79) gives the discrete-ball construction. [Verification notes](VERIFICATION.md) separate public replays, standalone Lean checks, and historical build results.
 
-**Learn or build in Lean:** [Open a discrete referent ball in the three-pane viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md). It starts with no referent; the first exercise checks an affine move with your own numbers.
+For the expansion diagram and standalone Lean commands, use the [discrete-ball guide](BALL-GRAPH.md). For the formal structure, use [Architecture](ARCHITECTURE.md).
 
 ## Build a ball around a locked relation
 

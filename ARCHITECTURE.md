@@ -262,7 +262,7 @@ The default build includes SignalY and SignalYExternal. Audit.lean is checked se
 | [Audit.lean](Audit.lean) | Relational transport and composition audit |
 | [lakefile.toml](lakefile.toml) | Build configuration |
 | [lean-toolchain](lean-toolchain) | Toolchain |
-| [archive/](archive/) | Historical source |
+| [Technical archive](historical-artifacts/README.md) | Historical documents and working drafts, separate from current verification |
 
 ---
 
