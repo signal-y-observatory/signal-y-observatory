@@ -390,6 +390,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut preview = false;
     let mut smoke = false;
     let mut args = env::args().skip(1).peekable();
+    if args.peek().is_some_and(|arg|arg=="--referent-balls") {
+        args.next();
+        if args.next().is_some() { return Err("Usage: proof_view --referent-balls".into()); }
+        return gui::run_referent_balls();
+    }
     if args.peek().is_some_and(|arg|arg=="--walkthrough") {
         return Err("GATED: The full walkthrough is outside this finite replay release.".into());
     }
@@ -415,7 +420,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             "--gui-smoke" => smoke = true,
             "--catalog" => forced_menu = true,
             "--help" | "-h" => {
-                println!("proof_view [--gui|--list|--catalog|--once] [short name or qualified Lean theorem]\nproof_view --repo-container <absolute-manifest.tsv>\nproof_view --recheck-reverse-path <receipt.txt|->\nBuild the theorem module with Lake first.");
+                println!("proof_view [--gui|--list|--catalog|--once] [short name or qualified Lean theorem]\nproof_view --referent-balls\nproof_view --repo-container <absolute-manifest.tsv>\nproof_view --recheck-reverse-path <receipt.txt|->\nBuild the theorem module with Lake first.");
                 return Ok(());
             }
             _ if !arg.starts_with('-') && target.is_none() => target = Some(arg),

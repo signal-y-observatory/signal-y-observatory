@@ -623,7 +623,11 @@ struct BundleAnchor {
     offset: [usize;3],
 }
 
+#[path = "referent_ball.rs"]
+mod referent_ball;
+
 struct App {
+    referent_ball: referent_ball::Ball,
     shelf: Shelf,
     well: Vec<String>,
     filter: String,
@@ -684,7 +688,7 @@ struct App {
 }
 impl App {
     fn new() -> Self {
-        Self { shelf: Shelf::Start, well: vec![], filter: String::new(), searching: false,
+        Self { referent_ball: referent_ball::Ball::default(), shelf: Shelf::Start, well: vec![], filter: String::new(), searching: false,
             file_prompt: None, focus: 0, cursor: [0; 3], offset: [0; 3], view: None, route: vec![],
             bundles: BTreeMap::new(), step_pins: BTreeMap::new(), step_bundle_open: false, bundle_anchor: None, reverse_trace: None, path_clipboard: write_path_clipboard, path_paste: Arc::new(read_path_clipboard), path_verdict: None, prefix_cursor: None, historical_comparison: None, pinned_receipt: None, marked_pin: None, pin_comparison: None, added_layers: None, repo_layers: None, walkthrough_report: None, walkthrough_review: None, walkthrough_check: None, walkthrough_verdict: None, walkthrough_move: None, checked_bundle_inputs: None, gate_report: None, pending: None, cancellation: None, receipts: vec![], last_batch: None, orbit: None, orbit_active: false, preimage: None, comparison: None, parked_comparison: None, show_comparison_proofs: false, eventual_run: None, eventual_pair: None, eventual_side: None, eventual_step: 0, step_proof: None, run_visible: false, run_note: None, witness_receipt: None, witness_visible: false, signed_visible:None, nested_outer_visible:None, nested_inner_attached:None,
             status: "Select a theorem to pin its result.".into(), fault: false }
@@ -1888,6 +1892,43 @@ impl App {
         }
     }
     fn key(&mut self, code: K, modifiers: KeyModifiers) -> bool {
+        if self.referent_ball.visible {
+            if matches!(code,K::Char('c'|'C')) && modifiers.contains(KeyModifiers::CONTROL) {return false;}
+            match code {
+                K::Esc => self.referent_ball.visible=false,
+                K::Enter if self.referent_ball.stated.is_none() => {
+                    if let Err(e)=referent_ball::Ball::folders().and_then(|p|self.referent_ball.state_in(&p)) {
+                        self.referent_ball.status=e.to_string();
+                    }
+                }
+                K::Enter if self.referent_ball.pending.is_none() => {
+                    if let Err(e)=self.referent_ball.check() {
+                        self.referent_ball.status=e.to_string();
+                    }
+                }
+                K::Backspace if self.referent_ball.stated.is_none() => {self.referent_ball.input.pop();}
+                K::Backspace if self.referent_ball.pending.is_none() => {self.referent_ball.move_input.pop();}
+                K::Char(c) if self.referent_ball.stated.is_some()
+                    && self.referent_ball.pending.is_none()
+                    && !modifiers.contains(KeyModifiers::CONTROL)
+                    && (c.is_ascii_digit() || matches!(c,'-'|'+'|' '))
+                    && self.referent_ball.move_input.len() < 60 => {
+                    self.referent_ball.move_input.push(c);
+                }
+                K::Char(c) if self.referent_ball.stated.is_none()
+                    && !c.is_control() && !modifiers.contains(KeyModifiers::CONTROL)
+                    && self.referent_ball.input.len()+c.len_utf8() <= 480 => {
+                    self.referent_ball.input.push(c);
+                }
+                _ => {}
+            }
+            return true;
+        }
+        if code == K::F(6) && !self.searching && self.file_prompt.is_none() {
+            if self.referent_ball.pending.is_some() { self.referent_ball.visible = true; }
+            else { self.referent_ball.start(); }
+            return true;
+        }
         if let Some((_,offset)) = &mut self.pinned_receipt {
             match code {
                 K::Esc => self.pinned_receipt = None,
@@ -2771,6 +2812,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
         return out.flush();
     }
     let w = cols - 1;
+    if a.referent_ball.visible { return paint_referent_ball(&a.referent_ball,out,w,rows); }
     if let Some(repo) = a.repo_layers.as_mut().filter(|_|a.reverse_trace.is_none()) {
         if let Some(receipt) = &mut repo.certificate_history {
             line(out,0,0,w,"  SIGNAL Y    /    HISTORICAL TRACEWORK RECEIPT",VIOLET,TOP)?;
@@ -3998,6 +4040,10 @@ pub(super) fn run(target: &str) -> Result<(), Box<dyn std::error::Error>> {
     run_app(|app| {app.pin(target.into()); Ok(())})
 }
 
+pub(super) fn run_referent_balls() -> Result<(), Box<dyn std::error::Error>> {
+    run_app(|app| { app.referent_ball.start(); Ok(()) })
+}
+
 pub(super) fn run_repo_container(manifest: &str) -> Result<(), Box<dyn std::error::Error>> {
     run_app(|app|app.start_repo_container(manifest))
 }
@@ -4014,6 +4060,10 @@ fn run_app(start: impl FnOnce(&mut App) -> Result<(),String>) -> Result<(), Box<
     execute!(out, EnterAlternateScreen, Hide)?;
     let mut redraw = true;
     loop {
+        if a.referent_ball.pending.is_some() {
+            a.referent_ball.poll();
+            if a.referent_ball.pending.is_none() { redraw = true; }
+        }
         if let Some(rx) = &a.pending {
             match rx.try_recv() {
                 Ok(result) => {
@@ -7637,4 +7687,79 @@ mod tests {
         assert_eq!(clip("a\u{1b}\u{754c}b", 3), "a\u{754c}");
         assert_eq!(wrap("a\u{754c}b", 3), ["a\u{754c}", "b"]);
     }
+}
+
+fn paint_referent_ball(ball: &referent_ball::Ball, out: &mut impl Write, w: u16, rows: u16) -> io::Result<()> {
+    let left=w*27/100;
+    let mid=w*40/100;
+    let mx=left+1;
+    let rx=mx+mid+1;
+    let end=rows-4;
+    line(out,0,0,w,"  SIGNAL Y / DISCRETE REFERENT BALL",VIOLET,TOP)?;
+    for y in 4..end {
+        line(out,left,y,1,"\u{2502}",RULE,BASE)?;
+        line(out,rx-1,y,1,"\u{2502}",RULE,BASE)?;
+    }
+    line(out,0,4,left,"01  WORKFLOW",VIOLET,PANEL)?;
+    line(out,mx,4,mid,"02  REFERENT",CYAN,ACTIVE)?;
+    line(out,rx,4,w-rx,"03  LEAN CHECK",BLUE,PANEL)?;
+    for (i,item) in ["State the referent","Enter A B r shift","Check the affine lock"].iter().enumerate() {
+        line(out,0,6+i as u16,left,item,INK,BASE)?;
+    }
+    let mut rows_center=Vec::new();
+    if let Some(stated)=&ball.stated {
+        rows_center.push("STATED".into());
+        rows_center.push(stated.referent.clone());
+        rows_center.push("Four integers: A B r shift".into());
+        rows_center.push(format!("> {}_",ball.move_input));
+    } else {
+        rows_center.push("EMPTY / NO REFERENT".into());
+        rows_center.push("State what you want to learn or build.".into());
+        rows_center.push(format!("> {}_",ball.input));
+    }
+    for (i,part) in rows_center.iter().flat_map(|s|wrap(s,mid as usize)).take((end-6) as usize).enumerate() {
+        line(out,mx,6+i as u16,mid,&part,INK,BASE)?;
+    }
+    let status=if ball.status.is_empty() {"No Lean verdict."} else {&ball.status};
+    for (i,part) in wrap(status,(w-rx) as usize).iter().take((end-6) as usize).enumerate() {
+        line(out,rx,6+i as u16,w-rx,part,if ball.pending.is_some(){GOLD}else{INK},BASE)?;
+    }
+    line(out,0,end+1,w,if ball.stated.is_some() {
+        "  Enter checks the move   Esc returns   Ctrl+C exits"
+    } else {"  Enter states the referent   Esc returns   Ctrl+C exits"},INK,BASE)?;
+    line(out,0,end+2,w,"  This workbench checks affinity only, not membership or residue.",DIM,BASE)?;
+    queue!(out,ResetColor)?;
+    out.flush()
+}
+
+#[cfg(test)]
+#[test]
+#[ignore = "requires the pinned local Windows Lean toolchain"]
+fn public_referent_ball_keyboard_and_lean() {
+    let root=std::env::temp_dir().join(format!("sy-public-ball-test-{}",std::process::id()));
+    let mut app=App::new();
+    assert!(app.key(K::F(6),KeyModifiers::NONE));
+    let mut frame=Vec::new();
+    paint(&mut app,&mut frame,110,25).unwrap();
+    assert!(String::from_utf8(frame).unwrap().contains("EMPTY / NO REFERENT"));
+    app.referent_ball.input="Integer pair shifted together".into();
+    app.referent_ball.state_in(&root).unwrap();
+    for c in "-1 1 2 -4".chars(){app.key(K::Char(c),KeyModifiers::NONE);}
+    assert!(app.key(K::Enter,KeyModifiers::NONE));
+    let mut frame=Vec::new();
+    paint(&mut app,&mut frame,110,25).unwrap();
+    assert!(String::from_utf8(frame).unwrap().contains("Orbiting now"));
+    let deadline=Instant::now()+Duration::from_secs(90);
+    while app.referent_ball.pending.is_some() && Instant::now()<deadline {
+        app.referent_ball.poll();
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    assert!(app.referent_ball.status.starts_with("Lean checked"),"{}",app.referent_ball.status);
+    let mut frame=Vec::new();
+    paint(&mut app,&mut frame,110,25).unwrap();
+    let frame=String::from_utf8(frame).unwrap();
+    assert!(frame.contains("Lean checked") && !frame.contains("Orbiting now"));
+    assert!(app.key(K::Esc,KeyModifiers::NONE));
+    assert!(!app.referent_ball.visible);
+    std::fs::remove_dir_all(root).unwrap();
 }

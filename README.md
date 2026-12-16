@@ -6,6 +6,8 @@ Signal Y keeps an affine relation recoverable through three lattice checks: affi
 
 For the construction map, expansion diagram, and standalone Lean replay, see [Discrete-ball guide](BALL-GRAPH.md).
 
+**Learn or build in Lean:** [Open a discrete referent ball in the three-pane viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md). It starts with no referent; the first exercise checks an affine move with your own numbers.
+
 ## Build a ball around a locked relation
 
 In a shared affine carrier, lock a displacement: `B - A = r`. Represent a state of that lock by the pair `(a, a + r)`, with `a` as the anchor. An allowed step `s` moves both endpoints: `(a, a + r) → (a + s, a + s + r)`. At the new anchor the difference is still `r`.
