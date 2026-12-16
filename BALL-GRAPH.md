@@ -18,6 +18,8 @@ Signed unit steps in the integer plane. Each number is the first radius at which
  mod 3         1    5    9    9
 ```
 
+**Why nine?** There are three residues per axis and two axes, making `3 × 3 = 9` addresses. The four axis points take one step, and the four off-axis points take two. Together with the origin, that fills the plane at radius 2. See the [worked explanation](README.md#one-ball-two-movement-rules).
+
 The point `(2,0)` needs two integer moves. After reduction mod 3 it has the address of `(−1,0)`, just one move away. The shorter projected route does not identify the original walk. Adding a ternary axis triples the full finite-stage carrier; nine is only the plane’s cap. See [how rank or radius keeps growing](README.md#how-the-construction-keeps-going).
 
 ## Where the pieces live
