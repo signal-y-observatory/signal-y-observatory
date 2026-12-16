@@ -2,7 +2,7 @@
 
 Start with a result. What movement produced it, and what evidence lets you trace that movement back?
 
-Signal Y is an independent observational and operational framework for keeping a relationship recoverable as its representation changes. In a shared affine carrier, the lock is:
+Signal Y is a mathematical framework for keeping a relation recoverable as its representation changes. In a shared affine carrier, the lock is:
 
 ```math
 B - A = r
@@ -14,22 +14,13 @@ $A$ and $B$ are points; $r$ is their displacement. Move both points by the same 
 
 **Start here:** [When a step through a flat is admitted](#when-a-step-through-a-flat-is-admitted) · [Replay a checked example](tools/proof-view/LAYER-EVIDENCE.md) · [Inspect the verification record](VERIFICATION.md)
 
-## Disclaimer
+## What is verified
 
-Lean 4 checks specified affine and recovery results under their stated hypotheses. The [verification record](VERIFICATION.md) separates those declarations from executable tests and historical receipts. Full Lean–Rust equivalence and manuscript-wide verification are not established. Signal Y is not a completed cognitive theory and makes no neurological or empirical claim.
+Lean 4 checks specific affine and recovery statements under their stated hypotheses. The [verification record](VERIFICATION.md) distinguishes Lean declarations, executable tests, and replay receipts. Full Lean?Rust equivalence and manuscript-wide verification are not established.
 
-## Abstract
-
-The practice starts with human observation. Giving an observation an external form creates an artifact that can be inspected. Nesting lets a witnessed relation become an input to another comparison while preserving access to its source. Work backward from the held result, carrying forward each supported link and recording what is missing where the trace stops. Language, AI, mathematics, and computation can help inspect a record; none supplies the originating observation. The integrated practice has not been tested in controlled studies.
-
-<details>
-<summary>Historical artifacts and development records</summary>
-
-- [Historical artifact inventory](historical-artifacts/README.md)
-- [AI-side historical account](historical-artifacts/Signal-Y-The-AI-Side-Historical-Account.md)
-- [Standalone method statement](SIGNAL-Y.md)
-
-</details>
+- [Formal architecture](ARCHITECTURE.md)
+- [Nested Relations Through Quantum Geometry: reader path](publications/SignalY.pdf#page=2)
+- [Standalone derivation and verification method](SIGNAL-Y.md)
 
 ## Core observational unit
 
@@ -232,11 +223,11 @@ The collision closes only when each account supports the same locked step. A com
 
 </details>
 
-## Operational practices
+## Traversal operations
 
-The framework consists of interlocking operations that support externalization, regulation, and recovery:
+The framework uses the following operations to retain witnesses and recover a sequence:
 
-- **Artifacting:** Externalizing an observation as language, a drawing, a mathematical expression, a conversation, or a computational structure supplies an artifact for a new comparison without replacing the originating observation. The artifact can be retained even when the step that would establish a flat is gated.
+- **Recording evidence:** Keep the original input, its representation, and the evidence connecting them. A record can be retained even when it does not establish a flat.
 - **Nesting and bundling:** Containing or grouping structures while retaining their internal identity and distinctions. Compression changes what the outer flat carries directly; it does not delete what is needed to recover the nested structure.
 - **Bounding and gating:** Set the scope for a proposed flat and name the evidence required to close it. For an existing flat, gate any proposed traversal on the evidence it requires. A gated attempt remains available for inspection.
 - **Tracing and recovery:** Retaining transitions, corrections, and evidence so an eventuality can be investigated backward. Recovery is not undoing. If several histories fit the held result, sufficient witnesses are needed to distinguish the actual one.
@@ -428,9 +419,7 @@ These are proposed ledger-level contracts. Their formal implementation and verif
 
 <a name="regulation-between-layers"></a>
 
-## Regulation between flats
-
-The system separates controlling an output from regulating the conditions under which it emerges: attention, movement, representation, environmental interaction, and the organization of existing artifacts. Intermediate conditions are made available for investigation even when direct output control is not possible.
+## Composing moves across flats
 
 <details>
 <summary>Detailed ledger: looping without replacing the held result</summary>
@@ -455,88 +444,9 @@ This is how the design lets the work move. Follow an address inward to inspect a
 
 </details>
 
-## Human-AI as an external mirror
+## Proof scope and limitations
 
-AI supplies a mirror representation, not an originating observer. Discrepancies between an originating observation and an AI-generated representation become candidates for comparison that can be corrected and retained as artifacts. A fluent response can repeat the same words while changing what they refer to. Working backward means recovering the observation and locating that change; the response is not the source and does not by itself establish a move through a flat.
-
-<details>
-<summary>Detailed ledger: language, characters, and the originating referent</summary>
-
-### 8. Language can start a new observation
-
-Any character, letter, or word can start an observation. Placing a mark in a string establishes where it was seen, not what it refers to. That observation supplies a candidate comparison. A step through a flat is admitted only if the three lattices close the comparison under a locked relation to the referent. Observing a character on its own and observing it as part of a word need not establish the same subspace.
-
-Take `A`. It can be compared as a letter by its shape. In `B - A = r`, it marks a source point. Even inside that equation, two uses of `A` need not name the same point: the closed position of a door and the starting value in a ledger belong to different carriers. The same mark is not evidence that the two comparisons share a referent or a subspace.
-
-Before carrying a word or symbol across flats, recover the referent in each comparison and identify the witness that connects them. If that link is missing, the crossing stays gated. The mark alone does not establish an affine carrier, a flat, or an inclusion between carriers.
-
-Consider the sentence:
-
-The door is ajar.
-
-In language, this is a sentence.
-
-As an observation, it records a door in a particular position.
-
-The relational comparison asks how that position differs from a reference position.
-
-Geometry can represent that difference by an angular displacement.
-
-Computation can encode the measured displacement as a number.
-
-Language
-
-The door is ajar.
-
-Observation
-
-A door occupies a particular position.
-
-Relationship
-
-Closed position compared with observed position.
-
-Geometry
-
-Angular displacement relative to the hinge.
-
-Computation
-
-A measured or encoded angle.
-
-Each representation exposes something different. Naming a representation does not establish a flat or admit a traversal.
-
-But notice what happens when we traverse backward from the numerical representation.
-
-A numerical angle alone does not establish that we are talking about a door. It could represent thousands of other objects.
-
-The ledger must preserve the connection to the original observation.
-
-A representation cannot recover information that was discarded unless that information remains available through another established relationship.
-
-This is why the ledger cannot be reduced to embeddings, summaries, coordinates or mathematical expressions alone.
-
-Words must remain connected to the relationships that gave them meaning.
-
-</details>
-
-## Relation to existing research areas
-
-These are correspondences for comparison, not claims of equivalence, derivation, or priority.
-
-| Research area | Practice to compare |
-| --- | --- |
-| Metacognitive monitoring | Continuous observation |
-| Metacognitive regulation | Gating and regulation between flats |
-| Cognitive offloading | Artifacting and the continuity ledger |
-| Embodied and extended cognition | Physical movement and external artifacts |
-| Source monitoring | Tracing and witness retention |
-| Hierarchical cognition | Nesting and bundling |
-| Meta-reasoning | Auditing and backward recovery |
-
-## Research status and limitations
-
-This is an observational and operational model. Individual practices can be documented and compared. The integrated system has not been tested in controlled studies. Potential directions include measuring recovery accuracy, referent preservation across flats, effects of physical movement on cognitive regulation, and the relationship between preverbal recognition and subsequent linguistic articulation. Historical components whose full specifications remain unrecovered have not been expanded by speculation.
+A checked affine construction does not establish that every relation admits an affine model. Verification covers only the stated carriers, operations, and recovery hypotheses.
 
 <a name="proof-layers-and-the-academic-review-gate"></a>
 
@@ -549,7 +459,7 @@ These proof contexts are distinct settings in which an obligation about the same
 
 #### 1. Observation and provenance: What was actually retained?
 
-Hold the result $B$ fixed. Identify the record where it was observed and keep its address, boundary, and any exact witnesses. Distinguish an original artifact from a later description or interpretation of it. If two compatible histories can produce $B$, neither becomes the original history simply because it fits. The [historical artifacts](historical-artifacts/README.md) preserve development records; they do not establish that every reported observation happened as remembered or that the practice works for other people.
+Hold the result $B$ fixed. Identify the record where it was observed and keep its address, boundary, and any exact witnesses. Distinguish an original artifact from a later description or interpretation of it. If two compatible histories can produce $B$, neither becomes the original history simply because it fits.
 
 #### 2. Mathematical statement: What could be recovered, and under which conditions?
 
@@ -559,7 +469,7 @@ A positive recovery case has a different gate. For [`recover_relation`](SignalY/
 
 #### 3. Lean proof and trust: Which exact statement was checked?
 
-Lean checks declarations against their stated types, hypotheses, and dependencies. In the [three-lattice sequence](SignalY/ThreeLatticeSequence.lean), `advance_locked` proves that the modeled advance retains the root relation. `affine_locked_repeat` also establishes alignment with a target predicate after two advances, under the stated closure and source conditions. These checks support specific parts of the sequence. They do not certify a general flat-formation theorem for every observation or make the operational framework an empirical result.
+Lean checks declarations against their stated types, hypotheses, and dependencies. In the [three-lattice sequence](SignalY/ThreeLatticeSequence.lean), `advance_locked` proves that the modeled advance retains the root relation. `affine_locked_repeat` also establishes alignment with a target predicate after two advances, under the stated closure and source conditions. These checks support specific parts of the sequence. They do not certify a general flat-formation theorem for every observation.
 
 Use the declaration and its [audit](Audit.lean), toolchain, source revision, and axiom report to identify what was checked. A successful build establishes the checked targets at that state. It does not by itself establish that all declarations are axiom-free or kernel-only; the [verification record](VERIFICATION.md) distinguishes standard Lean axioms from historical certificates that rely on native computation. Nor does Lean decide whether a formal statement adequately represents the originating observation.
 
@@ -578,8 +488,6 @@ In 406-R130, the [proof-link pages (510 to 519)](publications/SignalY.pdf#page=5
 Independent academic review is the proof context the project seeks to have observed; it is not yet established by publishing the work. A reviewer can start with one held claim and a pinned revision, read the formal statement and manuscript wording side by side, reproduce the relevant check, inspect its hypotheses and dependencies, and try a case where a witness is missing. For the recovery example, one question is whether the prose carries injectivity all the way to its conclusion. The ternary projection example shows why agreement of projected outputs is not a substitute for injectivity.
 
 An independent report could record what the reviewer reproduced, what the formal model captures, where the claim is stronger than the evidence, and how the result relates to prior research. Record the scope and the reviewer's actual findings rather than marking the entire framework as reviewed. Public availability, an internal rerun, and a machine-checked theorem do not establish external academic review. No independent academic review is claimed here.
-
-Empirical evaluation is a separate question, even if it is conducted by academics. To assess whether the integrated practice reliably improves recovery or referent preservation, a study would need defined tasks, a comparison condition, observable scoring rules, and results from participants. A mathematical reviewer can assess the correspondence between the text and a theorem without establishing a behavioral effect or neurological explanation. No controlled result is claimed here.
 
 </details>
 
@@ -636,8 +544,6 @@ The architectural distinction is:
 
 ### Ledger status
 
-This is a conceptual consolidation of Signal Y’s established direction, James’s terminology, the three-lattice architecture and the current Tracework reconstruction.
-
 The traversal directions and ledger contracts are proposed descriptions. They are not claims that the current source implements each contract or that Lean has checked it.
 
 The root investigation is ongoing. Establishing particular affine representations and verified traversals does not establish that every possible relationship admits such a representation.
@@ -678,11 +584,11 @@ The objective is not to carry everything everywhere. It is to carry what is nece
 ### Repository references
 
 - [Formal architecture](ARCHITECTURE.md) and [maps between the three lattices](SignalY/ThreeLatticeSequence.lean)
-- [Standalone Signal Y prompt](SIGNAL-Y.md)
+- [Standalone verification method](SIGNAL-Y.md)
 - [406-R130 proof manuscript: Nested Relations Through Quantum Geometry](publications/SignalY.pdf), 519 pages; [start with the reader path](publications/SignalY.pdf#page=2). The [59-page reading edition](publications/SignalY-Reading-Edition.pdf) is separate.
 - [Chapter 2 and 3 proof map](publications/READING-EDITION-EVIDENCE.md#chapter-2-and-chapter-3-proof-link-pages) and [standalone Lean replay](publications/r130-lean/README.md)
+- [Technical archive](historical-artifacts/README.md)
 - [Evidence index](publications/READING-EDITION-EVIDENCE.md) and [verification record](VERIFICATION.md)
-- [Historical artifacts](historical-artifacts/README.md) and [AI-side historical account](historical-artifacts/Signal-Y-The-AI-Side-Historical-Account.md)
 - [MIT license](LICENSE) for software and proof sources; [manuscript license](publications/README.md#license)
 
 A claim appearing in a PDF is not necessarily admitted by the public Lean build. Rust regressions are not a proof of Lean–Rust equivalence.

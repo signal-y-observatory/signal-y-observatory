@@ -1,6 +1,6 @@
 # Signal Y
 
-The starting observation is that working backward from a result is ordinary human thinking. This prompt makes that practice explicit and checkable during a handoff: keep the result tied to its source, distinguish evidence from inference, and leave unsupported links gated. It is not a model of the brain.
+Start with a result and the evidence that connects it to its source. Keep the locked displacement, the witness for exact membership, and the alternatives left by projection. If the evidence does not distinguish the actual source from other candidates, leave recovery open.
 
 See [How the design lets work loop across flats](README.md#14-how-the-design-lets-work-loop-across-flats) for how the method carries work forward and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
 

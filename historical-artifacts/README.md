@@ -1,22 +1,12 @@
 # Historical artifacts
 
-[Back to Signal Y](../README.md) | [Read the AI-side historical account](Signal-Y-The-AI-Side-Historical-Account.md)
+[Back to Signal Y](../README.md)
 
-These records show how Signal Y developed. Early documents, working drafts, and later accounts are preserved as different kinds of evidence.
+Technical documents and working drafts are preserved separately from the current verification record. They are not evidence of a checked theorem.
 
-[AI-side account](#ai-side-account) | [Early practice and language](#early-practice-and-language) | [Technical working drafts](#technical-working-drafts) | [Patent working drafts](#patent-working-drafts) | [Origin notes](#origin-notes)
+[Early practice and language](#early-practice-and-language) | [Technical working drafts](#technical-working-drafts) | [Patent working drafts](#patent-working-drafts)
 
 **Dates:** A document date is printed in the artifact. A PDF creation date comes from the file’s metadata and may date the export rather than the original draft. Where only a month is supported, no day is assigned. Copy and download dates are not used.
-
-## AI-side account
-
-The development history from the assistant side of the exchange.
-
-### [`Signal-Y-The-AI-Side-Historical-Account.md`](Signal-Y-The-AI-Side-Historical-Account.md)
-
-**Creation date:** 2026-12-07 (document date)
-
-ChatGPT's retrospective account of 30 examples from Signal Y's development: what James was trying to preserve, what the assistant changed or lost, and how those corrections became working requirements. It distinguishes checked exchanges, surviving artifacts, and later interpretations. It is not James's own account, a neuroscientific claim, or a verification receipt.
 
 ## Early practice and language
 
@@ -27,12 +17,6 @@ Working vocabulary, diary drafts, and handoff examples that preceded the formal 
 **Creation date:** 2026-09-11 (PDF creation metadata)
 
 Distinguishes using A/B to do the work from unpacking A/B so someone else can inspect it. During execution, the relation can stay compact. During review, the assumptions and intermediate steps have to be reopened. The compact notation is a working handle, not a substitute for the record that makes the work checkable.
-
-### [`Life%20Is%20Interesting%20-%20P%20Structured%20Draft%20-%20Reader%20Layer.pdf`](Life%2520Is%2520Interesting%2520-%2520P%2520Structured%2520Draft%2520-%2520Reader%2520Layer.pdf)
-
-**Creation date:** 2026-09-13 (PDF creation metadata)
-
-Reconstructs scenes where a pattern was recognized before it was named, a route was revised while still in use, or a summary filled a gap without evidence. Its tags distinguish memory, surviving artifacts, current readings, corrections, pinned branches, and missing material. Those labels let a reader tell what was retained from what was added in retrospect.
 
 ### [`Life_Is_Interesting_Hunting_the_Referent_Handoff_Inspection_Clarification.pdf`](Life_Is_Interesting_Hunting_the_Referent_Handoff_Inspection_Clarification.pdf)
 
@@ -51,12 +35,6 @@ Tracks the referent through three operations: narrowing what is being discussed,
 **Creation date:** September 2026 (document month)
 
 Provides vocabulary for describing the same referent in different settings. The glossary helps a reader notice when terminology changes but the object of comparison does not. Its cross-domain parallels are guides for translation, not assertions that the underlying domains or operations are equivalent.
-
-### [`A-B%20-%20A%20Thinking%20Diary%20-%20Current%20Draft.pdf`](A-B%2520-%2520A%2520Thinking%2520Diary%2520-%2520Current%2520Draft.pdf)
-
-**Creation date:** September 2026 (document month)
-
-Reconstructs the development of A/B from files, study notes, conversations, and memory. It marks where an explanation was added later and where a branch could not be resolved from the surviving record. This makes it useful for tracing the development of the practice without treating the reconstruction as a contemporaneous diary.
 
 ### [`Universal_Relational_Language_Technical_Summary.pdf`](Universal_Relational_Language_Technical_Summary.pdf)
 
@@ -139,21 +117,3 @@ These ten working redrafts show revisions to the technical disclosure and propos
 - [`Witness_Preserving_Recursive_Coordination_Patent_Redraft_0.23.docx`](patent-drafts/Witness_Preserving_Recursive_Coordination_Patent_Redraft_0.23.docx) · **Creation date:** 2026-10-02 (document date). The last numbered redraft in this collected set. It preserves the editable document and remains distinct from the closely related 0.22 draft.
 
 </details>
-
-## Origin notes
-
-### Fighting with words
-
-*Retrospective origin note, not a dated artifact.*
-
-For James, fighting with words is still fighting. He would rather keep a fight in words than have it turn physical. Mutually agreed sparring is a different thing; it is not how to settle a disagreement.
-
-He was trying to explain that something useful could come out of a fight: it could show where two people heard the same words differently. He wasn't saying the fight itself was good. But explaining that difference could start another fight over what “good” meant. The original disagreement was still open, and now the words used to describe it had become a second disagreement.
-
-That experience gave the work a concrete problem: how do you talk about a disagreement without losing track of what you were disagreeing about? The *Life Is Interesting* reader draft below separates what James remembers from what the records support and how he reads them now. The *Handoff / Inspection / Clarification* draft shows how to pin down what a phrase refers to before trying to resolve it. Page 39 of the reader draft records a related correction: wording about the shared relationship was read as imagining the other person’s perspective, which was not the intended meaning. Page 37 leaves the other person’s account for them to write. Neither page records the specific loop described here. The method keeps the original point in view, notices when the words shift what’s being discussed, and leaves open what the evidence can’t recover.
-
-That practice appears across the scenes in the September 2026 *Life Is Interesting* reader draft: recognizing a pattern before naming it, revising routes while they were still in use, correcting AI summaries that filled gaps without evidence, pinning branches instead of forcing them closed, and deleting material once it became usable. The draft’s tags already separate those layers: `[MEMORY]`, `[ARTIFACT]`, `[CURRENT READING]`, `[CORRECTION]`, `[PINNED]`, and `[MISSING MATERIAL]`. The archive keeps early records, later readings, technical revisions, and references separate. These materials document how the method developed. They do not verify remembered events or prove mathematical claims.
-
-The [formal architecture](../ARCHITECTURE.md) makes the same operations checkable: hold the endpoint `B` fixed, recover the source `A` and displacement `B − A = r` only where witnesses support them, retain exact membership of the original bundle, and leave the next link open where the evidence does not determine it. [Lean 4](../Verify.lean) checks the declarations, [Rust](../rust/) runs the regressions, and the [manuscript](../README.md#research-publication) records the limits.
-
-Research on [source memory](https://pubmed.ncbi.nlm.nih.gov/12372291/) offers a parallel distinction between recognizing something and retrieving the context in which it was encountered. Signal Y formalizes the practice, not the neural mechanism behind it.
