@@ -1,22 +1,44 @@
-# Signal Y: Bounded Flats, Locked Relations, Recoverable Movement
+# Signal Y: Stable, Transforming Graph Balls
 
-Start with a result. What movement produced it, and what evidence lets you trace that movement back?
+Signal Y builds **bounded graph balls around a locked relation**. A ball collects the states you can reach within a move budget. The allowed moves or the way you read the ball can change. What stays fixed is the originating displacement and the evidence needed to trace back to it.
 
-Signal Y is a mathematical framework for keeping a relation recoverable as its representation changes. In a shared affine carrier, the lock is:
+**Start here:** [See the ball grow](#one-ball-two-movement-rules) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
 
-```math
-B - A = r
-```
+## Build a ball around a locked relation
 
-$A$ and $B$ are points; $r$ is their displacement. Move both points by the same amount and the difference stays fixed. Keep the lock and its witnesses together. A new view may preserve all or part of the displacement without identifying the original source or the path.
+In a shared affine carrier, lock a displacement: `B - A = r`. Represent a state of that lock by the pair `(a, a + r)`, with `a` as the anchor. An allowed step `s` moves both endpoints: `(a, a + r) → (a + s, a + s + r)`. At the new anchor the difference is still `r`.
 
-**Design premise.** Signal Y proposes that the same relational structure unfolds recursively throughout reality. An established relation can itself become the referent of another comparison. At each step the same three unfoldings apply: affine, exact-subset, and residue-cylinder. Three describes how the structure unfolds, not how many times it can unfold. The Lean results establish specified constructions and recovery conditions; they do not establish that every relation in reality is covered.
+Fix a starting anchor `a₀`, a set of permitted displacements `S`, and a budget of `t` steps. Connect each anchor `a` to `a + s` for every `s` in `S`. The **graph ball** consists of the anchors reachable from `a₀) in at most `t` steps, including `a₀` itself. Equivalently, collect the sums of at most `t` permitted steps and add them to `a₀`. Each reachable anchor stands for a pair with the same locked displacement. We keep the checked path or source witness with that record, because the graph ball alone does not say which route was taken.
 
-**Start here:** [When a step through a flat is admitted](#when-a-step-through-a-flat-is-admitted) · [Replay a checked example](tools/proof-view/LAYER-EVIDENCE.md) · [Inspect the verification record](VERIFICATION.md)
+Here **graph ball** means bounded reachability in a movement graph. In a geometric *ball intersection graph*, the balls are vertices and intersections are edges. A **flat** is the affine subspace that scopes a comparison; a graph ball is the part reachable under a specified budget and need not itself be a flat.
+
+## One ball, two movement rules
+
+Start at `(0,0)` and allow one step left, right, up, or down. Keep the same locked `r` for all anchor pairs. The integer and ternary coordinates give different reachable sets:
+
+| Move budget | Integer plane | Ternary plane (mod 3) |
+| ---: | ---: | ---: |
+| 0 | 1 | 1 |
+| 1 | 5 | 5 |
+| 2 | 13 | 9 |
+| 3 | 25 | 9 |
+
+On the integer plane, `(2,0)` takes two right steps. Reduce mod 3 and it has the same address as `(-1,0)`, which is one left step from the origin. Every bounded ternary move can be lifted to an integer word of the same length; an integer word can also project to an endpoint with a shorter route. The short route does not identify the original integer route. Nine is the size of the ternary plane in this example, not a cap for higher ranks or for the integer lattice.
+
+## What stays stable and what transforms
+
+| When you… | What changes | What stays recoverable |
+| --- | --- | --- |
+| **Translate the starting anchor** | The ball moves as a whole for a fixed translation-invariant step rule. | The move budget, the correspondence between paths, and `B - A = r` under the common shift. |
+| **Increase the budget or add permitted moves** | More anchors may become reachable; a shortest path may get shorter when a move is added. | The old checked paths remain valid under the larger rule, and the originating displacement stays fixed. For example, adding a two-unit horizontal move makes the integer route to `(2,0)` one step while the start and target stay the same. |
+| **Project or change representation** | Different anchors or paths can merge. Under `f(x) = Mx + t`, the new displacement is `Mr`, which can lose components. | The original relation is recoverable only when the retained evidence distinguishes it from every remaining candidate. |
+| **Nest a checked ball in a larger construction** | The outer construction treats the checked ball as an input. | The lock, exact membership and path witnesses, and residue conditions remain available for tracing back. If a required witness is absent, the proposed handoff stays gated. |
+
+To admit a move, the **affine lattice** must account for the carrier and lock, the **exact-subset lattice** for the witnessed member or path, and the **residue-cylinder lattice** for what remains compatible after projection. These are three accounts of the same movement. A new representation must not silently replace the original witness.
 
 ## What is verified
 
-Lean 4 checks specific affine and recovery statements under their stated hypotheses. The [verification record](VERIFICATION.md) distinguishes Lean declarations, executable tests, and replay receipts. Full Lean?Rust equivalence and manuscript-wide verification are not established.
+The [manuscript’s graph-ball construction](publications/SignalY.pdf#page=79) specifies the movement rules; the [verification record](VERIFICATION.md) distinguishes published Lean declarations, executable tests, and replay receipts. The [checked public recovery case](tools/proof-view/LAYER-EVIDENCE.md) admits source 4 and rejects same-parent source 13. The local Lean checks for the graph-ball examples cover bounded walks, projection, rank-two counts, and the finite ternary shortest-path rule. Those checks are separate from the released public build. Neither the fixed-rule examples nor a preserved displacement establish the behavior of arbitrary evolving graphs, and proof coverage of the manuscript is partial.
 
 - [Formal architecture](ARCHITECTURE.md)
 - [Nested Relations Through Quantum Geometry: reader path](publications/SignalY.pdf#page=2)
@@ -446,6 +468,8 @@ This is how the design lets the work move. Follow an address inward to inspect a
 
 ## Proof scope and limitations
 
+**Design premise.** Signal Y proposes that the same relational structure unfolds recursively throughout reality. An established relation can itself become the referent of another comparison. At each step the same three unfoldings apply: affine, exact-subset, and residue-cylinder. Three describes how the structure unfolds, not how many times it can unfold. The Lean results establish specified constructions and recovery conditions; they do not establish that every relation in reality is covered.
+
 A checked affine construction does not establish that every relation admits an affine model. Verification covers only the stated carriers, operations, and recovery hypotheses.
 
 <a name="proof-layers-and-the-academic-review-gate"></a>
@@ -552,7 +576,7 @@ The root investigation is ongoing. Establishing particular affine representation
 
 ## Conclusion
 
-Signal Y is an affine-first, proof-bounded harness for recoverable relational movement. The finite-field example shows the lock in its simplest form. Nesting carries it into larger constructions without letting a new representation stand in for the observation that produced it. Where the evidence stops, the traversal stays gated.
+Signal Y builds bounded sets of reachable states around one recoverable relation. A move budget makes the ball inspectable. The affine lock and the retained witnesses let the ball move, grow, project, or become input to a larger construction without confusing a new view with its source. Where a required witness is missing, the traversal stays gated.
 
 <details>
 <summary>Detailed ledger: correspondence, repository references, and licenses</summary>
