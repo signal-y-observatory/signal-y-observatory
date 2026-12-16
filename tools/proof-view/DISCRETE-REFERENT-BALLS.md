@@ -11,13 +11,38 @@ This opens the public three-pane workbench. A ball starts with no referent, anch
 
 This release does not include the full-PDF pilot, the local run catalog, or private recordings.
 
-## First check: move a locked pair
+## 1. State what you want to track
 
-After stating the referent, enter four signed integers in this order: A, B, claimed displacement r, common shift. Press **Enter** to check the move.
+Enter **Track the gap between two markers** as the referent. Stating it gives the ball a subject; it does not run Lean.
 
-- Try `-1 1 2 -4`. The pair moves from (−1, 1) to (−5, −3). Both differences are 2.
-- Try `-1 1 3 -4`. Lean rejects the claimed displacement. Nothing is admitted.
+## 2. Move both markers
 
-The check generates a concrete Lean theorem from the four integers. It does not execute the free-text referent or automatically check an edited draft. Passing checks the affine displacement only. Exact membership and residue compatibility are separate and are not checked by this example.
+Enter four signed integers in order: **A, B, claimed displacement r, common shift**.
 
-**Esc** returns to the public proof viewer. Drafts, the theorem text generated for each check, and the result stay in the local ball folder. No user-created ball or run history is bundled with a release.
+~~~text
+-1 1 2 -4
+~~~
+
+A moves from −1 to −5; B moves from 1 to −3. The locations change, but the directed gap stays +2: before the shift, `1 - (-1) = 2`; after it, `-3 - (-5) = 2`.
+
+Press **Enter**. The right pane reports that Lean checked both equations.
+
+![Viewer with input −1 1 2 −4 and Lean acceptance in the right pane](images/referent-ball/shift-accepted.png)
+
+## 3. Change only the claim
+
+Replace the input with:
+
+~~~text
+-1 1 3 -4
+~~~
+
+The endpoints and shift are unchanged. Only the claimed difference moved from 2 to 3. Press **Enter**: Lean rejects it because the actual displacement is still +2.
+
+![Viewer with input −1 1 3 −4 and Lean rejection in the right pane](images/referent-ball/shift-rejected.png)
+
+**Try reversing the pair:** enter `1 -1 -2 4`. Now B is two units to the left of A before and after the shift. Lean accepts −2. The sign records direction, not just distance.
+
+The pictures show the viewer’s own terminal rendering from fresh Lean checks. The check generates a theorem from the four integers. It does not execute the referent text, check an edited draft, or establish exact membership or residue compatibility.
+
+**Esc** returns to the public proof viewer. Drafts, generated theorem text, and results stay in the local ball folder. No user-created ball or run history is bundled with a release.

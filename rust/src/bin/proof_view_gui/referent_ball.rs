@@ -8,6 +8,7 @@ pub(super) struct Ball {
     pub(super) stated: Option<Stated>,
     pub(super) status: String,
     pub(super) move_input: String,
+    pub(super) submitted: Option<[i32;4]>,
     pub(super) pending: Option<std::sync::mpsc::Receiver<io::Result<bool>>>,
 }
 
@@ -80,11 +81,17 @@ mod tests {
 }
 
 impl Ball {
+    pub(super) fn mark_move_edited(&mut self) {
+        self.submitted = None;
+        self.status = "Edited input. Not checked.\nEnter runs a new Lean check.".into();
+    }
+
     pub(super) fn check(&mut self) -> io::Result<()> {
         if self.pending.is_some() {
             return Err(io::Error::other("This Lean check is already running."));
         }
         let stated = self.stated.as_ref().ok_or_else(|| io::Error::other("State the referent first."))?;
+        self.submitted = None;
         let [a,b,r,s] = parse_move(&self.move_input)?;
         let folder = &stated.folder;
         let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map_err(io::Error::other)?.as_nanos();
@@ -97,6 +104,7 @@ impl Ball {
             let result = check_move(&lean,&run,[a,b,r,s]);
             let _ = send.send(result);
         })?;
+        self.submitted = Some([a,b,r,s]);
         self.pending = Some(receive);
         self.status = format!("Orbiting now: A={a}, B={b}, r={r}, shift={s}");
         Ok(())
@@ -105,8 +113,8 @@ impl Ball {
         use std::sync::mpsc::TryRecvError;
         let Some(rx) = self.pending.as_ref() else {return};
         self.status = match rx.try_recv() {
-            Ok(Ok(true)) => "Lean checked both displacement equations. Membership and residue were not checked.".into(),
-            Ok(Ok(false)) => "Lean rejected the supplied displacement. No gate closed.".into(),
+            Ok(Ok(true)) => "Lean checked this move.\nBoth equations hold.\nMembership: not checked.\nResidue: not checked.".into(),
+            Ok(Ok(false)) => "Lean rejected this claim.\nB - A does not equal claimed r.\nNo gate closed.".into(),
             Ok(Err(e)) => format!("Check unavailable: {e}"),
             Err(TryRecvError::Disconnected) => "Lean check ended without a result.".into(),
             Err(TryRecvError::Empty) => return,

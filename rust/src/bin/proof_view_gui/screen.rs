@@ -1907,13 +1907,16 @@ impl App {
                     }
                 }
                 K::Backspace if self.referent_ball.stated.is_none() => {self.referent_ball.input.pop();}
-                K::Backspace if self.referent_ball.pending.is_none() => {self.referent_ball.move_input.pop();}
+                K::Backspace if self.referent_ball.pending.is_none() => {
+                    if self.referent_ball.move_input.pop().is_some() { self.referent_ball.mark_move_edited(); }
+                }
                 K::Char(c) if self.referent_ball.stated.is_some()
                     && self.referent_ball.pending.is_none()
                     && !modifiers.contains(KeyModifiers::CONTROL)
                     && (c.is_ascii_digit() || matches!(c,'-'|'+'|' '))
                     && self.referent_ball.move_input.len() < 60 => {
                     self.referent_ball.move_input.push(c);
+                    self.referent_ball.mark_move_edited();
                 }
                 K::Char(c) if self.referent_ball.stated.is_none()
                     && !c.is_control() && !modifiers.contains(KeyModifiers::CONTROL)
@@ -7712,6 +7715,14 @@ fn paint_referent_ball(ball: &referent_ball::Ball, out: &mut impl Write, w: u16,
         rows_center.push(stated.referent.clone());
         rows_center.push("Four integers: A B r shift".into());
         rows_center.push(format!("> {}_",ball.move_input));
+        if let Some([a,b,r,s])=ball.submitted.map(|v|v.map(i64::from)) {
+            rows_center.push(String::new());
+            rows_center.push("SUBMITTED MOVE   before -> after".into());
+            rows_center.push(format!("A: {a} -> {}",a+s));
+            rows_center.push(format!("B: {b} -> {}",b+s));
+            rows_center.push(format!("Shift: {s:+}   Claimed r: {r:+}"));
+            rows_center.push(format!("Actual B - A: {:+} -> {:+}",b-a,(b+s)-(a+s)));
+        }
     } else {
         rows_center.push("EMPTY / NO REFERENT".into());
         rows_center.push("State what you want to learn or build.".into());
@@ -7727,7 +7738,7 @@ fn paint_referent_ball(ball: &referent_ball::Ball, out: &mut impl Write, w: u16,
     line(out,0,end+1,w,if ball.stated.is_some() {
         "  Enter checks the move   Esc returns   Ctrl+C exits"
     } else {"  Enter states the referent   Esc returns   Ctrl+C exits"},INK,BASE)?;
-    line(out,0,end+2,w,"  This workbench checks affinity only, not membership or residue.",DIM,BASE)?;
+    line(out,0,end+2,w,"  This checks the affine displacement only, not membership or residue.",DIM,BASE)?;
     queue!(out,ResetColor)?;
     out.flush()
 }
@@ -7759,6 +7770,38 @@ fn public_referent_ball_keyboard_and_lean() {
     paint(&mut app,&mut frame,110,25).unwrap();
     let frame=String::from_utf8(frame).unwrap();
     assert!(frame.contains("Lean checked") && !frame.contains("Orbiting now"));
+    assert!(frame.contains("A: -1 -> -5") && frame.contains("B: 1 -> -3"));
+    assert!(frame.contains("Actual B - A: +2 -> +2"));
+    assert_eq!(app.referent_ball.submitted,Some([-1,1,2,-4]));
+    let capture=std::env::var_os("SIGNAL_Y_VIEWER_TEST_CAPTURE").map(std::path::PathBuf::from);
+    if let Some(dir)=&capture {std::fs::write(dir.join("03-locked.ansi"),frame.as_bytes()).unwrap();}
+    for _ in 0..app.referent_ball.move_input.len(){app.key(K::Backspace,KeyModifiers::NONE);}
+    for c in "-1 1 3 -4".chars(){app.key(K::Char(c),KeyModifiers::NONE);}
+    let mut edited=Vec::new();
+    paint(&mut app,&mut edited,110,25).unwrap();
+    let edited=String::from_utf8(edited).unwrap();
+    assert!(edited.contains("Edited input. Not checked.") && !edited.contains("Lean checked"));
+    assert!(!edited.contains("SUBMITTED MOVE") && app.referent_ball.submitted.is_none());
+    if let Some(dir)=&capture {std::fs::write(dir.join("06-edited.ansi"),edited.as_bytes()).unwrap();}
+    app.key(K::Enter,KeyModifiers::NONE);
+    let deadline=Instant::now()+Duration::from_secs(90);
+    while app.referent_ball.pending.is_some() && Instant::now()<deadline {
+        app.referent_ball.poll();
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let mut rejected=Vec::new();
+    paint(&mut app,&mut rejected,110,25).unwrap();
+    let rejected=String::from_utf8(rejected).unwrap();
+    assert!(rejected.contains("Lean rejected") && rejected.contains("Claimed r: +3"));
+    assert!(rejected.contains("Actual B - A: +2 -> +2"));
+    assert_eq!(app.referent_ball.submitted,Some([-1,1,3,-4]));
+    if let Some(dir)=&capture {std::fs::write(dir.join("04-rejected.ansi"),rejected.as_bytes()).unwrap();}
+    let folder=root.join(&app.referent_ball.stated.as_ref().unwrap().id);
+    let records:Vec<_>=std::fs::read_dir(folder).unwrap().filter_map(Result::ok)
+        .filter_map(|e|std::fs::read_to_string(e.path().join("result.txt")).ok()).collect();
+    assert_eq!(records.len(),2);
+    assert!(records.iter().any(|v|v.trim()=="checked-affine-only"));
+    assert!(records.iter().any(|v|v.trim()=="rejected"));
     assert!(app.key(K::Esc,KeyModifiers::NONE));
     assert!(!app.referent_ball.visible);
     std::fs::remove_dir_all(root).unwrap();
