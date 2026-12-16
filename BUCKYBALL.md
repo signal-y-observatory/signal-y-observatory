@@ -39,17 +39,17 @@ For example, the two new corners on the old edge from `(0,−1,−φ)` to `(0,1,
 - **Exact-subset:** The oriented source edge identifies a corner; the cage graph gives its permitted bond steps. The bounded search counts endpoints rather than treating every route as a new corner.
 - **Residue-cylinder:** Project onto the first coordinate. The distinct corners `(0,−1/3,−φ)` and `(0,−1/3,+φ)` both read zero. The projected value alone cannot tell which corner was observed; the oriented-edge address distinguishes them.
 
-The graph ball around the first checked corner is a separate object from the cage itself:
+The discrete ball around the first checked corner is a separate object from the cage itself:
 
 | Maximum bonds from root | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Corners reached | 1 | 4 | 10 | 18 | 28 | 38 | 48 | 56 | 59 | 60 |
 
-This finite cage saturates at 60 from the checked root. It does not put a cap on Signal Y graph balls in other carriers.
+This finite cage saturates at 60 from the checked root. It does not put a cap on Signal Y discrete balls in other carriers.
 
 ## Replay and scope
 
-The proof sources are [Buckyball.lean](verification/mathlib/Buckyball.lean) (exact cage and bounded graph reachability) and [BuckyballAffine.lean](verification/mathlib/BuckyballAffine.lean) (real-coordinate interpretation and the Signal Y move record). First compile the two prerequisites as in the [graph-ball guide](BALL-GRAPH.md). Then, from `verification/mathlib` with the same `LEAN_PATH`:
+The proof sources are [Buckyball.lean](verification/mathlib/Buckyball.lean) (exact cage and bounded graph reachability) and [BuckyballAffine.lean](verification/mathlib/BuckyballAffine.lean) (real-coordinate interpretation and the Signal Y move record). First compile the two prerequisites as in the [discrete-ball guide](BALL-GRAPH.md). Then, from `verification/mathlib` with the same `LEAN_PATH`:
 
 ```powershell
 lake env lean --trust=0 -o .lake/graph-ball/Buckyball.olean Buckyball.lean

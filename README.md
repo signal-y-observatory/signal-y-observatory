@@ -1,10 +1,10 @@
-# Signal Y: Stable, Transforming Graph Balls
+# Signal Y: Stable, Transforming Discrete Balls
 
-Signal Y keeps an affine relation recoverable through three lattice checks: affine, exact-subset, and residue-cylinder. A **graph ball** is one construction built on that foundation: the anchors reachable from a pinned lock within a finite move budget. Changing the permitted moves can change the ball; changing the representation can merge distinct states. The displacement stays pinned at the source, and the retained witnesses determine whether a new view can be traced back to it.
+Signal Y keeps an affine relation recoverable through three lattice checks: affine, exact-subset, and residue-cylinder. A **discrete ball** is one construction built on that foundation: the anchors reachable from a pinned lock within a finite move budget. Changing the permitted moves can change the ball; changing the representation can merge distinct states. The displacement stays pinned at the source, and the retained witnesses determine whether a new view can be traced back to it.
 
 **Start here:** [One ball, two movement rules](#one-ball-two-movement-rules) · [Increasing rank or radius](#how-the-construction-keeps-going) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
 
-For the construction map, expansion diagram, and standalone Lean replay, see [Graph-ball guide](BALL-GRAPH.md).
+For the construction map, expansion diagram, and standalone Lean replay, see [Discrete-ball guide](BALL-GRAPH.md).
 
 ## Build a ball around a locked relation
 
@@ -22,7 +22,7 @@ An endpoint without the required witness stays a candidate. It cannot stand in f
 
 **Lean entry points:** [locked displacement on ternary pairs](SignalY/AffineTranslationMovement.lean) (`movementPair_displacement`), [exact source and index evidence along a checked path](SignalY/AffinePathWitness.lean) (`path_source_iff`, `final_locked_and_indexed`), and [reach and budget under projection in the balanced-growth audit](AuditAffineBalancedGrowth.lean) (`reach_project`, `least_budget_project`). These check pieces of the construction under their own hypotheses; the audit’s affine-closure horizon is not the graph distance in the example below.
 
-Here **graph ball** means bounded reachability in a movement graph. In a geometric *ball intersection graph*, the balls are vertices and intersections are edges. A **flat** is the affine subspace that scopes a comparison; a graph ball is the part reachable under a specified budget and need not itself be a flat.
+A **discrete ball** here is a graph-distance ball: the anchors reachable within a step budget. In a geometric *ball intersection graph*, the balls are vertices and intersections are edges. A **flat** is the affine subspace that scopes a comparison; a discrete ball is the part reachable under a specified budget and need not itself be a flat.
 
 ## One ball, two movement rules
 
@@ -59,7 +59,7 @@ The same three checks govern admission after a transform. A new representation m
 
 ## What is verified
 
-The [manuscript’s graph-ball construction](publications/SignalY.pdf#page=79) specifies the movement rules; the [verification record](VERIFICATION.md) distinguishes published Lean declarations, executable tests, and replay receipts. The [checked public recovery case](tools/proof-view/LAYER-EVIDENCE.md) admits source 4 and rejects same-parent source 13. The local Lean checks for the graph-ball examples cover bounded walks, projection, rank-two counts, and the shortest-path and sphere-count formulas in every finite ternary rank. The public Lean sources verify the linked components under their own hypotheses. The local graph-ball checks are separate; the released public build does not verify the full construction as one integrated contract. Neither the fixed-rule examples nor a preserved displacement establish the behavior of arbitrary evolving graphs, and proof coverage of the manuscript is partial.
+The [manuscript’s neighborhood construction](publications/SignalY.pdf#page=79) specifies the movement rules; the [verification record](VERIFICATION.md) distinguishes published Lean declarations, executable tests, and replay receipts. The [checked public recovery case](tools/proof-view/LAYER-EVIDENCE.md) admits source 4 and rejects same-parent source 13. The local Lean checks for the discrete-ball examples cover bounded walks, projection, rank-two counts, and the shortest-path and sphere-count formulas in every finite ternary rank. The public Lean sources verify the linked components under their own hypotheses. The local discrete-ball checks are separate; the released public build does not verify the full construction as one integrated contract. Neither the fixed-rule examples nor a preserved displacement establish the behavior of arbitrary evolving graphs, and proof coverage of the manuscript is partial.
 
 - [Formal architecture](ARCHITECTURE.md)
 - [Nested Relations Through Quantum Geometry: reader path](publications/SignalY.pdf#page=2)
@@ -598,6 +598,16 @@ The root investigation is ongoing. Establishing particular affine representation
 ## Conclusion
 
 Signal Y builds bounded sets of reachable states around one recoverable relation. A move budget makes the ball inspectable. The affine lock and the retained witnesses let the ball move, grow, project, or become input to a larger construction without confusing a new view with its source. Where a required witness is missing, the traversal stays gated.
+
+<details>
+<summary>Reports</summary>
+
+- [Buckyball fold](BUCKYBALL.md): the C60 cage, the affine lock, and the Lean checks.
+- [Discrete-ball construction](BALL-GRAPH.md): membership, an expansion diagram, and standalone Lean replay.
+- [Manuscript evidence index](publications/READING-EDITION-EVIDENCE.md): proof links and reading-edition references.
+
+</details>
+
 
 <details>
 <summary>Detailed ledger: correspondence, repository references, and licenses</summary>

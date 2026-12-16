@@ -1,6 +1,6 @@
-# Signal Y Graph Balls
+# Signal Y Discrete Balls
 
-A graph ball is the bounded set of anchors reachable from a pinned affine lock. Fix `B - A = r`. At anchor `a`, the locked pair is `(a, a + r)`. A step `s` adds `s` to both entries, leaving the difference `r`. Choose a start `a₀`, a finite set of permitted steps `S`, and a budget `t`. The ball `Ball_t(a₀)` contains exactly the anchors reachable by at most `t` permitted steps, including the empty walk. Require `S = −S` for an undirected movement graph.
+A discrete ball is the bounded set of anchors reachable from a pinned affine lock. Fix `B - A = r`. At anchor `a`, the locked pair is `(a, a + r)`. A step `s` adds `s` to both entries, leaving the difference `r`. Choose a start `a₀`, a finite set of permitted steps `S`, and a budget `t`. The ball `Ball_t(a₀)` contains exactly the anchors reachable by at most `t` permitted steps, including the empty walk. Require `S = −S` for an undirected movement graph.
 
 ## Watch it expand
 
@@ -22,7 +22,7 @@ The point `(2,0)` needs two integer moves. After reduction mod 3 it has the addr
 
 ## Where the pieces live
 
-| Piece | README and existing Lean | Focused graph-ball checks |
+| Piece | README and existing Lean | Focused discrete-ball checks |
 | --- | --- | --- |
 | Affine lock | [Construction](README.md#build-a-ball-around-a-locked-relation); [`movementPair_displacement`](SignalY/AffineTranslationMovement.lean) | `pair_keeps_lock`, `translate_ball_iff` |
 | Exact path and membership | [Admission rule](README.md#build-a-ball-around-a-locked-relation); [`path_source_iff`](SignalY/AffinePathWitness.lean) | `ball_walk_iff`, `anchor_in_ball`, `admitted_three_accounts` |
@@ -31,7 +31,7 @@ The point `(2,0)` needs two integer moves. After reduction mod 3 it has the addr
 
 [NeighborhoodGrowth.lean](verification/mathlib/NeighborhoodGrowth.lean) checks bounded walks and the two growth traces. [SignalYGraphBall.lean](verification/mathlib/SignalYGraphBall.lean) binds an exact word, the locked pair, and the projected reading. Membership in a residue fiber establishes only that a witness **could** exist. To record an admission, retain the actual word and verify its endpoint and residue; the projected reading alone can still be ambiguous.
 
-These standalone Lean checks cover the specified additive movement model. They do not certify every Signal Y gate, evolving graph, or Rust implementation. A graph ball is a set of reachable anchors, distinct from an affine flat and from a geometric ball-intersection graph.
+These standalone Lean checks cover the specified additive movement model. They do not certify every Signal Y gate, evolving graph, or Rust implementation. A discrete ball is a graph-distance ball, distinct from an affine flat and from a geometric ball-intersection graph.
 
 ## Replay the proofs
 
