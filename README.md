@@ -2,13 +2,17 @@
 
 Signal Y builds **bounded graph balls around a locked relation**. A ball collects the states you can reach within a move budget. The allowed moves or the way you read the ball can change. What stays fixed is the originating displacement and the evidence needed to trace back to it.
 
-**Start here:** [See the ball grow](#one-ball-two-movement-rules) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
+**Start here:** [See the ball grow](#one-ball-two-movement-rules) · [Keep going in any rank](#how-the-construction-keeps-going) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
 
 ## Build a ball around a locked relation
 
 In a shared affine carrier, lock a displacement: `B - A = r`. Represent a state of that lock by the pair `(a, a + r)`, with `a` as the anchor. An allowed step `s` moves both endpoints: `(a, a + r) → (a + s, a + s + r)`. At the new anchor the difference is still `r`.
 
-Fix a starting anchor `a₀`, a set of permitted displacements `S`, and a budget of `t` steps. Connect each anchor `a` to `a + s` for every `s` in `S`. The **graph ball** consists of the anchors reachable from `a₀) in at most `t` steps, including `a₀` itself. Equivalently, collect the sums of at most `t` permitted steps and add them to `a₀`. Each reachable anchor stands for a pair with the same locked displacement. We keep the checked path or source witness with that record, because the graph ball alone does not say which route was taken.
+Fix a starting anchor `a₀`, a set `S` of permitted displacements, and a budget of `t` steps. Connect each anchor `a` to `a + s` for each `s` in `S`. In this movement graph `G`, an anchor `a` belongs to **Ball_t(a₀)** exactly when there is a permitted walk from `a₀` to `a` of length at most `t`. Equivalently, `d_G(a₀, a) ≤ t`. The empty walk includes `a₀`.
+
+Each reachable anchor stands for `(a, a + r)`. **Reachability gives candidate membership.** Every state admitted to the Signal Y record must also pass all three lattice checks: the affine carrier and displacement agree with the lock, an exact-subset witness establishes the particular member or path, and the residue-cylinder account records what a projection preserves or leaves ambiguous. A reachable endpoint without the required witness remains a candidate; it cannot stand in for a witnessed path.
+
+**Lean entry points:** [locked displacement on ternary pairs](SignalY/AffineTranslationMovement.lean) (`movementPair_displacement`), [exact source and index evidence along a checked path](SignalY/AffinePathWitness.lean) (`path_source_iff`, `final_locked_and_indexed`), and [reach and budget under projection in the balanced-growth audit](AuditAffineBalancedGrowth.lean) (`reach_project`, `least_budget_project`). These check pieces of the construction under their own hypotheses; the audit’s affine-closure horizon is not the graph distance in the example below.
 
 Here **graph ball** means bounded reachability in a movement graph. In a geometric *ball intersection graph*, the balls are vertices and intersections are edges. A **flat** is the affine subspace that scopes a comparison; a graph ball is the part reachable under a specified budget and need not itself be a flat.
 
@@ -25,6 +29,14 @@ Start at `(0,0)` and allow one step left, right, up, or down. Keep the same lock
 
 On the integer plane, `(2,0)` takes two right steps. Reduce mod 3 and it has the same address as `(-1,0)`, which is one left step from the origin. Every bounded ternary move can be lifted to an integer word of the same length; an integer word can also project to an endpoint with a shorter route. The short route does not identify the original integer route. Nine is the size of the ternary plane in this example, not a cap for higher ranks or for the integer lattice.
 
+## How the construction keeps going
+
+**Increase the rank.** Append a zero coordinate to each endpoint, the starting anchor, and the locked displacement. Every old signed-basis walk lifts with the same length. Projecting back drops the added coordinate and recovers the embedded states and walks; newer paths that use the added axis need their own witnesses. Each added ternary coordinate gives three choices, so the full carriers have `3, 9, 27, 81, 243, ...` anchors as rank increases. For any finite rank `n`, exactly `C(n,j) × 2^j` addresses have shortest distance `j` from the origin: choose the `j` coordinates that move, then choose one of two nonzero values in each. A radius-`t` ball sums those sphere sizes for `j = 0` through `min(t,n)`. At fixed rank it saturates at `3^n`; rank itself has no upper bound.
+
+The zero-extension chain can continue indefinitely. Its union is the space of ternary addresses with **finite support**: each address has only finitely many nonzero coordinates, though there is no common limit on how far out those coordinates can occur. This is a union of finite-rank stages, not one finite ball containing every address.
+
+**Increase the radius.** On a fixed integer line with steps `+1` and `−1`, radius `t` contains the anchors from `−t` through `t`, so it has `2t+1` anchors. Every larger radius adds anchors. The union over all finite budgets is the whole integer line, and the pair at each anchor still has displacement `r`.
+
 ## What stays stable and what transforms
 
 | When you… | What changes | What stays recoverable |
@@ -38,7 +50,7 @@ To admit a move, the **affine lattice** must account for the carrier and lock, t
 
 ## What is verified
 
-The [manuscript’s graph-ball construction](publications/SignalY.pdf#page=79) specifies the movement rules; the [verification record](VERIFICATION.md) distinguishes published Lean declarations, executable tests, and replay receipts. The [checked public recovery case](tools/proof-view/LAYER-EVIDENCE.md) admits source 4 and rejects same-parent source 13. The local Lean checks for the graph-ball examples cover bounded walks, projection, rank-two counts, and the finite ternary shortest-path rule. Those checks are separate from the released public build. Neither the fixed-rule examples nor a preserved displacement establish the behavior of arbitrary evolving graphs, and proof coverage of the manuscript is partial.
+The [manuscript’s graph-ball construction](publications/SignalY.pdf#page=79) specifies the movement rules; the [verification record](VERIFICATION.md) distinguishes published Lean declarations, executable tests, and replay receipts. The [checked public recovery case](tools/proof-view/LAYER-EVIDENCE.md) admits source 4 and rejects same-parent source 13. The local Lean checks for the graph-ball examples cover bounded walks, projection, rank-two counts, and the shortest-path and sphere-count formulas in every finite ternary rank. Those checks are separate from the released public build. Neither the fixed-rule examples nor a preserved displacement establish the behavior of arbitrary evolving graphs, and proof coverage of the manuscript is partial.
 
 - [Formal architecture](ARCHITECTURE.md)
 - [Nested Relations Through Quantum Geometry: reader path](publications/SignalY.pdf#page=2)
