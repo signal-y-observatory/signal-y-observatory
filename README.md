@@ -1,16 +1,22 @@
 # Signal Y: Stable, Transforming Graph Balls
 
-Signal Y builds **bounded graph balls around a locked relation**. A ball collects the states you can reach within a move budget. The allowed moves or the way you read the ball can change. What stays fixed is the originating displacement and the evidence needed to trace back to it.
+Signal Y builds **bounded graph balls around a locked affine relation**. A ball collects the states you can reach from a pinned anchor within a finite move budget. Change the permitted moves and the ball can change shape; change the representation and distinct states can look the same. The originating displacement stays pinned, and retained witnesses determine whether you can trace a new view back to it.
 
-**Start here:** [See the ball grow](#one-ball-two-movement-rules) · [Keep going in any rank](#how-the-construction-keeps-going) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
+**Start here:** [One ball, two movement rules](#one-ball-two-movement-rules) · [Increasing rank or radius](#how-the-construction-keeps-going) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
 
 ## Build a ball around a locked relation
 
 In a shared affine carrier, lock a displacement: `B - A = r`. Represent a state of that lock by the pair `(a, a + r)`, with `a` as the anchor. An allowed step `s` moves both endpoints: `(a, a + r) → (a + s, a + s + r)`. At the new anchor the difference is still `r`.
 
-Fix a starting anchor `a₀`, a set `S` of permitted displacements, and a budget of `t` steps. Connect each anchor `a` to `a + s` for each `s` in `S`. In this movement graph `G`, an anchor `a` belongs to **Ball_t(a₀)** exactly when there is a permitted walk from `a₀` to `a` of length at most `t`. Equivalently, `d_G(a₀, a) ≤ t`. The empty walk includes `a₀`.
+Fix a starting anchor `a₀`, a set `S` of permitted displacements, and a budget of `t` steps. Draw an edge `a → a + s` for each `s` in `S`. The graph is undirected when every step has its reverse in `S` (`S = −S`). In this movement graph `G`, an anchor `a` belongs to **Ball_t(a₀)** exactly when there is a permitted walk from `a₀` to `a` of length at most `t`. Equivalently, `d_G(a₀, a) ≤ t`, where `d_G` is shortest-walk length. The empty walk includes `a₀`.
 
-Each reachable anchor stands for `(a, a + r)`. **Reachability gives candidate membership.** Every state admitted to the Signal Y record must also pass all three lattice checks: the affine carrier and displacement agree with the lock, an exact-subset witness establishes the particular member or path, and the residue-cylinder account records what a projection preserves or leaves ambiguous. A reachable endpoint without the required witness remains a candidate; it cannot stand in for a witnessed path.
+**Reachable is not yet admitted.** Each reachable anchor gives a candidate pair `(a, a + r)`. To admit it, all three lattice accounts must agree under the same lock:
+
+- **Affine:** The carrier and displacement agree with `r`.
+- **Exact-subset:** A witness establishes the particular member or path.
+- **Residue-cylinder:** The record says what projection preserves and which alternatives remain compatible.
+
+An endpoint without the required witness stays a candidate. It cannot stand in for the path or source that produced the observation.
 
 **Lean entry points:** [locked displacement on ternary pairs](SignalY/AffineTranslationMovement.lean) (`movementPair_displacement`), [exact source and index evidence along a checked path](SignalY/AffinePathWitness.lean) (`path_source_iff`, `final_locked_and_indexed`), and [reach and budget under projection in the balanced-growth audit](AuditAffineBalancedGrowth.lean) (`reach_project`, `least_budget_project`). These check pieces of the construction under their own hypotheses; the audit’s affine-closure horizon is not the graph distance in the example below.
 
@@ -27,13 +33,13 @@ Start at `(0,0)` and allow one step left, right, up, or down. Keep the same lock
 | 2 | 13 | 9 |
 | 3 | 25 | 9 |
 
-On the integer plane, `(2,0)` takes two right steps. Reduce mod 3 and it has the same address as `(-1,0)`, which is one left step from the origin. Every bounded ternary move can be lifted to an integer word of the same length; an integer word can also project to an endpoint with a shorter route. The short route does not identify the original integer route. Nine is the size of the ternary plane in this example, not a cap for higher ranks or for the integer lattice.
+On the integer plane, `(2,0)` takes two right steps. Reduce mod 3 and it has the same address as `(-1,0)`, which is one left step from the origin. Every bounded ternary walk from the origin lifts step for step to an integer walk of the same length. The shortest route to its projected endpoint may be shorter; it does not tell you which integer walk occurred. Nine is the size of the ternary plane in this example, not a cap for higher ranks or for the integer lattice.
 
 ## How the construction keeps going
 
-**Increase the rank.** Append a zero coordinate to each endpoint, the starting anchor, and the locked displacement. Every old signed-basis walk lifts with the same length. Projecting back drops the added coordinate and recovers the embedded states and walks; newer paths that use the added axis need their own witnesses. Each added ternary coordinate gives three choices, so the full carriers have `3, 9, 27, 81, 243, ...` anchors as rank increases. For any finite rank `n`, exactly `C(n,j) × 2^j` addresses have shortest distance `j` from the origin: choose the `j` coordinates that move, then choose one of two nonzero values in each. A radius-`t` ball sums those sphere sizes for `j = 0` through `min(t,n)`. At fixed rank it saturates at `3^n`; rank itself has no upper bound.
+**Increase the rank.** Append a zero coordinate to each endpoint, the starting anchor, and the locked displacement. Every old signed-basis walk lifts with the same length. Projecting back drops the added coordinate and recovers the embedded states and walks; newer paths that use the added axis need their own witnesses. Each added ternary coordinate gives three choices, so the full carriers have `3, 9, 27, 81, 243, ...` anchors as rank increases. For any finite rank `n`, exactly `C(n,j) × 2^j` addresses have shortest distance `j` from the origin: choose the `j` coordinates that move, then choose one of two nonzero values in each. A radius-`t` ball sums those sphere sizes for `j = 0` through `min(t,n)`. The fixed rank-`n` ball first reaches all `3^n` anchors at radius `n`. The rank has no upper bound.
 
-The zero-extension chain can continue indefinitely. Its union is the space of ternary addresses with **finite support**: each address has only finitely many nonzero coordinates, though there is no common limit on how far out those coordinates can occur. This is a union of finite-rank stages, not one finite ball containing every address.
+The zero-extension chain can continue indefinitely. Its union is the space of ternary addresses with **finite support**: each address has only finitely many nonzero coordinates, but there is no common bound on how many it can have or how far out they can occur. This is a union of finite-rank stages, not one finite ball containing every address.
 
 **Increase the radius.** On a fixed integer line with steps `+1` and `−1`, radius `t` contains the anchors from `−t` through `t`, so it has `2t+1` anchors. Every larger radius adds anchors. The union over all finite budgets is the whole integer line, and the pair at each anchor still has displacement `r`.
 
@@ -42,11 +48,12 @@ The zero-extension chain can continue indefinitely. Its union is the space of te
 | When you… | What changes | What stays recoverable |
 | --- | --- | --- |
 | **Translate the starting anchor** | The ball moves as a whole for a fixed translation-invariant step rule. | The move budget, the correspondence between paths, and `B - A = r` under the common shift. |
-| **Increase the budget or add permitted moves** | More anchors may become reachable; a shortest path may get shorter when a move is added. | The old checked paths remain valid under the larger rule, and the originating displacement stays fixed. For example, adding a two-unit horizontal move makes the integer route to `(2,0)` one step while the start and target stay the same. |
-| **Project or change representation** | Different anchors or paths can merge. Under `f(x) = Mx + t`, the new displacement is `Mr`, which can lose components. | The original relation is recoverable only when the retained evidence distinguishes it from every remaining candidate. |
+| **Raise the step budget** | More anchors may enter the ball. | The graph and its shortest-path distances stay the same. |
+| **Add permitted moves** | New anchors may become reachable and existing distances may shorten. | Old checked paths remain valid under the expanded rule, and the originating displacement stays fixed. |
+| **Project or change representation** | Different anchors or paths can merge. Under `f(x) = Mx + u`, the new displacement is `Mr`, which can lose components. | The original relation is recoverable only when the retained evidence distinguishes it from every remaining candidate. |
 | **Nest a checked ball in a larger construction** | The outer construction treats the checked ball as an input. | The lock, exact membership and path witnesses, and residue conditions remain available for tracing back. If a required witness is absent, the proposed handoff stays gated. |
 
-To admit a move, the **affine lattice** must account for the carrier and lock, the **exact-subset lattice** for the witnessed member or path, and the **residue-cylinder lattice** for what remains compatible after projection. These are three accounts of the same movement. A new representation must not silently replace the original witness.
+The same three checks govern admission after a transform. A new representation must not silently replace the original witness.
 
 ## What is verified
 
