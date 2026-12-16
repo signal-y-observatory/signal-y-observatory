@@ -37,7 +37,7 @@ Start at `(0,0)` and allow one step left, right, up, or down. Keep the same lock
 
 **Why it caps at nine.** Each of the two coordinates is taken modulo 3, so each has three values: `0`, `1`, or `2` (the same residue as `−1`). That gives `3 × 3 = 9` possible anchors. Starting at the origin, one step reaches the four nonzero axis points; two steps reach the four points with both coordinates nonzero. So radius 2 includes all nine, and increasing the budget cannot add another anchor. The [Lean check](verification/mathlib/NeighborhoodGrowth.lean) is `ternary_plane_saturates_at_two`.
 
-Here nine is a **count**, not the modulus: this is two coordinates modulo 3, not one coordinate modulo 9. A single coordinate modulo 9 also has nine residues, but it is a different movement graph. Add a third ternary coordinate and the cap becomes `3 × 3 × 3 = 27`.
+Here nine is a **count**, not the modulus: this is two coordinates modulo 3, not one coordinate modulo 9. A single coordinate modulo 9 also has nine residues, but the additions differ. In the ternary plane, repeating any nonzero displacement three times returns to the starting point. In the cyclic mod‑9 system, repeatedly adding 1 returns to the starting point for the first time after nine steps. The same number of addresses does not make the movements interchangeable. Add a third ternary coordinate and the cap becomes `3 × 3 × 3 = 27`.
 
 On the integer plane, `(2,0)` takes two right steps. Reduce mod 3 and it has the same address as `(-1,0)`, which is one left step from the origin. Every bounded ternary walk from the origin lifts step for step to an integer walk of the same length. The shortest route to its projected endpoint may be shorter; it does not tell you which integer walk occurred.
 
