@@ -4,6 +4,8 @@ Signal Y keeps an affine relation recoverable through three lattice checks: affi
 
 **Start here:** [One ball, two movement rules](#one-ball-two-movement-rules) · [Increasing rank or radius](#how-the-construction-keeps-going) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
 
+For the construction map, expansion diagram, and standalone Lean replay, see [Graph-ball guide](BALL-GRAPH.md).
+
 ## Build a ball around a locked relation
 
 In a shared affine carrier, lock a displacement: `B - A = r`. Represent a state of that lock by the pair `(a, a + r)`, with `a` as the anchor. An allowed step `s` moves both endpoints: `(a, a + r) → (a + s, a + s + r)`. At the new anchor the difference is still `r`.
