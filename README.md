@@ -1,6 +1,6 @@
 # Signal Y: Stable, Transforming Graph Balls
 
-Signal Y builds **bounded graph balls around a locked affine relation**. A ball collects the states you can reach from a pinned anchor within a finite move budget. Change the permitted moves and the ball can change shape; change the representation and distinct states can look the same. The originating displacement stays pinned, and retained witnesses determine whether you can trace a new view back to it.
+Signal Y keeps an affine relation recoverable through three lattice checks: affine, exact-subset, and residue-cylinder. A **graph ball** is one construction built on that foundation: the anchors reachable from a pinned lock within a finite move budget. Changing the permitted moves can change the ball; changing the representation can merge distinct states. The displacement stays pinned at the source, and the retained witnesses determine whether a new view can be traced back to it.
 
 **Start here:** [One ball, two movement rules](#one-ball-two-movement-rules) · [Increasing rank or radius](#how-the-construction-keeps-going) · [See what stays stable](#what-stays-stable-and-what-transforms) · [Replay a checked recovery case](tools/proof-view/LAYER-EVIDENCE.md)
 
@@ -57,7 +57,7 @@ The same three checks govern admission after a transform. A new representation m
 
 ## What is verified
 
-The [manuscript’s graph-ball construction](publications/SignalY.pdf#page=79) specifies the movement rules; the [verification record](VERIFICATION.md) distinguishes published Lean declarations, executable tests, and replay receipts. The [checked public recovery case](tools/proof-view/LAYER-EVIDENCE.md) admits source 4 and rejects same-parent source 13. The local Lean checks for the graph-ball examples cover bounded walks, projection, rank-two counts, and the shortest-path and sphere-count formulas in every finite ternary rank. Those checks are separate from the released public build. Neither the fixed-rule examples nor a preserved displacement establish the behavior of arbitrary evolving graphs, and proof coverage of the manuscript is partial.
+The [manuscript’s graph-ball construction](publications/SignalY.pdf#page=79) specifies the movement rules; the [verification record](VERIFICATION.md) distinguishes published Lean declarations, executable tests, and replay receipts. The [checked public recovery case](tools/proof-view/LAYER-EVIDENCE.md) admits source 4 and rejects same-parent source 13. The local Lean checks for the graph-ball examples cover bounded walks, projection, rank-two counts, and the shortest-path and sphere-count formulas in every finite ternary rank. The public Lean sources verify the linked components under their own hypotheses. The local graph-ball checks are separate; the released public build does not verify the full construction as one integrated contract. Neither the fixed-rule examples nor a preserved displacement establish the behavior of arbitrary evolving graphs, and proof coverage of the manuscript is partial.
 
 - [Formal architecture](ARCHITECTURE.md)
 - [Nested Relations Through Quantum Geometry: reader path](publications/SignalY.pdf#page=2)
