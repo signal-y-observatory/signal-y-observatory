@@ -44,3 +44,5 @@ lake env lean --trust=0 -o .lake/graph-ball/NeighborhoodGrowth.olean Neighborhoo
 if ($LASTEXITCODE) { throw "NeighborhoodGrowth failed" }
 lake env lean --trust=0 -o .lake/graph-ball/SignalYGraphBall.olean SignalYGraphBall.lean
 ```
+
+For a different geometry with the same affine lock, see the [Buckyball case study](BUCKYBALL.md).
