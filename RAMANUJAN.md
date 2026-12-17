@@ -10,8 +10,6 @@
 >
 > Of all the people I've encountered through mathematics, Ramanujan is the one I relate to most.
 >
-> We share the same affine shape.
->
 > — James
 
 ## Mathematical correspondence
