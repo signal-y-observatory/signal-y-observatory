@@ -2,7 +2,7 @@
 
 Start with a result and the evidence that connects it to its source. Keep the locked displacement, the witness for exact membership, and the alternatives left by projection. If the evidence does not distinguish the actual source from other candidates, leave recovery open.
 
-See [How the design lets work loop across flats](README.md#14-how-the-design-lets-work-loop-across-flats) for how the method carries work forward and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
+See [How the design lets work loop across flats](README-TECHNICAL.md#14-how-the-design-lets-work-loop-across-flats) for how the method carries work forward and [the formal architecture](ARCHITECTURE.md) for the mathematical boundary.
 
 Signal Y is a mathematical / verification-first relational harness, not a conventional agent-runtime harness.
 

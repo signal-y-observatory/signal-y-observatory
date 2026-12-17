@@ -18,18 +18,18 @@ Signed unit steps in the integer plane. Each number is the first radius at which
  mod 3         1    5    9    9
 ```
 
-**Why nine?** There are three residues per axis and two axes, making `3 × 3 = 9` addresses. The four axis points take one step, and the four off-axis points take two. Together with the origin, that fills the plane at radius 2. See the [worked explanation](README.md#one-ball-two-movement-rules).
+**Why nine?** There are three residues per axis and two axes, making `3 × 3 = 9` addresses. The four axis points take one step, and the four off-axis points take two. Together with the origin, that fills the plane at radius 2. See the [worked explanation](README-TECHNICAL.md#one-ball-two-movement-rules).
 
-The point `(2,0)` needs two integer moves. After reduction mod 3 it has the address of `(−1,0)`, just one move away. The shorter projected route does not identify the original walk. Adding a ternary axis triples the full finite-stage carrier; nine is only the plane’s cap. See [how rank or radius keeps growing](README.md#how-the-construction-keeps-going).
+The point `(2,0)` needs two integer moves. After reduction mod 3 it has the address of `(−1,0)`, just one move away. The shorter projected route does not identify the original walk. Adding a ternary axis triples the full finite-stage carrier; nine is only the plane’s cap. See [how rank or radius keeps growing](README-TECHNICAL.md#how-the-construction-keeps-going).
 
 ## Where the pieces live
 
 | Piece | README and existing Lean | Focused discrete-ball checks |
 | --- | --- | --- |
-| Affine lock | [Construction](README.md#build-a-ball-around-a-locked-relation); [`movementPair_displacement`](SignalY/AffineTranslationMovement.lean) | `pair_keeps_lock`, `translate_ball_iff` |
-| Exact path and membership | [Admission rule](README.md#build-a-ball-around-a-locked-relation); [`path_source_iff`](SignalY/AffinePathWitness.lean) | `ball_walk_iff`, `anchor_in_ball`, `admitted_three_accounts` |
-| Residue and recovery | [Stable versus changing](README.md#what-stays-stable-and-what-transforms); [`reach_project`](AuditAffineBalancedGrowth.lean) | `recorded_projection`, `residue_injective_recovery`, `mod_three_ambiguous_anchor` |
-| Expansion | [Two movement rules](README.md#one-ball-two-movement-rules) | `budget_monotone`, `extra_moves_keep_reach` and checked rank-two counts |
+| Affine lock | [Construction](README-TECHNICAL.md#build-a-ball-around-a-locked-relation); [`movementPair_displacement`](SignalY/AffineTranslationMovement.lean) | `pair_keeps_lock`, `translate_ball_iff` |
+| Exact path and membership | [Admission rule](README-TECHNICAL.md#build-a-ball-around-a-locked-relation); [`path_source_iff`](SignalY/AffinePathWitness.lean) | `ball_walk_iff`, `anchor_in_ball`, `admitted_three_accounts` |
+| Residue and recovery | [Stable versus changing](README-TECHNICAL.md#what-stays-stable-and-what-transforms); [`reach_project`](AuditAffineBalancedGrowth.lean) | `recorded_projection`, `residue_injective_recovery`, `mod_three_ambiguous_anchor` |
+| Expansion | [Two movement rules](README-TECHNICAL.md#one-ball-two-movement-rules) | `budget_monotone`, `extra_moves_keep_reach` and checked rank-two counts |
 
 [NeighborhoodGrowth.lean](verification/mathlib/NeighborhoodGrowth.lean) checks bounded walks and the two growth traces. [SignalYGraphBall.lean](verification/mathlib/SignalYGraphBall.lean) binds an exact word, the locked pair, and the projected reading. Membership in a residue fiber establishes only that a witness **could** exist. To record an admission, retain the actual word and verify its endpoint and residue; the projected reading alone can still be ambiguous.
 

@@ -45,6 +45,6 @@ The endpoints and shift are unchanged. Only the claimed difference moved from 2 
 
 The pictures show the viewer’s own terminal rendering from fresh Lean checks. The check generates a theorem from the four integers. It does not execute the referent text, check an edited draft, or establish exact membership or residue compatibility.
 
-**Next: projection and recovery.** Read [the same four moves in two spaces](../../README.md#the-same-four-moves-in-two-spaces) to see why different moves can give the same projected address, then [replay the separate ternary recovery case](LAYER-EVIDENCE.md) to see what a source witness adds. That is not another verdict from the integer viewer.
+**Next: projection and recovery.** Read [the same four moves in two spaces](../../README-TECHNICAL.md#the-same-four-moves-in-two-spaces) to see why different moves can give the same projected address, then [replay the separate ternary recovery case](LAYER-EVIDENCE.md) to see what a source witness adds. That is not another verdict from the integer viewer.
 
 **Esc** returns to the public proof viewer. Drafts, generated theorem text, and results stay in the local ball folder. No user-created ball or run history is bundled with a release.
