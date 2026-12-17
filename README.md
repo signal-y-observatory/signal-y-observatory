@@ -1,6 +1,6 @@
 # Signal Y: Strict Math Harness
 
-This is a working harness for checking claims in real life and online. The repository contains Lean proofs, a Rust viewer, and examples.
+This is a working harness for checking claims in real life and online. The repository contains Lean proofs, a Rust viewer (jank), and examples.
 
 [Manuscript (PDF)](publications/SignalY.pdf) | [Direct download](https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf)
 
