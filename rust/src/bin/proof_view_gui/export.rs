@@ -357,9 +357,9 @@ fn render_comparison(pair: &orbit::Comparison, name: &str) -> Result<String,Stri
     let labels = ["Left lattice verdict","Right lattice verdict","Exact witness identity","Shared compatible-source list"];
     let descriptions = [
         format!("Checks {} for the retained left witness A={} under B={b}.",
-            if left.0.admitted { "membership at all three layers" } else { "nonmembership at all three layers" },left.0.source),
+            if left.0.admitted { "membership in all three lattice accounts" } else { "nonmembership in all three lattice accounts" },left.0.source),
         format!("Checks {} for the retained right witness A={} under B={b}.",
-            if right.0.admitted { "membership at all three layers" } else { "nonmembership at all three layers" },right.0.source),
+            if right.0.admitted { "membership in all three lattice accounts" } else { "nonmembership in all three lattice accounts" },right.0.source),
         if pair.same_witness() { "Checks that the two retained witness words are identical.".into() }
             else { "Checks that neither retained witness word is the other's witness.".into() },
         format!("Checks that the compatible-source list for B={b} is exactly [{candidates}]."),
@@ -398,9 +398,9 @@ fn render_witness_intake(receipt: &witness_intake::Receipt, note: Option<&str>, 
     };
     let candidates = receipt.matches.iter().map(u8::to_string).collect::<Vec<_>>().join(", ");
     let (class,decision) = match receipt.layer {
-        Some(Some(a)) => ("pass",format!("PROVED: Finite layer formed for A={a}, B={b}.")),
-        Some(None) => ("gate","GATED: No layer formed under the entered evidence.".into()),
-        None => ("gate","Historical candidate verdict only; no layer result recorded.".into()),
+        Some(Some(a)) => ("pass",format!("PROVED: Finite flat formed for A={a}, B={b}.")),
+        Some(None) => ("gate","GATED: No flat formed under the entered evidence.".into()),
+        None => ("gate","Historical candidate verdict only; no flat result recorded.".into()),
     };
     let mut html = html_start("Finite witness intake receipt");
     let _ = write!(html,"<header><p class=eyebrow>SIGNAL Y / PROOF OBSERVATORY</p><h1>Finite witness intake receipt</h1>\

@@ -947,11 +947,11 @@ impl App {
                 });
                 if let Some(pair) = pair {
                     if closed {
-                        self.note(format!("PROVED: Nested finite layer {} -> {} -> {}.",pair[0].from,pair[0].to,pair[1].to),false);
+                        self.note(format!("PROVED: Nested finite flat {} -> {} -> {}.",pair[0].from,pair[0].to,pair[1].to),false);
                     } else if let Some(candidate) = candidate {
-                        self.note(format!("GATED: {candidate} cannot replace retained {}. No nested layer formed.",pair[0].to),true);
+                        self.note(format!("GATED: {candidate} cannot replace retained {}. No nested flat formed.",pair[0].to),true);
                     } else {
-                        self.note(format!("GATED: {} -> {} lacks the inner witness. No layer formed.",pair[0].to,pair[1].to),true);
+                        self.note(format!("GATED: {} -> {} lacks the inner witness. No flat formed.",pair[0].to,pair[1].to),true);
                     }
                 } else {
                     self.note("GATED: Reverse pair changed while Lean was running.",true);
@@ -965,9 +965,9 @@ impl App {
                 if let Some(step) = step {
                     use eventuality::CandidateVerdict::*;
                     let (line,gated) = match verdict {
-                        Formed => (format!("PROVED: Retained {candidate} -> {} forms this finite layer.",step.to),false),
-                        NotRetained => (format!("GATED: {candidate} is not the retained source {}. No layer formed.",step.from),true),
-                        WrongParent => (format!("GATED: {candidate} does not project to {}. No layer formed.",step.to),true),
+                        Formed => (format!("PROVED: Retained {candidate} -> {} forms this finite flat.",step.to),false),
+                        NotRetained => (format!("GATED: {candidate} is not the retained source {}. No flat formed.",step.from),true),
+                        WrongParent => (format!("GATED: {candidate} does not project to {}. No flat formed.",step.to),true),
                     };
                     self.note(line,gated);
                 } else {
@@ -1458,7 +1458,7 @@ impl App {
         let receipt = run.receipt.clone();
         let cancel = Arc::new(AtomicBool::new(false));
         self.cancellation = Some(cancel.clone());
-        self.begin("Checking the joint layer in Lean | Esc cancels".into(),move|| {
+        self.begin("Checking the joint flat in Lean | Esc cancels".into(),move|| {
             eventuality::recheck_nested(&run,index,candidate,&cancel)
                 .map(|closed|Reply::ReverseNested(receipt,index,candidate,closed))
                 .map_err(|err|err.to_string())
@@ -2234,7 +2234,7 @@ impl App {
                 match code {
                     K::Esc => {
                         self.repo_layers = None;
-                        let text = if self.added_layers.is_some() {"Returned to the same added layer."}
+                        let text = if self.added_layers.is_some() {"Returned to the same added flat."}
                             else {"Closed the repository container."};
                         self.note(text,false);
                     }
@@ -2608,7 +2608,7 @@ impl App {
                 let pins = self.view.as_ref().and_then(|view|self.step_pins.get(&view.root))
                     .map(|pins|pins.iter().cloned().collect()).unwrap_or_default();
                 self.added_layers = Some(AddedLayers {pins,cursor:0,offset:0,manifest:None,intake:None});
-                self.note("Added layers for the pinned result.",false);
+                self.note("Added flats for the pinned result.",false);
             }
             K::Char('/') => { self.searching = true; self.filter.clear(); self.focus = 0; }
             K::Char('X') => self.file_prompt = Some((BundleFile::CompareEventualities,String::new())),
@@ -2847,7 +2847,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
             line(out,0,0,w,"  SIGNAL Y    /    HISTORICAL FORMATION RECEIPT",VIOLET,TOP)?;
             let (label, color) = match &repo.formation_history_check {
                 Some(Ok(())) => ("  RECHECKED | Fresh Lean matched the exact archived verdict.",GREEN),
-                Some(Err(_)) => ("  GATED | Historical record retained; no live layer installed.",GOLD),
+                Some(Err(_)) => ("  GATED | Historical record retained; no live flat installed.",GOLD),
                 None if a.pending.is_some() => ("  RECHECKING | Comparing recorded inputs before Lean.",CYAN),
                 None => ("  NOT RECHECKED | Stored record only. No Lean check was run.",GOLD),
             };
@@ -2879,7 +2879,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
             line(out,0,2,w,"  PROVED: Exact finite formation | Lean trust=0",GREEN,ACTIVE)?;
             line(out,0,4,w,&format!("  Held parent: {} | widths: {} to {}",result.parent,result.source_width,result.parent_width),CYAN,PANEL)?;
             line(out,0,6,w,&format!("  AFFINE     Projection fixes the held parent at {}.",result.parent),INK,BASE)?;
-            line(out,0,7,w,&format!("  EXACT      Retained witness {} forms the layer.",result.retained),GREEN,BASE)?;
+            line(out,0,7,w,&format!("  EXACT      Retained witness {} forms the flat.",result.retained),GREEN,BASE)?;
             line(out,0,8,w,&format!("  RESIDUE    {} shares the parent; substitution is GATED.",result.substitute),GOLD,BASE)?;
             line(out,0,10,w,"  Scope: this finite Lean case only. The original source and pins are unchanged.",DIM,BASE)?;
             if a.status.starts_with("Saved container:") || a.fault {
@@ -2938,7 +2938,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
             queue!(out,ResetColor)?;
             return out.flush();
         }
-        line(out,0,0,w,"  SIGNAL Y    /    REPOSITORY LAYER CONTAINER",VIOLET,TOP)?;
+        line(out,0,0,w,"  SIGNAL Y    /    REPOSITORY FLAT CONTAINER",VIOLET,TOP)?;
         line(out,0,2,w,&format!("  Pinned result: {}",repo.result),CYAN,PANEL)?;
         let subtitle = if repo.generated {"  Suggested pins are source observations. Lean checks the declaration separately."}
             else {"  Source pins link code and docs; Lean checks the mathematical move only."};
@@ -2976,25 +2976,25 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
         }
         let help = if a.pending.is_some() {"  ESC cancel check"}
             else if repo.reopened && repo.registered.is_some_and(|h|h.backward_additive) {
-                if repo.cursor!=index {"  ENTER next source pin   BKSP prev   ESC layers"}
-                else {"  ENTER recheck Lean only   BKSP prev   ESC layers"}
+                if repo.cursor!=index {"  ENTER next source pin   BKSP prev   ESC flats"}
+                else {"  ENTER recheck Lean only   BKSP prev   ESC flats"}
             } else if repo.generated {
-            if repo.cursor!=index {"  ENTER next source pin   E save container   BKSP prev   ESC layers"}
-            else if repo.registered.is_some() {"  ENTER check registered proof   E save container   BKSP prev   ESC layers"}
-            else {"  Math stays gated   E save container   BKSP prev   ESC layers"}
+            if repo.cursor!=index {"  ENTER next source pin   E save container   BKSP prev   ESC flats"}
+            else if repo.registered.is_some() {"  ENTER check registered proof   E save container   BKSP prev   ESC flats"}
+            else {"  Math stays gated   E save container   BKSP prev   ESC flats"}
         } else if repo.cursor==index {
-            if repo.pin.is_some() {"  ENTER reverse into move   BKSP previous source pin   ESC layers"}
-            else if repo.registered.is_some() {"  ENTER check registered proof   BKSP previous source pin   ESC layers"}
-            else if repo.tracework_certificate {"  ENTER check the Lean certificate   O open receipt   BKSP prev   ESC layers"}
-            else {"  Math stays gated   BKSP previous source pin   ESC layers"}
-        } else {"  ENTER next source pin   BKSP previous source pin   ESC layers"};
-        let help = if a.added_layers.is_none() {help.replace("ESC layers","ESC viewer")} else {help.to_owned()};
+            if repo.pin.is_some() {"  ENTER reverse into move   BKSP previous source pin   ESC flats"}
+            else if repo.registered.is_some() {"  ENTER check registered proof   BKSP previous source pin   ESC flats"}
+            else if repo.tracework_certificate {"  ENTER check the Lean certificate   O open receipt   BKSP prev   ESC flats"}
+            else {"  Math stays gated   BKSP previous source pin   ESC flats"}
+        } else {"  ENTER next source pin   BKSP previous source pin   ESC flats"};
+        let help = if a.added_layers.is_none() {help.replace("ESC flats","ESC viewer")} else {help.to_owned()};
         line(out,0,rows-2,w,&help,CYAN,PANEL)?;
         queue!(out,ResetColor)?;
         return out.flush();
     }
     if let Some(layers) = a.added_layers.as_mut().filter(|_|a.reverse_trace.is_none()) {
-        line(out,0,0,w,"  SIGNAL Y    /    ADDED LAYERS",VIOLET,TOP)?;
+        line(out,0,0,w,"  SIGNAL Y    /    ADDED FLATS",VIOLET,TOP)?;
         line(out,0,2,w,"  Start at an exact pinned move and trace back through its checked route.",CYAN,PANEL)?;
         if let Some(draft) = &layers.intake {
             line(out,0,4,w,"  HOLD A RESULT | Keep the words you want to trace.",VIOLET,PANEL)?;
@@ -3008,7 +3008,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
                 }
             }
             if a.fault { line(out,0,rows-4,w,&a.status,GOLD,BASE)?; }
-            line(out,0,rows-2,w,"  TAB change field   ENTER build container   ESC layers",CYAN,PANEL)?;
+            line(out,0,rows-2,w,"  TAB change field   ENTER build container   ESC flats",CYAN,PANEL)?;
             queue!(out,ResetColor)?;
             return out.flush();
         }
@@ -3018,7 +3018,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
                 line(out,0,7+i as u16,w,&format!("  {part}"),INK,BASE)?;
             }
             if a.fault { line(out,0,rows-4,w,&a.status,GOLD,BASE)?; }
-            line(out,0,rows-2,w,"  ENTER open manifest   ESC layers",CYAN,PANEL)?;
+            line(out,0,rows-2,w,"  ENTER open manifest   ESC flats",CYAN,PANEL)?;
             queue!(out,ResetColor)?;
             return out.flush();
         }
@@ -3396,7 +3396,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
             return out.flush();
         }
         if forward.is_some_and(|(i,_,_)|i>0) {
-            line(out,0,12,w,"  X recheck source   N check two-move layer   G withhold this witness",CYAN,PANEL)?;
+            line(out,0,12,w,"  X recheck source   N check two-move flat   G withhold this witness",CYAN,PANEL)?;
         } else if forward.is_some() {
             line(out,0,12,w,"  X recheck candidate source   G withhold this witness",CYAN,PANEL)?;
         }
@@ -3406,7 +3406,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
         if let Some((index,from,to)) = forward.filter(|_|a.pending.is_none()) {
             line(out,0,rows-3,w,&format!("  NEXT: K opens Lean for forward step {}: {from} -> {to}",index+1),CYAN,ACTIVE)?;
         }
-        let back = if a.repo_layers.is_some() {"ESC repo container"} else if a.added_layers.is_some() {"ESC layers"} else {"ESC bundle"};
+        let back = if a.repo_layers.is_some() {"ESC repo container"} else if a.added_layers.is_some() {"ESC flats"} else {"ESC bundle"};
         line(out,0,rows-2,w,&format!("  LEFT/ENTER back   RIGHT toward B   HOME B   {back}"),CYAN,PANEL)?;
         queue!(out,ResetColor)?;
         return out.flush();
@@ -3545,11 +3545,11 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
             line(out,0,rows-2,w,"  ENTER rechecks both the inner receipt and join   ESC cancels",CYAN,PANEL)?;
         } else {
             if let Some(attached)=&a.nested_inner_attached {
-                line(out,0,9,w,&format!("  PROVED: Nested finite layer {} -> {} -> {} (receipt lock B={}).",attached.source,pair.middle,pair.outer,attached.held),GREEN,BASE)?;
+                line(out,0,9,w,&format!("  PROVED: Nested finite flat {} -> {} -> {} (receipt lock B={}).",attached.source,pair.middle,pair.outer,attached.held),GREEN,BASE)?;
                 line(out,0,11,w,&format!("  Separate inner receipt: {}",attached.receipt),DIM,BASE)?;
                 line(out,0,12,w,"  This checks the supplied history, not a unique source for the outer receipt.",DIM,BASE)?;
             } else {
-                line(out,0,9,w,"  GATED: Inner witness missing. No layer formed.",GOLD,BASE)?;
+                line(out,0,9,w,"  GATED: Inner witness missing. No flat formed.",GOLD,BASE)?;
                 line(out,0,11,w,"  The projection matches. It does not identify the original source.",DIM,BASE)?;
                 if a.fault && !a.status.starts_with("Rechecked in Lean") {
                     line(out,0,13,w,&a.status,GOLD,BASE)?;
@@ -3571,7 +3571,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
         let [low,mid,high]=receipt.compatible;
         line(out,0,6,w,&format!("  Compatible with held parent: {low}, {mid}, {high}"),CYAN,PANEL)?;
         line(out,0,8,w,"  Retained source: none supplied",INK,BASE)?;
-        line(out,0,10,w,"  GATED: No exact witness supplied. No layer formed.",GOLD,BASE)?;
+        line(out,0,10,w,"  GATED: No exact witness supplied. No flat formed.",GOLD,BASE)?;
         if let Some(note)=note {
             line(out,0,12,w,"  ORIGINAL WORDS / NOT CHECKED",VIOLET,PANEL)?;
             for (i,row) in wrap(note,w as usize).into_iter().take(rows.saturating_sub(17) as usize).enumerate() {
@@ -3590,9 +3590,9 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
         line(out,0,4,w,&format!("  Held signed parent B={}  |  width-4 word code {}",v.parent,receipt.parent_word),INK,PANEL)?;
         line(out,0,6,w,&format!("  Candidate integer {}  |  width-5 word code {}",v.candidate,receipt.candidate_word),INK,PANEL)?;
         line(out,0,8,w,&format!("  Candidate projects to signed parent {}",receipt.projected),INK,BASE)?;
-        let verdict=if receipt.formed {"PROVED: Signed witness forms this finite layer."}
-            else if v.source!=v.candidate {"GATED: Candidate is not the retained integer. No layer formed."}
-            else {"GATED: Candidate projects to the wrong parent. No layer formed."};
+        let verdict=if receipt.formed {"PROVED: Signed witness forms this finite flat."}
+            else if v.source!=v.candidate {"GATED: Candidate is not the retained integer. No flat formed."}
+            else {"GATED: Candidate projects to the wrong parent. No flat formed."};
         line(out,0,10,w,&format!("  {verdict}"),if receipt.formed {GREEN} else {GOLD},BASE)?;
         let [low,mid,high]=receipt.compatible;
         line(out,0,12,w,&format!("  Compatible with held parent: {low}, {mid}, {high}"),CYAN,PANEL)?;
@@ -3618,11 +3618,11 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
         let list = receipt.matches.iter().map(u8::to_string).collect::<Vec<_>>().join(", ");
         line(out,0,6,w,&format!("  Compatible sources: {}",if list.is_empty() {"(none)"} else {&list}),CYAN,BASE)?;
         let notice = match receipt.layer {
-            Some(Some(source)) => format!("PROVED: Finite layer formed for A={source}, B={}.",inpt.b),
-            Some(None) if inpt.mode == "none" => "GATED: No witness supplied. No layer formed.".into(),
-            Some(None) if receipt.matches.is_empty() => "GATED: No compatible source. No layer formed.".into(),
-            Some(None) => "GATED: Witness leaves multiple sources. No layer formed.".into(),
-            None => "No layer verdict in this receipt.".into(),
+            Some(Some(source)) => format!("PROVED: Finite flat formed for A={source}, B={}.",inpt.b),
+            Some(None) if inpt.mode == "none" => "GATED: No witness supplied. No flat formed.".into(),
+            Some(None) if receipt.matches.is_empty() => "GATED: No compatible source. No flat formed.".into(),
+            Some(None) => "GATED: Witness leaves multiple sources. No flat formed.".into(),
+            None => "No flat verdict in this receipt.".into(),
         };
         line(out,0,7,w,&format!("  {notice}"),ink,background)?;
         line(out,0,9,w,&format!("  Lean checked the complete candidate list and verdict [{:.2}s]",receipt.elapsed.as_secs_f32()),GREEN,PANEL)?;
@@ -3968,7 +3968,7 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
         }
     }
     if !a.orbit_active && !a.run_visible && a.comparison.is_none() && a.eventual_side.is_none() {
-        report.splice(0..0,[("ADDED LAYERS".into(),CYAN),("A: open layer list".into(),INK),(String::new(),DIM)]);
+        report.splice(0..0,[("ADDED FLATS".into(),CYAN),("A: open flat list".into(),INK),(String::new(),DIM)]);
     }
     if a.fault {
         let mut detail = vec![("GATE DETAILS".into(),RED)];
@@ -4316,7 +4316,7 @@ mod tests {
                     paint(&mut app,&mut out,110,34).unwrap();
                     let rendered = String::from_utf8(out).unwrap();
                     assert!(rendered.contains("PROVED: Exact finite formation"));
-                    assert!(rendered.contains(&format!("Retained witness {retained} forms the layer")));
+                    assert!(rendered.contains(&format!("Retained witness {retained} forms the flat")));
                     assert!(rendered.contains(&format!("{gated} shares the parent; substitution is GATED")));
                     if retained == first { key(&mut app,K::Char('r')); }
                 }
@@ -4751,7 +4751,7 @@ mod tests {
             let frame=String::from_utf8(frame).unwrap();
             assert!(frame.contains("PROVED: Exact Lean declaration") && frame.contains(declaration));
             assert!(!frame.contains("PROVED: Exact finite formation"));
-            println!("{file}: {declaration} checked; no live layer installed.");
+            println!("{file}: {declaration} checked; no live flat installed.");
         }
     }
 
@@ -5436,7 +5436,7 @@ mod tests {
             paint(&mut app,&mut frame,110,34).unwrap();
             let frame=String::from_utf8(frame).unwrap();
             assert!(frame.contains("Retained source: none supplied"));
-            assert!(frame.contains("GATED: No exact witness supplied. No layer formed."));
+            assert!(frame.contains("GATED: No exact witness supplied. No flat formed."));
             assert!(!frame.contains("PROVED: Signed witness"));
             assert!(!frame.contains("Retained integer A="));
             assert!(app.step_pins.is_empty());
@@ -5486,7 +5486,7 @@ mod tests {
         let mut frame=Vec::new();
         paint(&mut app,&mut frame,110,34).unwrap();
         let frame=String::from_utf8(frame).unwrap();
-        assert!(frame.contains("GATED: No exact witness supplied. No layer formed."));
+        assert!(frame.contains("GATED: No exact witness supplied. No flat formed."));
         assert!(!frame.contains("PROVED: Signed witness"));
         assert!(app.step_pins.is_empty());
         assert_eq!(std::fs::read(&saved).unwrap(),original);
@@ -5532,7 +5532,7 @@ mod tests {
                 paint(&mut app,&mut frame,110,34).unwrap();
                 let frame=String::from_utf8(frame).unwrap();
                 assert!(frame.contains("40 -> 13 (width 4 -> 3)"));
-                assert!(frame.contains("GATED: Inner witness missing. No layer formed."));
+                assert!(frame.contains("GATED: Inner witness missing. No flat formed."));
                 assert!(!frame.contains("PROVED"));
                 app.key(K::Esc,KeyModifiers::NONE);
                 assert!(app.nested_outer_visible.is_none());
@@ -5599,7 +5599,7 @@ mod tests {
                 assert_eq!((r.source,r.receipt.as_str()),(202,"exact-inner.txt"));
                 let mut frame=Vec::new();
                 paint(&mut fresh,&mut frame,110,34).unwrap();
-                assert!(String::from_utf8(frame).unwrap().contains("PROVED: Nested finite layer 202 -> 40 -> 13"));
+                assert!(String::from_utf8(frame).unwrap().contains("PROVED: Nested finite flat 202 -> 40 -> 13"));
             }
             assert!(fresh.reverse_trace.is_none() && fresh.eventual_run.is_none() && fresh.step_pins.is_empty());
             assert_eq!(std::fs::read(&archive).unwrap(),archive_bytes);
@@ -5657,8 +5657,8 @@ mod tests {
                 let other=if source==202 {121} else {202};
                 assert_eq!((r.source,r.held),(source,1));
                 assert_eq!(Some(r.receipt.as_str()),run.receipt.file_name().and_then(|n|n.to_str()));
-                assert!(frame.contains(&format!("PROVED: Nested finite layer {source} -> 40 -> 13")));
-                assert!(!frame.contains(&format!("PROVED: Nested finite layer {other} -> 40 -> 13")));
+                assert!(frame.contains(&format!("PROVED: Nested finite flat {source} -> 40 -> 13")));
+                assert!(!frame.contains(&format!("PROVED: Nested finite flat {other} -> 40 -> 13")));
             } else {
                 assert!(app.status.contains("exact middle word and width"),"{}",app.status);
                 assert!(app.nested_inner_attached.is_none());
@@ -5680,7 +5680,7 @@ mod tests {
         let mut frame=Vec::new();
         paint(&mut app,&mut frame,110,34).unwrap();
         let frame=String::from_utf8(frame).unwrap();
-        assert!(frame.contains("GATED: Inner witness missing. No layer formed."));
+        assert!(frame.contains("GATED: Inner witness missing. No flat formed."));
         assert!(!frame.contains("PROVED"));
         assert_eq!(std::fs::read(&fixture).unwrap(),outer_before);
         std::fs::remove_file(alternate.receipt).unwrap();
@@ -5699,9 +5699,9 @@ mod tests {
             let mut app = App::new();
             app.accept(Ok(Reply::ReverseMove(run,Some(2))));
             for (candidate,expected) in [
-                ("missing","GATED: 40 -> 13 lacks the inner witness. No layer formed."),
-                ("67","GATED: 67 cannot replace retained 40. No nested layer formed."),
-                ("40",&format!("PROVED: Nested finite layer {source} -> 40 -> 13.")),
+                ("missing","GATED: 40 -> 13 lacks the inner witness. No flat formed."),
+                ("67","GATED: 67 cannot replace retained 40. No nested flat formed."),
+                ("40",&format!("PROVED: Nested finite flat {source} -> 40 -> 13.")),
             ] {
                 app.key(K::Char('n'),KeyModifiers::NONE);
                 assert!(matches!(app.file_prompt,Some((BundleFile::RecheckNested,_))));
@@ -5739,8 +5739,8 @@ mod tests {
         let mut app = App::new();
         app.accept(Ok(Reply::ReverseMove(run,Some(1))));
         for (candidate,expected) in [
-            ("121","GATED: 121 is not the retained source 202. No layer formed."),
-            ("202","PROVED: Retained 202 -> 40 forms this finite layer."),
+            ("121","GATED: 121 is not the retained source 202. No flat formed."),
+            ("202","PROVED: Retained 202 -> 40 forms this finite flat."),
         ] {
             app.key(K::Char('x'),KeyModifiers::NONE);
             assert!(matches!(app.file_prompt,Some((BundleFile::RecheckReverseCandidate,_))));
@@ -5773,11 +5773,11 @@ mod tests {
     fn live_witness_gate_forms_only_the_checked_layer() {
         use crossterm::event::KeyCode as K;
         for (input, candidates, expected) in [
-            ("1 none", &[1,4,7][..], "GATED: No witness supplied. No layer formed."),
-            ("1 none 1", &[1][..], "GATED: No witness supplied. No layer formed."),
-            ("1 parity 0", &[1,7][..], "GATED: Witness leaves multiple sources. No layer formed."),
-            ("1 high 2 3", &[][..], "GATED: No compatible source. No layer formed."),
-            ("1 high 1", &[4][..], "PROVED: Finite layer formed for A=4, B=1."),
+            ("1 none", &[1,4,7][..], "GATED: No witness supplied. No flat formed."),
+            ("1 none 1", &[1][..], "GATED: No witness supplied. No flat formed."),
+            ("1 parity 0", &[1,7][..], "GATED: Witness leaves multiple sources. No flat formed."),
+            ("1 high 2 3", &[][..], "GATED: No compatible source. No flat formed."),
+            ("1 high 1", &[4][..], "PROVED: Finite flat formed for A=4, B=1."),
         ] {
             let mut app = App::new();
             let key = |app: &mut App, key| {
@@ -6049,9 +6049,9 @@ mod tests {
             key(&mut app,K::Tab);
             key(&mut app,K::Tab);
             assert_eq!(app.focus,2);
-            cue(&mut app,K::Char('a'),KeyModifiers::NONE,"A: open layer list");
+            cue(&mut app,K::Char('a'),KeyModifiers::NONE,"A: open flat list");
             let catalog = frame(&mut app);
-            assert!(catalog.contains("ADDED LAYERS") && catalog.contains("40 -> 13") && catalog.contains("13 -> 1"));
+            assert!(catalog.contains("ADDED FLATS") && catalog.contains("40 -> 13") && catalog.contains("13 -> 1"));
             let intermediate = app.added_layers.as_ref().unwrap().pins.iter().position(|pin|pin.from==40 && pin.to==13).unwrap();
             for _ in 0..intermediate { key(&mut app,K::Down); }
             cue(&mut app,K::Enter,KeyModifiers::NONE,"ENTER reverse into move");
@@ -6064,7 +6064,7 @@ mod tests {
             flush(&mut app);
             assert!(frame(&mut app).contains("Forward step 2: 40 -> 13"));
             key(&mut app,K::Esc);
-            cue(&mut app,K::Esc,KeyModifiers::NONE,"ESC layers");
+            cue(&mut app,K::Esc,KeyModifiers::NONE,"ESC flats");
             assert_eq!(app.added_layers.as_ref().unwrap().cursor,intermediate);
             cue(&mut app,K::Char('c'),KeyModifiers::NONE,"C repo container");
             assert!(app.repo_layers.as_ref().unwrap().witness.iter().all(Result::is_ok));
@@ -6078,7 +6078,7 @@ mod tests {
                 cue(&mut app,K::Enter,KeyModifiers::NONE,"ENTER next source pin");
             }
             let sources = frame(&mut app);
-            assert!(sources.contains("REPOSITORY LAYER CONTAINER") && sources.contains("Lean declaration") && sources.contains("40 -> 13"));
+            assert!(sources.contains("REPOSITORY FLAT CONTAINER") && sources.contains("Lean declaration") && sources.contains("40 -> 13"));
             fs::write(sample.join("01-repo-container.ansi"),sources).unwrap();
             cue(&mut app,K::Enter,KeyModifiers::NONE,"ENTER reverse into move");
             flush(&mut app);
@@ -6104,7 +6104,7 @@ mod tests {
             };
             let mut source_app = App::new();
             source_app.focus = 2;
-            cue(&mut source_app,K::Char('a'),KeyModifiers::NONE,"A: open layer list");
+            cue(&mut source_app,K::Char('a'),KeyModifiers::NONE,"A: open flat list");
             cue(&mut source_app,K::Char('o'),KeyModifiers::NONE,"O open manifest");
             for c in source_only.to_str().unwrap().chars() { key(&mut source_app,K::Char(c)); }
             cue(&mut source_app,K::Enter,KeyModifiers::NONE,"ENTER open manifest");
@@ -6166,7 +6166,7 @@ mod tests {
                 assert!(direct.added_layers.is_none() && direct.pending.is_none()
                     && direct.step_pins.is_empty() && direct.bundles.is_empty());
                 let start = frame(&mut direct);
-                assert!(start.contains("REPOSITORY LAYER CONTAINER") && start.contains("ESC viewer"));
+                assert!(start.contains("REPOSITORY FLAT CONTAINER") && start.contains("ESC viewer"));
                 fs::write(sample.join("00-direct-tracework.ansi"),start).unwrap();
                 for _ in 0..count { cue(&mut direct,K::Enter,KeyModifiers::NONE,"ENTER next source pin"); }
                 cue(&mut direct,K::Enter,KeyModifiers::NONE,"ENTER check the Lean certificate");

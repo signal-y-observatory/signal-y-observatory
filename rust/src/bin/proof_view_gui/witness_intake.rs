@@ -92,7 +92,7 @@ pub(super) fn run(input: Inputs,cancel: &AtomicBool) -> io::Result<Receipt> {
         return Err(io::Error::other(format!("Witness intake check failed: {detail}")));
     }
     let mut receipt = parse(&stdout,input,elapsed)?;
-    if receipt.layer.is_none() { return Err(io::Error::other("Lean did not report the layer verdict")); }
+    if receipt.layer.is_none() { return Err(io::Error::other("Lean did not report the flat verdict")); }
     receipt.toolchain = toolchain;
     receipt.checkout = checkout;
     Ok(receipt)
