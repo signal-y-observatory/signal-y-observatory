@@ -44,7 +44,9 @@ An endpoint without the required witness remains a candidate. Keep it visible; d
 
 A **discrete ball** here is a graph-distance ball: the anchors reachable within a step budget. In a geometric *ball-intersection graph* the balls are vertices and intersections are edges. A **flat** is the affine subspace that scopes a comparison; a discrete ball is the part reachable under a specified budget and need not itself be a flat.
 
-## One ball, two movement rules
+<a name="one-ball-two-movement-rules"></a>
+
+## The same four moves in two spaces
 
 Start at `(0,0)` and allow one step left, right, up, or down, keeping the same locked `r` for all anchor pairs. The integer and ternary coordinates produce different reachable sets:
 
@@ -59,7 +61,7 @@ Start at `(0,0)` and allow one step left, right, up, or down, keeping the same l
 
 Nine is a **count**, not the modulus: this is two coordinates modulo 3, not one coordinate modulo 9. A single coordinate modulo 9 also has nine residues, but the addition rules differ. In the ternary plane, repeating any nonzero displacement three times returns to the starting point. In the cyclic mod‑9 system, repeatedly adding 1 returns to the starting point for the first time after nine steps. The same number of addresses does not make the movements interchangeable. Adding a third ternary coordinate raises the cap to `3^3 = 27`.
 
-On the integer plane the shortest route to `(2,0)` takes two right steps. Reduced modulo 3 it has the same address as `(-1,0)`, which is one left step from the origin. Every bounded ternary walk from the origin has a step-for-step lift to the integer plane. That fact does not select the walk that occurred: the projected endpoint alone does not identify which walk produced it.
+On the integer plane the shortest route to `(2,0)` takes two right steps. Reduced modulo 3 it has the same address as `(-1,0)`, which is one left step from the origin. With these four moves and the origin fixed, each step of a ternary walk identifies one signed unit step in the integer plane: the four step vectors have distinct residues modulo 3. The full walk therefore has a unique step-for-step lift. Its projected endpoint alone does not identify which walk produced it.
 
 ## How the construction keeps going
 
@@ -99,7 +101,7 @@ Two distinguishable states and the relation between them form the observational 
 
 ### When a step through a flat is admitted
 
-Signal Y follows one relational structure through three unfoldings. The **three relational manifolds** are the affine, exact-subset, and residue-cylinder unfoldings of the same structure. What changes is what each unfolding exposes; the locked relation to the same referent is what connects them.
+Signal Y follows one relational structure through three unfoldings. The **three lattices** give three accounts of the same move: affine, exact-subset, and residue-cylinder. The **three relational manifolds** are the corresponding unfoldings of the same structure. What changes is what each unfolding exposes; the locked relation to the same referent is what connects them.
 
 Here *relational manifold* names an unfolding of that structure. The term does not assert that the three lattices have a smooth-manifold structure.
 
@@ -113,7 +115,7 @@ Each incoming record is accounted for through all three lattices under the same 
 
 The three lattices must agree under the same locked relation before a step through a bounded flat is admitted. The affine geometry gives the flat; the exact witness establishes the move; the residue tracks which alternatives still fit. If required evidence is missing, the step stays **gated**. Keep the existing record, the compatible candidates, and the missing condition. This does not erase any previously admitted step.
 
-**Flat and fiber.** A **flat** is an affine subspace, written $p+V$ in coordinates, where $V$ is a linear space of directions. A **fiber** is the set of inputs that give one specified output. For an affine map $P(x)=Mx+t$, a nonempty fiber through $p$ is the flat $p+\ker M$: $P(x)=P(p)$ exactly when $M(x-p)=0$. An empty fiber supplies no candidate. The [affine-fiber formalization](SignalY/GlobalAffineFiber.lean) expresses the corresponding recovery through a common-kernel correction for a bundle of additive observations.
+**Flat and fiber.** A **flat** is an affine subspace, written $p+V$ in coordinates, where $V$ is a linear space of directions. A **fiber** is the set of inputs that give one specified output. For an affine map $P(x)=Mx+u$, a nonempty fiber through $p$ is the flat $p+\ker M$: $P(x)=P(p)$ exactly when $M(x-p)=0$. An empty fiber supplies no candidate. The [affine-fiber formalization](SignalY/GlobalAffineFiber.lean) expresses the corresponding recovery through a common-kernel correction for a bundle of additive observations.
 
 In $\mathbb{F}_3^2$, fix $A=(0,0)$ and let $P(x,y)=x$. The observed first coordinate $1$ has fiber `{(1,0), (1,1), (1,2)}`. This is also the flat `x = 1`: start at `(1,0)` and add any scalar multiple of `(0,1)`. As residue, it is the set of candidate displacements still compatible with the observation. Exact membership requires a witness for the actual move: if the witness establishes $(1,2)$, the other two still fit the projection but cannot take its place. The ledger binds the locked move and its witnesses to the flat and its compatibility conditions. The flat and fiber can be the same point set without identifying the witnessed move. The [public replay](tools/proof-view/LAYER-EVIDENCE.md) exercises this distinction in a separate, pinned ternary-word case: source 4 is admitted and same-parent source 13 is refused.
 
@@ -121,7 +123,7 @@ In $\mathbb{F}_3^2$, fix $A=(0,0)$ and let $P(x,y)=x$. The observed first coordi
 
 On the affine line over $\mathbb{F}_3$, the three displacements $0,1,2$ act as translations $x\mapsto x+r$, with $r=0$ the identity. [Galois's 1830 *Sur la théorie des nombres*](https://rcin.org.pl/Content/71219/PDF/WA35_13871_5162_Aeuvres.pdf#page=31) is historical context for finite fields, not a source for Signal Y's recovery rule.
 
-In the finite ternary model, the step from $n$ to $n+1$ pairs an $n$-coordinate displacement with the displacement of one added coordinate. The recovery code uses the same product structure: a zero-width word has one state, and a word of width $n+1$ consists of one ternary digit and a word of width $n$. For an affine map $f(x)=Mx+t$ in this model, Lean checks $f(B)-f(A)=M(B-A)$ for arbitrary finite $n$. The shift $t$ cancels. The matrix $M$ can merge different displacements, so the projected result may need a separate witness to identify the source. Extending the ternary construction does not make every projection reversible or give every observation an affine model.
+In the finite ternary model, the step from $n$ to $n+1$ pairs an $n$-coordinate displacement with the displacement of one added coordinate. The recovery code uses the same product structure: a zero-width word has one state, and a word of width $n+1$ consists of one ternary digit and a word of width $n$. For an affine map $f(x)=Mx+u$ in this model, Lean checks $f(B)-f(A)=M(B-A)$ for arbitrary finite $n$. The shift $u$ cancels. The matrix $M$ can merge different displacements, so the projected result may need a separate witness to identify the source. Extending the ternary construction does not make every projection reversible or give every observation an affine model.
 
 Separate machine-checked results: [displacement under affine evaluation](AuditTernaryKernel.lean) (`eval_displacement`), [affine composition](AuditTernaryGroup.lean) (`compose_eval`), [full-width recovery and projected residue](SignalY/Recovery.lean) (`recover`, `connected_parent`), [orbit recovery with the rule and origin retained](AuditTernaryDigitOrbit.lean) (`digit_orbit_recover`), and [exact nested handoff](SignalY/ProofViewNestedGate.lean) (`join_iff`, `chain_keeps_origin`).
 
@@ -183,7 +185,7 @@ The flat contains the states. The ledger records the conditions under which thos
 Affine geometry studies what affine isomorphisms preserve: incidence, parallel directions, and affine combinations. An affine space has a vector space of translations acting freely and transitively: for points `A` and `B`, exactly one vector `r` moves `A` to `B`. That is what `B - A = r` means. No origin has to be chosen.
 
 ```math
-(B+t)-(A+t)=B-A,\qquad f(B)-f(A)=M(B-A)\quad\text{for }f(x)=Mx+t.
+(B+u)-(A+u)=B-A,\qquad f(B)-f(A)=M(B-A)\quad\text{for }f(x)=Mx+u.
 ```
 
 A common translation leaves `r` unchanged. Under a general affine map the shift still cancels, but the linear part `M` transports the displacement; it can also erase components when it has a kernel. For a given image, recovery from that image alone requires exactly one compatible candidate. To guarantee recovery for every image of a given candidate set, `M` must be injective on that set. If several candidates remain, a witness must distinguish the original. The finite ternary case is checked in [`eval_displacement`](AuditTernaryKernel.lean).
@@ -196,7 +198,7 @@ Over a field, an affine space sits in its projective completion as the patch `w 
 
 The projective subspaces, including the empty subspace, form a complete, atomistic, modular lattice under intersection and projective span. Affine flats correspond to the projective subspaces not contained at infinity, with a bottom element for the empty affine flat. If two completed flats meet only at infinity, their affine meet is empty. The projective incidence survives the deletion as parallelism; modularity does not in general carry to the affine lattice.
 
-The [fundamental theorem of projective geometry](https://arxiv.org/abs/2204.10594) identifies line-preserving bijections of projective spaces of dimension at least two over division rings with maps induced by semilinear isomorphisms. If such a map preserves the hyperplane at infinity, its restriction is an affine-semilinear isomorphism, affine-linear when there is no scalar twist. Over a field, an invertible affine-linear map `x -> Mx + t` extends to a projective-linear map `[x:w] -> [Mx + wt:w]` that preserves the ideal hyperplane. A singular affine map is not a projective automorphism.
+The [fundamental theorem of projective geometry](https://arxiv.org/abs/2204.10594) identifies line-preserving bijections of projective spaces of dimension at least two over division rings with maps induced by semilinear isomorphisms. If such a map preserves the hyperplane at infinity, its restriction is an affine-semilinear isomorphism, affine-linear when there is no scalar twist. Over a field, an invertible affine-linear map `x -> Mx + u` extends to a projective-linear map `[x:w] -> [Mx + wu:w]` that preserves the ideal hyperplane. A singular affine map is not a projective automorphism.
 
 For Signal Y, passing to homogeneous coordinates in the same patch does not lose a point: normalize to `w = 1` to recover its affine coordinates. Keeping only an ideal direction is different. Over the ternary field, the parallel lines `x = 0` and `x = 1` meet at the same ideal point `[0:1:0]`. The displacements `(0,1)` and `(0,2)` also have that same projective direction. The ideal point records their shared direction, not their signed displacement, the line used, or the originating endpoints. The geometry specifies the comparison; exact recovery still needs the information that was dropped. This projective discussion is mathematical background, not a claim that the repository machine-checks the projective theorems.
 
