@@ -26,7 +26,7 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 
 ## Ramanujan
 
-[Ramanujan - The Shape of Mathematical Thought](RAMANUJAN.md): James's personal connection and bounded Lean constructions.
+[Ramanujan - The Shape of Mathematical Thought](RAMANUJAN.md)
 
 ## Proofs and examples
 
