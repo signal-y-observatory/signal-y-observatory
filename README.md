@@ -30,19 +30,12 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 
 ## Proofs and examples
 
-- [Affine displacement in the ternary model](SignalY/AffineTranslationMovement.lean): `movementPair_displacement`.
-- [Ternary recovery example](tools/proof-view/LAYER-EVIDENCE.md): the same projected value can come from different sources.
-- [Discrete balls](BALL-GRAPH.md): what you can reach from an anchor in a given number of moves.
-- [Buckyball](BUCKYBALL.md), [C20](C20-FOLD.md), [gaudiene](GAUDIENE-PROJECTION.md), [cubene](CUBENE-FOLD.md), and [1,7-quadricyclene](QUADRICYCLENE-FOLD.md).
-- [E8 reflection fold](E8-FOLD.md).
-- [24-cell unfolding overlap](24-CELL-OVERLAP.md), [E8 to H4 projection](H4-FOLD.md), and [radial inversion](RADIAL-INVERSION.md).
-- [Broadcast capacity by affine projection](BROADCAST-PROJECTION.md): an exact deterministic case, compared with the general uncomputability result.
-- [Broadcast capacity with erasure noise](BROADCAST-ERASURE-PROJECTION.md): the same possible readings can have different capacities.
-- [Shared versus independent erasures](BROADCAST-ERASURE-COUPLING.md): separate decoding and pooled decoding preserve different information.
-- [Broadcast erasures with feedback](BROADCAST-ERASURE-FEEDBACK.md): public acknowledgments separate the two sum capacities.
-- [Broadcast feedback across symmetric erasures](BROADCAST-FEEDBACK-FAMILY.md): fixed individual success rates, different joint misses.
+- **Start with the basic checks:** [common shift](#example), [ternary recovery](tools/proof-view/LAYER-EVIDENCE.md), then [discrete balls](BALL-GRAPH.md).
+- **Cage models:** [C₆₀ and related cages](EXAMPLES.md#cage-models).
+- **Root systems and unfolding:** [E₈, H₄, the 24-cell, and a Hurwitz shell](EXAMPLES.md#root-systems-and-unfolding).
+- **Broadcast channels:** [from deterministic projection to public feedback](EXAMPLES.md#broadcast-channels).
 
-The integer viewer checks displacement only. It does not prove which path was taken. The [verification record](VERIFICATION.md) lists the Lean proofs and the separate checks.
+The [example index](EXAMPLES.md) gives the order, the question each example answers, and its proof scope. The integer viewer checks displacement only; ternary source recovery is a separate replay. The [verification record](VERIFICATION.md) distinguishes historical builds from separately replayed proofs.
 
 <a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
 <a name="start-here-one-relation-five-stops"></a>
