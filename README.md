@@ -39,6 +39,7 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 - [Broadcast capacity by affine projection](BROADCAST-PROJECTION.md): an exact deterministic case, compared with the general uncomputability result.
 - [Broadcast capacity with erasure noise](BROADCAST-ERASURE-PROJECTION.md): the same possible readings can have different capacities.
 - [Shared versus independent erasures](BROADCAST-ERASURE-COUPLING.md): separate decoding and pooled decoding preserve different information.
+- [Broadcast erasures with feedback](BROADCAST-ERASURE-FEEDBACK.md): public acknowledgments separate the two sum capacities.
 
 The integer viewer checks displacement only. It does not prove which path was taken. The [verification record](VERIFICATION.md) lists the Lean proofs and the separate checks.
 
