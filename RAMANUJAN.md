@@ -10,6 +10,8 @@
 
 ## Mathematical correspondence
 
+[Read the mathematical breakdown](RAMANUJAN-MATHEMATICS.md).
+
 The investigation follows B − A = r through theta exponents, partition indices, continued-fraction term relations, tau recurrences, differential relations, bilateral products, hypergeometric coefficients and modular coordinates. The [Lean intake](RamanujanIntake.lean) records bounded algebraic witnesses, including exact subset and ternary residue recovery where explicitly proved.
 
 The exploratory inventory contains 252 numbered entries, including repeated constructions and later extensions, not 252 distinct theorems. The Lean file does not establish all original analytic identities. Original-source reconciliation, remaining kernel bindings and viewer correspondence are outstanding. James's personal interpretation is not a historical or cognitive diagnosis of Ramanujan.
