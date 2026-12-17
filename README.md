@@ -29,7 +29,7 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 - [Affine displacement in the ternary model](SignalY/AffineTranslationMovement.lean): `movementPair_displacement`.
 - [Ternary recovery example](tools/proof-view/LAYER-EVIDENCE.md): the same projected value can come from different sources.
 - [Discrete balls](BALL-GRAPH.md): what you can reach from an anchor in a given number of moves.
-- [Buckyball example](BUCKYBALL.md).
+- [Buckyball example](BUCKYBALL.md) and [E8 reflection fold](E8-FOLD.md).
 
 The integer viewer checks displacement only. It does not prove which path was taken. The [verification record](VERIFICATION.md) lists the Lean proofs and the separate checks.
 
