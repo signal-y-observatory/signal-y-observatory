@@ -1,35 +1,37 @@
 # Signal Y: Strict Math Harness
 
-This is a working harness for checking claims in real life and online. This repository contains the Lean proofs, a Rust viewer, and examples you can run.
+This is a working harness for checking claims in real life and online. The repository contains Lean proofs, a Rust viewer, and examples.
+
+[Manuscript (PDF)](publications/SignalY.pdf) | [Direct download](https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf)
 
 ## Example
 
-Start with `A = -1` and `B = 1`. The difference is `2`. Shift both by `-4` and the points become `-5` and `-3`. The difference is still `2`.
+For `A = -1` and `B = 1`, the difference is `2`. A common shift of `-4` moves the points to `-5` and `-3`. The difference is still `2`.
 
 The [viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) takes `A B r shift`. Lean accepts `-1 1 2 -4` and rejects `-1 1 3 -4`. The shift is the same. The claim about the difference is not.
 
-## Run it
+## Commands
 
-Build the Lean project from the repository root:
+Lean build (repository root):
 
 ```sh
 lake build
 ```
 
-Run the viewer on Windows with Rust and the repository's Lean toolchain installed:
+Windows viewer (requires Rust and the repository's Lean toolchain):
 
 ```powershell
 cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referent-balls
 ```
 
-## Read the math
+## Proofs and examples
 
 - [Affine displacement in the ternary model](SignalY/AffineTranslationMovement.lean): `movementPair_displacement`.
 - [Ternary recovery example](tools/proof-view/LAYER-EVIDENCE.md): the same projected value can come from different sources.
 - [Discrete balls](BALL-GRAPH.md): what you can reach from an anchor in a given number of moves.
 - [Buckyball example](BUCKYBALL.md).
 
-The integer viewer checks displacement only. It does not prove which path was taken. See the [verification record](VERIFICATION.md) for what Lean proves and what is checked separately.
+The integer viewer checks displacement only. It does not prove which path was taken. The [verification record](VERIFICATION.md) lists the Lean proofs and the separate checks.
 
 <a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
 <a name="start-here-one-relation-five-stops"></a>
