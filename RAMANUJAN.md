@@ -10,69 +10,179 @@
 
 ## Mathematical correspondence
 
-[Lean evidence](RamanujanIntake.lean)
+Start with a pair of numbers. Watch what changes when the pair moves, and what can still be recovered afterward.
 
-This register distinguishes original mathematical formulas from Signal Y's derived integer carriers. It is not a complete inventory of Ramanujan's notebooks. The original-source reconciliation remains open.
+$$B-A=r$$
 
-## 1. General theta function
+This is a partial inventory; original-source reconciliation remains open. The examples below distinguish Ramanujan's formulas from the integer constructions checked in [Lean](RamanujanIntake.lean). The latter do not by themselves establish the original infinite-series identities.
 
-f(a,b) = sum over integer n of a^[n(n+1)/2] b^[n(n-1)/2]. Set A=n(n-1)/2 and B=n(n+1)/2. Then B-A=n and A(n+1)=B(n). The exponent pair retains its original index. Lean uses doubled exponents to avoid fractions. Evidence: `affine`, `fold`, `theta_pair_recovery`, `theta_exact_kernel`.
+## 1. Two triangles, one square
 
-## 2. Triangular theta series
+Ramanujan's general theta function is
 
-psi(q) = sum over n>=0 of q^[n(n+1)/2]. Successive exponents differ by n+1. Evidence: `psi_step` (doubled). The series itself is not formalized.
+$$f(a,b)=\sum_{n\in\mathbb Z}a^{n(n+1)/2}b^{n(n-1)/2}.$$
 
-## 3. Square theta series
+Separate the exponents:
 
-phi(q) = sum over integer n of q^(n^2). The sum of the complementary triangular exponents is n^2; successive squares differ by 2n+1. Evidence: `square_from_theta`, `square_step`.
+$$A_n=\frac{n(n-1)}2,\qquad B_n=\frac{n(n+1)}2.$$
 
-## 4. Pentagonal exponents
+![Triangular exponents forming a square](assets/ramanujan/triangles.svg)
 
-The two exponents n(3n-1)/2 and n(3n+1)/2 differ by n. The next lower branch minus the current upper branch is 2n+1. Evidence: `pentagonal_affine`, `pentagonal_fold` (doubled). The product identity remains outside this proof.
+| Index | A | B | Difference | Sum |
+|---:|---:|---:|---:|---:|
+| 1 | 0 | 1 | 1 | 1 |
+| 2 | 1 | 3 | 2 | 4 |
+| 3 | 3 | 6 | 3 | 9 |
+| 4 | 6 | 10 | 4 | 16 |
 
-## 5. Partition congruences
+Subtract to recover the index; add to recover its square.
 
-Ramanujan's p(5n+4), p(7n+5), p(11n+6) are divisible by 5, 7, 11 respectively. The verified carrier is the input index mn+c, not the partition count. Its displacement from mn is c, its image is exactly the residue class c modulo m for 0<=c<m, and quotient recovery returns n. Evidence: `partition5_exact`, `partition7_exact`, `residueIndex_membership`, `partition_index_cycle`. Ternary encoding is separate from the original modulus. Higher-power offsets 24,47,116 for moduli 25,49,121 are checked as index classes, not partition congruence proofs.
+$$B_n-A_n=n,\qquad A_n+B_n=n^2.$$
 
-## 6. Theta dissection and addition
+The endpoint becomes the next starting point: $A_{n+1}=B_n$. This connects the triangular series $\psi(q)=\sum_{n\ge0}q^{n(n+1)/2}$ with the square exponents in $\phi(q)=\sum_{n\in\mathbb Z}q^{n^2}$.
 
-The decomposition n=mk+c retains quotient and residue. Nested decomposition n=m(lk+i)+j gives a combined offset mi+j. For paired indices u,v, the map (u+v,u-v) doubles squared norm and has exact image of equal-parity pairs. Evidence: `theta_dissection_A`, `theta_dissection_B`, `theta_nested_recovery`, `theta_addition_norm`, `theta_addition_kernel`. Full analytic addition identities remain open.
+The pentagonal exponents extend the same pair by adding $n^2$ to both coordinates. Their difference is still $n$; the gap to the next pair is $2n+1$.
 
-## 7. Triangular-square correspondence
+Evidence: affine, fold, psi_step, square_from_theta, pentagonal_affine, pentagonal_fold (integer-scaled where needed).
 
-psi(q)^2=phi(q)psi(q^2). For nonnegative u,v, let s=u+v+1 and d=u-v. Then s^2+d^2=4(T_u+T_v)+1, s>|d|, and s,d have opposite parity. The inverse recovers u,v. The Lean construction maps each fixed-weight fiber bijectively to the square-plus-doubled-triangular fiber using three exhaustive branches. Evidence: `psi_composed_recovery`, `psi_composed_reverse`, `psiFiberLeftInverse`, `psiFiberRightInverse`, `psiFiberKernel`. Finite coefficient counting and series equality remain open.
+## 2. Selecting a repeating class
 
-## 8. Rogers-Ramanujan families
+Ramanujan's partition congruences select particular positions in the integer sequence:
 
-The product index classes are 5n+1,5n+4 and 5n+2,5n+3. Moving the first pair inward preserves the sum. Evidence: `rr_first`, `rr_second`, `rr_pair_move`. For the continued-fraction fifth-power relation, the derived algebra is B^5-A^5=r^5+5AB*r^3+5(AB)^2*r, r=B-A. Evidence: `fifth_difference_general`, `odd_power_difference_step`. The continued fraction and product equalities are not proved here.
+$$p(5n+4)\equiv0\pmod5,\quad p(7n+5)\equiv0\pmod7,\quad p(11n+6)\equiv0\pmod{11}.$$
 
-## 9. Square and cubic theta geometry
+![Partition index classes](assets/ramanujan/residues.svg)
 
-For Q(A,B)=A^2+AB+B^2, Q=3AB+(B-A)^2. The map (x,y)->(x-y,x+2y) triples Q and has exact image B-A divisible by 3. Repeating it n times scales Q by 3^n; the exact image is Q divisible by 3^n, with recovery of the original pair. Evidence: `cubic_theta_affine`, `cubic_iterate_weight`, `cubic_iterate_exact`, `cubic_residue_recovery`. The square counterpart doubles squared norm. The generalized paired map is a Signal Y derivation, not attributed to Ramanujan: `paired_exact`, `paired_kernel`.
+For example, the first class selects 4, 9, 14, 19, and so on. Write the position as $mn+c$. Subtract $mn$ to recover the offset $c$; divide by $m$ to recover the index $n$ when $0\le c<m$.
 
-## 10. Tau recurrence and congruence
+The same operation can be repeated: $n=m(\ell k+i)+j$. The combined offset is $mi+j$. This connects partition index classes to theta dissection. The higher-power offsets 24, 47 and 116 belong to moduli 25, 49 and 121 respectively.
 
-For x_(k+1)=a*x_k-b*x_(k-1), the prime-power tau specialization uses a=tau(p), b=p^11. The displacement from a*x_k is b*x_(k-1). The quadratic form x^2-a*x*y+b*y^2 scales by b under the recurrence. Evidence: `recurrence_quadratic_scale`, `recurrence_pair_recover`, `tau_carrier_cassini`. The congruence tau(n)=sigma_11(n) mod 691 is represented by a conditional coefficient relation: `tau691_from_coefficients`, `tau691_exact_recovery`. The original modular-form results remain outside the integer proof.
+Evidence: partition_index_cycle, residueIndex_membership, theta_nested_recovery. These establish the index geometry, not divisibility of the partition counts. Ternary encoding is a separate recovery operation.
 
-## 11. Differential equations
+## 3. Changing coordinates without losing the pair
 
-With D=q*d/dq, Ramanujan's equations are 12DP=P^2-Q, 3DQ=PQ-R, 2DR=PR-Q^2. Each derivative is a scaled displacement. The discriminant relation Q^3-R^2=1728 Delta gives a recoverable difference. Under the derivative equations, D(Q^3-R^2)=P(Q^3-R^2). Eliminating Q,R yields 2D^3P=2P D^2P-3(DP)^2. Evidence: `discriminant_derivative_carrier`, `differential_chazy_carrier`, `differential_reverse_carrier`. These are conditional polynomial proofs, not formal analytic differentiation.
+Let $s=u+v$ and $d=u-v$. The transformation doubles squared norm:
 
-## 12. Divisor and Ramanujan sum carriers
+$$s^2+d^2=2(u^2+v^2).$$
 
-Complementary divisors A,B with AB=n satisfy (A+B)^2-(B-A)^2=4n. Equal parity permits exact inverse recovery. Ramanujan sums have periodic index classes; the prime-modulus values p-1 and -1 differ by p. Evidence: `divisor_pair_product`, `periodic_index`, `prime_residue_values`, `prime_power_values`. The complex exponential sum identities remain open.
+![Sum and difference coordinates](assets/ramanujan/coordinates.svg)
 
-## 13. Bilateral series and finite products
+The inverse is $u=(s+d)/2$, $v=(s-d)/2$. Integer recovery requires equal parity.
 
-The bilateral term ratio is z(1-aq^n)/(1-bq^n). Taking A=z*T_n, B=T_(n+1) gives B-A=q^n(bB-aA). Nonzero factors permit unique recovery. Finite Pochhammer products split at a retained index m: (a;q)_(m+n)=(a;q)_m(aq^m;q)_n. Evidence: `bilateral_term_carrier`, `bilateral_two_step`, `bilateral_predecessor_unique`, `intake_poch_split`. The bilateral summation remains open.
+For Ramanujan's identity $\psi(q)^2=\phi(q)\psi(q^2)$, shift the sum coordinate by one instead. With $T_u=u(u+1)/2$,
 
-## 14. Series for pi and hypergeometric coefficients
+$$s=u+v+1,\quad d=u-v,\quad s^2+d^2=4(T_u+T_v)+1.$$
 
-Ramanujan's 1/pi series has terms (4n)!(1103+26390n)/[(n!)^4*396^(4n)], with prefactor 2sqrt(2)/9801. The linear weight moves by 26390 and recovers n. The factorial coefficient ratio reduces to (4n+1)(2n+1)(4n+3)/[32(n+1)^3*99^4]. Evidence: `pi_weight_recover`, `pi_hypergeometric_cross`. The quarter and half hypergeometric families share the conditional carrier D*B=P*A iff D*(B-A)=(P-D)*A. Evidence: `hyper_shared_carrier`, `hyper_shared_reverse`, `hyper_shared_unique`. Integer-scaled coefficient algebra is proved; the value of the infinite series is not.
+Now the coordinates have opposite parity. The Lean construction recovers the two nonnegative triangular indices and gives a reversible correspondence with square-plus-doubled-triangular representations at fixed weight.
 
-## 15. Modular complementary coordinates
+Evidence: theta_addition_kernel, psiFiberLeftInverse, psiFiberRightInverse, psiFiberKernel. Series equality and finite coefficient counting remain open.
 
-The degree-three modular equation has complementary fourth-root terms whose sum is 1. For integer-scaled coordinates A,B with sum s and difference r, exact admissibility is s mod 2 = r mod 2. Recover A=(s-r)/2 and B=(s+r)/2. The fourth-power difference satisfies 2(B^4-A^4)=rs(s^2+r^2). Evidence: `modular_scaled_exact`, `modular_scaled_power_displacement`, `modular_pair_kernel`, `modular_pair_cycle`. The last witness includes ternary residue projection and full displacement recovery for nonnegative A<=B. The original modular equation is not proved.
+## 4. Moving inward
+
+The Rogers-Ramanujan product classes select two pairs in each block of five:
+
+![Complementary residue pairs](assets/ramanujan/inward.svg)
+
+The pair $(5n+1,5n+4)$ moves inward to $(5n+2,5n+3)$. The sum remains fixed while the gap decreases from three to one.
+
+A different relationship appears in the fifth-power expression associated with the continued fraction. Set $r=B-A$:
+
+$$B^5-A^5=r^5+5ABr^3+5(AB)^2r.$$
+
+Here the product and displacement determine the power difference. Evidence: rr_pair_move, fifth_difference_general, odd_power_difference_step. The continued fraction and product identities themselves remain open.
+
+## 5. Repeating a geometric fold
+
+For the cubic theta quadratic form,
+
+$$Q(A,B)=A^2+AB+B^2=3AB+(B-A)^2.$$
+
+The transformation $(x,y)\mapsto(x-y,x+2y)$ multiplies this weight by three.
+
+![Cubic lattice expansion](assets/ramanujan/cubic.svg)
+
+The inverse is $x=(2A+B)/3$, $y=(B-A)/3$. It is integral exactly when the displacement is divisible by three. Repeating the expansion $n$ times multiplies the weight by $3^n$; the exact image consists of pairs whose weight is divisible by $3^n$.
+
+The square counterpart $(x,y)\mapsto(x-y,x+y)$ doubles squared norm. Signal Y also derives a generalized paired transformation; that extension is not attributed to Ramanujan.
+
+Evidence: cubic_iterate_weight, cubic_iterate_exact, cubic_residue_recovery, square_reduction_weight, paired_kernel.
+
+## 6. Moving through a recurrence
+
+The prime-power tau recurrence has the form
+
+$$x_{k+1}=ax_k-bx_{k-1},\qquad a=\tau(p),\quad b=p^{11}.$$
+
+![Recurrence movement](assets/ramanujan/recurrence.svg)
+
+The next pair retains the current term. The difference $ax_k-x_{k+1}$ recovers the scaled previous term. For nonzero $b$, division recovers that term.
+
+The quadratic form $x^2-axy+by^2$ scales by $b$ at each step. The congruence $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$ is represented separately by a conditional coefficient relation.
+
+Evidence: recurrence_quadratic_scale, recurrence_pair_recover, tau_carrier_cassini, tau691_from_coefficients. The original modular-form results are not proved here.
+
+## 7. Differences become derivatives
+
+With $D=q\,d/dq$, Ramanujan's differential equations read
+
+$$12DP=P^2-Q,\qquad 3DQ=PQ-R,\qquad 2DR=PR-Q^2.$$
+
+![Differential relationships](assets/ramanujan/differential.svg)
+
+Each derivative is a scaled difference. The discriminant supplies another recoverable difference:
+
+$$Q^3-R^2=1728\Delta.$$
+
+Using the derivative equations gives $D(Q^3-R^2)=P(Q^3-R^2)$. Eliminating the intermediate quantities gives $2D^3P=2P D^2P-3(DP)^2$.
+
+Evidence: discriminant_derivative_carrier, differential_chazy_carrier, differential_reverse_carrier. These are conditional polynomial proofs rather than formal analytic differentiation.
+
+## 8. Recovering complementary divisors
+
+If $AB=n$, then $(A+B)^2-(B-A)^2=4n$. The sum and difference recover the pair under the parity condition in section 3.
+
+Ramanujan sums supply a separate periodic construction: for prime modulus $p$, the values $p-1$ and $-1$ differ by $p$. Evidence: divisor_pair_product, periodic_index, prime_residue_values, prime_power_values. The complex exponential sum identities remain open.
+
+## 9. From one term to the next
+
+For the bilateral series, successive terms satisfy
+
+$$\frac{T_{n+1}}{T_n}=z\frac{1-aq^n}{1-bq^n}.$$
+
+Set $A=zT_n$ and $B=T_{n+1}$. Cross multiplication exposes $B-A=q^n(bB-aA)$. Nonzero factors permit unique recovery. Finite products retain a split point:
+
+$$(a;q)_{m+n}=(a;q)_m(aq^m;q)_n.$$
+
+Evidence: bilateral_term_carrier, bilateral_two_step, bilateral_predecessor_unique, intake_poch_split. The bilateral summation remains open.
+
+## 10. A series for pi
+
+$$\frac1\pi=\frac{2\sqrt2}{9801}\sum_{n\ge0}\frac{(4n)!(1103+26390n)}{(n!)^4 396^{4n}}.$$
+
+Separate the linear weight $W_n=1103+26390n$ from the factorial coefficient $C_n=(4n)!/((n!)^4 396^{4n})$.
+
+![Linear weight and coefficient movement](assets/ramanujan/pi.svg)
+
+The weight moves by 26390. The coefficient moves by the ratio
+
+$$\frac{C_{n+1}}{C_n}=\frac{(4n+1)(2n+1)(4n+3)}{32(n+1)^3 99^4}.$$
+
+The full term ratio additionally includes $W_{n+1}/W_n$. The quarter and half hypergeometric families share the cross-multiplied form $DB=PA$, equivalently $D(B-A)=(P-D)A$.
+
+Evidence: pi_weight_recover, pi_hypergeometric_cross, hyper_shared_carrier, hyper_shared_unique. The integer coefficient algebra does not prove the infinite sum's value.
+
+## 11. Returning to complementary coordinates
+
+The degree-three modular equation has complementary fourth-root terms summing to one. For integer-scaled coordinates with $s=A+B$ and $r=B-A$, the same inverse from section 3 returns:
+
+$$A=(s-r)/2,\qquad B=(s+r)/2.$$
+
+The fourth-power difference becomes
+
+$$2(B^4-A^4)=rs(s^2+r^2).$$
+
+The Lean witness preserves exact subset membership and ternary residue projection with full displacement recovery for nonnegative $A\le B$. Evidence: modular_scaled_exact, modular_scaled_power_displacement, modular_pair_kernel, modular_pair_cycle. The analytic modular equation remains open.
+
 
 ## Retained declaration register
 
