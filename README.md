@@ -24,6 +24,10 @@ Windows viewer (requires Rust and the repository's Lean toolchain):
 cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referent-balls
 ```
 
+## Ramanujan
+
+[Ramanujan - The Shape of Mathematical Thought](RAMANUJAN.md): James's personal connection and bounded Lean constructions.
+
 ## Proofs and examples
 
 - [Affine displacement in the ternary model](SignalY/AffineTranslationMovement.lean): `movementPair_displacement`.
