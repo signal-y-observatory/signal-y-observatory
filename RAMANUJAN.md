@@ -6,10 +6,6 @@
 >
 > Even aspects of his character resonate with me. I grew up deeply Catholic, and at one point someone suggested I become a priest. Despite our different religious traditions, I feel a personal connection to his relationship with faith and mathematics.
 >
-> I do not claim his mathematical ability. I recognize a familiar shape in his movement.
->
-> Of all the people I've encountered through mathematics, Ramanujan is the one I relate to most.
->
 > — James
 
 ## Mathematical correspondence
