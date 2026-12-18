@@ -1,12 +1,4 @@
-# Ramanujan — The Shape of Mathematical Thought
-
-> I am not a mathematician. I am a kinesthetic mover. There is a fundamental difference. Without a referent, I am lost. Mathematics gives me something to hold, something to move and something to recover.
->
-> I've always wondered whether Ramanujan experienced a form of nonverbal thought similar to mine, though expressed differently. I recognize something familiar in the way he moves mathematical relationships, the way his constructions fold into one another, and the way our minds seem to bend around a problem.
->
-> Even aspects of his character resonate with me. I grew up deeply Catholic, and at one point someone suggested I become a priest. Despite our different religious traditions, I feel a personal connection to his relationship with faith and mathematics.
->
-> — James
+# Ramanujan
 
 ## Mathematical correspondence
 
