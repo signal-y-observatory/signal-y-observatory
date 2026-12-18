@@ -29,6 +29,8 @@ Weight the first by q and the second by p. The clean-bit terms cost at most q+p:
 
 With no feedback, each separate decoder has a clean bit and a rate-p erasure bit. Any extra public flags can be simulated from its own flags because the input does not adapt. Separate decoding therefore cannot depend on the joint coupling; the matched case is bounded by the pooled cut 2+p, and time-sharing the shared erasure code attains it. Pooling both outputs instead yields two clean bits and one rate-q erasure bit, hence 2+q.
 
+The separate [finite repair](BROADCAST-FINITE-REPAIR.md) and [finite round](BROADCAST-FINITE-ROUND.md) proofs check decoding and resumption over arbitrary finite traces, not the asymptotic rate or converse.
+
 ## What Lean checks
 
 [`BroadcastFeedbackFamily.lean`](verification/mathlib/BroadcastFeedbackFamily.lean) checks finite mask-count bounds, the addition of the two converse inequalities, the two-phase arithmetic, exact feedback-gain and pooling-gap identities, strict gain when the one-sided probability is positive, strict increase at fixed p as q increases, and the three numerical cases. The coding argument, asymptotic estimates, and entropy converse above are not formalized in this file.

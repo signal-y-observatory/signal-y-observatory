@@ -1,5 +1,7 @@
 # 24-cell unfolding overlap
 
+For the full 14-facet reconstruction and exact source recovery, see [24-cell chain recovery](24-CELL-RECOVERY.md).
+
 In the [published 14-octahedron chain](https://arxiv.org/html/2608.30285v1#S2.SS3), a vertex of the last unfolded octahedron lands inside the first. This is not a collision of two vertices.
 
 The two source points in this example are:

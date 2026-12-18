@@ -29,6 +29,7 @@ These are mathematical cage or graph models. Their proofs do not establish synth
 | [E₈ reflection](E8-FOLD.md) | A linear reading identifies reflected roots; a side witness distinguishes them. |
 | [E₈ to H₄](H4-FOLD.md) | The linear map keeps 240 distinct images on two shells. Normalizing to one shell merges pairs; the shell bit recovers the image. |
 | [24-cell unfolding](24-CELL-OVERLAP.md) | Two points from different facet charts share one unfolded reading. Lean checks the selected overlap, not the entire unfolding. |
+| [24-cell chain recovery](24-CELL-RECOVERY.md) | Check all thirteen hinges and recover exactly the two tagged sources of one overlap reading. |
 | [Hurwitz shell inversion](RADIAL-INVERSION.md) | Inversion on one shell has a fixed scale. Keeping only the radius loses direction; the off-shell example shows why the displacement rule does not extend unchanged. |
 
 ## Broadcast channels
@@ -40,6 +41,8 @@ Follow in order. Each step changes one part of the channel or the decoding task.
 3. [Shared versus independent erasures](BROADCAST-ERASURE-COUPLING.md): keep individual reception laws fixed and compare separate decoding with pooled outputs.
 4. [Public feedback](BROADCAST-ERASURE-FEEDBACK.md): use prior delivery flags to select a repair transmission without pooling the readings.
 5. [Symmetric feedback family](BROADCAST-FEEDBACK-FAMILY.md): vary how often at least one receiver gets the shared bit, keeping each receiver's success rate fixed.
+6. [Finite repair](BROADCAST-FINITE-REPAIR.md): verify each decoded prefix and pending suffix for any finite erasure trace.
+7. [Finite round and resume](BROADCAST-FINITE-ROUND.md): reconstruct packets in their original positions and check what stays unresolved after interruption.
 
 The Lean files check the specified finite, algebraic, or code-transfer statements. The reports give separate mathematical arguments for asymptotic capacity.
 
