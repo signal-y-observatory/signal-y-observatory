@@ -3,6 +3,9 @@ mod witness_intake;
 #[path = "signed_window.rs"]
 mod signed_window;
 mod nested_outer;
+mod chapter8;
+mod chapter8_runs;
+mod run_catalog;
 #[path = "eventuality.rs"]
 mod eventuality;
 #[path = "orbit.rs"]
@@ -24,7 +27,7 @@ use super::*;
 use crossterm::{
     cursor::{Hide, MoveTo, Show}, event::{self, Event, KeyCode as K, KeyEventKind, KeyModifiers},
     execute, queue, style::{Color, Print, ResetColor, SetBackgroundColor, SetForegroundColor},
-    terminal::{self, Clear, ClearType, EnterAlternateScreen, LeaveAlternateScreen},
+    terminal::{self, BeginSynchronizedUpdate, Clear, ClearType, EndSynchronizedUpdate, EnterAlternateScreen, LeaveAlternateScreen},
 };
 use std::{sync::{Arc, atomic::{AtomicBool, Ordering}, mpsc::{self, Receiver}}, thread, time::{Duration, Instant}};
 use unicode_width::UnicodeWidthChar;
@@ -626,8 +629,21 @@ struct BundleAnchor {
 #[path = "referent_ball.rs"]
 mod referent_ball;
 
-struct App {
+include!("flats.rs"); struct App { flats: Flats,
     referent_ball: referent_ball::Ball,
+    integrated_runs: bool,
+    runs_open: bool,
+    runs: Option<chapter8_runs::Runs>,
+    runs_error: Option<String>,
+    catalog_open: bool,
+    catalog_selected: Option<String>,
+    catalog_row: usize,
+    catalog_scroll: usize,
+    catalog_detail: bool,
+    catalog_compare_first: Option<String>,
+    catalog_compare: Option<(String,String)>,
+    catalog_saved: Vec<run_catalog::Row>,
+    catalog_refresh: Option<Instant>,
     shelf: Shelf,
     well: Vec<String>,
     filter: String,
@@ -688,7 +704,8 @@ struct App {
 }
 impl App {
     fn new() -> Self {
-        Self { referent_ball: referent_ball::Ball::default(), shelf: Shelf::Start, well: vec![], filter: String::new(), searching: false,
+
+        Self { flats:Flats::default(), referent_ball: referent_ball::Ball::default(), integrated_runs:false, runs_open:false, runs:None, runs_error:None, catalog_open:false,catalog_selected:None,catalog_row:0,catalog_scroll:0,catalog_detail:false,catalog_compare_first:None,catalog_compare:None,catalog_saved:vec![],catalog_refresh:None, shelf: Shelf::Start, well: vec![], filter: String::new(), searching: false,
             file_prompt: None, focus: 0, cursor: [0; 3], offset: [0; 3], view: None, route: vec![],
             bundles: BTreeMap::new(), step_pins: BTreeMap::new(), step_bundle_open: false, bundle_anchor: None, reverse_trace: None, path_clipboard: write_path_clipboard, path_paste: Arc::new(read_path_clipboard), path_verdict: None, prefix_cursor: None, historical_comparison: None, pinned_receipt: None, marked_pin: None, pin_comparison: None, added_layers: None, repo_layers: None, walkthrough_report: None, walkthrough_review: None, walkthrough_check: None, walkthrough_verdict: None, walkthrough_move: None, checked_bundle_inputs: None, gate_report: None, pending: None, cancellation: None, receipts: vec![], last_batch: None, orbit: None, orbit_active: false, preimage: None, comparison: None, parked_comparison: None, show_comparison_proofs: false, eventual_run: None, eventual_pair: None, eventual_side: None, eventual_step: 0, step_proof: None, run_visible: false, run_note: None, witness_receipt: None, witness_visible: false, signed_visible:None, nested_outer_visible:None, nested_inner_attached:None,
             status: "Select a theorem to pin its result.".into(), fault: false }
@@ -1865,8 +1882,8 @@ impl App {
             K::Esc => { self.eventual_pair = None; }
             K::Char('t') => { self.eventual_pair = None; self.eventual_side = None; self.switch(Shelf::Start,vec![]); }
             K::Char('X') => self.file_prompt = Some((BundleFile::CompareEventualities,String::new())),
-            K::Char('u') => self.file_prompt = Some((BundleFile::RunEventuality,String::new())),
-            K::Char('U') => self.file_prompt = Some((BundleFile::OpenEventuality,String::new())),
+            K::Char('u') if !self.integrated_runs => self.file_prompt = Some((BundleFile::RunEventuality,String::new())),
+            K::Char('U') if !self.integrated_runs => self.file_prompt = Some((BundleFile::OpenEventuality,String::new())),
             K::Up if self.eventual_side.is_some() =>
                 self.eventual_step = self.eventual_step.saturating_sub(1),
             K::Down | K::Enter if self.eventual_side.is_some() => {
@@ -1890,6 +1907,109 @@ impl App {
             K::PageDown if self.eventual_side.is_some() => self.offset[2] = self.offset[2].saturating_add(8),
             _ => {}
         }
+    }
+    fn archive_runs(&mut self) {
+        if self.runs.is_some() {return;}
+        let result=std::env::var_os("LOCALAPPDATA").map(std::path::PathBuf::from)
+            .ok_or_else(||io::Error::other("Windows local data folder unavailable"))
+            .and_then(|p|chapter8_runs::Runs::load(p.join("Signal Y").join("Chapter 8 Runs")));
+        match result {Ok(r)=>{self.runs=Some(r);self.runs_error=None;}
+            Err(e)=>self.runs_error=Some(e.to_string())}
+    }
+    fn show_catalog(&mut self,start:bool) {
+        self.archive_runs();
+        self.catalog_open=true; self.focus=2;
+        if let Some(r)=&mut self.runs {if start {r.enqueue();}}
+        self.refresh_catalog(Instant::now(),true);
+    }
+    fn refresh_catalog(&mut self,now:Instant,force:bool)->bool {
+        if !force && self.catalog_refresh.is_some_and(|t|now.duration_since(t)<Duration::from_secs(4)){return false;}
+        self.catalog_refresh=Some(now);
+        let root=repo_root();
+        let current=root.join(".lake/build/proof-view");
+        self.catalog_saved=run_catalog::existing_receipts(&[current]);
+        true
+    }
+    fn catalog_rows(&self)->Vec<run_catalog::Row> {
+        let mut rows=self.runs.as_ref().map_or_else(Vec::new,|r|r.catalog_rows());
+        rows.extend(self.catalog_saved.iter().map(|r|run_catalog::Row{
+            key:r.key.clone(),title:r.title.clone(),state:r.state.clone(),progress:r.progress.clone(),rail:r.rail.clone(),checked_ascii:r.checked_ascii,group:r.group,orbit:false,claims:r.claims.clone(),detail:r.detail.clone()}));
+        if self.pending.is_some() && self.status.starts_with("Holding eventuality B=") {
+            rows.insert(0,run_catalog::Row{key:"current-eventuality".into(),title:self.status.split(" in Lean").next().unwrap_or(&self.status).into(),
+                state:"RUNNING".into(),progress:None,rail:None,checked_ascii:None,group:0,orbit:true,claims:run_catalog::eventual_claims(true),detail:vec!["Planned checker; no current result yet.".into()]});
+        }
+        rows.sort_by_key(|r|r.group);
+        rows
+    }
+    fn catalog_key(&mut self,code:K)->bool {
+        if !self.catalog_open || self.focus!=2 {return false;}
+        if self.catalog_compare.is_some() && matches!(code,K::Enter|K::Esc|K::Char('c'|'C')) {
+            self.catalog_compare=None;
+            return true;
+        }
+        if self.catalog_detail && matches!(code,K::Left|K::Right|K::Tab|K::Char('1'..='3')) {
+            if let (Some(key),Some(runs))=(&self.catalog_selected,&mut self.runs) {
+                if runs.catalog_review(key,code) {self.catalog_scroll=0;return true;}
+            }
+        }
+        match code {
+            K::Esc|K::F(7)=>{self.catalog_open=false; self.catalog_detail=false;}
+            K::Char('n'|'N')=>{
+                self.archive_runs();
+                if let Some(r)=&mut self.runs {r.enqueue();}
+                self.catalog_detail=false;
+            }
+            K::Char('u'|'U')=>{
+                let rows=self.catalog_rows();
+                let selected=self.catalog_selected.as_ref().and_then(|key|rows.iter().find(|r|&r.key==key))
+                    .or_else(||rows.get(self.catalog_row));
+                let retry=selected.and_then(|row|self.runs.as_mut().and_then(|r|r.retry_unfinished(&row.key)));
+                if let Some(key)=retry {
+                    self.catalog_selected=Some(key);
+                    self.catalog_detail=false;
+                    self.catalog_scroll=0;
+                    self.runs_error=None;
+                } else {
+                    self.runs_error=Some("U retries an unfinished Chapter 8 recording only.".into());
+                }
+            }
+            K::F(2)=>{}
+            K::Char('c'|'C') if !self.catalog_detail=>{
+                let rows=self.catalog_rows();
+                if let Some(key)=self.catalog_selected.clone().or_else(||rows.get(self.catalog_row).map(|r|r.key.clone())) {
+                    if let Some(first)=self.catalog_compare_first.take() {
+                        if first!=key {self.catalog_compare=Some((first,key));}
+                    } else {self.catalog_compare_first=Some(key);}
+                }
+            }
+            K::Enter=>{
+                self.catalog_detail=!self.catalog_detail;
+                self.catalog_scroll=0;
+            }
+            K::Up|K::Down|K::PageUp|K::PageDown=>{
+                let up=matches!(code,K::Up|K::PageUp);
+                let step=if matches!(code,K::PageUp|K::PageDown){6}else{1};
+                if self.catalog_detail {
+                    self.catalog_scroll=if up {self.catalog_scroll.saturating_sub(step)} else {self.catalog_scroll.saturating_add(step)};
+                } else {
+                    let rows=self.catalog_rows();
+                    let pos=self.catalog_selected.as_ref().and_then(|key|rows.iter().position(|r|&r.key==key)).unwrap_or(self.catalog_row);
+                    self.catalog_row=(if up{pos.saturating_sub(step)}else{pos.saturating_add(step)}).min(rows.len().saturating_sub(1));
+                    self.catalog_selected=rows.get(self.catalog_row).map(|r|r.key.clone());
+                }
+            }
+            _=>return false,
+        }
+        true
+    }
+    fn open_runs(&mut self) {
+        self.runs_open=true;
+        if let Some(r)=&mut self.runs {r.show_list();return;}
+        let result=std::env::var_os("LOCALAPPDATA").map(std::path::PathBuf::from)
+            .ok_or_else(||io::Error::other("Windows local data folder unavailable"))
+            .and_then(|p|chapter8_runs::Runs::open(p.join("Signal Y").join("Chapter 8 Runs")));
+        match result {Ok(r)=>{self.runs=Some(r);self.runs_error=None;}
+            Err(e)=>self.runs_error=Some(e.to_string())}
     }
     fn key(&mut self, code: K, modifiers: KeyModifiers) -> bool {
         if self.referent_ball.visible {
@@ -1930,6 +2050,18 @@ impl App {
         if code == K::F(6) && !self.searching && self.file_prompt.is_none() {
             if self.referent_ball.pending.is_some() { self.referent_ball.visible = true; }
             else { self.referent_ball.start(); }
+return true; }
+        if matches!(code,K::Char('c'|'C')) && modifiers.contains(KeyModifiers::CONTROL) {return false;}
+        if self.runs_open {
+            if let Some(r)=&mut self.runs {
+                if r.at_list() && matches!(code,K::Esc|K::F(7)) {self.runs_open=false;}
+                else if !r.input(code,modifiers) {r.show_list();}
+            } else if matches!(code,K::Esc|K::F(7)) {self.runs_open=false;}
+            return true;
+        }
+        if !self.searching && self.file_prompt.is_none() && self.flat_key(code,modifiers) {return true;} if self.catalog_key(code) {return true;}
+        if code==K::F(7) && self.integrated_runs && self.file_prompt.is_none() && !self.searching && self.pending.is_none() {
+            self.show_catalog(false);
             return true;
         }
         if let Some((_,offset)) = &mut self.pinned_receipt {
@@ -2614,8 +2746,8 @@ impl App {
             K::Char('X') => self.file_prompt = Some((BundleFile::CompareEventualities,String::new())),
             K::Char('y') => self.file_prompt = Some((BundleFile::OpenWitnessReceipt,String::new())),
             K::Char('d') => self.file_prompt = Some((BundleFile::CheckWitness,String::new())),
-            K::Char('u') => self.file_prompt = Some((BundleFile::RunEventuality,String::new())),
-            K::Char('U') => self.file_prompt = Some((BundleFile::OpenEventuality,String::new())),
+            K::Char('u') if !self.integrated_runs => self.file_prompt = Some((BundleFile::RunEventuality,String::new())),
+            K::Char('U') if !self.integrated_runs => self.file_prompt = Some((BundleFile::OpenEventuality,String::new())),
             K::Char('e') if self.witness_visible =>
                 self.file_prompt = Some((BundleFile::ExportWitness,String::new())),
             K::Esc if self.witness_visible => { self.witness_visible = false; }
@@ -2627,7 +2759,7 @@ impl App {
 
             K::Char('t') => { self.run_visible = false; self.comparison = None; self.switch(Shelf::Start, vec![]); }
             K::Char('b') => { self.run_visible = false; self.comparison = None; self.orbit_active = false; self.switch(Shelf::Bundle, vec![]); }
-            K::Char('o') => { self.run_visible = false; self.comparison = None; self.switch(Shelf::Orbits, vec![]); }
+            K::Char('o') if !self.integrated_runs => { self.run_visible = false; self.comparison = None; self.switch(Shelf::Orbits, vec![]); }
             K::Char('1') if !self.run_visible && self.comparison.is_some() => self.enter_compared_side(0),
             K::Char('2') if !self.run_visible && self.comparison.is_some() => self.enter_compared_side(1),
             K::Char('z') => { self.run_visible = false; if self.comparison.is_none() { self.return_to_comparison(); } },
@@ -2816,6 +2948,15 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
     }
     let w = cols - 1;
     if a.referent_ball.visible { return paint_referent_ball(&a.referent_ball,out,w,rows); }
+    if a.runs_open {
+        if let Some(r)=&mut a.runs {r.paint(out,w,rows)?;}
+        else {
+            line(out,0,0,w,"SIGNAL Y / CHAPTER 8 / RUNS",VIOLET,TOP)?;
+            line(out,0,3,w,a.runs_error.as_deref().unwrap_or("The run archive could not be opened."),GOLD,BASE)?;
+            line(out,0,rows-2,w,"Esc: main viewer",CYAN,BASE)?;
+        }
+        return out.flush();
+    }
     if let Some(repo) = a.repo_layers.as_mut().filter(|_|a.reverse_trace.is_none()) {
         if let Some(receipt) = &mut repo.certificate_history {
             line(out,0,0,w,"  SIGNAL Y    /    HISTORICAL TRACEWORK RECEIPT",VIOLET,TOP)?;
@@ -3977,6 +4118,70 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
         detail.append(&mut report);
         report = detail;
     }
+    if a.catalog_open {
+        let records=a.catalog_rows();
+        let pos=a.catalog_selected.as_ref().and_then(|key|records.iter().position(|r|&r.key==key))
+            .unwrap_or(a.catalog_row).min(records.len().saturating_sub(1));
+        a.catalog_row=pos;
+        a.catalog_selected=records.get(pos).map(|r|r.key.clone());
+        let counts=records.iter().fold([0;3],|mut acc,r|{acc[r.group as usize]+=1;acc});
+        report.clear();
+        report.push((format!("RUNS  {} live / {} queue / {} past",counts[0],counts[1],counts[2]),CYAN));
+        if let Some((first,second))=&a.catalog_compare {
+            report.push(("COMPARE / Enter returns".into(),CYAN));
+            for (label,key) in [("A",first),("B",second)] {
+                if let Some(row)=records.iter().find(|row|&row.key==key) {
+                    for part in wrap(&format!("{label}: {} / {}",row.state,row.title),right as usize) {
+                        report.push((part,INK));
+                    }
+                    if let Some(summary)=row.detail.first() {report.push((summary.clone(),DIM));}
+                    if let Some(claim)=row.claims.first() {
+                        for part in wrap(&claim.name,right as usize) {report.push((part,DIM));}
+                    }
+                }
+            }
+        } else if a.catalog_detail {
+            report.push(("Enter list | Up/Down scroll".into(),DIM));
+            if let Some(row)=records.get(pos) {
+                if let Some(rail)=&row.rail {report.push((rail.clone(),INK));}
+                if let Some(scene)=row.checked_ascii {report.push((scene.into(),INK));}
+            }
+            let mut lines=Vec::new();
+            if let Some(row)=records.get(pos) {
+                lines.push((format!("{} | {}",row.state,row.title),GREEN));
+                lines.extend(row.detail.iter().map(|v|(v.clone(),DIM)));
+                for claim in &row.claims {
+                    lines.push((claim.name.clone(),CYAN));
+                    if let Some(statement)=&claim.statement {lines.push((statement.clone(),INK));}
+                }
+            }
+            let wrapped:Vec<_>=lines.into_iter().flat_map(|(s,color)|wrap(&s,right as usize).into_iter().map(move |q|(q,color))).collect();
+            let visible=(end.saturating_sub(7)) as usize;
+            a.catalog_scroll=a.catalog_scroll.min(wrapped.len().saturating_sub(visible));
+            report.extend(wrapped.into_iter().skip(a.catalog_scroll));
+        } else {
+            report.push((if a.catalog_compare_first.is_some() {"C: choose second run"} else {"Enter details | N new"}.into(),DIM));
+            let mut used=0;
+            if let Some(row)=records.get(pos) {
+                if let Some(rail)=&row.rail {report.push((rail.clone(),INK));used+=1;}
+                if let Some(scene)=row.checked_ascii {report.push((scene.into(),INK));used+=1;}
+            }
+            let slots=(end.saturating_sub(7+used)).max(1) as usize;
+            let first=(pos+1).saturating_sub(slots);
+            for (i,row) in records.iter().enumerate().skip(first).take(slots) {
+                let state=if row.orbit {"\u{25cb}"}else{""};
+                let marker=if a.catalog_compare_first.as_ref()==Some(&row.key) {"*"} else if i==pos {">"} else {" "};
+                let label=if let Some(progress)=&row.progress {
+                    format!("{marker}{} {progress} {}",if row.orbit {"Checking"}else{"Verified"},row.title)
+                } else {format!("{marker}{} {} {}",state,if row.orbit {"Checking"} else {&row.state},row.title)};
+                report.push((label,if row.orbit{CYAN}else if i==pos{INK}else{DIM}));
+            }
+            if let Some(e)=&a.runs_error {report.push((e.clone(),GOLD));}
+        }
+        a.offset[2]=0;
+    } else if a.integrated_runs && !a.orbit_active && a.comparison.is_none() {
+        report.insert(0,("F7: Live and saved runs".into(),CYAN));
+    }
     let report_area = (end-5) as usize;
     a.offset[2] = a.offset[2].min(report.len().saturating_sub(report_area));
     for (i,(s,color)) in report.iter().skip(a.offset[2]).take(report_area).enumerate() {
@@ -3986,7 +4191,12 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
     let result = if let Some((action, name)) = &a.file_prompt { format!("  {}: {name}_  (Enter; Esc cancels)", action.label()) }
         else if a.pending.is_some() { format!("  RUNNING   {}", a.status) } else { format!("  {}", a.status) };
     line(out, 0, end, w, &result, if a.fault { RED } else if a.pending.is_some() { GOLD } else { CYAN }, PANEL)?;
-    if entered.is_some() {
+    if a.catalog_open {
+        line(out,0,end+1,w,"  Up/Down select   Enter details   N new   U retry   C compare   F7 back",INK,BASE)?;
+        line(out,0,end+2,w,if a.catalog_detail {
+            "  Left/Right saved frames   1-3 set bookmark   Tab cycle"
+        } else {"  Retry starts a fresh Lean check and keeps the old recording."},DIM,BASE)?;
+    } else if entered.is_some() {
         line(out,0,end+1,w,if a.bundle_anchor.is_some() {
             "  Up/Down select step   Enter pin proof   z compare both   b return to bundle row"
         } else {"  Up/Down select step   Enter pin proof   PgUp/PgDn scroll receipts   z back"},INK,BASE)?;
@@ -4004,11 +4214,13 @@ fn paint(a: &mut App, out: &mut impl Write, cols: u16, rows: u16) -> io::Result<
             let help = "  Enter MOVE  Shift+R trace  Shift+P receipt  s save  l reopen  g check";
             let hint = hint.map(|text|format!("{text}  |  Shift+P receipt"));
             line(out,0,end+2,w,hint.as_deref().unwrap_or(help),CYAN,BASE)?;
+        } else if a.integrated_runs {
+            line(out,0,end+2,w,"  F7 runs   Enter follow proof   y recheck   t starters   m modules   q quit",DIM,BASE)?;
         } else {
             line(out,0,end+2,w,"  d intake  y recheck  u run  U reopen  X compare  E step receipt  o orbit  v reverse  w/j save/recheck  x compare  k proofs  e export  1/2 enter  z back  t starters  m modules  r/f/c Lean  q quit",DIM,BASE)?;
         }
     }
-    queue!(out, ResetColor)?;
+    a.paint_flats(out,[(0,left),(mx,mid),(rx,right)],end)?; queue!(out, ResetColor)?;
     out.flush()
 }
 
@@ -4046,6 +4258,110 @@ pub(super) fn run(target: &str) -> Result<(), Box<dyn std::error::Error>> {
 pub(super) fn run_referent_balls() -> Result<(), Box<dyn std::error::Error>> {
     run_app(|app| { app.referent_ball.start(); Ok(()) })
 }
+pub(super) fn main_runs_smoke() -> Result<(),Box<dyn std::error::Error>> {
+    let mut app=App::new();
+    app.integrated_runs=true;
+    let tmp=std::env::temp_dir().join(format!("SignalY-MainRuns-{}-{}",std::process::id(),
+        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_millis()));
+    app.runs=Some(chapter8_runs::Runs::open(tmp)?);
+    app.open_runs();
+    assert!(app.runs_open);
+    assert!(app.key(K::Char('n'),KeyModifiers::NONE));
+    assert!(app.key(K::Char('n'),KeyModifiers::NONE));
+    let render=|a:&mut App|->Result<String,Box<dyn std::error::Error>>{
+        let mut out=Vec::new(); paint(a,&mut out,105,25)?; Ok(String::from_utf8(out)?)
+    };
+    let frame=render(&mut app)?;
+    assert!(frame.contains("Running 2  |  Queued 1  |  History 0"));
+    assert_eq!(frame.matches("Orbiting now").count(),2);
+    assert!(app.key(K::Esc,KeyModifiers::NONE) && !app.runs_open);
+    let deadline=Instant::now()+Duration::from_secs(240);
+    loop {
+        app.runs.as_mut().unwrap().tick(Instant::now(),Duration::from_secs(120));
+        app.open_runs();
+        let frame=render(&mut app)?;
+        app.key(K::Esc,KeyModifiers::NONE);
+        if frame.contains("1 frames") && !frame.contains("Orbiting now") {break;}
+        if Instant::now()>deadline {return Err("Expected live runs to record frames and clear their row badges".into());}
+        thread::sleep(Duration::from_millis(100));
+    }
+    app.open_runs();
+    let runs=app.runs.as_mut().unwrap();
+    assert!(runs.click_row(3,25));
+    assert!(render(&mut app)?.contains("[ LIVE ]"));
+    app.key(K::Esc,KeyModifiers::NONE);
+    assert!(app.runs_open && app.runs.as_ref().unwrap().at_list());
+    app.key(K::Esc,KeyModifiers::NONE);
+    assert!(!app.runs_open);
+    println!("CHAPTER8_MAIN_RUNS_VERIFIED: same-window F7, two independent Orbiting rows, queued row quiet, click and return.");
+    Ok(())
+}
+
+pub(super) fn catalog_smoke() -> Result<(),Box<dyn std::error::Error>> {
+    let mut app=App::new();
+    app.integrated_runs=true;
+    let tmp=std::env::temp_dir().join(format!("SignalY-Catalog-{}-{}",std::process::id(),
+        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_millis()));
+    std::fs::create_dir_all(&tmp)?;
+    let source="0000000000000000-1-000.sy-run";
+    let previous=b"SIGNAL_Y_CHAPTER8_RUN_V1\nstarted\n";
+    std::fs::write(tmp.join(source),previous)?;
+    app.runs=Some(chapter8_runs::Runs::load(tmp.clone())?);
+    assert!(app.key(K::Char('u'),KeyModifiers::NONE)==false || app.file_prompt.is_none());
+    assert!(app.key(K::F(7),KeyModifiers::NONE) && app.catalog_open && !app.runs_open);
+    assert!(app.key(K::Char('u'),KeyModifiers::NONE));
+    assert!(!app.runs_open && app.catalog_open && app.file_prompt.is_none());
+    assert_eq!(std::fs::read(tmp.join(source))?,previous);
+    let new_key=app.catalog_selected.clone().expect("retry must select a new run");
+    assert_ne!(new_key,source);
+    assert_eq!(std::fs::read_to_string(tmp.join(&new_key).with_extension("retry-of"))?,source);
+    app.catalog_selected=Some(source.into());
+    assert!(app.key(K::Char('u'),KeyModifiers::NONE));
+    assert_eq!(app.catalog_selected.as_ref(),Some(&new_key));
+    assert!(app.key(K::Char('u'),KeyModifiers::NONE));
+    assert_eq!(app.catalog_selected.as_ref(),Some(&new_key));
+    assert_eq!(std::fs::read_dir(&tmp)?.filter_map(Result::ok).filter(|e|e.path().extension().and_then(|s|s.to_str())==Some("sy-run")).count(),2);
+    let render=|a:&mut App|->Result<String,Box<dyn std::error::Error>>{
+        let mut out=Vec::new(); paint(a,&mut out,128,28)?; Ok(String::from_utf8(out)?)
+    };
+    let before=render(&mut app)?;
+    for heading in ["STARTER PROOFS","REFERENT PINS","LEAN CHECKS","RUNS  1 live","Checking 01/19 0f","[>..................]"] {
+        assert!(before.contains(heading),"missing {heading}");
+    }
+    app.key(K::Enter,KeyModifiers::NONE);
+    let current=render(&mut app)?;
+    assert!(current.contains("endpoint_rows") && current.contains("A 0 = 0"));
+    app.key(K::Enter,KeyModifiers::NONE);
+    app.key(K::Char('c'),KeyModifiers::NONE);
+    app.key(K::Down,KeyModifiers::NONE);
+    app.key(K::Char('c'),KeyModifiers::NONE);
+    let compare=render(&mut app)?;
+    assert!(compare.contains("COMPARE / Enter returns") && compare.contains("B: UNFINISHED") && !app.runs_open);
+    app.key(K::Enter,KeyModifiers::NONE);
+    println!("CHAPTER8_THREE_PANE_CATALOG: {} historical eventuality receipts; live rows and exact declarations in pane 03.",app.catalog_saved.len());
+    let deadline=Instant::now()+Duration::from_secs(150);
+    loop {
+        let now=Instant::now();
+        let runs=app.runs.as_mut().unwrap();
+        runs.tick(now,Duration::from_secs(180));
+        let rows=runs.catalog_rows();
+        if let Some(row)=rows.first().filter(|r|!r.orbit) {
+            assert_ne!(row.state,"STOPPED","retry failed: {:?}",row.detail);
+            assert!(row.detail.iter().any(|d|d.starts_with("Fresh retry of ")));
+            assert!(row.detail.iter().any(|d|d.starts_with("1 recorded frames")));
+            assert_eq!(row.rail.as_deref(),Some("[=..................]"));
+            assert!(row.checked_ascii.is_some_and(|v|v.contains("r=+2")));
+            break;
+        }
+        if now>=deadline {return Err("Live run did not return".into());}
+        thread::sleep(Duration::from_millis(80));
+    }
+    Ok(())
+}
+
+pub(super) fn run_chapter8() -> Result<(), Box<dyn std::error::Error>> {
+    run_app(|app| {app.show_catalog(false); Ok(()) })
+}
 
 pub(super) fn run_repo_container(manifest: &str) -> Result<(), Box<dyn std::error::Error>> {
     run_app(|app|app.start_repo_container(manifest))
@@ -4056,16 +4372,28 @@ fn run_app(start: impl FnOnce(&mut App) -> Result<(),String>) -> Result<(), Box<
         return Err("The viewer needs an interactive terminal. Use --catalog or --once when redirecting output.".into());
     }
     let mut a = App::new();
+    a.integrated_runs=true;
     start(&mut a)?;
     terminal::enable_raw_mode()?;
     let _restore = Restore;
     let mut out = io::stdout();
     execute!(out, EnterAlternateScreen, Hide)?;
     let mut redraw = true;
+    let mut next_frame = Vec::new();
+    let mut last_frame = Vec::new();
     loop {
         if a.referent_ball.pending.is_some() {
             a.referent_ball.poll();
             if a.referent_ball.pending.is_none() { redraw = true; }
+}
+        if let Some(r)=&mut a.runs {
+            let now=Instant::now();
+            let changed=r.tick(now,chapter8_runs::DWELL);
+            redraw |= (a.runs_open || a.catalog_open || a.flats.panes.iter().any(|s|!s.is_empty())) && changed;
+        }
+        if a.catalog_open {
+            let now=Instant::now();
+            redraw |= a.refresh_catalog(now,false);
         }
         if let Some(rx) = &a.pending {
             match rx.try_recv() {
@@ -4080,12 +4408,21 @@ fn run_app(start: impl FnOnce(&mut App) -> Result<(),String>) -> Result<(), Box<
         }
         if redraw {
             let (w,h) = terminal::size()?;
-            paint(&mut a, &mut out, w, h)?;
+            next_frame.clear();
+            queue!(next_frame, BeginSynchronizedUpdate)?;
+            paint(&mut a, &mut next_frame, w, h)?;
+            queue!(next_frame, EndSynchronizedUpdate)?;
+            if next_frame != last_frame {
+                let mut terminal = out.lock();
+                terminal.write_all(&next_frame)?;
+                terminal.flush()?;
+                std::mem::swap(&mut next_frame, &mut last_frame);
+            }
             redraw = false;
         }
         if event::poll(Duration::from_millis(80))? {
             match event::read()? {
-                Event::Resize(_,_) => redraw = true,
+                Event::Resize(_,_) => { last_frame.clear(); redraw = true; },
                 Event::Key(k) if k.kind != KeyEventKind::Release => {
                     if !a.key(k.code, k.modifiers) { break; }
                     redraw = true;

@@ -395,6 +395,15 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         if args.next().is_some() { return Err("Usage: proof_view --referent-balls".into()); }
         return gui::run_referent_balls();
     }
+    if args.peek().is_some_and(|arg|arg=="--chapter8") {
+        return gui::run_chapter8();
+    }
+    if args.peek().is_some_and(|arg|arg=="--chapter8-catalog-smoke") {
+        return gui::catalog_smoke();
+    }
+    if args.peek().is_some_and(|arg|arg=="--chapter8-main-runs-smoke") {
+        return gui::main_runs_smoke();
+    }
     if args.peek().is_some_and(|arg|arg=="--walkthrough") {
         return Err("GATED: The full walkthrough is outside this finite replay release.".into());
     }

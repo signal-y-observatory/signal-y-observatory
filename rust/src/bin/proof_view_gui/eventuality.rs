@@ -398,6 +398,15 @@ fn load_saved(path: &Path) -> io::Result<(Saved, PathBuf)> {
     Ok((parse_saved(&data)?,path))
 }
 
+// Validate the receipt format for display only. This does not rerun Lean
+// and does not authorize substituting the saved build for a current build.
+pub(super) fn catalog_receipt(path:&Path) -> io::Result<(Inputs,Outcome)> {
+    let (saved,_)=load_saved(path)?;
+    let framed=format!("SYEVT|ARTIFACT|{}\n{}",repo_root().join(ARTIFACT).display(),saved.rows);
+    let (outcome,_)=parse(&framed,saved.input)?;
+    Ok((saved.input,outcome))
+}
+
 fn ensure_current(saved: &Saved, current: &Fingerprint) -> io::Result<()> {
     if saved.sha != current.sha {
         return Err(io::Error::other(format!("Build differs: saved SHA {}..., current {}...; no rerun", &saved.sha[..12], &current.sha[..12])));

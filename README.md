@@ -24,6 +24,19 @@ Windows viewer (requires Rust and the repository's Lean toolchain):
 cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referent-balls
 ```
 
+### Live runs and nested pins (Windows)
+
+From Windows Terminal with Rust and Elan installed, run the first command once for setup and launch. Use the second for subsequent launches.
+
+```powershell
+.\Watch-Viewer.ps1 -Setup
+.\Watch-Viewer.ps1
+```
+
+The terminal prints commands and build output. The [three-pane viewer](tools/proof-view/CHAPTER8-PREVIEW.md) then opens on live and saved runs. **N** starts a check, **Enter** shows details, **U** retries an unfinished run, and **F7** toggles the run list.
+
+Select a run, starter theorem or loaded reference. **F9**, **F10** and **F11** pin that selection over the left, middle or right pane. Each press adds a child to that pane. **Shift** plus the same key returns to its parent. **F12** hides or restores the overlays so you can change the underlying selection. **Page Up/Down** scroll the last pinned pane. Pins last for this session. They track selections and do not certify a mathematical relationship between parent and child.
+
 ## Ramanujan
 
 [Ramanujan - The Shape of Mathematical Thought](RAMANUJAN.md)
