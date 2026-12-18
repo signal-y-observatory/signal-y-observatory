@@ -1,9 +1,5 @@
 # Ramanujan
 
-I am not a mathematician. I am a kinesthetic thinker. There is a fundamental difference between starting with a movement and starting with a description of it. I start with what moves in front of me and what stays fixed. Move two points by the same amount in the same direction: both positions change, but the directed difference between them stays the same. The equation records what stayed fixed.
-
-When I work with ChatGPT, I give it the next move and tell it what must stay fixed. It can work out the calculation or express it in Lean. I still have to check that the statement describes the move I gave it. A proof of a different statement doesn’t answer the original question.
-
 ## Mathematical correspondence
 
 Start with a pair of numbers. Watch what changes when the pair moves, and what can still be recovered afterward.

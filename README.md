@@ -1,4 +1,4 @@
-# Signal Y: Strict Math Harness
+# Kinetic: what moves and what stays fixed.
 
 This is a working harness for checking claims in real life and online. The repository contains Lean proofs, a Rust viewer (jank), and examples.
 
