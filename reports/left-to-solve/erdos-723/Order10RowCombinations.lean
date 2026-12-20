@@ -2117,3 +2117,107 @@ theorem weight19A2PrefixLevelSizes
 #print axioms a2PrefixPatternCounts
 #print axioms weight19A2PrefixLevelSizes
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- Orders the five single marks before the empty prefix, leftmost mark first. -/
+def a2PrefixLevelKey (s : Finset (Fin 5)) : Nat :=
+  ∑ j ∈ s, (5 - j.val)
+
+private theorem a2PrefixLevelKey_inj {s t : Finset (Fin 5)}
+    (hs : s.card ≤ 1) (ht : t.card ≤ 1)
+    (h : a2PrefixLevelKey s = a2PrefixLevelKey t) : s = t := by
+  have shape (u : Finset (Fin 5)) (hu : u.card ≤ 1) :
+      u = ∅ ∨ ∃ j : Fin 5, u = {j} := by
+    have hc : u.card = 0 ∨ u.card = 1 := by omega
+    exact hc.imp Finset.card_eq_zero.mp Finset.card_eq_one.mp
+  rcases shape s hs with rfl | ⟨i, rfl⟩ <;> rcases shape t ht with rfl | ⟨j, rfl⟩
+  · rfl
+  · simp [a2PrefixLevelKey] at h
+    have hj := j.isLt
+    omega
+  · simp [a2PrefixLevelKey] at h
+    have hi := i.isLt
+    omega
+  · simp [a2PrefixLevelKey] at h
+    have hi := i.isLt
+    have hj := j.isLt
+    have hv : i.val = j.val := by omega
+    rw [Fin.ext hv]
+
+/-- A2 rows with the same prefix occupy a contiguous interval after sorting by level. -/
+theorem a2GroupPrefixRows (B : Fin 37 → Fin 5 → Bool)
+    (hNo : ∀ i j k, j ≠ k → ¬ (B i j = true ∧ B i k = true)) :
+    ∃ e : Equiv.Perm (Fin 37),
+      Antitone (fun i => a2PrefixLevelKey (a2PrefixMask B (e i))) ∧
+      (∀ i j k : Fin 37, i ≤ j → j ≤ k →
+        a2PrefixMask B (e i) = a2PrefixMask B (e k) →
+        a2PrefixMask B (e j) = a2PrefixMask B (e i)) := by
+  classical
+  have hle (i : Fin 37) : (a2PrefixMask B i).card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro j hj k hk
+    by_contra h
+    exact hNo i j k h ⟨(Finset.mem_filter.mp hj).2, (Finset.mem_filter.mp hk).2⟩
+  let f : Fin 37 → Natᵒᵈ := fun i => a2PrefixLevelKey (a2PrefixMask B i)
+  let e := Tuple.sort f
+  have hs : Antitone (fun i => a2PrefixLevelKey (a2PrefixMask B (e i))) :=
+    fun _ _ h => Tuple.monotone_sort f h
+  refine ⟨e, hs, fun i j k hij hjk h => ?_⟩
+  apply a2PrefixLevelKey_inj (hle _) (hle _)
+  exact le_antisymm (hs hij) ((congrArg a2PrefixLevelKey h).le.trans (hs hjk))
+
+/-- Extend the middle row permutation to all three line classes. -/
+def weight19MiddleRowPermutation (e : Equiv.Perm (Fin 37)) :
+    Equiv.Perm (Fin 6 ⊕ (Fin 37 ⊕ Fin 68)) :=
+  Equiv.sumCongr (Equiv.refl _) (Equiv.sumCongr e (Equiv.refl _))
+
+/-- A2 and A5 are relabeled together; the first and last row groups stay fixed. -/
+theorem weight19MiddleRowRelabeling
+    (I : Fin 111 → Fin 111 → Bool)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (cIn : Fin 19 ↪ Fin 111) (cOut : Fin 92 ↪ Fin 111)
+    (e : Equiv.Perm (Fin 37)) (i : Fin 6 ⊕ (Fin 37 ⊕ Fin 68))
+    (j : Fin 19 ⊕ Fin 92) :
+    weight19JoinedEntry I r1 (e.toEmbedding.trans r2) r3 cIn cOut i j =
+      weight19JoinedEntry I r1 r2 r3 cIn cOut (weight19MiddleRowPermutation e i) j := by
+  rcases i with i | i
+  · rfl
+  · cases i <;> rfl
+
+/-- Group the addressed A2 rows, preserving the full matrix under the inverse relabeling. -/
+theorem weight19A2RowsGrouped
+    (I : Fin 111 → Fin 111 → Bool)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (cIn : Fin 19 ↪ Fin 111) (cOut : Fin 92 ↪ Fin 111)
+    (hSep : ∀ i, r1 0 ≠ r2 i)
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (hsort : Antitone (a1ColumnKey (fun i j => I (r1 i) (cIn j))))
+    (hrow : (Finset.univ.filter fun j => I (r1 0) (cIn j) = true).card = 5) :
+    let B := fun (i : Fin 37) (j : Fin 5) => I (r2 i) (cIn (a2PrefixPoint j))
+    ∃ e : Equiv.Perm (Fin 37),
+      Antitone (fun i => a2PrefixLevelKey (a2PrefixMask B (e i))) ∧
+      (∀ i j k : Fin 37, i ≤ j → j ≤ k →
+        a2PrefixMask B (e i) = a2PrefixMask B (e k) →
+        a2PrefixMask B (e j) = a2PrefixMask B (e i)) ∧
+      (∀ i j, weight19JoinedEntry I r1 (e.toEmbedding.trans r2) r3 cIn cOut
+          ((weight19MiddleRowPermutation e).symm i) j =
+        weight19JoinedEntry I r1 r2 r3 cIn cOut i j) := by
+  dsimp only
+  let B := fun (i : Fin 37) (j : Fin 5) => I (r2 i) (cIn (a2PrefixPoint j))
+  have hNo (i : Fin 37) (j k : Fin 5) (hjk : j ≠ k) : ¬ (B i j = true ∧ B i k = true) := by
+    apply weight19A2NoTwoInFirstFive I r1 r2 cIn hSep hMeet hsort hrow i
+      (a2PrefixPoint j) (a2PrefixPoint k) j.isLt k.isLt
+    intro h
+    have hv := congrArg (fun x : Fin 19 => x.val) h
+    exact hjk (Fin.ext hv)
+  obtain ⟨e, hs, hg⟩ := a2GroupPrefixRows B hNo
+  refine ⟨e, hs, hg, ?_⟩
+  intro i j
+  rw [weight19MiddleRowRelabeling, Equiv.apply_symm_apply]
+
+#print axioms a2GroupPrefixRows
+#print axioms weight19MiddleRowRelabeling
+#print axioms weight19A2RowsGrouped
+end LeftToSolveOrder10
