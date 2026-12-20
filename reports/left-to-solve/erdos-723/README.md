@@ -51,7 +51,13 @@ This is the unsorted A1 block in [Section 3.1 of the published SAT proof](https:
 
 For a point outside the nineteen-point support, the accepted profile gives d3 + 2*d5 = 4, where dj counts the incident lines that meet the support in j points. Lean proves d5 is at most two and rules out any three distinct five-point lines through such a point. Thus the remaining columns of these same six rows can only be empty, singletons, or pairs.
 
-Lean also checks that two distinct lines meet in a unique point outside the support exactly when they do not meet inside it. In particular, for each pair of the six rows, A1 determines whether an A4 column contains that pair. This keeps the actual intersection point available rather than treating a compatible column as its witness. It does not yet give the full column multiplicity reconstruction or a SAT exclusion.
+Lean also checks that two distinct lines meet in a unique point outside the support exactly when they do not meet inside it. In particular, for each pair of the six rows, A1 determines whether an A4 column contains that pair. This keeps the actual intersection point available rather than treating a compatible column as its witness. The next paragraph accounts for the remaining column patterns.
+
+### Recovering the outside column counts
+
+There are 92 outside points. The same six rows have six outside incidences each, for 36 in total. A two-one column occurs exactly once for each pair of rows that did not meet inside the support. On any row, its one-one columns are the six outside incidences minus the number of two-one columns that use that row.
+
+Lean checks the resulting counts: if there are (d) two-one columns, there are (36 - 2d) one-one columns and (56 + d) empty ones. These rules determine the multiplicity of every column pattern without claiming that a column label is recoverable from the pattern alone. The next step is to turn equal pattern counts into an explicit column permutation for the SAT handoff.
 
 ## What still has to rejoin
 
@@ -65,4 +71,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The thirty named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The thirty-six named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

@@ -922,3 +922,192 @@ theorem outsidePairIntersectionIff
 #print axioms outsidePairIntersectionIff
 
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+def fivePointRows (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111)) :
+    Finset (Fin 111) :=
+  Finset.univ.filter fun l => (S.filter fun q => I l q = true).card = 5
+
+def outsideColumn (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (p : Fin 111) : Finset (Fin 111) :=
+  (fivePointRows I S).filter fun l => I l p = true
+
+theorem outsideColumnCardLeTwo
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (p : Fin 111) (hp : p ∉ S) : (outsideColumn I S p).card ≤ 2 := by
+  simpa [outsideColumn, fivePointRows, profileLineDegree, Finset.filter_filter, and_comm]
+    using outsideFivePointDegreeLeTwo I S hD p hp
+
+/-- An A4 column with two ones is the unique outside intersection of those rows.
+It occurs precisely when the same pair did not meet in A1. -/
+theorem outsidePairColumnIff
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (i j : Fin 111) (hi : i ∈ fivePointRows I S) (hj : j ∈ fivePointRows I S)
+    (hij : i ≠ j) :
+    (∃! p, p ∉ S ∧ outsideColumn I S p = {i, j}) ↔
+      ¬ ∃ p ∈ S, I i p = true ∧ I j p = true := by
+  have same (p : Fin 111) (hp : p ∉ S) :
+      outsideColumn I S p = {i, j} ↔ I i p = true ∧ I j p = true := by
+    constructor
+    · intro h
+      have h1 : i ∈ outsideColumn I S p := by rw [h]; simp
+      have h2 : j ∈ outsideColumn I S p := by rw [h]; simp
+      exact ⟨(Finset.mem_filter.mp h1).2, (Finset.mem_filter.mp h2).2⟩
+    · intro h
+      symm
+      apply Finset.eq_of_subset_of_card_le
+      · intro l hl
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hl
+        rcases hl with rfl | rfl
+        · exact Finset.mem_filter.mpr ⟨hi, h.1⟩
+        · exact Finset.mem_filter.mpr ⟨hj, h.2⟩
+      · have hc : ({i, j} : Finset (Fin 111)).card = 2 := by simp [hij]
+        rw [hc]
+        exact outsideColumnCardLeTwo I S hD p hp
+  rw [← outsidePairIntersectionIff I S hMeet i j hij]
+  apply existsUnique_congr
+  intro p
+  exact ⟨fun h => ⟨h.1, (same p h.1).mp h.2⟩,
+    fun h => ⟨h.1, (same p h.1).mpr h.2⟩⟩
+
+/-- The number of singleton columns on a row is its total number of outside
+incidences minus the number of pair columns on that same row. -/
+theorem singletonAndPairColumnsOnRow {R C : Type*} [DecidableEq R]
+    (W : Finset C) (P : C → Finset R) (i : R)
+    (hcap : ∀ p ∈ W, (P p).card ≤ 2) :
+    (W.filter fun p => P p = {i}).card +
+    (W.filter fun p => i ∈ P p ∧ (P p).card = 2).card =
+    (W.filter fun p => i ∈ P p).card := by
+  classical
+  simp only [Finset.card_filter, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro p hp
+  by_cases hm : i ∈ P p
+  · by_cases h2 : (P p).card = 2
+    · have hne : P p ≠ {i} := by intro h; rw [h] at h2; simp at h2
+      simp [hm, h2, hne]
+    · have hsame : {i} = P p := by
+        apply Finset.eq_of_subset_of_card_le
+        · simpa using hm
+        · rw [Finset.card_singleton]
+          have := hcap p hp
+          omega
+      simp [hsame.symm]
+  · have hne : P p ≠ {i} := by intro h; exact hm (by rw [h]; simp)
+    simp [hm, hne]
+
+/-- Once the number of paired columns is known, the total incidences fix
+the singleton count and the total number of columns fixes the empty count. -/
+theorem outsideColumnClassCounts {R C : Type*}
+    (W : Finset C) (P : C → Finset R)
+    (hcap : ∀ p ∈ W, (P p).card ≤ 2)
+    (hcols : W.card = 92) (hmarks : (∑ p ∈ W, (P p).card) = 36) :
+    let n0 := (W.filter fun p => (P p).card = 0).card
+    let n1 := (W.filter fun p => (P p).card = 1).card
+    let n2 := (W.filter fun p => (P p).card = 2).card
+    n1 = 36 - 2*n2 ∧ n0 = 56 + n2 := by
+  let n0 := (W.filter fun p => (P p).card = 0).card
+  let n1 := (W.filter fun p => (P p).card = 1).card
+  let n2 := (W.filter fun p => (P p).card = 2).card
+  change n1 = 36 - 2*n2 ∧ n0 = 56 + n2
+  have hc : n0 + n1 + n2 = W.card := by
+    simp only [n0, n1, n2, Finset.card_filter, ← Finset.sum_add_distrib]
+    have hw : (∑ _p ∈ W, (1 : Nat)) = W.card := by simp
+    rw [← hw]
+    apply Finset.sum_congr rfl
+    intro p hp
+    have hh := hcap p hp
+    have casesCard : (P p).card = 0 ∨ (P p).card = 1 ∨ (P p).card = 2 := by omega
+    rcases casesCard with h | h | h <;> simp [h]
+  have hm : n1 + 2*n2 = ∑ p ∈ W, (P p).card := by
+    simp only [n1, n2, Finset.card_filter, Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro p hp
+    have hh := hcap p hp
+    have casesCard : (P p).card = 0 ∨ (P p).card = 1 ∨ (P p).card = 2 := by omega
+    rcases casesCard with h | h | h <;> simp [h]
+  rw [hcols] at hc
+  rw [hmarks] at hm
+  omega
+
+#print axioms outsideColumnCardLeTwo
+#print axioms outsidePairColumnIff
+#print axioms singletonAndPairColumnsOnRow
+#print axioms outsideColumnClassCounts
+
+end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- The six five-point rows each have six further points outside the support. -/
+theorem fivePointRowOutsideCount
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hRow : ∀ l, (Finset.univ.filter fun p => I l p = true).card = 11)
+    (l : Fin 111) (hl : l ∈ fivePointRows I S) :
+    ((Finset.univ \ S).filter fun p => I l p = true).card = 6 := by
+  classical
+  let T := Finset.univ.filter fun p => I l p = true
+  have ht : (T.filter fun p => p ∈ S) = S.filter fun p => I l p = true := by
+    ext p
+    simp [T, and_comm]
+  have ho : (T.filter fun p => p ∉ S) = (Finset.univ \ S).filter fun p => I l p = true := by
+    ext p
+    simp [T, and_comm]
+  have hf : (S.filter fun p => I l p = true).card = 5 := (Finset.mem_filter.mp hl).2
+  have h : (T.filter fun p => p ∈ S).card + (T.filter fun p => p ∉ S).card = T.card := by
+    simp only [Finset.card_filter, ← Finset.sum_add_distrib]
+    have hs : (∑ _p ∈ T, (1 : Nat)) = T.card := by simp
+    rw [← hs]
+    apply Finset.sum_congr rfl
+    intro p _
+    by_cases hh : p ∈ S <;> simp [hh]
+  rw [ht, ho, hf] at h
+  have hT : T.card = 11 := hRow l
+  omega
+
+theorem a4ColumnClassCounts
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hS : S.card = 19) (hL : (fivePointRows I S).card = 6)
+    (hRow : ∀ l, (Finset.univ.filter fun p => I l p = true).card = 11)
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4) :
+    let W : Finset (Fin 111) := Finset.univ \ S
+    let n0 := (W.filter fun p => (outsideColumn I S p).card = 0).card
+    let n1 := (W.filter fun p => (outsideColumn I S p).card = 1).card
+    let n2 := (W.filter fun p => (outsideColumn I S p).card = 2).card
+    n1 = 36 - 2*n2 ∧ n0 = 56 + n2 := by
+  classical
+  let W : Finset (Fin 111) := Finset.univ \ S
+  have hw : W.card = 92 := by
+    dsimp [W]
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ S), hS]
+    simp
+  have ht : (∑ p ∈ W, (outsideColumn I S p).card) = 36 := by
+    calc
+      _ = ∑ p ∈ W, ∑ l ∈ fivePointRows I S, if I l p = true then (1 : Nat) else 0 := by
+        apply Finset.sum_congr rfl
+        intro p _
+        rw [outsideColumn, Finset.card_filter]
+      _ = ∑ l ∈ fivePointRows I S, ∑ p ∈ W, if I l p = true then (1 : Nat) else 0 :=
+        Finset.sum_comm
+      _ = ∑ _l ∈ fivePointRows I S, (6 : Nat) := by
+        apply Finset.sum_congr rfl
+        intro l hl
+        rw [← Finset.card_filter]
+        exact fivePointRowOutsideCount I S hRow l hl
+      _ = 36 := by simp [hL]
+  exact outsideColumnClassCounts W (outsideColumn I S)
+    (fun p hp => outsideColumnCardLeTwo I S hD p (Finset.mem_sdiff.mp hp).2) hw ht
+
+#print axioms fivePointRowOutsideCount
+#print axioms a4ColumnClassCounts
+
+end LeftToSolveOrder10
