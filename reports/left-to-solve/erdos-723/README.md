@@ -17,6 +17,7 @@
 7. An odd combination has at least 11 support points: it meets all 111 lines, and each point is on 11 lines.
 8. Selecting every line gives the all-ones word.
 9. Row combinations add coefficient by coefficient. Flipping the selected lines flips every bit of the word.
+10. A word and its complement have support sizes that sum to 111. The complement of an even combination is odd, so an even combination has at most 100 nonzero entries.
 
 These are consequences of the incidence hypotheses, not a proof that the incidence table can or cannot exist. Parity does not determine the exact number of nonzero coordinates. In particular, it does not exclude a codeword of weight 19.
 
@@ -32,4 +33,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The ten declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The twelve declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

@@ -286,3 +286,64 @@ theorem binaryCombinationComplement
 #print axioms binaryCombinationComplement
 
 end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+def supportSize (incidence : Fin 111 → Fin 111 → Bool)
+    (a : Fin 111 → ZMod 2) : ℕ :=
+  (Finset.univ.filter fun p => binaryCombination incidence a p = 1).card
+
+theorem complementSupportSize
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (a : Fin 111 → ZMod 2) :
+    supportSize incidence a + supportSize incidence (fun l => a l + 1) = 111 := by
+  classical
+  let s := Finset.univ.filter fun p => binaryCombination incidence a p = 1
+  let t := Finset.univ.filter fun p => binaryCombination incidence (fun l => a l + 1) p = 1
+  have hbit : ∀ x : ZMod 2, x = 0 ∨ x = 1 := by decide
+  have hd : Disjoint s t := by
+    apply Finset.disjoint_left.mpr
+    intro p hp hq
+    have h₁ := (Finset.mem_filter.mp hp).2
+    have h₂ := (Finset.mem_filter.mp hq).2
+    rw [binaryCombinationComplement incidence pointDegree a p, h₁] at h₂
+    exact (by decide : ¬ ((1 : ZMod 2) + 1 = 1)) h₂
+  have hu : s ∪ t = Finset.univ := by
+    ext p
+    simp only [Finset.mem_union, Finset.mem_univ, iff_true]
+    rcases hbit (binaryCombination incidence a p) with hp | hp
+    · right
+      apply Finset.mem_filter.mpr
+      exact ⟨Finset.mem_univ _, by rw [binaryCombinationComplement incidence pointDegree a p,
+        hp, zero_add]⟩
+    · left
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hp⟩
+  change s.card + t.card = 111
+  rw [← Finset.card_union_of_disjoint hd, hu]
+  simp
+
+theorem evenCombinationSupportUpperBound
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (a : Fin 111 → ZMod 2) (ha : (∑ m, a m) = 0) :
+    supportSize incidence a ≤ 100 := by
+  have hone : (∑ _ : Fin 111, (1 : ZMod 2)) = 1 := by
+    simp only [Finset.sum_const, nsmul_one, Finset.card_univ, Fintype.card_fin]
+    decide
+  have hodd : (∑ m, (a m + 1)) = 1 := by
+    rw [Finset.sum_add_distrib, ha, hone, zero_add]
+  have hl : 11 ≤ supportSize incidence (fun l => a l + 1) :=
+    oddCombinationSupportLowerBound incidence rowSize pointDegree uniqueMeet _ hodd
+  have hc := complementSupportSize incidence pointDegree a
+  omega
+
+#print axioms complementSupportSize
+#print axioms evenCombinationSupportUpperBound
+
+end LeftToSolveOrder10
