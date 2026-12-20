@@ -14,6 +14,7 @@
 4. A combination with even coefficient parity is orthogonal to every row combination.
 5. The number of nonzero entries of a combination on each line has the same parity as its coefficient sum.
 6. An odd combination meets every line.
+7. An odd combination has at least 11 support points: it meets all 111 lines, and each point is on 11 lines.
 
 These are consequences of the incidence hypotheses, not a proof that the incidence table can or cannot exist. Parity does not determine the exact number of nonzero coordinates. In particular, it does not exclude a codeword of weight 19.
 
@@ -29,4 +30,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The six declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The seven declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

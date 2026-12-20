@@ -197,3 +197,51 @@ theorem oddCombinationMeetsEveryLine
 #print axioms oddCombinationMeetsEveryLine
 
 end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+/-- An odd combination meets all 111 lines, and each supported point
+is on 11 lines. Counting incidences both ways gives at least 11 points. -/
+theorem oddCombinationSupportLowerBound
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (a : Fin 111 → ZMod 2) (ha : (∑ m, a m) = 1) :
+    11 ≤ (Finset.univ.filter fun p => binaryCombination incidence a p = 1).card := by
+  let support := Finset.univ.filter fun p => binaryCombination incidence a p = 1
+  have hcount : 111 ≤ 11 * support.card := by
+    calc
+      111 = ∑ _l : Fin 111, (1 : ℕ) := by simp
+      _ ≤ ∑ l : Fin 111, ∑ p : Fin 111,
+          if incidence l p = true ∧ binaryCombination incidence a p = 1 then (1 : ℕ)
+          else 0 := by
+        apply Finset.sum_le_sum
+        intro l _
+        rw [← Finset.sum_filter]
+        simp only [Finset.sum_const, smul_eq_mul, mul_one]
+        obtain ⟨p, hp⟩ := oddCombinationMeetsEveryLine incidence rowSize uniqueMeet a ha l
+        exact Finset.card_pos.mpr ⟨p, Finset.mem_filter.mpr ⟨Finset.mem_univ p, hp⟩⟩
+      _ = ∑ p : Fin 111, ∑ l : Fin 111,
+          if incidence l p = true ∧ binaryCombination incidence a p = 1 then (1 : ℕ)
+          else 0 := Finset.sum_comm
+      _ = ∑ p : Fin 111, if binaryCombination incidence a p = 1 then (11 : ℕ) else 0 := by
+        apply Finset.sum_congr rfl
+        intro p _
+        by_cases hp : binaryCombination incidence a p = 1
+        · simp only [hp, and_true, if_true]
+          rw [← Finset.sum_filter]
+          simpa using pointDegree p
+        · simp [hp]
+      _ = 11 * support.card := by
+        rw [← Finset.sum_filter]
+        simp [support, Nat.mul_comm]
+  change 11 ≤ support.card
+  omega
+
+#print axioms oddCombinationSupportLowerBound
+
+end LeftToSolveOrder10
