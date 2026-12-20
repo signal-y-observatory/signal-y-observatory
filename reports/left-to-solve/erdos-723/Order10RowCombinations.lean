@@ -394,3 +394,89 @@ theorem oddLineSizeAtMostFive
 #print axioms oddLineSizeAtMostFive
 
 end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+theorem supportPointIncidences
+    (incidence : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11) :
+    (∑ l : Fin 111, (S.filter fun p => incidence l p = true).card) = 11 * S.card := by
+  calc
+    _ = ∑ l : Fin 111, ∑ p ∈ S, if incidence l p = true then (1 : ℕ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro l _
+      rw [← Finset.sum_filter]
+      simp
+    _ = ∑ p ∈ S, ∑ l : Fin 111, if incidence l p = true then (1 : ℕ) else 0 :=
+      Finset.sum_comm
+    _ = ∑ _p ∈ S, (11 : ℕ) := by
+      apply Finset.sum_congr rfl
+      intro p _
+      rw [← Finset.sum_filter]
+      simpa using pointDegree p
+    _ = _ := by simp [Nat.mul_comm]
+
+/-- Counting distinct ordered pairs avoids division in the incidence identity. -/
+theorem supportOrderedPairIncidences
+    (incidence : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (uniqueJoin : ∀ p q, p ≠ q →
+      ∃! l, incidence l p = true ∧ incidence l q = true) :
+    (∑ l : Fin 111, ∑ p ∈ S, ∑ q ∈ S,
+      if p ≠ q ∧ incidence l p = true ∧ incidence l q = true then (1 : ℕ) else 0) =
+      S.card * (S.card - 1) := by
+  calc
+    _ = ∑ p ∈ S, ∑ q ∈ S, ∑ l : Fin 111,
+        if p ≠ q ∧ incidence l p = true ∧ incidence l q = true then (1 : ℕ) else 0 := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro p _
+      exact Finset.sum_comm
+    _ = ∑ p ∈ S, ∑ q ∈ S, if p ≠ q then (1 : ℕ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro p _
+      apply Finset.sum_congr rfl
+      intro q _
+      by_cases hpq : p = q
+      · simp [hpq]
+      · obtain ⟨l, hl, uniq⟩ := uniqueJoin p q hpq
+        simp only [ne_eq, hpq, not_false_eq_true, true_and, if_true]
+        rw [← Finset.sum_filter]
+        have hs : (Finset.univ.filter fun m => incidence m p = true ∧ incidence m q = true) =
+            {l} := by
+          ext m
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+          exact ⟨uniq m, fun h => h.symm ▸ hl⟩
+        rw [hs]
+        simp
+    _ = ∑ _p ∈ S, (S.card - 1) := by
+      apply Finset.sum_congr rfl
+      intro p hp
+      rw [← Finset.sum_filter]
+      have he : (S.filter fun q => p ≠ q) = S.erase p := by
+        ext q
+        simp [ne_comm, and_comm]
+      rw [he]
+      simpa using Finset.card_erase_of_mem hp
+    _ = _ := by simp
+
+theorem weight19IncidenceTotals
+    (incidence : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (weight : S.card = 19)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (uniqueJoin : ∀ p q, p ≠ q →
+      ∃! l, incidence l p = true ∧ incidence l q = true) :
+    (∑ l : Fin 111, (S.filter fun p => incidence l p = true).card) = 209 ∧
+    (∑ l : Fin 111, ∑ p ∈ S, ∑ q ∈ S,
+      if p ≠ q ∧ incidence l p = true ∧ incidence l q = true then (1 : ℕ) else 0) / 2 =
+       171 := by
+  constructor
+  · rw [supportPointIncidences incidence S pointDegree, weight]
+  · rw [supportOrderedPairIncidences incidence S uniqueJoin, weight]
+
+#print axioms supportPointIncidences
+#print axioms supportOrderedPairIncidences
+#print axioms weight19IncidenceTotals
+
+end LeftToSolveOrder10
