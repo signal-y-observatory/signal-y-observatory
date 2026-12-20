@@ -31,7 +31,7 @@ Lean now checks the two incidence totals from the geometry for any 19-point supp
 
 Lean checks that adding a line word changes the weight from 19 to 30 minus twice the intersection size. An odd word can meet a line in 1, 3, 5, 7, 9, or 11 points. The last three would give a word of weight 16, 12, or 8, respectively. The theorem weight19LineCeilingFromExclusions proves the ceiling if those three outcomes are excluded for the line being added.
 
-The [published classification](https://arxiv.org/html/2012.04715v1#S2.SS2) distinguishes oval, 16-type, and primitive weight-19 words. This file does not yet formalize that classification or discharge the three exclusions. The next check is to rule out weight 8 from the incidence and parity conditions.
+The [published classification](https://arxiv.org/html/2012.04715v1#S2.SS2) distinguishes oval, 16-type, and primitive weight-19 words. Lean now rules out weight 8. Pick one support point of a nonzero even row combination. Each of the eleven lines through it must contain another support point because its intersection with the word is even. The second points are distinct because two points determine a unique line. Including the starting point gives at least twelve. Adding a line to an odd combination gives an even one, so the eleven-point intersection of a weight-19 word is impossible. The weight-12 and weight-16 branches remain open here; the next step is to show that a weight-12 support is a hyperoval (every line meets it in zero or two points).
 
 ## What still has to rejoin
 
@@ -45,4 +45,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The twenty-one named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The twenty-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

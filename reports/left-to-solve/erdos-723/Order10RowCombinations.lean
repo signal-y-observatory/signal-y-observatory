@@ -674,3 +674,93 @@ theorem weight19LineCeilingFromExclusions
 #print axioms weight19LineCeilingFromExclusions
 
 end LeftToSolveOrder10
+
+namespace LeftToSolveOrder10
+
+/-- Through a support point, the eleven lines each need a distinct second
+support point: parity gives existence, and unique join gives distinctness. -/
+theorem nonzeroEvenSupportLowerBound
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (uniqueJoin : ∀ p q, p ≠ q →
+      ∃! l, incidence l p = true ∧ incidence l q = true)
+    (a : Fin 111 → ZMod 2) (ha : (∑ m, a m) = 0)
+    (hpos : 0 < supportSize incidence a) :
+    12 ≤ supportSize incidence a := by
+  classical
+  let S := Finset.univ.filter fun p => binaryCombination incidence a p = 1
+  change 0 < S.card at hpos
+  change 12 ≤ S.card
+  obtain ⟨p, hp⟩ := Finset.card_pos.mp hpos
+  let L := Finset.univ.filter fun l => incidence l p = true
+  have lineP {l : Fin 111} (hl : l ∈ L) : incidence l p = true :=
+    (Finset.mem_filter.mp hl).2
+  have second (l : {l // l ∈ L}) :
+      ∃ q : {q // q ∈ S.erase p}, incidence l.val q.val = true := by
+    let T := Finset.univ.filter fun q => incidence l.val q = true ∧
+      binaryCombination incidence a q = 1
+    have hpT : p ∈ T :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, lineP l.property, (Finset.mem_filter.mp hp).2⟩
+    have hc : (T.card : ZMod 2) = 0 :=
+      (lineSupportParity incidence rowSize uniqueMeet a l.val).trans ha
+    have hmod := congrArg ZMod.val hc
+    rw [ZMod.val_natCast] at hmod
+    change T.card % 2 = 0 at hmod
+    have hT := Finset.card_pos.mpr ⟨p, hpT⟩
+    have hE := Finset.card_erase_of_mem hpT
+    have hposE : 0 < (T.erase p).card := by omega
+    obtain ⟨q, hq⟩ := Finset.card_pos.mp hposE
+    obtain ⟨hne, hqT⟩ := Finset.mem_erase.mp hq
+    have hqT' := (Finset.mem_filter.mp hqT).2
+    exact ⟨⟨q, Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, hqT'.2⟩⟩⟩, hqT'.1⟩
+  let g : {l // l ∈ L} → {q // q ∈ S.erase p} := fun l => Classical.choose (second l)
+  have hg (l : {l // l ∈ L}) : incidence l.val (g l).val = true :=
+    Classical.choose_spec (second l)
+  have hinj : Function.Injective g := by
+    intro l m heq
+    apply Subtype.ext
+    have hne : p ≠ (g l).val := ((Finset.mem_erase.mp (g l).property).1).symm
+    obtain ⟨_, _, hu⟩ := uniqueJoin p (g l).val hne
+    exact (hu l.val ⟨lineP l.property, hg l⟩).trans
+      (hu m.val ⟨lineP m.property, by rw [heq]; exact hg m⟩).symm
+  have hcards : L.card ≤ (S.erase p).card := by
+    have hf := Fintype.card_le_of_injective g hinj
+    rw [Fintype.card_coe, Fintype.card_coe] at hf
+    exact hf
+  have hL : L.card = 11 := pointDegree p
+  have hS := Finset.card_erase_of_mem hp
+  omega
+
+theorem toggleLineCoefficientSum (a : Fin 111 → ZMod 2) (l : Fin 111) :
+    (∑ m, toggleLine a l m) = (∑ m, a m) + 1 := by
+  simp [toggleLine, Finset.sum_add_distrib]
+
+/-- In particular, toggling any line on an odd row combination cannot give
+weight eight. This removes one premise of the conditional five-point ceiling. -/
+theorem oddToggleLineNotWeightEight
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (uniqueJoin : ∀ p q, p ≠ q →
+      ∃! l, incidence l p = true ∧ incidence l q = true)
+    (a : Fin 111 → ZMod 2) (ha : (∑ m, a m) = 1) (l : Fin 111) :
+    supportSize incidence (toggleLine a l) ≠ 8 := by
+  intro hw
+  have he : (∑ m, toggleLine a l m) = 0 := by
+    rw [toggleLineCoefficientSum, ha]
+    decide
+  have hh := nonzeroEvenSupportLowerBound incidence rowSize uniqueMeet pointDegree
+    uniqueJoin (toggleLine a l) he (by omega)
+  omega
+
+#print axioms nonzeroEvenSupportLowerBound
+#print axioms toggleLineCoefficientSum
+#print axioms oddToggleLineNotWeightEight
+
+end LeftToSolveOrder10
