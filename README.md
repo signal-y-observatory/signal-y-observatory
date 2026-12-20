@@ -1,8 +1,17 @@
-# Kinetic: what moves and what stays fixed.
+# Signal Y: Proof-first architecture for recoverable observation
 
-This is a working harness for checking claims in real life and online. The repository contains Lean proofs, a Rust viewer (jank), and examples.
+This is a working harness that defines admissible movements via Lean proofs.  
+Point any AI (or other system) at the repository and the formalized invariants act as guardrails: a step is admitted only when geometry, exact membership witnesses, and residue compatibility agree under the locked relation (or an explicitly nested successor of it). Missing evidence leaves the step gated. Everything else is outside the harness by construction.
 
-[Manuscript (PDF)](publications/SignalY.pdf) | [Direct download](https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf)
+It is a relation-locking, verification-native harness for recoverable observation—not a general-purpose agent execution loop.
+
+## Core primitive
+
+The framework starts from one locked affine displacement:
+
+**B − A = r**
+
+A and B are points in a shared affine carrier; r is their displacement. Changing the coordinate origin leaves r unchanged. An admissible movement preserves this relation (or nests a successor that retains the witness linking it to the parent) under the proved transport, recovery, and projection properties. Lean declarations define the boundary; they are not optional audits after the fact.
 
 ## Example
 
@@ -24,10 +33,6 @@ Windows viewer (requires Rust and the repository's Lean toolchain):
 cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referent-balls
 ```
 
-## Ramanujan
-
-[Ramanujan - The Shape of Mathematical Thought](RAMANUJAN.md)
-
 ## Proofs and examples
 
 - **Start with the basic checks:** [common shift](#example), [ternary recovery](tools/proof-view/LAYER-EVIDENCE.md), then [discrete balls](BALL-GRAPH.md).
@@ -47,4 +52,6 @@ The [example index](EXAMPLES.md) gives the order, the question each example answ
 <a name="what-stays-stable-and-what-transforms"></a>
 <a name="14-how-the-design-lets-work-loop-across-flats"></a>
 
-[Technical notes](README-TECHNICAL.md) · [Architecture](ARCHITECTURE.md) · [License](LICENSE)
+[Manuscript (PDF)](publications/SignalY.pdf) | [Direct download](https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf)  
+[Ramanujan - The Shape of Mathematical Thought](RAMANUJAN.md)  
+[Technical notes](README-TECHNICAL.md) · [Architecture](ARCHITECTURE.md) · [SIGNAL-Y](SIGNAL-Y.md) · [License](LICENSE)
