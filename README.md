@@ -50,7 +50,7 @@ lake build
 </details>
 
 <details>
-<summary>Windows viewer</summary>
+<summary>Windows viewer (jank)</summary>
 
 The [viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) takes `A B r shift`. Lean accepts `-1 1 2 -4` and rejects `-1 1 3 -4`. The shift is the same. The claim about the difference is not.
 
