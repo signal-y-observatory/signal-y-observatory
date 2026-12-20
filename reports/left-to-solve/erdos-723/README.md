@@ -57,7 +57,13 @@ Lean also checks that two distinct lines meet in a unique point outside the supp
 
 There are 92 outside points. The same six rows have six outside incidences each, for 36 in total. A two-one column occurs exactly once for each pair of rows that did not meet inside the support. On any row, its one-one columns are the six outside incidences minus the number of two-one columns that use that row.
 
-Lean checks the resulting counts: if there are (d) two-one columns, there are (36 - 2d) one-one columns and (56 + d) empty ones. These rules determine the multiplicity of every column pattern without claiming that a column label is recoverable from the pattern alone. The next step is to turn equal pattern counts into an explicit column permutation for the SAT handoff.
+Lean checks the resulting counts: if there are (d) two-one columns, there are (36 - 2d) one-one columns and (56 + d) empty ones. These rules determine the multiplicity of every column pattern without claiming that a column label is recoverable from the pattern alone. The reordering step below checks what follows from equal pattern counts.
+
+### Reordering the outside columns
+
+The theorem columnPatternBijection matches columns within each exact pattern. It combines those matches into a bijection between the complete column sets. The theorem a4PatternCountsGiveColumnPermutation specializes this to six rows and 92 columns: if the multiplicities agree for every subset of rows, there is a permutation of columns that preserves every Boolean entry with the row index held fixed. Equal column sizes alone do not suffice.
+
+This checks the reordering step for A4. It does not yet show that two completions of the same A1 block meet the equal-multiplicity hypothesis in one Lean statement, or that the published SAT instances cover all possibilities.
 
 ## What still has to rejoin
 
@@ -71,4 +77,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The thirty-six named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The thirty-eight named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

@@ -1,3 +1,4 @@
+import Mathlib.Logic.Equiv.Sum
 import Mathlib.InformationTheory.Hamming
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -1109,5 +1110,63 @@ theorem a4ColumnClassCounts
 
 #print axioms fivePointRowOutsideCount
 #print axioms a4ColumnClassCounts
+
+end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+private theorem fiberCardEqFilter {C T : Type*} [Fintype C] [DecidableEq T]
+    (pattern : C → T) (s : T) :
+    Fintype.card {c // pattern c = s} =
+      (Finset.univ.filter fun c => pattern c = s).card := by
+  classical
+  let e : {c // pattern c = s} ≃ {c // c ∈ Finset.univ.filter (fun c => pattern c = s)} :=
+    { toFun := fun c => ⟨c.val, Finset.mem_filter.mpr ⟨Finset.mem_univ _, c.property⟩⟩
+      invFun := fun c => ⟨c.val, (Finset.mem_filter.mp c.property).2⟩
+      left_inv := fun c => Subtype.ext rfl
+      right_inv := fun c => Subtype.ext rfl }
+  rw [Fintype.card_congr e, Fintype.card_coe]
+
+/-- Equal multiplicities give an actual bijection that preserves the entire
+column pattern, not just its number of ones. -/
+theorem columnPatternBijection {C D T : Type*}
+    [Fintype C] [Fintype D] [DecidableEq T]
+    (P : C → T) (Q : D → T)
+    (h : ∀ t, (Finset.univ.filter fun c => P c = t).card =
+              (Finset.univ.filter fun d => Q d = t).card) :
+    ∃ e : C ≃ D, ∀ c, P c = Q (e c) := by
+  classical
+  let m (t : T) : {c // P c = t} ≃ {d // Q d = t} :=
+    Fintype.equivOfCardEq ((fiberCardEqFilter P t).trans
+      ((h t).trans (fiberCardEqFilter Q t).symm))
+  let align : (Σ t : T, {c // P c = t}) ≃ (Σ t : T, {d // Q d = t}) :=
+    Equiv.sigmaCongrRight m
+  let e : C ≃ D := (Equiv.sigmaFiberEquiv P).symm.trans
+    (align.trans (Equiv.sigmaFiberEquiv Q))
+  refine ⟨e, ?_⟩
+  intro c
+  exact (m (P c) ⟨c, rfl⟩).property.symm
+
+def a4ColumnPattern (A : Fin 6 → Fin 92 → Bool) (j : Fin 92) :
+    Finset (Fin 6) :=
+  Finset.univ.filter fun i => A i j = true
+
+/-- Permute only the 92 columns; every indexed row stays fixed. -/
+theorem a4PatternCountsGiveColumnPermutation
+    (A B : Fin 6 → Fin 92 → Bool)
+    (h : ∀ s : Finset (Fin 6),
+      (Finset.univ.filter fun j => a4ColumnPattern A j = s).card =
+      (Finset.univ.filter fun j => a4ColumnPattern B j = s).card) :
+    ∃ e : Equiv.Perm (Fin 92), ∀ i j, A i j = B i (e j) := by
+  obtain ⟨e, he⟩ := columnPatternBijection (a4ColumnPattern A) (a4ColumnPattern B) h
+  refine ⟨e, ?_⟩
+  intro i j
+  have hi : i ∈ a4ColumnPattern A j ↔ i ∈ a4ColumnPattern B (e j) := by rw [he j]
+  simp only [a4ColumnPattern, Finset.mem_filter, Finset.mem_univ, true_and] at hi
+  cases ha : A i j <;> cases hb : B i (e j) <;> simp_all
+
+#print axioms columnPatternBijection
+#print axioms a4PatternCountsGiveColumnPermutation
 
 end LeftToSolveOrder10
