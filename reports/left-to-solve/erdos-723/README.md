@@ -21,6 +21,12 @@
 
 These are consequences of the incidence hypotheses, not a proof that the incidence table can or cannot exist. Parity does not determine the exact number of nonzero coordinates. In particular, it does not exclude a codeword of weight 19.
 
+## Toward the primitive weight-19 case
+
+Lean checks that an odd combination meeting a line in at most five points meets it in one, three, or five. It also checks that the three incidence totals force 68 one-point lines, 37 three-point lines, and 6 five-point lines. This recovers the row classes in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3) from the stated counts.
+
+The totals are 111 lines, 209 point-line incidences (19 points on 11 lines each), and 171 point pairs (each with a unique joining line). The arithmetic lemma takes these totals as hypotheses. This file does not yet prove the double-counting handoff for the classified rows, that the weight-19 case must occur, or the five-point ceiling for the primitive case.
+
 ## What still has to rejoin
 
 The [published SAT proof](https://arxiv.org/abs/2012.04715) and the [certificate archive](https://uwaterloo.ca/mathcheck/download/projective-plane-proofs) supply separate evidence. The path from the Lean incidence hypotheses to the precise Boolean instances, the coverage of their cases, and a Lean-checked use of the necessary exclusions are not established by this file. Keep the full order-10 goal open.
@@ -33,4 +39,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The twelve declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The fourteen declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

@@ -347,3 +347,50 @@ theorem evenCombinationSupportUpperBound
 #print axioms evenCombinationSupportUpperBound
 
 end LeftToSolveOrder10
+
+namespace LeftToSolveOrder10
+
+/-- If a weight-19 support meets lines only in 1, 3 or 5 points, the
+three incidence counts force the sizes of the three line classes.
+The hypotheses are the line, point-incidence and point-pair totals. -/
+theorem primitiveWeight19RowCounts
+    (n1 n3 n5 : ℕ)
+    (lineTotal : n1 + n3 + n5 = 111)
+    (pointIncidences : n1 + 3 * n3 + 5 * n5 = 19 * 11)
+    (pairIncidences : 3 * n3 + 10 * n5 = 171) :
+    n1 = 68 ∧ n3 = 37 ∧ n5 = 6 := by
+  omega
+
+#print axioms primitiveWeight19RowCounts
+
+end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+/-- If an odd word meets a line in at most five support points, the
+intersection size is one of the three sizes used in the primitive case. -/
+theorem oddLineSizeAtMostFive
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (a : Fin 111 → ZMod 2) (ha : (∑ m, a m) = 1) (l : Fin 111) :
+    let n := (Finset.univ.filter fun p => incidence l p = true ∧
+      binaryCombination incidence a p = 1).card
+    n ≤ 5 → n = 1 ∨ n = 3 ∨ n = 5 := by
+  let n := (Finset.univ.filter fun p => incidence l p = true ∧
+      binaryCombination incidence a p = 1).card
+  change n ≤ 5 → n = 1 ∨ n = 3 ∨ n = 5
+  intro hn
+  have hc : (n : ZMod 2) = 1 := (lineSupportParity incidence rowSize uniqueMeet a l).trans ha
+  have hmod : n % 2 = 1 := by
+    have h := congrArg ZMod.val hc
+    rw [ZMod.val_natCast] at h
+    exact h
+  omega
+
+#print axioms oddLineSizeAtMostFive
+
+end LeftToSolveOrder10
