@@ -1324,3 +1324,82 @@ theorem sameA1GivesA4Permutation
 #print axioms sameA1GivesA4Permutation
 
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+def threePointRows (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111)) :
+    Finset (Fin 111) :=
+  Finset.univ.filter fun l => (S.filter fun q => I l q = true).card = 3
+
+/-- Extract A2 without changing the support-point indexing already used in A1.
+There is no repeated line across A1 and A2, and no two-by-two all-one
+submatrix can use two A2 rows or one row from each block. -/
+theorem weight19ProfileSuppliesA2
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hThree : (threePointRows I S).card = 37)
+    (a1 : Fin 6 ↪ Fin 111)
+    (hA1 : ∀ i, (S.filter fun p => I (a1 i) p = true).card = 5)
+    (col : Fin 19 ↪ Fin 111) (hCol : ∀ p, p ∈ S ↔ ∃ j, col j = p)
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true) :
+    ∃ a2 : Fin 37 ↪ Fin 111,
+      (∀ l, l ∈ threePointRows I S ↔ ∃ i, a2 i = l) ∧
+      (∀ i, (Finset.univ.filter fun j => I (a2 i) (col j) = true).card = 3) ∧
+      (∀ i k, a1 i ≠ a2 k) ∧
+      (∀ i k, i ≠ k → ∀ j m, j ≠ m →
+        ¬ (I (a2 i) (col j) = true ∧ I (a2 k) (col j) = true ∧
+           I (a2 i) (col m) = true ∧ I (a2 k) (col m) = true)) ∧
+      (∀ i k j m, j ≠ m →
+        ¬ (I (a1 i) (col j) = true ∧ I (a2 k) (col j) = true ∧
+           I (a1 i) (col m) = true ∧ I (a2 k) (col m) = true)) := by
+  classical
+  let L := threePointRows I S
+  have hc : Fintype.card {l // l ∈ L} = 37 := by
+    rw [Fintype.card_coe]
+    exact hThree
+  let e : Fin 37 ≃ {l // l ∈ L} := (Fintype.equivFinOfCardEq hc).symm
+  let r : Fin 37 ↪ Fin 111 := ⟨fun i => (e i).val, fun _ _ h => e.injective (Subtype.ext h)⟩
+  have hcolIn (j : Fin 19) : col j ∈ S := (hCol (col j)).mpr ⟨j, rfl⟩
+  have rowThree (i : Fin 37) : (S.filter fun p => I (r i) p = true).card = 3 :=
+    (Finset.mem_filter.mp (e i).property).2
+  have separate (i : Fin 6) (k : Fin 37) : a1 i ≠ r k := by
+    intro h
+    have hh := hA1 i
+    rw [h, rowThree k] at hh
+    omega
+  have noTwo (l m : Fin 111) (hlm : l ≠ m) (j k : Fin 19) (hjk : j ≠ k) :
+      ¬ (I l (col j) = true ∧ I m (col j) = true ∧
+        I l (col k) = true ∧ I m (col k) = true) := by
+    intro h
+    obtain ⟨_, _, hu⟩ := hMeet l m hlm
+    exact hjk (col.injective ((hu (col j) ⟨h.1, h.2.1⟩).trans
+      (hu (col k) ⟨h.2.2.1, h.2.2.2⟩).symm))
+  refine ⟨r, ?_, ?_, separate, ?_, ?_⟩
+  · intro l
+    constructor
+    · intro hl
+      let q : {l // l ∈ L} := ⟨l, hl⟩
+      exact ⟨e.symm q, congrArg Subtype.val (e.apply_symm_apply q)⟩
+    · rintro ⟨i, hi⟩
+      rw [← hi]
+      exact (e i).property
+  · intro i
+    rw [← rowThree i]
+    apply Finset.card_bij (fun j _ => col j)
+    · intro j hj
+      exact Finset.mem_filter.mpr ⟨hcolIn j, (Finset.mem_filter.mp hj).2⟩
+    · intro j _ m _ heq
+      exact col.injective heq
+    · intro p hp
+      obtain ⟨j, hj⟩ := (hCol p).mp (Finset.mem_filter.mp hp).1
+      exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+        rw [hj]
+        exact (Finset.mem_filter.mp hp).2⟩, hj⟩
+  · intro i k hik j m hjm
+    exact noTwo (r i) (r k) (fun h => hik (r.injective h)) j m hjm
+  · intro i k j m hjm
+    exact noTwo (a1 i) (r k) (separate i k) j m hjm
+
+#print axioms weight19ProfileSuppliesA2
+
+end LeftToSolveOrder10

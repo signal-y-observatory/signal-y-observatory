@@ -71,6 +71,12 @@ The theorem a4PatternCountsFromPairCounts checks that the paired patterns and th
 
 The theorem sameA1GivesA4Permutation makes the handoff explicit. Give it the same six-by-nineteen A1 block and two six-by-ninety-two A4 candidates. Each A4 row must have six ones; each column may have at most two; a pair pattern occurs once if those rows do not meet in A1 and otherwise not at all. Lean proves the candidates agree after a permutation of the outside columns alone. These are the row, column, and pair conditions derived above. This is uniqueness up to reordering, not existence of a completion or a proof that the SAT search exhausts all cases.
 
+## The second SAT block
+
+The theorem weight19ProfileSuppliesA2 takes the 37 three-point lines from the accepted profile. The columns use exactly the same nineteen support-point addresses as A1. The theorem checks all 37 row addresses, three ones per row, and that no A2 line is repeated from A1. No two distinct rows share two support points, whether both are in A2 or one is in A1 and one is in A2.
+
+This is the unsorted inside block for the three-point lines in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). The next check is to use the accepted per-point identity to calculate each A2 column total from the corresponding A1 column. No SAT case is excluded by this step.
+
 ## What still has to rejoin
 
 The [published SAT proof](https://arxiv.org/abs/2012.04715) and the [certificate archive](https://uwaterloo.ca/mathcheck/download/projective-plane-proofs) supply separate evidence. The path from the Lean incidence hypotheses to the precise Boolean instances, the coverage of their cases, and a Lean-checked use of the necessary exclusions are not established by this file. Keep the full order-10 goal open.
@@ -83,4 +89,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The forty named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The forty-one named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
