@@ -25,7 +25,7 @@ These are consequences of the incidence hypotheses, not a proof that the inciden
 
 Lean checks that an odd combination meeting a line in at most five points meets it in one, three, or five. It also checks that the three incidence totals force 68 one-point lines, 37 three-point lines, and 6 five-point lines. This recovers the row classes in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3) from the stated counts.
 
-Lean now checks the two incidence totals from the geometry for any 19-point support. Each of the 19 points is on 11 lines, for 209 point-line incidences. Each ordered pair of distinct points is on exactly one line, for 342 ordered pair incidences, or 171 after dividing by two. The remaining link is to group those sums by the one-, three-, and five-point lines so the totals become the equations used by the row-count lemma. This file does not yet show that the primitive case must occur or establish its five-point ceiling.
+Lean now checks the two incidence totals from the geometry for any 19-point support. Each of the 19 points is on 11 lines, for 209 point-line incidences. Each ordered pair of distinct points is on exactly one line, for 342 ordered pair incidences, or 171 after dividing by two. The theorem weight19RowCountsFromIncidence groups the sums by the one-, three-, and five-point lines and derives all three row counts directly. A line meeting the support in k points contributes k point-line incidences and k(k-1) ordered pair incidences. The intersection-size restriction remains a hypothesis. This file does not yet show that the primitive case must occur or establish its five-point ceiling.
 
 ## What still has to rejoin
 
@@ -39,4 +39,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The seventeen declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The eighteen named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

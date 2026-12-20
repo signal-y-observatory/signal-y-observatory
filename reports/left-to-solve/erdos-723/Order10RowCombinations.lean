@@ -480,3 +480,109 @@ theorem weight19IncidenceTotals
 #print axioms weight19IncidenceTotals
 
 end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+private theorem sumByThreeSizes (k : Fin 111 → ℕ)
+    (hk : ∀ l, k l = 1 ∨ k l = 3 ∨ k l = 5) (f : ℕ → ℕ) :
+    (∑ l, f (k l)) =
+      (Finset.univ.filter (fun l => k l = 1)).card * f 1 +
+      (Finset.univ.filter (fun l => k l = 3)).card * f 3 +
+      (Finset.univ.filter (fun l => k l = 5)).card * f 5 := by
+  calc
+    _ = ∑ l : Fin 111, ((if k l = 1 then f 1 else 0) +
+        (if k l = 3 then f 3 else 0) + (if k l = 5 then f 5 else 0)) := by
+      apply Finset.sum_congr rfl
+      intro l _
+      rcases hk l with h | h | h <;> simp [h]
+    _ = _ := by
+      simp_rw [Finset.sum_add_distrib]
+      rw [← Finset.sum_filter, ← Finset.sum_filter, ← Finset.sum_filter]
+      simp [smul_eq_mul]
+
+private theorem localOrderedPairs
+    (incidence : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111)) (l : Fin 111) :
+    (∑ p ∈ S, ∑ q ∈ S,
+      if p ≠ q ∧ incidence l p = true ∧ incidence l q = true then (1 : ℕ) else 0) =
+    (S.filter (fun p => incidence l p = true)).card *
+      ((S.filter (fun p => incidence l p = true)).card - 1) := by
+  let T := S.filter fun p => incidence l p = true
+  calc
+    _ = ∑ p ∈ T, ∑ q ∈ T, if p ≠ q then (1 : ℕ) else 0 := by
+      unfold T
+      rw [Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro p _
+      by_cases hp : incidence l p = true
+      · simp only [hp, true_and, if_true]
+        rw [Finset.sum_filter]
+        apply Finset.sum_congr rfl
+        intro q _
+        by_cases hq : incidence l q = true <;> simp [hq]
+      · simp [hp]
+    _ = ∑ _p ∈ T, (T.card - 1) := by
+      apply Finset.sum_congr rfl
+      intro p hp
+      rw [← Finset.sum_filter]
+      have he : (T.filter fun q => p ≠ q) = T.erase p := by
+        ext q
+        simp [ne_comm, and_comm]
+      rw [he]
+      simpa using Finset.card_erase_of_mem hp
+    _ = _ := by
+      change (∑ _p ∈ T, (T.card - 1)) = T.card * (T.card - 1)
+      simp
+
+/-- The geometric incidence hypotheses and a weight-19 support with
+intersection sizes 1, 3, 5 force the three line counts. -/
+theorem weight19RowCountsFromIncidence
+    (incidence : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (weight : S.card = 19)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (uniqueJoin : ∀ p q, p ≠ q →
+      ∃! l, incidence l p = true ∧ incidence l q = true) :
+    let k := fun l => (S.filter fun p => incidence l p = true).card
+    (∀ l, k l = 1 ∨ k l = 3 ∨ k l = 5) →
+      (Finset.univ.filter (fun l => k l = 1)).card = 68 ∧
+      (Finset.univ.filter (fun l => k l = 3)).card = 37 ∧
+      (Finset.univ.filter (fun l => k l = 5)).card = 6 := by
+  let k := fun l => (S.filter fun p => incidence l p = true).card
+  change (∀ l, k l = 1 ∨ k l = 3 ∨ k l = 5) → _
+  intro hclass
+  let n1 := (Finset.univ.filter fun l => k l = 1).card
+  let n3 := (Finset.univ.filter fun l => k l = 3).card
+  let n5 := (Finset.univ.filter fun l => k l = 5).card
+  change n1 = 68 ∧ n3 = 37 ∧ n5 = 6
+  have h1 : n1 + n3 + n5 = 111 := by
+    have h := sumByThreeSizes k hclass (fun _ => 1)
+    simpa [n1, n3, n5] using h.symm
+  have h2 : n1 + 3 * n3 + 5 * n5 = 19 * 11 := by
+    have h := sumByThreeSizes k hclass id
+    change (∑ l : Fin 111, k l) = n1 * 1 + n3 * 3 + n5 * 5 at h
+    have hh := supportPointIncidences incidence S pointDegree
+    change (∑ l : Fin 111, k l) = 11 * S.card at hh
+    rw [weight, h] at hh
+    omega
+  have hpairs : (∑ l : Fin 111, k l * (k l - 1)) = 342 := by
+    have h := supportOrderedPairIncidences incidence S uniqueJoin
+    rw [weight] at h
+    calc
+      _ = ∑ l : Fin 111, ∑ p ∈ S, ∑ q ∈ S,
+          if p ≠ q ∧ incidence l p = true ∧ incidence l q = true then (1 : ℕ) else 0 := by
+        apply Finset.sum_congr rfl
+        intro l _
+        exact (localOrderedPairs incidence S l).symm
+      _ = 342 := h
+  have h3 : 3 * n3 + 10 * n5 = 171 := by
+    have h := sumByThreeSizes k hclass (fun t => t * (t - 1))
+    change (∑ l : Fin 111, k l * (k l - 1)) =
+      n1 * (1 * (1 - 1)) + n3 * (3 * (3 - 1)) + n5 * (5 * (5 - 1)) at h
+    rw [hpairs] at h
+    omega
+  exact primitiveWeight19RowCounts n1 n3 n5 h1 h2 h3
+
+#print axioms weight19RowCountsFromIncidence
+
+end LeftToSolveOrder10
