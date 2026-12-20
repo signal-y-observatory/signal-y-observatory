@@ -1403,3 +1403,88 @@ theorem weight19ProfileSuppliesA2
 #print axioms weight19ProfileSuppliesA2
 
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- An injective row list of the right length gives all and only the rows
+of its specified intersection class. -/
+theorem completeProfileRowAddresses
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (k n : Nat) (r : Fin n ↪ Fin 111)
+    (hn : (Finset.univ.filter fun l => (S.filter fun p => I l p = true).card = k).card = n)
+    (hr : ∀ i, (S.filter fun p => I (r i) p = true).card = k) :
+    ∀ l, (S.filter fun p => I l p = true).card = k ↔ ∃ i, r i = l := by
+  classical
+  let L := Finset.univ.filter fun l => (S.filter fun p => I l p = true).card = k
+  let R := Finset.univ.image (fun i => r i)
+  have hR : R.card = n := by
+    dsimp [R]
+    rw [Finset.card_image_of_injective _ r.injective]
+    simp
+  have hRL : R = L := by
+    apply Finset.eq_of_subset_of_card_le
+    · intro l hl
+      obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hl
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hr i⟩
+    · rw [hR]
+      exact Nat.le_of_eq hn
+  intro l
+  constructor
+  · intro h
+    have hL : l ∈ L := Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩
+    obtain ⟨i, _, hi⟩ := Finset.mem_image.mp (hRL.symm ▸ hL)
+    exact ⟨i, hi⟩
+  · rintro ⟨i, rfl⟩
+    exact hr i
+
+theorem addressedColumnDegree
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (k n : Nat) (r : Fin n ↪ Fin 111)
+    (h : ∀ l, (S.filter fun p => I l p = true).card = k ↔ ∃ i, r i = l)
+    (p : Fin 111) :
+    (Finset.univ.filter fun i => I (r i) p = true).card =
+      profileLineDegree I S p k := by
+  classical
+  unfold profileLineDegree
+  apply Finset.card_bij (fun i _ => r i)
+  · intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (h (r i)).mpr ⟨i, rfl⟩,
+      (Finset.mem_filter.mp hi).2⟩
+  · intro i _ j _ hij
+    exact r.injective hij
+  · intro l hl
+    obtain ⟨hc, hI⟩ := (Finset.mem_filter.mp hl).2
+    obtain ⟨i, hi⟩ := (h l).mp hc
+    exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rwa [hi]⟩, hi⟩
+
+/-- The accepted per-point identity becomes the column equation for A1 and A2
+under the same nineteen original column addresses. -/
+theorem weight19A2ColumnCount
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hFive : (fivePointRows I S).card = 6)
+    (hThree : (threePointRows I S).card = 37)
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111)
+    (hr1 : ∀ i, (S.filter fun p => I (r1 i) p = true).card = 5)
+    (hr2 : ∀ i, (S.filter fun p => I (r2 i) p = true).card = 3)
+    (c : Fin 19 ↪ Fin 111) (hc : ∀ j, c j ∈ S) (j : Fin 19) :
+    let a1 := (Finset.univ.filter fun i => I (r1 i) (c j) = true).card
+    let a2 := (Finset.univ.filter fun i => I (r2 i) (c j) = true).card
+    a2 + 2*a1 = 9 ∧ a2 = 9 - 2*a1 ∧ a1 ≤ 4 := by
+  dsimp only
+  have h1 := addressedColumnDegree I S 5 6 r1
+    (completeProfileRowAddresses I S 5 6 r1 hFive hr1) (c j)
+  have h2 := addressedColumnDegree I S 3 37 r2
+    (completeProfileRowAddresses I S 3 37 r2 hThree hr2) (c j)
+  have hd := hD (c j)
+  rw [if_pos (hc j)] at hd
+  rw [h1, h2]
+  omega
+
+#print axioms completeProfileRowAddresses
+#print axioms addressedColumnDegree
+#print axioms weight19A2ColumnCount
+
+end LeftToSolveOrder10

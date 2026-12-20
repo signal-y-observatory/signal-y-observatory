@@ -75,7 +75,13 @@ The theorem sameA1GivesA4Permutation makes the handoff explicit. Give it the sam
 
 The theorem weight19ProfileSuppliesA2 takes the 37 three-point lines from the accepted profile. The columns use exactly the same nineteen support-point addresses as A1. The theorem checks all 37 row addresses, three ones per row, and that no A2 line is repeated from A1. No two distinct rows share two support points, whether both are in A2 or one is in A1 and one is in A2.
 
-This is the unsorted inside block for the three-point lines in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). The next check is to use the accepted per-point identity to calculate each A2 column total from the corresponding A1 column. No SAT case is excluded by this step.
+This is the unsorted inside block for the three-point lines in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). The column counts are derived below. No SAT case is excluded by this step.
+
+### The A2 column counts
+
+For each of the same nineteen support points, let k be the number of ones in its A1 column. The theorem weight19A2ColumnCount proves that the corresponding A2 column has 9 minus 2k ones. It also proves that k is at most four. In particular, the only possible A2 column counts are nine, seven, five, three, and one. To use the accepted per-point identity, Lean checks that each row list covers its full intersection class and counts incidences at the original point address.
+
+This recovers the inside A2 column totals in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). It fixes how many entries are one in each column, not which rows contain them. The next step is to derive the one-point rows of A3 and their column totals on the same addresses.
 
 ## What still has to rejoin
 
@@ -89,4 +95,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The forty-one named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The forty-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
