@@ -81,7 +81,13 @@ This is the unsorted inside block for the three-point lines in [Figure 1 of the 
 
 For each of the same nineteen support points, let k be the number of ones in its A1 column. The theorem weight19A2ColumnCount proves that the corresponding A2 column has 9 minus 2k ones. It also proves that k is at most four. In particular, the only possible A2 column counts are nine, seven, five, three, and one. To use the accepted per-point identity, Lean checks that each row list covers its full intersection class and counts incidences at the original point address.
 
-This recovers the inside A2 column totals in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). It fixes how many entries are one in each column, not which rows contain them. The next step is to derive the one-point rows of A3 and their column totals on the same addresses.
+This recovers the inside A2 column totals in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). It fixes how many entries are one in each column, not which rows contain them. The next section accounts for the one-point rows of A3.
+
+## The one-point rows of A3
+
+The theorem weight19ProfileSuppliesA3 extracts all 68 one-point lines on the same nineteen support-point addresses used by A1 and A2. Every row has exactly one one. The theorem weight19ProfilePointDegree checks that the three line classes through any point total eleven lines. On the support, this gives the A3 column count: subtract the A1 count k and the A2 count 9 minus 2k from eleven to get k + 2.
+
+The theorem weight19A3ColumnCount checks this for each original column address and the actual row lists. It recovers the A3 inside-column totals in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). The next step is to check that these totals determine the one-point block up to row order. No SAT case is excluded here.
 
 ## What still has to rejoin
 
@@ -95,4 +101,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The forty-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The forty-seven named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

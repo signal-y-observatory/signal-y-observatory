@@ -1488,3 +1488,97 @@ theorem weight19A2ColumnCount
 #print axioms weight19A2ColumnCount
 
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+def onePointRows (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111)) :
+    Finset (Fin 111) :=
+  Finset.univ.filter fun l => (S.filter fun q => I l q = true).card = 1
+
+/-- The 68 one-point lines on the original support indexing. -/
+theorem weight19ProfileSuppliesA3
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hOne : (onePointRows I S).card = 68)
+    (col : Fin 19 ↪ Fin 111) (hCol : ∀ p, p ∈ S ↔ ∃ j, col j = p) :
+    ∃ a3 : Fin 68 ↪ Fin 111,
+      (∀ l, l ∈ onePointRows I S ↔ ∃ i, a3 i = l) ∧
+      (∀ i, (S.filter fun p => I (a3 i) p = true).card = 1) ∧
+      (∀ i, (Finset.univ.filter fun j => I (a3 i) (col j) = true).card = 1) := by
+  classical
+  let L := onePointRows I S
+  have hL : Fintype.card {l // l ∈ L} = 68 := by
+    rw [Fintype.card_coe]
+    exact hOne
+  let e : Fin 68 ≃ {l // l ∈ L} := (Fintype.equivFinOfCardEq hL).symm
+  let r : Fin 68 ↪ Fin 111 := ⟨fun i => (e i).val, fun _ _ h => e.injective (Subtype.ext h)⟩
+  have hRow (i : Fin 68) : (S.filter fun p => I (r i) p = true).card = 1 :=
+    (Finset.mem_filter.mp (e i).property).2
+  refine ⟨r, ?_, hRow, ?_⟩
+  · intro l
+    constructor
+    · intro hl
+      let q : {l // l ∈ L} := ⟨l, hl⟩
+      exact ⟨e.symm q, congrArg Subtype.val (e.apply_symm_apply q)⟩
+    · rintro ⟨i, hi⟩
+      rw [← hi]
+      exact (e i).property
+  · intro i
+    rw [← hRow i]
+    apply Finset.card_bij (fun j _ => col j)
+    · intro j hj
+      exact Finset.mem_filter.mpr ⟨(hCol (col j)).mpr ⟨j, rfl⟩, (Finset.mem_filter.mp hj).2⟩
+    · intro j _ k _ h
+      exact col.injective h
+    · intro p hp
+      obtain ⟨j, hj⟩ := (hCol p).mp (Finset.mem_filter.mp hp).1
+      exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+        rw [hj]
+        exact (Finset.mem_filter.mp hp).2⟩, hj⟩
+
+/-- Classifying lines by intersection size partitions all eleven lines
+through any point, whether or not the point is in the support. -/
+theorem weight19ProfilePointDegree
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hClass : ∀ l, (S.filter fun q => I l q = true).card = 1 ∨
+      (S.filter fun q => I l q = true).card = 3 ∨ (S.filter fun q => I l q = true).card = 5)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => I l p = true).card = 11)
+    (p : Fin 111) :
+    profileLineDegree I S p 1 + profileLineDegree I S p 3 + profileLineDegree I S p 5 = 11 := by
+  rw [← pointDegree p]
+  simp only [profileLineDegree, Finset.card_filter, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro l _
+  rcases hClass l with h | h | h <;> by_cases hi : I l p = true <;> simp [h, hi]
+
+/-- On the pinned support, the A3 column count is the A1 count plus two. -/
+theorem weight19A3ColumnCount
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hFive : (fivePointRows I S).card = 6)
+    (hOne : (onePointRows I S).card = 68)
+    (hClass : ∀ l, (S.filter fun q => I l q = true).card = 1 ∨
+      (S.filter fun q => I l q = true).card = 3 ∨ (S.filter fun q => I l q = true).card = 5)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => I l p = true).card = 11)
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (r1 : Fin 6 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (hr1 : ∀ i, (S.filter fun p => I (r1 i) p = true).card = 5)
+    (hr3 : ∀ i, (S.filter fun p => I (r3 i) p = true).card = 1)
+    (c : Fin 19 ↪ Fin 111) (hc : ∀ j, c j ∈ S) (j : Fin 19) :
+    (Finset.univ.filter fun i => I (r3 i) (c j) = true).card =
+      (Finset.univ.filter fun i => I (r1 i) (c j) = true).card + 2 := by
+  have h1 := addressedColumnDegree I S 5 6 r1
+    (completeProfileRowAddresses I S 5 6 r1 hFive hr1) (c j)
+  have h3 := addressedColumnDegree I S 1 68 r3
+    (completeProfileRowAddresses I S 1 68 r3 hOne hr3) (c j)
+  have hd := hD (c j)
+  rw [if_pos (hc j)] at hd
+  have hp := weight19ProfilePointDegree I S hClass pointDegree (c j)
+  rw [h1, h3]
+  omega
+
+#print axioms weight19ProfileSuppliesA3
+#print axioms weight19ProfilePointDegree
+#print axioms weight19A3ColumnCount
+
+end LeftToSolveOrder10
