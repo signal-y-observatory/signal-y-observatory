@@ -1,4 +1,4 @@
-# Signal Y: Proof-first architecture for recoverable observation
+# Proof-first architecture for recoverable observation
 
 Signal Y is a working harness for recoverable observation. A person or an agent can use language to state the problem, suggest a move, or ask what evidence is missing. The harness doesn't choose the move. It checks what can go into the verified record.
 
