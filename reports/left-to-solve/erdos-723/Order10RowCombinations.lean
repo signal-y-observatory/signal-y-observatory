@@ -586,3 +586,91 @@ theorem weight19RowCountsFromIncidence
 #print axioms weight19RowCountsFromIncidence
 
 end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+def toggleLine (a : Fin 111 → ZMod 2) (l : Fin 111) : Fin 111 → ZMod 2 :=
+  fun m => a m + if m = l then 1 else 0
+
+theorem toggleLineWord
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (a : Fin 111 → ZMod 2) (l p : Fin 111) :
+    binaryCombination incidence (toggleLine a l) p =
+      binaryCombination incidence a p + binaryRow incidence l p := by
+  unfold toggleLine
+  rw [binaryCombinationAdd]
+  apply congrArg (fun x : ZMod 2 => binaryCombination incidence a p + x)
+  unfold binaryCombination
+  rw [Finset.sum_eq_single l]
+  · simp
+  · intro m _ hm
+    simp [hm]
+  · simp
+
+private theorem cardFilterEqIndicatorSum
+    (P : Fin 111 → Prop) [DecidablePred P] :
+    (Finset.univ.filter P).card = ∑ p : Fin 111, if P p then (1 : ℕ) else 0 := by
+  rw [← Finset.sum_filter]
+  simp
+
+/-- Adding a line word toggles exactly the points on that line. -/
+theorem toggleLineWeight
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (a : Fin 111 → ZMod 2) (l : Fin 111) :
+    supportSize incidence (toggleLine a l) + 2 *
+      (Finset.univ.filter fun p => incidence l p = true ∧
+        binaryCombination incidence a p = 1).card = supportSize incidence a + 11 := by
+  have hb : ∀ z : ZMod 2, z = 0 ∨ z = 1 := by decide
+  have h11 : (1 : ZMod 2) + 1 = 0 := by decide
+  have h (p : Fin 111) :
+      (if binaryCombination incidence (toggleLine a l) p = 1 then (1 : ℕ) else 0) +
+       2 * (if incidence l p = true ∧ binaryCombination incidence a p = 1 then 1 else 0) =
+      (if binaryCombination incidence a p = 1 then 1 else 0) +
+       (if incidence l p = true then 1 else 0) := by
+    rw [toggleLineWord]
+    rcases hb (binaryCombination incidence a p) with ha | ha <;>
+      cases hl : incidence l p <;> simp [ha, hl, binaryRow, h11]
+  have hs := congrArg (fun f : Fin 111 → ℕ => ∑ p, f p) (funext h)
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← cardFilterEqIndicatorSum] at hs
+  simpa [supportSize, rowSize l] using hs
+
+/-- Conditional five-point ceiling. The three excluded weights are
+separate obligations, not consequences of this lemma. -/
+theorem weight19LineCeilingFromExclusions
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (a : Fin 111 → ZMod 2) (ha : (∑ m, a m) = 1)
+    (weight : supportSize incidence a = 19) (l : Fin 111)
+    (h8 : supportSize incidence (toggleLine a l) ≠ 8)
+    (h12 : supportSize incidence (toggleLine a l) ≠ 12)
+    (h16 : supportSize incidence (toggleLine a l) ≠ 16) :
+    (Finset.univ.filter fun p => incidence l p = true ∧
+      binaryCombination incidence a p = 1).card ≤ 5 := by
+  let k := (Finset.univ.filter fun p => incidence l p = true ∧
+      binaryCombination incidence a p = 1).card
+  change k ≤ 5
+  have hk : k ≤ 11 := by
+    unfold k
+    rw [← rowSize l]
+    exact Finset.card_le_card (fun p hp =>
+      Finset.mem_filter.mpr ⟨Finset.mem_univ p, (Finset.mem_filter.mp hp).2.1⟩)
+  have hodd : k % 2 = 1 := by
+    have hc : (k : ZMod 2) = 1 := (lineSupportParity incidence rowSize uniqueMeet a l).trans ha
+    have h := congrArg ZMod.val hc
+    rw [ZMod.val_natCast] at h
+    exact h
+  have ht := toggleLineWeight incidence rowSize a l
+  change supportSize incidence (toggleLine a l) + 2 * k = supportSize incidence a + 11 at ht
+  rw [weight] at ht
+  omega
+
+#print axioms toggleLineWord
+#print axioms toggleLineWeight
+#print axioms weight19LineCeilingFromExclusions
+
+end LeftToSolveOrder10

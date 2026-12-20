@@ -27,6 +27,12 @@ Lean checks that an odd combination meeting a line in at most five points meets 
 
 Lean now checks the two incidence totals from the geometry for any 19-point support. Each of the 19 points is on 11 lines, for 209 point-line incidences. Each ordered pair of distinct points is on exactly one line, for 342 ordered pair incidences, or 171 after dividing by two. The theorem weight19RowCountsFromIncidence groups the sums by the one-, three-, and five-point lines and derives all three row counts directly. A line meeting the support in k points contributes k point-line incidences and k(k-1) ordered pair incidences. The intersection-size restriction remains a hypothesis. This file does not yet show that the primitive case must occur or establish its five-point ceiling.
 
+## The five-point ceiling
+
+Lean checks that adding a line word changes the weight from 19 to 30 minus twice the intersection size. An odd word can meet a line in 1, 3, 5, 7, 9, or 11 points. The last three would give a word of weight 16, 12, or 8, respectively. The theorem weight19LineCeilingFromExclusions proves the ceiling if those three outcomes are excluded for the line being added.
+
+The [published classification](https://arxiv.org/html/2012.04715v1#S2.SS2) distinguishes oval, 16-type, and primitive weight-19 words. This file does not yet formalize that classification or discharge the three exclusions. The next check is to rule out weight 8 from the incidence and parity conditions.
+
 ## What still has to rejoin
 
 The [published SAT proof](https://arxiv.org/abs/2012.04715) and the [certificate archive](https://uwaterloo.ca/mathcheck/download/projective-plane-proofs) supply separate evidence. The path from the Lean incidence hypotheses to the precise Boolean instances, the coverage of their cases, and a Lean-checked use of the necessary exclusions are not established by this file. Keep the full order-10 goal open.
@@ -39,4 +45,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The eighteen named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The twenty-one named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
