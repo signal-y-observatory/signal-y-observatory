@@ -129,7 +129,13 @@ This proves only the column-sorting step of [the published A1 normalization](htt
 
 The theorem a1ColumnKeyAbove31 checks that a column key exceeds 31 exactly when its first entry is one. With the columns sorted by that key and five ones in the first A1 row, weight19SortedA1FirstFive places those ones exactly in the first five columns. The theorem weight19A2NoTwoInFirstFive then shows that no A2 line can mark two of those columns: it would meet the first A1 line in two original points.
 
-This is the first-five-column restriction in [the A2 encoding](https://arxiv.org/html/2012.04715v1#S2.SS2), not a SAT exclusion. Next, use the checked column totals to determine the multiplicities of the five one-point patterns and the empty pattern in this prefix.
+This is the first-five-column restriction in [the A2 encoding](https://arxiv.org/html/2012.04715v1#S2.SS2), not a SAT exclusion.
+
+### The six A2 prefix levels
+
+The theorem a2PrefixPatternCounts checks that a prefix column total counts exactly the rows marked only in that column. Since the five singleton patterns are disjoint, the empty-pattern count is 37 minus the sum of their counts. The theorem weight19A2PrefixLevelSizes connects this to A1 on the original addresses: if column j has k_j ones in A1, its A2 singleton pattern occurs 9 minus 2k_j times. The empty-pattern count is what remains among all 37 A2 rows.
+
+This accounts for the sizes of the levels in [the A2 encoding](https://arxiv.org/html/2012.04715v1#S2.SS2). It does not fill the remaining fourteen columns or exclude a SAT case. Next, group the A2 rows by these prefixes while carrying the same row permutation through A5.
 
 ## What still has to rejoin
 
@@ -143,4 +149,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The sixty-two named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The sixty-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

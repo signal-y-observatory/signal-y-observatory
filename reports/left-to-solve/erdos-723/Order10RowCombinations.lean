@@ -2018,3 +2018,102 @@ theorem weight19A2NoTwoInFirstFive
 #print axioms weight19SortedA1FirstFive
 #print axioms weight19A2NoTwoInFirstFive
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+def a2PrefixPoint (j : Fin 5) : Fin 19 := ⟨j.val, by omega⟩
+
+def a2PrefixMask (B : Fin 37 → Fin 5 → Bool) (i : Fin 37) : Finset (Fin 5) :=
+  Finset.univ.filter fun j => B i j = true
+
+/-- A row hits at most one prefix column: each column total counts its singleton pattern. -/
+theorem a2PrefixPatternCounts
+    (B : Fin 37 → Fin 5 → Bool)
+    (hNo : ∀ i j k, j ≠ k → ¬ (B i j = true ∧ B i k = true)) :
+    (∀ j, (Finset.univ.filter fun i => a2PrefixMask B i = {j}).card =
+      (Finset.univ.filter fun i => B i j = true).card) ∧
+    (Finset.univ.filter fun i => a2PrefixMask B i = ∅).card +
+      (∑ j : Fin 5, (Finset.univ.filter fun i => B i j = true).card) = 37 := by
+  classical
+  have hle (i : Fin 37) : (a2PrefixMask B i).card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro j hj k hk
+    by_contra h
+    exact hNo i j k h ⟨(Finset.mem_filter.mp hj).2, (Finset.mem_filter.mp hk).2⟩
+  have single (i : Fin 37) (j : Fin 5) : a2PrefixMask B i = {j} ↔ B i j = true := by
+    constructor
+    · intro h
+      have hj : j ∈ a2PrefixMask B i := by rw [h]; simp
+      exact (Finset.mem_filter.mp hj).2
+    · intro hj
+      symm
+      apply Finset.eq_of_subset_of_card_le
+      · intro k hk
+        have eq : k = j := by simpa using hk
+        subst k
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩
+      · simpa using hle i
+  refine ⟨fun j => ?_, ?_⟩
+  · simp only [single]
+  · have hsum : (∑ i : Fin 37, (a2PrefixMask B i).card) =
+        ∑ j : Fin 5, (Finset.univ.filter fun i => B i j = true).card := by
+      simp only [a2PrefixMask, Finset.card_filter]
+      exact Finset.sum_comm
+    rw [← hsum, Finset.card_filter, ← Finset.sum_add_distrib]
+    calc
+      _ = ∑ _ : Fin 37, (1 : Nat) := by
+        apply Finset.sum_congr rfl
+        intro i _
+        by_cases h : a2PrefixMask B i = ∅
+        · simp [h]
+        · have hp : 0 < (a2PrefixMask B i).card :=
+            Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr h)
+          have hone : (a2PrefixMask B i).card = 1 := by have h' := hle i; omega
+          simp [h, hone]
+      _ = 37 := by simp
+
+/-- Recover the six A2 prefix-level sizes from the addressed A1 column counts. -/
+theorem weight19A2PrefixLevelSizes
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hFive : (fivePointRows I S).card = 6)
+    (hThree : (threePointRows I S).card = 37)
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (c : Fin 19 ↪ Fin 111)
+    (hr1 : ∀ i, (S.filter fun p => I (r1 i) p = true).card = 5)
+    (hr2 : ∀ i, (S.filter fun p => I (r2 i) p = true).card = 3)
+    (hc : ∀ j, c j ∈ S)
+    (hSep : ∀ i, r1 0 ≠ r2 i)
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (hsort : Antitone (a1ColumnKey (fun i j => I (r1 i) (c j))))
+    (hrow : (Finset.univ.filter fun j => I (r1 0) (c j) = true).card = 5) :
+    let B := fun (i : Fin 37) (j : Fin 5) => I (r2 i) (c (a2PrefixPoint j))
+    let k := fun j => (Finset.univ.filter fun i => I (r1 i) (c (a2PrefixPoint j)) = true).card
+    (∀ j, (Finset.univ.filter fun i => a2PrefixMask B i = {j}).card = 9 - 2 * k j) ∧
+    (Finset.univ.filter fun i => a2PrefixMask B i = ∅).card =
+      37 - ∑ j : Fin 5, (9 - 2 * k j) := by
+  dsimp only
+  let B := fun (i : Fin 37) (j : Fin 5) => I (r2 i) (c (a2PrefixPoint j))
+  have hNo (i : Fin 37) (j k : Fin 5) (hjk : j ≠ k) : ¬ (B i j = true ∧ B i k = true) := by
+    apply weight19A2NoTwoInFirstFive I r1 r2 c hSep hMeet hsort hrow i
+      (a2PrefixPoint j) (a2PrefixPoint k) j.isLt k.isLt
+    intro h
+    have hv := congrArg (fun x : Fin 19 => x.val) h
+    exact hjk (Fin.ext hv)
+  have col (j : Fin 5) : (Finset.univ.filter fun i => B i j = true).card =
+      9 - 2 * (Finset.univ.filter fun i => I (r1 i) (c (a2PrefixPoint j)) = true).card :=
+    (weight19A2ColumnCount I S hFive hThree hD r1 r2 hr1 hr2 c hc (a2PrefixPoint j)).2.1
+  obtain ⟨hs, he⟩ := a2PrefixPatternCounts B hNo
+  refine ⟨fun j => (hs j).trans (col j), ?_⟩
+  have hcSum : (∑ j : Fin 5, (Finset.univ.filter fun i => B i j = true).card) =
+      ∑ j : Fin 5, (9 - 2 * (Finset.univ.filter fun i =>
+        I (r1 i) (c (a2PrefixPoint j)) = true).card) :=
+    Finset.sum_congr rfl fun j _ => col j
+  rw [hcSum] at he
+  change (Finset.univ.filter fun i => a2PrefixMask B i = ∅).card = _
+  omega
+
+#print axioms a2PrefixPatternCounts
+#print axioms weight19A2PrefixLevelSizes
+end LeftToSolveOrder10
