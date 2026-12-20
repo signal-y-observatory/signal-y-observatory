@@ -4,7 +4,7 @@ This is a working harness. A person or an agent can use language to state the pr
 
 Think of a climbing harness. It doesn't tell you which hold to try. If a hold won't take your weight, you can come back to your last secure point and try another route. You don't have to change where you're going, and you don't have to pretend the route works.
 
-In Signal Y, **pin what stays fixed** and name the result you're working toward. Lean checks proposed moves against the rules written for that problem. A move belongs in the verified record only if it respects the pinned relation, the evidence establishes that exact step, and the record accounts for alternatives that still fit after a projection. If the evidence stops, the checked record stays where it is.
+**Pin what stays fixed** and name the result you're working toward. Lean checks proposed moves against the rules written for that problem. A move belongs in the verified record only if it respects the pinned relation, the evidence establishes that exact step, and the record accounts for alternatives that still fit after a projection. If the evidence stops, the checked record stays where it is.
 
 ## Example
 
