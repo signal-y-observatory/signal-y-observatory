@@ -245,3 +245,44 @@ theorem oddCombinationSupportLowerBound
 #print axioms oddCombinationSupportLowerBound
 
 end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+/-- Selecting every line yields the all-ones word because every point
+is on eleven lines. -/
+theorem allOnesInRowCombinations
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (p : Fin 111) :
+    binaryCombination incidence (fun _ => 1) p = 1 := by
+  unfold binaryCombination binaryRow
+  simp only [one_mul]
+  rw [← Finset.sum_filter]
+  simp only [Finset.sum_const, nsmul_one]
+  rw [pointDegree p]
+  decide
+
+theorem binaryCombinationAdd
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (a b : Fin 111 → ZMod 2) (p : Fin 111) :
+    binaryCombination incidence (fun l => a l + b l) p =
+      binaryCombination incidence a p + binaryCombination incidence b p := by
+  simp only [binaryCombination, add_mul, Finset.sum_add_distrib]
+
+/-- Flipping the chosen lines flips the bit at every point. -/
+theorem binaryCombinationComplement
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => incidence l p = true).card = 11)
+    (a : Fin 111 → ZMod 2) (p : Fin 111) :
+    binaryCombination incidence (fun l => a l + 1) p =
+      binaryCombination incidence a p + 1 := by
+  rw [binaryCombinationAdd incidence a (fun _ => 1) p,
+    allOnesInRowCombinations incidence pointDegree p]
+
+#print axioms allOnesInRowCombinations
+#print axioms binaryCombinationAdd
+#print axioms binaryCombinationComplement
+
+end LeftToSolveOrder10
