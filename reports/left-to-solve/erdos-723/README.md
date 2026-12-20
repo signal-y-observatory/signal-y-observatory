@@ -87,7 +87,13 @@ This recovers the inside A2 column totals in [Figure 1 of the SAT proof](https:/
 
 The theorem weight19ProfileSuppliesA3 extracts all 68 one-point lines on the same nineteen support-point addresses used by A1 and A2. Every row has exactly one one. The theorem weight19ProfilePointDegree checks that the three line classes through any point total eleven lines. On the support, this gives the A3 column count: subtract the A1 count k and the A2 count 9 minus 2k from eleven to get k + 2.
 
-The theorem weight19A3ColumnCount checks this for each original column address and the actual row lists. It recovers the A3 inside-column totals in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). The next step is to check that these totals determine the one-point block up to row order. No SAT case is excluded here.
+The theorem weight19A3ColumnCount checks this for each original column address and the actual row lists. It recovers the A3 inside-column totals in [Figure 1 of the SAT proof](https://arxiv.org/html/2012.04715v1#S2.SS3). No SAT case is excluded here.
+
+### The one-point rows are fixed up to order
+
+The theorem onePointRowsUnique proves that two one-point blocks with equal column totals differ only by a permutation of the rows. Each row places its single one at a unique point address. Equal totals let us match the rows at each address, then join those matches into a single row permutation.
+
+The theorem weight19A3Unique applies this to two A3 candidates with the same addressed A1 and column totals k + 2. It leaves all nineteen column addresses fixed. This is uniqueness up to row order, not existence of a completion. The next step is to account for the A5 columns on the 92 points outside the support.
 
 ## What still has to rejoin
 
@@ -101,4 +107,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The forty-seven named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The forty-nine named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

@@ -1582,3 +1582,75 @@ theorem weight19A3ColumnCount
 #print axioms weight19A3ColumnCount
 
 end LeftToSolveOrder10
+
+namespace LeftToSolveOrder10
+
+private theorem a3SingletonMask {s : Finset (Fin 19)} (h : s.card = 1)
+    (j : Fin 19) : s = {j} ↔ j ∈ s := by
+  constructor
+  · rintro rfl
+    simp
+  · intro hj
+    symm
+    apply Finset.eq_of_subset_of_card_le
+    · intro k hk
+      have hk' : k = j := by simpa using hk
+      simpa [hk'] using hj
+    · simp [h]
+
+/-- Equal column totals determine the one-point rows up to row permutation. -/
+theorem onePointRowsUnique
+    (A B : Fin 68 → Fin 19 → Bool)
+    (hA : ∀ i, (Finset.univ.filter fun j => A i j = true).card = 1)
+    (hB : ∀ i, (Finset.univ.filter fun j => B i j = true).card = 1)
+    (hcol : ∀ j, (Finset.univ.filter fun i => A i j = true).card =
+      (Finset.univ.filter fun i => B i j = true).card) :
+    ∃ e : Equiv.Perm (Fin 68), ∀ i j, A i j = B (e i) j := by
+  classical
+  let P : Fin 68 → Finset (Fin 19) := fun i => Finset.univ.filter fun j => A i j = true
+  let Q : Fin 68 → Finset (Fin 19) := fun i => Finset.univ.filter fun j => B i j = true
+  have ha (j : Fin 19) : (Finset.univ.filter fun i => P i = {j}) =
+      (Finset.univ.filter fun i => A i j = true) := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [a3SingletonMask (hA i)]
+    simp [P]
+  have hb (j : Fin 19) : (Finset.univ.filter fun i => Q i = {j}) =
+      (Finset.univ.filter fun i => B i j = true) := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [a3SingletonMask (hB i)]
+    simp [Q]
+  have hfiber : ∀ s : Finset (Fin 19),
+      (Finset.univ.filter fun i => P i = s).card =
+      (Finset.univ.filter fun i => Q i = s).card := by
+    intro s
+    by_cases hs : s.card = 1
+    · obtain ⟨j, rfl⟩ := Finset.card_eq_one.mp hs
+      rw [ha j, hb j]
+      exact hcol j
+    · have hp (i : Fin 68) : P i ≠ s := fun h => hs ((congrArg Finset.card h).symm.trans (hA i))
+      have hq (i : Fin 68) : Q i ≠ s := fun h => hs ((congrArg Finset.card h).symm.trans (hB i))
+      simp [hp, hq]
+  obtain ⟨e, he⟩ := columnPatternBijection P Q hfiber
+  refine ⟨e, fun i j => ?_⟩
+  have hi : j ∈ P i ↔ j ∈ Q (e i) := by rw [he i]
+  simp only [P, Q, Finset.mem_filter, Finset.mem_univ, true_and] at hi
+  cases ha' : A i j <;> cases hb' : B (e i) j <;> simp_all
+
+/-- The same addressed A1 fixes the A3 multiplicities, without a column permutation. -/
+theorem weight19A3Unique
+    (X : Fin 6 → Fin 19 → Bool) (A B : Fin 68 → Fin 19 → Bool)
+    (hA : ∀ i, (Finset.univ.filter fun j => A i j = true).card = 1)
+    (hB : ∀ i, (Finset.univ.filter fun j => B i j = true).card = 1)
+    (hAc : ∀ j, (Finset.univ.filter fun i => A i j = true).card =
+      (Finset.univ.filter fun i => X i j = true).card + 2)
+    (hBc : ∀ j, (Finset.univ.filter fun i => B i j = true).card =
+      (Finset.univ.filter fun i => X i j = true).card + 2) :
+    ∃ e : Equiv.Perm (Fin 68), ∀ i j, A i j = B (e i) j :=
+  onePointRowsUnique A B hA hB fun j => (hAc j).trans (hBc j).symm
+
+#print axioms onePointRowsUnique
+#print axioms weight19A3Unique
+
+end LeftToSolveOrder10
