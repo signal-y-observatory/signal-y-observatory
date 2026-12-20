@@ -2314,3 +2314,120 @@ theorem weight19A2SuffixRowCount
 #print axioms a2SplitRowCount
 #print axioms weight19A2SuffixRowCount
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- Join the five fixed columns and fourteen unknown columns at their original offsets. -/
+def a2JoinPrefixSuffix (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool)
+    (i : Fin 37) (j : Fin 19) : Bool :=
+  if h : j.val < 5 then P i ⟨j.val, h⟩
+  else T i ⟨j.val - 5, by have hj := j.isLt; omega⟩
+
+theorem a2JoinPrefixEntry (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool)
+    (i : Fin 37) (j : Fin 5) :
+    a2JoinPrefixSuffix P T i (a2PrefixPoint j) = P i j := by
+  have hj : (a2PrefixPoint j).val < 5 := j.isLt
+  rw [a2JoinPrefixSuffix, dif_pos hj]
+  rfl
+
+theorem a2JoinSuffixEntry (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool)
+    (i : Fin 37) (j : Fin 14) :
+    a2JoinPrefixSuffix P T i (a2SuffixPoint j) = T i j := by
+  have hj : ¬ (a2SuffixPoint j).val < 5 := by change ¬ 5 + j.val < 5; omega
+  rw [a2JoinPrefixSuffix, dif_neg hj]
+  congr 1
+  apply Fin.ext
+  change 5 + j.val - 5 = j.val
+  omega
+
+theorem a2JoinExtractedParts (B : Fin 37 → Fin 19 → Bool) :
+    a2JoinPrefixSuffix (fun i j => B i (a2PrefixPoint j))
+      (fun i j => B i (a2SuffixPoint j)) = B := by
+  funext i j
+  by_cases h : j.val < 5
+  · let p : Fin 5 := ⟨j.val, h⟩
+    have hj : a2PrefixPoint p = j := Fin.ext rfl
+    rw [← hj, a2JoinPrefixEntry]
+  · have hj := j.isLt
+    let p : Fin 14 := ⟨j.val - 5, by omega⟩
+    have he : a2SuffixPoint p = j := by
+      apply Fin.ext
+      change 5 + (j.val - 5) = j.val
+      omega
+    rw [← he, a2JoinSuffixEntry]
+
+def a2ColumnMarks {r n : Nat} (M : Fin r → Fin n → Bool) (j : Fin n) : Nat :=
+  (Finset.univ.filter fun i => M i j = true).card
+
+def a2NoCommonPair {r s : Nat} (A : Fin r → Fin 19 → Bool) (B : Fin s → Fin 19 → Bool)
+    (different : Fin r → Fin s → Prop) : Prop :=
+  ∀ i m, different i m → ∀ j k, j ≠ k →
+    ¬ (A i j = true ∧ B m j = true ∧ A i k = true ∧ B m k = true)
+
+/-- Local A2 constraints for the fixed A1; not a completed plane. -/
+structure A2FullConstraints (A : Fin 6 → Fin 19 → Bool) (B : Fin 37 → Fin 19 → Bool) : Prop where
+  row : ∀ i, (Finset.univ.filter fun j => B i j = true).card = 3
+  col : ∀ j, a2ColumnMarks B j = 9 - 2 * a2ColumnMarks A j
+  within : a2NoCommonPair B B (· ≠ ·)
+  across : a2NoCommonPair A B (fun _ _ => True)
+
+/-- Local constraints on the 518 unknown bits after fixing the five-column prefix. -/
+structure A2SuffixConstraints (A : Fin 6 → Fin 19 → Bool)
+    (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool) : Prop where
+  row : ∀ i, (Finset.univ.filter fun j => P i j = true).card +
+    (Finset.univ.filter fun j => T i j = true).card = 3
+  prefixCol : ∀ j, a2ColumnMarks P j = 9 - 2 * a2ColumnMarks A (a2PrefixPoint j)
+  suffixCol : ∀ j, a2ColumnMarks T j = 9 - 2 * a2ColumnMarks A (a2SuffixPoint j)
+  within : a2NoCommonPair (a2JoinPrefixSuffix P T) (a2JoinPrefixSuffix P T) (· ≠ ·)
+  across : a2NoCommonPair A (a2JoinPrefixSuffix P T) (fun _ _ => True)
+
+theorem a2SuffixConstraints_iff (A : Fin 6 → Fin 19 → Bool)
+    (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool) :
+    A2SuffixConstraints A P T ↔ A2FullConstraints A (a2JoinPrefixSuffix P T) := by
+  have hsum (i : Fin 37) := a2SplitRowCount (a2JoinPrefixSuffix P T i)
+  simp only [a2JoinPrefixEntry, a2JoinSuffixEntry] at hsum
+  constructor
+  · intro h
+    refine ⟨fun i => (hsum i).symm.trans (h.row i), ?_, h.within, h.across⟩
+    intro j
+    by_cases hj : j.val < 5
+    · let u : Fin 5 := ⟨j.val, hj⟩
+      have he : a2PrefixPoint u = j := Fin.ext rfl
+      rw [← he]
+      simpa only [a2ColumnMarks, a2JoinPrefixEntry] using h.prefixCol u
+    · have hlt := j.isLt
+      let u : Fin 14 := ⟨j.val - 5, by omega⟩
+      have he : a2SuffixPoint u = j := by
+        apply Fin.ext
+        change 5 + (j.val - 5) = j.val
+        omega
+      rw [← he]
+      simpa only [a2ColumnMarks, a2JoinSuffixEntry] using h.suffixCol u
+  · intro h
+    refine ⟨fun i => (hsum i).trans (h.row i), ?_, ?_, h.within, h.across⟩
+    · intro j
+      simpa only [a2ColumnMarks, a2JoinPrefixEntry] using h.col (a2PrefixPoint j)
+    · intro j
+      simpa only [a2ColumnMarks, a2JoinSuffixEntry] using h.col (a2SuffixPoint j)
+
+theorem weight19A2CompletionIff (A : Fin 6 → Fin 19 → Bool) (P : Fin 37 → Fin 5 → Bool) :
+    (∃ T, A2SuffixConstraints A P T) ↔
+      ∃ B, (∀ i j, B i (a2PrefixPoint j) = P i j) ∧ A2FullConstraints A B := by
+  constructor
+  · rintro ⟨T, hT⟩
+    exact ⟨a2JoinPrefixSuffix P T, a2JoinPrefixEntry P T, (a2SuffixConstraints_iff A P T).mp hT⟩
+  · rintro ⟨B, hP, hB⟩
+    let T := fun i j => B i (a2SuffixPoint j)
+    have he : P = fun i j => B i (a2PrefixPoint j) := by
+      funext i j
+      exact (hP i j).symm
+    have hr : a2JoinPrefixSuffix P T = B := by rw [he]; exact a2JoinExtractedParts B
+    exact ⟨T, (a2SuffixConstraints_iff A P T).mpr (hr.symm ▸ hB)⟩
+
+#print axioms a2JoinPrefixEntry
+#print axioms a2JoinSuffixEntry
+#print axioms a2JoinExtractedParts
+#print axioms a2SuffixConstraints_iff
+#print axioms weight19A2CompletionIff
+end LeftToSolveOrder10

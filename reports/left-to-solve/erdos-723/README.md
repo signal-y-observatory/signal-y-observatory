@@ -147,7 +147,13 @@ This describes the level order, not how to complete or prune a level.
 
 The theorem a2SplitRowCount separates the five prefix addresses from the fourteen remaining addresses and checks that their mark counts add back to the whole row count. The theorem weight19A2SuffixRowCount then checks that the remaining columns carry two marks on a row with a prefix mark, and three on a row with no prefix mark.
 
-These are row totals, not placements. Next, state the remaining 37-by-14 Boolean completion problem and check how its entries rejoin the fixed prefix.
+These are row totals, not placements.
+
+### The remaining A2 completion problem
+
+A2SuffixConstraints states the local problem on 37 by 14 unknown bits, with A1 and the first five A2 columns fixed. It requires row totals, the A1-derived totals in both sets of columns, and the no-shared-pair rules within A2 and between A1 and A2. The join reads every entry at its original column. The inverse splits any full A2 back into the same five and fourteen columns.
+
+The theorem weight19A2CompletionIff proves both directions: a locally valid completion of the fourteen columns gives a locally valid full A2 with that prefix, and every such full A2 supplies a completion. This neither establishes that a completion exists nor extends one to a plane. Next, express the no-shared-pair constraints as Boolean clauses on the remaining entries, substituting the fixed prefix and A1 values.
 
 ## What still has to rejoin
 
@@ -161,4 +167,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The sixty-nine named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The seventy-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
