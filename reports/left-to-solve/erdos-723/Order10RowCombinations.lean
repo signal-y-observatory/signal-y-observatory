@@ -789,3 +789,68 @@ theorem catalogWeightEqSupport (I : Fin 111 → Fin 111 → Bool)
 #print axioms catalogWeightEqSupport
 
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- The unsorted A1 block, retaining its original row and column addresses.
+Lexicographic normalization and the later SAT blocks are separate obligations. -/
+theorem weight19ProfileSuppliesA1
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hS : S.card = 19)
+    (hL : (Finset.univ.filter fun l => (S.filter fun p => I l p = true).card = 5).card = 6)
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true) :
+    ∃ row : Fin 6 ↪ Fin 111, ∃ col : Fin 19 ↪ Fin 111,
+      (∀ p, p ∈ S ↔ ∃ j, col j = p) ∧
+      (∀ i, (S.filter fun p => I (row i) p = true).card = 5) ∧
+      (∀ i, (Finset.univ.filter fun j => I (row i) (col j) = true).card = 5) ∧
+      (∀ i k, i ≠ k → ∀ j m, j ≠ m →
+        ¬ (I (row i) (col j) = true ∧ I (row k) (col j) = true ∧
+           I (row i) (col m) = true ∧ I (row k) (col m) = true)) := by
+  classical
+  let L := Finset.univ.filter fun l => (S.filter fun p => I l p = true).card = 5
+  have hcL : Fintype.card {l // l ∈ L} = 6 := by
+    rw [Fintype.card_coe]
+    exact hL
+  have hcS : Fintype.card {p // p ∈ S} = 19 := by
+    rw [Fintype.card_coe]
+    exact hS
+  let er : Fin 6 ≃ {l // l ∈ L} := (Fintype.equivFinOfCardEq hcL).symm
+  let ec : Fin 19 ≃ {p // p ∈ S} := (Fintype.equivFinOfCardEq hcS).symm
+  let r : Fin 6 ↪ Fin 111 := ⟨fun i => (er i).val,
+    fun _ _ h => er.injective (Subtype.ext h)⟩
+  let c : Fin 19 ↪ Fin 111 := ⟨fun j => (ec j).val,
+    fun _ _ h => ec.injective (Subtype.ext h)⟩
+  have rowFive (i : Fin 6) : (S.filter fun p => I (r i) p = true).card = 5 :=
+    (Finset.mem_filter.mp (er i).property).2
+  refine ⟨r, c, ?_, rowFive, ?_, ?_⟩
+  · intro p
+    constructor
+    · intro hp
+      let q : {p // p ∈ S} := ⟨p, hp⟩
+      exact ⟨ec.symm q, congrArg Subtype.val (ec.apply_symm_apply q)⟩
+    · rintro ⟨j, hj⟩
+      rw [← hj]
+      exact (ec j).property
+  · intro i
+    rw [← rowFive i]
+    apply Finset.card_bij (fun j _ => c j)
+    · intro j hj
+      exact Finset.mem_filter.mpr ⟨(ec j).property, (Finset.mem_filter.mp hj).2⟩
+    · intro j _ m _ heq
+      exact c.injective heq
+    · intro p hp
+      let q : {p // p ∈ S} := ⟨p, (Finset.mem_filter.mp hp).1⟩
+      have heq : c (ec.symm q) = p := congrArg Subtype.val (ec.apply_symm_apply q)
+      refine ⟨ec.symm q, ?_, heq⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+        rw [heq]
+        exact (Finset.mem_filter.mp hp).2⟩
+  · intro i k hik j m hjm h
+    obtain ⟨_, _, hu⟩ := hMeet (r i) (r k) (fun he => hik (r.injective he))
+    exact hjm (c.injective ((hu (c j) ⟨h.1, h.2.1⟩).trans
+      (hu (c m) ⟨h.2.2.1, h.2.2.2⟩).symm))
+
+#print axioms weight19ProfileSuppliesA1
+
+end LeftToSolveOrder10

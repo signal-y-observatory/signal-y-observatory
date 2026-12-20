@@ -39,7 +39,13 @@ Left to Solve already accepted the [primitive weight-19 profile](https://lefttos
 
 The catalog word adjoins the coefficient sum ahead of the 111 point entries. The lemmas catalogWordTail and catalogWeightEqSupport check that the point entries and their weight are the same as in this file. The accepted proof excludes a seven-point or larger intersection because the line and the word obtained by adding it would both be lighter than 19. Their sum is the original extended word, contradicting primitivity. Separate weight-12 and weight-16 exclusions are not needed to establish this profile. The weight-16 branch of the full plane proof remains separate.
 
-A standalone Lean 4.33.1 trust-zero replay combined the exact [merged proof source](https://github.com/lefttosolve2/open-math-agents/blob/517feb5d1c63764826a500ef6a01ad7b8ea88652/proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R2.H1.lean) with the [merged reduction](https://github.com/lefttosolve2/open-math-agents/blob/3da1c38ce546631fe49e93f4aaec3a2037b220f9/reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R2.lean) and its parent H4 declaration. Lean checked that supplying H2 would close the primitive weight-19 branch. It did not prove H2. The next step is to derive the first SAT block from the profile: six lines, nineteen support points, five incidences per line, and no pair of lines sharing two support points.
+A standalone Lean 4.33.1 trust-zero replay combined the exact [merged proof source](https://github.com/lefttosolve2/open-math-agents/blob/517feb5d1c63764826a500ef6a01ad7b8ea88652/proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R2.H1.lean) with the [merged reduction](https://github.com/lefttosolve2/open-math-agents/blob/3da1c38ce546631fe49e93f4aaec3a2037b220f9/reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R2.lean) and its parent H4 declaration. Lean checked that supplying H2 would close the primitive weight-19 branch. It did not prove H2. The first SAT block follows as shown below.
+
+## The first SAT block
+
+The theorem weight19ProfileSuppliesA1 takes the six five-point lines and the nineteen support points from the accepted profile. It indexes them as six rows and nineteen columns while retaining the corresponding original line and point. It checks that the columns cover precisely the original support, every row has five ones, and no two distinct rows share two ones. The last condition is the unique intersection of two lines, restricted to support points.
+
+This is the unsorted A1 block in [Section 3.1 of the published SAT proof](https://arxiv.org/html/2012.04715v1#S3.SS1). It does not prove that a lexicographically restricted SAT instance covers every such matrix, or that any of these matrices is impossible to complete. The next step is to use the accepted per-point identity outside the support to constrain A4, the other columns of the same six rows.
 
 ## What still has to rejoin
 
@@ -53,4 +59,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The twenty-six named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The twenty-seven named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
