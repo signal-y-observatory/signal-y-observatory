@@ -111,7 +111,13 @@ This accounts for column totals, not the placement of the ones or exclusion of a
 
 The theorem addressedOutsideRowCount partitions each original line's incidences between the support and its complement. The theorem weight19PairedOutsideRowCounts applies this to the same line addresses on both sides: A1 pairs with A4, A2 with A5, and A3 with A6. Their outside counts are 6, 8, and 10, since the corresponding inside counts are 5, 3, and 1 and each line has eleven points.
 
-This does not pick the outside entries or exclude a SAT case. Next, join the six blocks while checking the no-rectangle condition across the block boundaries.
+This does not pick the outside entries or exclude a SAT case.
+
+### The six blocks joined
+
+The definition weight19JoinedEntry reads the six blocks as one matrix. Lines are indexed in groups of 6, 37, and 68, and points in groups of 19 and 92. The theorem weight19JoinedNoRectangle proves that the assembled address maps are bijective: each original line and point occurs exactly once. If two distinct rows both marked two distinct columns, their original lines would meet at two distinct original points. This contradicts unique line intersection even when the marked entries cross block boundaries.
+
+This is the unsorted incidence matrix. It does not prove that the published list of top-block cases covers every possible matrix, or exclude any case. Next, justify the first sorting step on A1 while carrying the same point permutation through A2 and A3.
 
 ## What still has to rejoin
 
@@ -125,4 +131,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The fifty-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The fifty-six named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

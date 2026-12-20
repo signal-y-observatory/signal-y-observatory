@@ -1807,3 +1807,100 @@ theorem weight19PairedOutsideRowCounts
 #print axioms addressedOutsideRowCount
 #print axioms weight19PairedOutsideRowCounts
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+private def joinDisjointAddresses {A B C : Type*} (a : A ↪ C) (b : B ↪ C)
+    (hab : ∀ i j, a i ≠ b j) : (A ⊕ B) ↪ C where
+  toFun := Sum.elim a b
+  inj' := by
+    intro x y h
+    rcases x with x | x <;> rcases y with y | y
+    · exact congrArg Sum.inl (a.injective h)
+    · exact (hab x y h).elim
+    · exact (hab y x h.symm).elim
+    · exact congrArg Sum.inr (b.injective h)
+
+/-- Reindex incidence through injective line and point addresses. -/
+theorem addressedNoRectangle {R P : Type*}
+    (I : Fin 111 → Fin 111 → Bool)
+    (r : R ↪ Fin 111) (c : P ↪ Fin 111)
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (i m : R) (hi : i ≠ m) (j n : P) (hj : j ≠ n) :
+    ¬ (I (r i) (c j) = true ∧ I (r m) (c j) = true ∧
+       I (r i) (c n) = true ∧ I (r m) (c n) = true) := by
+  rintro ⟨hij, hmj, hin, hmn⟩
+  have hline : r i ≠ r m := fun h => hi (r.injective h)
+  obtain ⟨p, _, hunique⟩ := hMeet (r i) (r m) hline
+  exact hj (c.injective ((hunique (c j) ⟨hij, hmj⟩).trans
+    (hunique (c n) ⟨hin, hmn⟩).symm))
+
+/-- The six blocks, read through the original lines and points. -/
+def weight19JoinedEntry
+    (I : Fin 111 → Fin 111 → Bool)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (cIn : Fin 19 ↪ Fin 111) (cOut : Fin 92 ↪ Fin 111)
+    (i : Fin 6 ⊕ (Fin 37 ⊕ Fin 68)) (j : Fin 19 ⊕ Fin 92) : Bool :=
+  I (Sum.elim r1 (Sum.elim r2 r3) i) (Sum.elim cIn cOut j)
+
+/-- All original rows and columns occur exactly once, and the joined blocks forbid rectangles. -/
+theorem weight19JoinedNoRectangle
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (h1 : ∀ l, (S.filter fun p => I l p = true).card = 5 ↔ ∃ i, r1 i = l)
+    (h2 : ∀ l, (S.filter fun p => I l p = true).card = 3 ↔ ∃ i, r2 i = l)
+    (h3 : ∀ l, (S.filter fun p => I l p = true).card = 1 ↔ ∃ i, r3 i = l)
+    (hClass : ∀ l, (S.filter fun q => I l q = true).card = 1 ∨
+      (S.filter fun q => I l q = true).card = 3 ∨ (S.filter fun q => I l q = true).card = 5)
+    (cIn : Fin 19 ↪ Fin 111) (cOut : Fin 92 ↪ Fin 111)
+    (hcIn : ∀ p, p ∈ S ↔ ∃ j, cIn j = p)
+    (hcOut : ∀ p, p ∉ S ↔ ∃ j, cOut j = p)
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true) :
+    Function.Bijective (Sum.elim r1 (Sum.elim r2 r3)) ∧
+    Function.Bijective (Sum.elim cIn cOut) ∧
+    (∀ i m, i ≠ m → ∀ j n, j ≠ n →
+      ¬ (weight19JoinedEntry I r1 r2 r3 cIn cOut i j = true ∧
+         weight19JoinedEntry I r1 r2 r3 cIn cOut m j = true ∧
+         weight19JoinedEntry I r1 r2 r3 cIn cOut i n = true ∧
+         weight19JoinedEntry I r1 r2 r3 cIn cOut m n = true)) := by
+  classical
+  have d23 (i : Fin 37) (j : Fin 68) : r2 i ≠ r3 j := by
+    intro h
+    have a := (h2 (r2 i)).mpr ⟨i, rfl⟩
+    have b := (h3 (r2 i)).mpr ⟨j, h.symm⟩
+    omega
+  let r23 := joinDisjointAddresses r2 r3 d23
+  have d123 (i : Fin 6) (j : Fin 37 ⊕ Fin 68) : r1 i ≠ r23 j := by
+    intro h
+    have a := (h1 (r1 i)).mpr ⟨i, rfl⟩
+    rcases j with j | j
+    · have b := (h2 (r1 i)).mpr ⟨j, h.symm⟩
+      omega
+    · have b := (h3 (r1 i)).mpr ⟨j, h.symm⟩
+      omega
+  have dc (i : Fin 19) (j : Fin 92) : cIn i ≠ cOut j := by
+    intro h
+    exact ((hcOut (cIn i)).mpr ⟨j, h.symm⟩) ((hcIn (cIn i)).mpr ⟨i, rfl⟩)
+  let r := joinDisjointAddresses r1 r23 d123
+  let c := joinDisjointAddresses cIn cOut dc
+  refine ⟨⟨r.injective, ?_⟩, ⟨c.injective, ?_⟩, ?_⟩
+  · intro l
+    rcases hClass l with h | h | h
+    · obtain ⟨i, hi⟩ := (h3 l).mp h
+      exact ⟨Sum.inr (Sum.inr i), hi⟩
+    · obtain ⟨i, hi⟩ := (h2 l).mp h
+      exact ⟨Sum.inr (Sum.inl i), hi⟩
+    · obtain ⟨i, hi⟩ := (h1 l).mp h
+      exact ⟨Sum.inl i, hi⟩
+  · intro p
+    by_cases hp : p ∈ S
+    · obtain ⟨j, hj⟩ := (hcIn p).mp hp
+      exact ⟨Sum.inl j, hj⟩
+    · obtain ⟨j, hj⟩ := (hcOut p).mp hp
+      exact ⟨Sum.inr j, hj⟩
+  · exact fun i m hi j n hj => addressedNoRectangle I r c hMeet i m hi j n hj
+
+#print axioms addressedNoRectangle
+#print axioms weight19JoinedNoRectangle
+end LeftToSolveOrder10
