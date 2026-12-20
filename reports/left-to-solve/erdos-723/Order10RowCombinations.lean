@@ -854,3 +854,71 @@ theorem weight19ProfileSuppliesA1
 #print axioms weight19ProfileSuppliesA1
 
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+def profileLineDegree (I : Fin 111 → Fin 111 → Bool)
+    (S : Finset (Fin 111)) (p : Fin 111) (j : Nat) : Nat :=
+  (Finset.univ.filter fun l =>
+    (S.filter fun q => I l q = true).card = j ∧ I l p = true).card
+
+/-- The degree identity from the accepted profile bounds the size of each
+outside column in the same five-point rows used by A1. -/
+theorem outsideFivePointDegreeLeTwo
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (p : Fin 111) (hp : p ∉ S) :
+    profileLineDegree I S p 5 ≤ 2 := by
+  have h := hD p
+  rw [if_neg hp] at h
+  omega
+
+theorem outsideNoThreeFivePointLines
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (p : Fin 111) (hp : p ∉ S)
+    (i j k : Fin 111) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
+    (hi : (S.filter fun q => I i q = true).card = 5 ∧ I i p = true)
+    (hj : (S.filter fun q => I j q = true).card = 5 ∧ I j p = true)
+    (hk : (S.filter fun q => I k q = true).card = 5 ∧ I k p = true) : False := by
+  let U : Finset (Fin 111) := {i, j, k}
+  have hU : U.card = 3 := by simp [U, hij, hik, hjk]
+  have hSub : U ⊆ Finset.univ.filter (fun l =>
+      (S.filter fun q => I l q = true).card = 5 ∧ I l p = true) := by
+    intro l hl
+    have hm : l = i ∨ l = j ∨ l = k := by simpa [U] using hl
+    rcases hm with rfl | rfl | rfl
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hk⟩
+  have hLo := Finset.card_le_card hSub
+  change U.card ≤ profileLineDegree I S p 5 at hLo
+  have hHi := outsideFivePointDegreeLeTwo I S hD p hp
+  omega
+
+/-- A pair of distinct rows needs an outside intersection exactly when the
+pair has no intersection in the support. This keeps the source point. -/
+theorem outsidePairIntersectionIff
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (i j : Fin 111) (hij : i ≠ j) :
+    (∃! p, p ∉ S ∧ I i p = true ∧ I j p = true) ↔
+      ¬ ∃ p ∈ S, I i p = true ∧ I j p = true := by
+  obtain ⟨p, hpm, huniq⟩ := hMeet i j hij
+  constructor
+  · rintro ⟨q, ⟨hq, hqm⟩, _⟩ ⟨r, hr, hrm⟩
+    have heq : r = q := (huniq r hrm).trans (huniq q hqm).symm
+    exact hq (heq ▸ hr)
+  · intro h
+    refine ⟨p, ⟨fun hp => h ⟨p, hp, hpm⟩, hpm⟩, ?_⟩
+    intro q hq
+    exact huniq q hq.2
+
+#print axioms outsideFivePointDegreeLeTwo
+#print axioms outsideNoThreeFivePointLines
+#print axioms outsidePairIntersectionIff
+
+end LeftToSolveOrder10

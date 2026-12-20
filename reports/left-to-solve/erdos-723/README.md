@@ -45,7 +45,13 @@ A standalone Lean 4.33.1 trust-zero replay combined the exact [merged proof sour
 
 The theorem weight19ProfileSuppliesA1 takes the six five-point lines and the nineteen support points from the accepted profile. It indexes them as six rows and nineteen columns while retaining the corresponding original line and point. It checks that the columns cover precisely the original support, every row has five ones, and no two distinct rows share two ones. The last condition is the unique intersection of two lines, restricted to support points.
 
-This is the unsorted A1 block in [Section 3.1 of the published SAT proof](https://arxiv.org/html/2012.04715v1#S3.SS1). It does not prove that a lexicographically restricted SAT instance covers every such matrix, or that any of these matrices is impossible to complete. The next step is to use the accepted per-point identity outside the support to constrain A4, the other columns of the same six rows.
+This is the unsorted A1 block in [Section 3.1 of the published SAT proof](https://arxiv.org/html/2012.04715v1#S3.SS1). It does not prove that a lexicographically restricted SAT instance covers every such matrix, or that any of these matrices is impossible to complete. The same six rows continue outside the support in A4.
+
+## Outside the support: the A4 columns
+
+For a point outside the nineteen-point support, the accepted profile gives d3 + 2*d5 = 4, where dj counts the incident lines that meet the support in j points. Lean proves d5 is at most two and rules out any three distinct five-point lines through such a point. Thus the remaining columns of these same six rows can only be empty, singletons, or pairs.
+
+Lean also checks that two distinct lines meet in a unique point outside the support exactly when they do not meet inside it. In particular, for each pair of the six rows, A1 determines whether an A4 column contains that pair. This keeps the actual intersection point available rather than treating a compatible column as its witness. It does not yet give the full column multiplicity reconstruction or a SAT exclusion.
 
 ## What still has to rejoin
 
@@ -59,4 +65,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The twenty-seven named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The thirty named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
