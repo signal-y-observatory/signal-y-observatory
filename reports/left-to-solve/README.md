@@ -18,6 +18,6 @@ The [December 20, 2026 board](https://lefttosolve.com/board) audit counted 26,86
 
 | Problem | Checked here | Still open |
 | --- | --- | --- |
-| [Erdős 723, orders through 11](erdos-723/README.md) | Thirty-eight named Lean lemmas, including the outside column counts and the fixed-row permutation. | Rule out order 10 in Lean under the exact catalog statement. |
+| [Erdős 723, orders through 11](erdos-723/README.md) | Forty named Lean lemmas, including uniqueness of the outside block up to column order. | Rule out order 10 in Lean under the exact catalog statement. |
 
 This directory is our working record. A proof checked here is not a submission to Left to Solve. Track local verification, submission, and acceptance separately. Nothing in this section has been submitted there.

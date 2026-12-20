@@ -1,3 +1,4 @@
+import Mathlib.Data.Fintype.Powerset
 import Mathlib.Logic.Equiv.Sum
 import Mathlib.InformationTheory.Hamming
 import Mathlib.Data.ZMod.Basic
@@ -1168,5 +1169,158 @@ theorem a4PatternCountsGiveColumnPermutation
 
 #print axioms columnPatternBijection
 #print axioms a4PatternCountsGiveColumnPermutation
+
+end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+def a4Count (A : Fin 6 → Fin 92 → Bool) (s : Finset (Fin 6)) : Nat :=
+  (Finset.univ.filter fun p => a4ColumnPattern A p = s).card
+
+/-- Count columns by summing the multiplicities of the patterns selected by W. -/
+private theorem a4CountOnPatterns
+    (A : Fin 6 → Fin 92 → Bool) (W : Finset (Finset (Fin 6))) :
+    (∑ s ∈ W, a4Count A s) =
+      (Finset.univ.filter fun p => a4ColumnPattern A p ∈ W).card := by
+  classical
+  simp only [a4Count, Finset.card_filter]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro p _
+  by_cases hp : a4ColumnPattern A p ∈ W
+  · rw [if_pos hp, Finset.sum_eq_single (a4ColumnPattern A p)]
+    · simp
+    · intro s _ hne
+      simp [Ne.symm hne]
+    · exact fun hn => (hn hp).elim
+  · rw [if_neg hp, Finset.sum_eq_zero]
+    intro s hs
+    have hn : a4ColumnPattern A p ≠ s := by
+      intro h
+      apply hp
+      rw [h]
+      exact hs
+    simp [hn]
+
+private theorem a4CountZeroOfLarge
+    (A : Fin 6 → Fin 92 → Bool) (s : Finset (Fin 6))
+    (cap : ∀ p, (a4ColumnPattern A p).card ≤ 2) (hl : 2 < s.card) :
+    a4Count A s = 0 := by
+  have he : (Finset.univ.filter fun p => a4ColumnPattern A p = s) = ∅ := by
+    ext p
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+    intro hp
+    have h := cap p
+    rw [hp] at h
+    omega
+  simp [a4Count, he]
+
+private theorem cardTwoIsPair (s : Finset (Fin 6)) (h : s.card = 2) :
+    ∃ i j, i ≠ j ∧ s = {i, j} := by
+  have hpos : 0 < s.card := by omega
+  obtain ⟨i, hi⟩ := Finset.card_pos.mp hpos
+  have hc := Finset.card_erase_of_mem hi
+  have hh : 0 < (s.erase i).card := by omega
+  obtain ⟨j, hj⟩ := Finset.card_pos.mp hh
+  obtain ⟨hne, hjs⟩ := Finset.mem_erase.mp hj
+  refine ⟨i, j, hne.symm, ?_⟩
+  symm
+  apply Finset.eq_of_subset_of_card_le
+  · intro k hk
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+    rcases hk with rfl | rfl
+    · exact hi
+    · exact hjs
+  · rw [h]
+    simp [hne.symm]
+
+/-- Two-ones multiplicities and row totals determine all pattern counts,
+when larger patterns are forbidden and both blocks have 92 columns. -/
+theorem a4PatternCountsFromPairCounts
+    (A B : Fin 6 → Fin 92 → Bool)
+    (capA : ∀ p, (a4ColumnPattern A p).card ≤ 2)
+    (capB : ∀ p, (a4ColumnPattern B p).card ≤ 2)
+    (rows : ∀ i : Fin 6, (Finset.univ.filter fun p => A i p = true).card =
+      (Finset.univ.filter fun p => B i p = true).card)
+    (pairs : ∀ i j : Fin 6, i ≠ j → a4Count A {i, j} = a4Count B {i, j}) :
+    ∀ s, a4Count A s = a4Count B s := by
+  classical
+  have multi (s : Finset (Fin 6)) (h : 2 ≤ s.card) : a4Count A s = a4Count B s := by
+    by_cases he : s.card = 2
+    · obtain ⟨i, j, hne, rfl⟩ := cardTwoIsPair s he
+      exact pairs i j hne
+    · rw [a4CountZeroOfLarge A s capA (by omega), a4CountZeroOfLarge B s capB (by omega)]
+  have single (i : Fin 6) : a4Count A {i} = a4Count B {i} := by
+    let W : Finset (Finset (Fin 6)) := Finset.univ.filter fun s => i ∈ s
+    have hmem : ({i} : Finset (Fin 6)) ∈ W := by simp [W]
+    have ha := a4CountOnPatterns A W
+    have hb := a4CountOnPatterns B W
+    simp only [W, Finset.mem_filter, Finset.mem_univ, true_and, a4ColumnPattern] at ha hb
+    change (∑ s ∈ W, a4Count A s) = (Finset.univ.filter fun p => A i p = true).card at ha
+    change (∑ s ∈ W, a4Count B s) = (Finset.univ.filter fun p => B i p = true).card at hb
+    rw [← Finset.add_sum_erase W _ hmem] at ha hb
+    have hrest : (∑ s ∈ W.erase {i}, a4Count A s) =
+        ∑ s ∈ W.erase {i}, a4Count B s := by
+      apply Finset.sum_congr rfl
+      intro s hs
+      obtain ⟨hn, hm⟩ := Finset.mem_erase.mp hs
+      have hi : i ∈ s := (Finset.mem_filter.mp hm).2
+      apply multi s
+      by_contra hlt
+      apply hn
+      symm
+      apply Finset.eq_of_subset_of_card_le
+      · simpa using hi
+      · rw [Finset.card_singleton]
+        omega
+    have hr := rows i
+    omega
+  have nonempty (s : Finset (Fin 6)) (hs : s ≠ ∅) : a4Count A s = a4Count B s := by
+    by_cases h : 2 ≤ s.card
+    · exact multi s h
+    · have hh : s.card = 1 := by
+        have hp := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hs)
+        omega
+      obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hh
+      exact single i
+  have empty : a4Count A ∅ = a4Count B ∅ := by
+    let W : Finset (Finset (Fin 6)) := Finset.univ
+    have hmem : (∅ : Finset (Fin 6)) ∈ W := Finset.mem_univ _
+    have ha : (∑ s ∈ W, a4Count A s) = 92 := by
+      simpa [W] using a4CountOnPatterns A W
+    have hb : (∑ s ∈ W, a4Count B s) = 92 := by
+      simpa [W] using a4CountOnPatterns B W
+    rw [← Finset.add_sum_erase W _ hmem] at ha hb
+    have hrest : (∑ s ∈ W.erase ∅, a4Count A s) = ∑ s ∈ W.erase ∅, a4Count B s := by
+      apply Finset.sum_congr rfl
+      intro s hs
+      exact nonempty s (Finset.mem_erase.mp hs).1
+    omega
+  intro s
+  by_cases h : s = ∅
+  · simpa [h] using empty
+  · exact nonempty s h
+
+/-- Two outside blocks with the same inside block are equal up to column
+reordering, under the stated degree and pair-pattern conditions. -/
+theorem sameA1GivesA4Permutation
+    (X : Fin 6 → Fin 19 → Bool) (A B : Fin 6 → Fin 92 → Bool)
+    (capA : ∀ p, (a4ColumnPattern A p).card ≤ 2)
+    (capB : ∀ p, (a4ColumnPattern B p).card ≤ 2)
+    (rowsA : ∀ i, (Finset.univ.filter fun p => A i p = true).card = 6)
+    (rowsB : ∀ i, (Finset.univ.filter fun p => B i p = true).card = 6)
+    (pairsA : ∀ i j : Fin 6, i ≠ j → a4Count A {i, j} =
+      if ∃ p : Fin 19, X i p = true ∧ X j p = true then 0 else 1)
+    (pairsB : ∀ i j : Fin 6, i ≠ j → a4Count B {i, j} =
+      if ∃ p : Fin 19, X i p = true ∧ X j p = true then 0 else 1) :
+    ∃ e : Equiv.Perm (Fin 92), ∀ i j, A i j = B i (e j) := by
+  exact a4PatternCountsGiveColumnPermutation A B
+    (a4PatternCountsFromPairCounts A B capA capB
+      (fun i => (rowsA i).trans (rowsB i).symm)
+      (fun i j h => (pairsA i j h).trans (pairsB i j h).symm))
+
+#print axioms a4PatternCountsFromPairCounts
+#print axioms sameA1GivesA4Permutation
 
 end LeftToSolveOrder10

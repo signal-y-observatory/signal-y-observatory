@@ -63,7 +63,13 @@ Lean checks the resulting counts: if there are (d) two-one columns, there are (3
 
 The theorem columnPatternBijection matches columns within each exact pattern. It combines those matches into a bijection between the complete column sets. The theorem a4PatternCountsGiveColumnPermutation specializes this to six rows and 92 columns: if the multiplicities agree for every subset of rows, there is a permutation of columns that preserves every Boolean entry with the row index held fixed. Equal column sizes alone do not suffice.
 
-This checks the reordering step for A4. It does not yet show that two completions of the same A1 block meet the equal-multiplicity hypothesis in one Lean statement, or that the published SAT instances cover all possibilities.
+This checks the reordering step for A4. The next result proves the equal-multiplicity hypothesis from the same A1 block. It does not establish that the published SAT instances cover all possibilities.
+
+### A1 determines A4 up to a column permutation
+
+The theorem a4PatternCountsFromPairCounts checks that the paired patterns and the row totals force every remaining pattern count. For a singleton pattern on one row, subtract all paired patterns using that row from its row total. The empty pattern is then the total number of columns minus the nonempty patterns.
+
+The theorem sameA1GivesA4Permutation makes the handoff explicit. Give it the same six-by-nineteen A1 block and two six-by-ninety-two A4 candidates. Each A4 row must have six ones; each column may have at most two; a pair pattern occurs once if those rows do not meet in A1 and otherwise not at all. Lean proves the candidates agree after a permutation of the outside columns alone. These are the row, column, and pair conditions derived above. This is uniqueness up to reordering, not existence of a completion or a proof that the SAT search exhausts all cases.
 
 ## What still has to rejoin
 
@@ -77,4 +83,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The thirty-eight named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The forty named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
