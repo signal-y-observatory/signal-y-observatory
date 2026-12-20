@@ -1,6 +1,6 @@
 # Proof-first architecture for recoverable observation
 
-Signal Y is a working harness for recoverable observation. A person or an agent can use language to state the problem, suggest a move, or ask what evidence is missing. The harness doesn't choose the move. It checks what can go into the verified record.
+This is a working harness. A person or an agent can use language to state the problem, suggest a move, or ask what evidence is missing. The harness doesn't choose the move. It checks what can go into the verified record.
 
 Think of a climbing harness. It doesn't tell you which hold to try. If a hold won't take your weight, you can come back to your last secure point and try another route. You don't have to change where you're going, and you don't have to pretend the route works.
 
