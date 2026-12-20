@@ -1,3 +1,4 @@
+import Mathlib.InformationTheory.Hamming
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -762,5 +763,29 @@ theorem oddToggleLineNotWeightEight
 #print axioms nonzeroEvenSupportLowerBound
 #print axioms toggleLineCoefficientSum
 #print axioms oddToggleLineNotWeightEight
+
+end LeftToSolveOrder10
+
+namespace LeftToSolveOrder10
+
+def catalogWord (I : Fin 111 → Fin 111 → Bool)
+    (a : Fin 111 → ZMod 2) : Fin 112 → ZMod 2 :=
+  Fin.cons (∑ l, a l) (fun p : Fin 111 => ∑ l, a l *
+    (if I l p = true then 1 else 0))
+
+theorem catalogWordTail (I : Fin 111 → Fin 111 → Bool)
+    (a : Fin 111 → ZMod 2) (p : Fin 111) :
+    catalogWord I a p.succ = binaryCombination I a p := by
+  simp only [catalogWord, Fin.cons_succ, binaryCombination, binaryRow]
+
+theorem catalogWeightEqSupport (I : Fin 111 → Fin 111 → Bool)
+    (a : Fin 111 → ZMod 2) :
+    hammingNorm (fun p : Fin 111 => catalogWord I a p.succ) = supportSize I a := by
+  have hb : ∀ z : ZMod 2, z ≠ 0 ↔ z = 1 := by decide
+  simp only [hammingNorm, catalogWordTail, supportSize, hb]
+
+
+#print axioms catalogWordTail
+#print axioms catalogWeightEqSupport
 
 end LeftToSolveOrder10

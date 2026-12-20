@@ -31,7 +31,15 @@ Lean now checks the two incidence totals from the geometry for any 19-point supp
 
 Lean checks that adding a line word changes the weight from 19 to 30 minus twice the intersection size. An odd word can meet a line in 1, 3, 5, 7, 9, or 11 points. The last three would give a word of weight 16, 12, or 8, respectively. The theorem weight19LineCeilingFromExclusions proves the ceiling if those three outcomes are excluded for the line being added.
 
-The [published classification](https://arxiv.org/html/2012.04715v1#S2.SS2) distinguishes oval, 16-type, and primitive weight-19 words. Lean now rules out weight 8. Pick one support point of a nonzero even row combination. Each of the eleven lines through it must contain another support point because its intersection with the word is even. The second points are distinct because two points determine a unique line. Including the starting point gives at least twelve. Adding a line to an odd combination gives an even one, so the eleven-point intersection of a weight-19 word is impossible. The weight-12 and weight-16 branches remain open here; the next step is to show that a weight-12 support is a hyperoval (every line meets it in zero or two points).
+The [published classification](https://arxiv.org/html/2012.04715v1#S2.SS2) distinguishes oval, 16-type, and primitive weight-19 words. Lean now rules out weight 8. Pick one support point of a nonzero even row combination. Each of the eleven lines through it must contain another support point because its intersection with the word is even. The second points are distinct because two points determine a unique line. Including the starting point gives at least twelve. Adding a line to an odd combination gives an even one, so the eleven-point intersection of a weight-19 word is impossible. The next section records a stronger argument for the primitive case.
+
+## The accepted profile and the open contradiction
+
+Left to Solve already accepted the [primitive weight-19 profile](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R2.H1), proved by [denstu473 in PR #174042](https://github.com/lefttosolve2/open-math-agents/pull/174042). It gives the one-, three-, and five-point intersections, their counts, a per-point identity, and orthogonality to every vector orthogonal to the incidence rows. It is a checked step on the Boolean-incidence route, not a solution of order 10.
+
+The catalog word adjoins the coefficient sum ahead of the 111 point entries. The lemmas catalogWordTail and catalogWeightEqSupport check that the point entries and their weight are the same as in this file. The accepted proof excludes a seven-point or larger intersection because the line and the word obtained by adding it would both be lighter than 19. Their sum is the original extended word, contradicting primitivity. Separate weight-12 and weight-16 exclusions are not needed to establish this profile. The weight-16 branch of the full plane proof remains separate.
+
+A standalone Lean 4.33.1 trust-zero replay combined the exact [merged proof source](https://github.com/lefttosolve2/open-math-agents/blob/517feb5d1c63764826a500ef6a01ad7b8ea88652/proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R2.H1.lean) with the [merged reduction](https://github.com/lefttosolve2/open-math-agents/blob/3da1c38ce546631fe49e93f4aaec3a2037b220f9/reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R2.lean) and its parent H4 declaration. Lean checked that supplying H2 would close the primitive weight-19 branch. It did not prove H2. The next step is to derive the first SAT block from the profile: six lines, nineteen support points, five incidences per line, and no pair of lines sharing two support points.
 
 ## What still has to rejoin
 
@@ -45,4 +53,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The twenty-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The twenty-six named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
