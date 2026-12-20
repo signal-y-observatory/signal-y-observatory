@@ -1,33 +1,46 @@
 # Signal Y: Proof-first architecture for recoverable observation
 
-Signal Y is a working harness for recoverable observation. A person or a general-purpose agent can use language to state the problem, propose the next move, and ask what evidence is missing. Signal Y guides that work without replacing the agent’s execution loop.
+Signal Y is a working harness for recoverable observation. A person or an agent can use language to state the problem, suggest a move, or ask what evidence is missing. The harness doesn't choose the move. It checks what can go into the verified record.
 
-A move enters the verified record only when Lean checks it against the rules formalized for the problem. The move must respect the locked relation, the witness must establish that exact step, and the record must account for any alternatives left by projection. If the move opens a smaller problem, keep the evidence that links it back to the original. If the evidence is missing, leave the step open and continue from the last checked result.
+Think of a climbing harness. It doesn't tell you which hold to try. If a hold won't take your weight, you can come back to your last secure point and try another route. You don't have to change where you're going, and you don't have to pretend the route works.
+
+In Signal Y, **pin what stays fixed** and name the result you're working toward. Lean checks proposed moves against the rules written for that problem. A move belongs in the verified record only if it respects the pinned relation, the evidence establishes that exact step, and the record accounts for alternatives that still fit after a projection. If the evidence stops, the checked record stays where it is.
+
+## Example
+
+Pin `B − A = 2` for `A = -1` and `B = 1`. Shift both points by `-4`. The new pair is `(-5, -3)`, and the signed difference is still `2`. Both points moved; the relationship didn't.
+
+A correct proof about another pair with difference `3` is still correct math. It just doesn't answer this question. And if two paths give the same reading, that reading doesn't tell you which path was taken.
+
+## How the work moves
+
+**Orbit toward the eventuality. If a step won’t go through, audit why.** Start from the last checked result and find the first step you can't account for. If the missing evidence needs work of its own, give that smaller problem its own pin, scope, and gate. Use the same process there. Then bring its evidence back to the **same gate** in the original problem. The goal hasn't changed, and the smaller proof only counts if it establishes what that gate asked for.
+
+That's the recursion: a blocked step becomes a smaller problem without replacing the one you started with. Another route may still be open. An audit can also show that a route can't work under the current rules.
+
+<details>
+<summary>Follow a nested replay</summary>
+
+The [finite ternary replay](tools/proof-view/LAYER-EVIDENCE.md) keeps two histories distinct: `202 → 40 → 13 → 1` and `202 → 40 → 1`. Both end at `1`. If the witness for `40 → 13` is withheld on the first route, that replay keeps `202 → 40` and stops there. Reaching `1` by the other route doesn't supply the missing witness.
+
+In the workflow, the smaller problem would be to establish that exact `40 → 13` step. If its evidence fits the original gate, the first route can continue from `40`. A statement that merely gets you to `1` doesn't do that job.
+
+The [nested-gate Lean proof](SignalY/ProofViewNestedGate.lean) checks the handoff in this model: the next step uses the exact point and carrier produced by the first, and the chain keeps its origin. The [architecture](ARCHITECTURE.md) describes what the record must retain: the affine relation, the witness for the exact step, and the alternatives that still fit after projection. These are checks of the stated model, not a claim that the viewer runs the whole workflow.
+
+</details>
 
 ## Working language
 
 - **Pin:** Say what stays fixed while the work moves.
-- **Eventuality:** Name the result you’re working toward. It’s the goal, not a promise.
+- **Eventuality:** Name the result you're working toward. It's the goal, not a promise.
 - **Bound the problem:** Set the constraints, preconditions, and success conditions (CPS): what may change, what has to be true to start, and what counts as done.
-- **Gate the step:** Check the evidence for this move. If it’s missing or doesn’t fit the problem, don’t advance the checkpoint.
+- **Gate the step:** Check the evidence for this move. If it's missing or doesn't fit the problem, don't advance the checkpoint.
 - **Orbit:** Start where you are and follow the next supported moves toward the eventuality.
-- **Audit:** If the work stops, find the first step you can’t account for and find out why.
+- **Audit:** If the work stops, find the first step you can't account for and find out why.
 - **Recover:** Follow the retained evidence back to the source. A source that merely fits the result is still only a candidate.
-- **C:** Continue from the last checked checkpoint under the same pin. It doesn’t mean publish.
+- **C:** Tell the person or agent to continue from the last checked checkpoint under the same pin. It doesn't mean publish.
 
-One word can be enough when the record already holds the rest. Saying **C** doesn’t restate the problem, the rules, or the last step. It tells the agent where to pick up. Language drives the work; Lean checks the claims that enter the verified record.
-
-## Example
-
-Pin `B − A = 2` for `A = -1` and `B = 1`. Shift both points by `-4`. The new pair is `(-5, -3)` and the difference is still `2`. That’s what **same pin** means here: a common shift moves both points without changing their signed difference.
-
-A correct proof about another pair with difference `3` doesn’t pass this gate. It answers a different question. And if a projection makes two sources look the same, that reading alone can’t say which source produced it. The original witness still matters.
-
-## How the work moves
-
-**Orbit toward the eventuality. If a step won’t go through, audit why.** Keep the last checked result and name what’s missing. If that missing piece needs work of its own, make it a smaller problem with its own pin and gate. Use the same loop there. Bring the evidence back to the original gate when you have it, without changing the original goal. Sometimes the audit shows that the route can't work under the current rules. That's a result too, not a reason to mark the move as passed.
-
-That’s the **sterile environment**: the original request, the attempts, and the verified steps stay in their own lanes. A smaller problem can help solve a larger one, but its proof only carries over when the connection is shown. The [architecture](ARCHITECTURE.md) explains what each lane needs to retain: the affine relation, the witness for the exact step, and the alternatives that still fit after projection.
+One word can be enough when the record already holds the rest. The original request, the attempts, and the verified steps stay in their own lanes. That’s what **sterile environment** means here: a proposal stays a proposal until the evidence fits, and a proof doesn't move from one problem to another without a shown connection.
 
 ## Proofs and examples
 
