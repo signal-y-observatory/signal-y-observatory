@@ -1,0 +1,30 @@
+# Erdős 723: projective planes of order at most 11
+
+## Held statement
+
+[Left to Solve's exact target](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11) is that the order of every finite projective plane of order at most 11 is a prime power. This is the bounded known result, not the general prime-power conjecture. The site's reductions already handle order 6. Its [remaining order-10 obligation](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11.R2.H3) asks for a Lean proof that no such plane exists.
+
+## Checked
+
+[Order10RowCombinations.lean](Order10RowCombinations.lean) takes the line-size and unique-intersection conditions on a Boolean incidence table indexed by 111 lines and 111 points. It checks:
+
+1. A row has 11 ones. Two distinct rows have exactly one common one.
+2. Over the binary field, every pair of rows has dot product 1.
+3. For two binary combinations of the rows, the dot product is the product of their coefficient sums in the binary field.
+4. A combination with even coefficient parity is orthogonal to every row combination.
+
+These are consequences of the incidence hypotheses, not a proof that the incidence table can or cannot exist. Parity does not determine the exact number of nonzero coordinates. In particular, it does not exclude a codeword of weight 19.
+
+## What still has to rejoin
+
+The [published SAT proof](https://arxiv.org/abs/2012.04715) and the [certificate archive](https://uwaterloo.ca/mathcheck/download/projective-plane-proofs) supply separate evidence. The path from the Lean incidence hypotheses to the precise Boolean instances, the coverage of their cases, and a Lean-checked use of the necessary exclusions are not established by this file. Keep the full order-10 goal open.
+
+## Replay
+
+This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used by [Formal Conjectures at revision `9097e2f`](https://github.com/google-deepmind/formal-conjectures/commit/9097e2f90e66d2f6244209cb1c07f7120d17ec53). From that checkout, after preparing its dependencies:
+
+```sh
+lake env lean --trust=0 /path/to/Order10RowCombinations.lean
+```
+
+The four declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

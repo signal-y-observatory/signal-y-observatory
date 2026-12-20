@@ -1,0 +1,133 @@
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Logic.ExistsUnique
+import Mathlib.Data.Finset.Card
+
+namespace LeftToSolveOrder10
+
+/-- The exact incidence hypotheses imply the row-intersection counts used
+to pass to the binary incidence code. This is not a nonexistence proof. -/
+theorem rowIntersectionCount
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (l m : Fin 111) :
+    (Finset.univ.filter fun p => incidence l p = true ∧ incidence m p = true).card =
+      if l = m then 11 else 1 := by
+  by_cases h : l = m
+  · subst m
+    simpa using rowSize l
+  · obtain ⟨p, hp, uniq⟩ := uniqueMeet l m h
+    have hsing :
+        (Finset.univ.filter fun q => incidence l q = true ∧ incidence m q = true) =
+          {p} := by
+      ext q
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      constructor
+      · exact uniq q
+      · intro hq
+        exact hq.symm ▸ hp
+    simp [hsing, h]
+
+#print axioms rowIntersectionCount
+
+end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+/-- Every pair of incidence rows has dot product 1 over the binary field. -/
+theorem rowDotProduct
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (l m : Fin 111) :
+    (∑ p : Fin 111, (if incidence l p then (1 : ZMod 2) else 0) *
+      (if incidence m p then (1 : ZMod 2) else 0)) = 1 := by
+  calc
+    _ = ∑ p ∈ Finset.univ.filter (fun p => incidence l p = true ∧ incidence m p = true),
+        (1 : ZMod 2) := by
+      rw [Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro p _
+      cases hl : incidence l p <;> cases hm : incidence m p <;> simp_all
+    _ = 1 := by
+      simp only [Finset.sum_const, nsmul_one]
+      rw [rowIntersectionCount incidence rowSize uniqueMeet l m]
+      split <;> decide
+
+#print axioms rowDotProduct
+
+end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+def binaryRow (incidence : Fin 111 → Fin 111 → Bool) (l p : Fin 111) : ZMod 2 :=
+  if incidence l p then 1 else 0
+
+def binaryCombination (incidence : Fin 111 → Fin 111 → Bool)
+    (c : Fin 111 → ZMod 2) (p : Fin 111) : ZMod 2 :=
+  ∑ l, c l * binaryRow incidence l p
+
+theorem combinationDotProduct
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (a b : Fin 111 → ZMod 2) :
+    (∑ p, binaryCombination incidence a p * binaryCombination incidence b p) =
+      (∑ l, a l) * (∑ m, b m) := by
+  calc
+    _ = ∑ p, ∑ l, ∑ m, (a l * b m) *
+        (binaryRow incidence l p * binaryRow incidence m p) := by
+      apply Finset.sum_congr rfl
+      intro p _
+      unfold binaryCombination
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro l _
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro m _
+      ac_rfl
+    _ = ∑ l, ∑ m, ∑ p, (a l * b m) *
+        (binaryRow incidence l p * binaryRow incidence m p) := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro l _
+      exact Finset.sum_comm
+    _ = ∑ l, ∑ m, a l * b m := by
+      apply Finset.sum_congr rfl
+      intro l _
+      apply Finset.sum_congr rfl
+      intro m _
+      rw [← Finset.mul_sum]
+      have h : (∑ p, binaryRow incidence l p * binaryRow incidence m p) = 1 :=
+        rowDotProduct incidence rowSize uniqueMeet l m
+      rw [h, mul_one]
+    _ = _ := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro l _
+      rw [Finset.mul_sum]
+
+theorem evenCombinationOrthogonal
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (a b : Fin 111 → ZMod 2) (ha : (∑ l, a l) = 0) :
+    (∑ p, binaryCombination incidence a p * binaryCombination incidence b p) = 0 := by
+  rw [combinationDotProduct incidence rowSize uniqueMeet a b, ha, zero_mul]
+
+#print axioms combinationDotProduct
+#print axioms evenCombinationOrthogonal
+
+end LeftToSolveOrder10

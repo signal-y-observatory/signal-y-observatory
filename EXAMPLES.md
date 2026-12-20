@@ -50,4 +50,8 @@ The Lean files check the specified finite, algebraic, or code-transfer statement
 
 [Ramanujan: The Shape of Mathematical Thought](RAMANUJAN.md) is a separate reading path, with its own formula examples and declaration register.
 
+## External problem intake
+
+[Left to Solve](reports/left-to-solve/README.md) keeps the original statements, checked work, and remaining obligations together. The first entry follows [Erdős 723](reports/left-to-solve/erdos-723/README.md) to the order-10 case.
+
 [Verification record](VERIFICATION.md) · [Architecture](ARCHITECTURE.md) · [Repository overview](README.md)

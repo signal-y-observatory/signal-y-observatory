@@ -1,0 +1,23 @@
+# Left to Solve
+
+**Eventuality: nothing left to solve.**
+
+The scope is the full mathematics intake from [Left to Solve](https://lefttosolve.com/board), fixed to a dated inventory. New entries belong to the next intake. The eventuality names the goal; it does not promise a route to every result.
+
+## Constraints, preconditions, and success conditions
+
+- **Constraints.** Work down the inventory one original problem at a time. Keep its source, exact statement, and hypotheses. Reuse an existing proof only where it matches. If we split a problem, keep the proof that the pieces cover the original and check the step that joins them again.
+- **Preconditions.** Record the problem ID and statement revision. Check the source, accepted and pending work, and existing reductions. Name what is missing: a faithful statement, a proof or refutation, a Lean proof of a known result, or a link from a checked piece back to the original claim.
+- **Success conditions.** Close a problem only when the record can lead back to its original question and show what resolves it. Formalization alone is not a solution. A true claim about one piece does not settle the whole. A blocked or pending item remains open. The intake is complete only when every entry is accounted for and none has an unresolved obligation.
+
+Work at each checkpoint: pin the whole problem, check the parts, then check what follows when they rejoin. A reduction is a route into a problem, not another solved problem. Keep the reason a route stopped so the next pass can start there.
+
+## Intake record
+
+The [December 20, 2026 board](https://lefttosolve.com/board) audit counted 26,866 remaining top-level targets: 18,654 open with Lean statements, 7,927 open without them, and 285 known results missing checked proofs. These are audit counts, not a frozen per-entry inventory. The board changes; the dated inventory still needs to be recorded.
+
+| Problem | Checked here | Still open |
+| --- | --- | --- |
+| [Erdős 723, orders through 11](erdos-723/README.md) | Four Lean lemmas about the incidence rows of a hypothetical order-10 plane. | Rule out order 10 in Lean under the exact catalog statement. |
+
+This directory is our working record. A proof checked here is not a submission to Left to Solve. Track local verification, submission, and acceptance separately. Nothing in this section has been submitted there.
