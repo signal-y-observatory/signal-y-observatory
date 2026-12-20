@@ -1,38 +1,33 @@
 # Signal Y: Proof-first architecture for recoverable observation
 
-Signal Y was designed from the start as a general-purpose agent harness driven by language and bounded by Lean proofs. A person or an AI can use words to state the problem, say what must stay fixed, and propose the next move. Those words direct the work: they can ask the harness to continue from the last verified step, propose a different route, or ask what evidence is missing. They are not just a description written after the math is done.
+Signal Y is a working harness for recoverable observation. A person or a general-purpose agent can use language to state the problem, propose the next move, and ask what evidence is missing. Signal Y guides that work without replacing the agent’s execution loop.
 
-To count as verified, a proposed move has to be expressed in the mathematical model and checked against the original problem. The geometry, the witness for the specific step, and the alternatives still compatible with the observation must agree under the same locked relation. A new comparison can build on a checked result, but it has to keep the evidence that links it back. If the wording is ambiguous or the evidence is missing, the proposal stays open and the last verified result still stands.
+A move enters the verified record only when Lean checks it against the rules formalized for the problem. The move must respect the locked relation, the witness must establish that exact step, and the record must account for any alternatives left by projection. If the move opens a smaller problem, keep the evidence that links it back to the original. If the evidence is missing, leave the step open and continue from the last checked result.
 
-The same way of working can be used across different problems, each with its own mathematical rules. That is what makes it general. What counts as verified is still specific to the problem. The public viewer below demonstrates the boundary with integer inputs; it does not translate arbitrary English into Lean.
+## Working language
 
-## Core primitive
+- **Pin:** Say what stays fixed while the work moves.
+- **Eventuality:** Name the result you’re working toward. It’s the goal, not a promise.
+- **Bound the problem:** Set the constraints, preconditions, and success conditions (CPS): what may change, what has to be true to start, and what counts as done.
+- **Gate the step:** Check the evidence for this move. If it’s missing or doesn’t fit the problem, don’t advance the checkpoint.
+- **Orbit:** Start where you are and follow the next supported moves toward the eventuality.
+- **Audit:** If the work stops, find the first step you can’t account for and find out why.
+- **Recover:** Follow the retained evidence back to the source. A source that merely fits the result is still only a candidate.
+- **C:** Continue from the last checked checkpoint under the same pin. It doesn’t mean publish.
 
-The framework starts from one locked affine displacement:
-
-**B − A = r**
-
-A and B are points in a shared affine carrier; r is their displacement. Changing the coordinate origin leaves r unchanged. An admissible movement preserves this relation (or nests a successor that retains the witness linking it to the parent) under the proved transport, recovery, and projection properties. Lean declarations define the boundary; they are not optional audits after the fact.
+One word can be enough when the record already holds the rest. Saying **C** doesn’t restate the problem, the rules, or the last step. It tells the agent where to pick up. Language drives the work; Lean checks the claims that enter the verified record.
 
 ## Example
 
-For `A = -1` and `B = 1`, the difference is `2`. A common shift of `-4` moves the points to `-5` and `-3`. The difference is still `2`.
+Pin `B − A = 2` for `A = -1` and `B = 1`. Shift both points by `-4`. The new pair is `(-5, -3)` and the difference is still `2`. That’s what **same pin** means here: a common shift moves both points without changing their signed difference.
 
-The [viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) takes `A B r shift`. Lean accepts `-1 1 2 -4` and rejects `-1 1 3 -4`. The shift is the same. The claim about the difference is not.
+A correct proof about another pair with difference `3` doesn’t pass this gate. It answers a different question. And if a projection makes two sources look the same, that reading alone can’t say which source produced it. The original witness still matters.
 
-## Commands
+## How the work moves
 
-Lean build (repository root):
+**Orbit toward the eventuality. If a step won’t go through, audit why.** Keep the last checked result and name what’s missing. If that missing piece needs work of its own, make it a smaller problem with its own pin and gate. Use the same loop there. Bring the evidence back to the original gate when you have it, without changing the original goal. Sometimes the audit shows that the route can't work under the current rules. That's a result too, not a reason to mark the move as passed.
 
-```sh
-lake build
-```
-
-Windows viewer (requires Rust and the repository's Lean toolchain):
-
-```powershell
-cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referent-balls
-```
+That’s the **sterile environment**: the original request, the attempts, and the verified steps stay in their own lanes. A smaller problem can help solve a larger one, but its proof only carries over when the connection is shown. The [architecture](ARCHITECTURE.md) explains what each lane needs to retain: the affine relation, the witness for the exact step, and the alternatives that still fit after projection.
 
 ## Proofs and examples
 
@@ -42,6 +37,30 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 - **Broadcast channels:** [from deterministic projection to public feedback](EXAMPLES.md#broadcast-channels).
 
 The [example index](EXAMPLES.md) gives the order, the question each example answers, and its proof scope. The integer viewer checks displacement only; ternary source recovery is a separate replay. The [verification record](VERIFICATION.md) distinguishes historical builds from separately replayed proofs.
+
+<details>
+<summary>Build the Lean proofs</summary>
+
+From the repository root:
+
+```sh
+lake build
+```
+
+</details>
+
+<details>
+<summary>Windows viewer</summary>
+
+The [viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) takes `A B r shift`. Lean accepts `-1 1 2 -4` and rejects `-1 1 3 -4`. The shift is the same. The claim about the difference is not.
+
+Run from the repository root (requires Rust and the repository's Lean toolchain):
+
+```powershell
+cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referent-balls
+```
+
+</details>
 
 <a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
 <a name="start-here-one-relation-five-stops"></a>
