@@ -1741,3 +1741,69 @@ theorem weight19A6ColumnCount
 
 #print axioms weight19A6ColumnCount
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- Count the outside entries at the retained addresses of a single original line. -/
+theorem addressedOutsideRowCount
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (c : Fin 92 ↪ Fin 111) (hc : ∀ p, p ∉ S ↔ ∃ j, c j = p)
+    (l : Fin 111) :
+    (Finset.univ.filter fun j => I l (c j) = true).card +
+        (S.filter fun p => I l p = true).card =
+      (Finset.univ.filter fun p => I l p = true).card := by
+  classical
+  let T := Finset.univ.filter fun p => I l p = true
+  have ht : (T.filter fun p => p ∈ S) = S.filter fun p => I l p = true := by
+    ext p
+    simp [T, and_comm]
+  have ho : (Finset.univ.filter fun j => I l (c j) = true).card =
+      (T.filter fun p => p ∉ S).card := by
+    apply Finset.card_bij (fun j _ => c j)
+    · intro j hj
+      refine Finset.mem_filter.mpr ⟨?_, (hc (c j)).mpr ⟨j, rfl⟩⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hj).2⟩
+    · intro j _ k _ h
+      exact c.injective h
+    · intro p hp
+      obtain ⟨j, hj⟩ := (hc p).mp (Finset.mem_filter.mp hp).2
+      have hI := (Finset.mem_filter.mp (Finset.mem_filter.mp hp).1).2
+      exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rwa [hj]⟩, hj⟩
+  have h : (T.filter fun p => p ∈ S).card + (T.filter fun p => p ∉ S).card = T.card := by
+    simp only [Finset.card_filter, ← Finset.sum_add_distrib]
+    have hs : (∑ _p ∈ T, (1 : Nat)) = T.card := by simp
+    rw [← hs]
+    apply Finset.sum_congr rfl
+    intro p _
+    by_cases hh : p ∈ S <;> simp [hh]
+  rw [ho, ← ht]
+  exact (Nat.add_comm _ _).trans h
+
+/-- The rows of A4/A5/A6 use the original lines of A1/A2/A3, respectively. -/
+theorem weight19PairedOutsideRowCounts
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hRow : ∀ l, (Finset.univ.filter fun p => I l p = true).card = 11)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (hr1 : ∀ i, (S.filter fun p => I (r1 i) p = true).card = 5)
+    (hr2 : ∀ i, (S.filter fun p => I (r2 i) p = true).card = 3)
+    (hr3 : ∀ i, (S.filter fun p => I (r3 i) p = true).card = 1)
+    (c : Fin 92 ↪ Fin 111) (hc : ∀ p, p ∉ S ↔ ∃ j, c j = p) :
+    (∀ i, (Finset.univ.filter fun j => I (r1 i) (c j) = true).card = 6) ∧
+    (∀ i, (Finset.univ.filter fun j => I (r2 i) (c j) = true).card = 8) ∧
+    (∀ i, (Finset.univ.filter fun j => I (r3 i) (c j) = true).card = 10) := by
+  have step (l : Fin 111) := addressedOutsideRowCount I S c hc l
+  refine ⟨fun i => ?_, fun i => ?_, fun i => ?_⟩
+  · have h := step (r1 i)
+    rw [hr1 i, hRow] at h
+    omega
+  · have h := step (r2 i)
+    rw [hr2 i, hRow] at h
+    omega
+  · have h := step (r3 i)
+    rw [hr3 i, hRow] at h
+    omega
+
+#print axioms addressedOutsideRowCount
+#print axioms weight19PairedOutsideRowCounts
+end LeftToSolveOrder10
