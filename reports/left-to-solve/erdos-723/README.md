@@ -99,7 +99,13 @@ The theorem weight19A3Unique applies this to two A3 candidates with the same add
 
 The theorem weight19OutsidePointAddresses enumerates exactly the 92 points outside the support, keeping their original addresses. The theorem weight19A5ColumnCount uses the six A4 rows and the same 37 three-point lines as A2. At any outside point where A4 has k ones, the incidence identity gives (A5 column count) + 2k = 4. Thus A4 has at most two ones and A5 has 4, 2, or 0 when k is 0, 1, or 2, respectively.
 
-This fixes the column totals, not the placement of ones within those columns. No SAT case is excluded. The next step is to derive the A6 column totals on the same outside point addresses.
+This fixes the column totals, not the placement of ones within those columns. No SAT case is excluded.
+
+### The outside columns of A6
+
+The theorem weight19A6ColumnCount uses the same 92 outside point addresses and the same 68 one-point lines as A3. Each point lies on eleven lines. For an A4 column count k, subtract its k lines and the 4 minus 2k lines of A5; A6 has k + 7 lines. Lean checks that the three counts sum to eleven and that A6 has 7, 8, or 9 ones, respectively.
+
+This accounts for column totals, not the placement of the ones or exclusion of a SAT case. Next, account for the outside row totals of A4, A5, and A6 while keeping each row paired with its inside block.
 
 ## What still has to rejoin
 
@@ -113,4 +119,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The fifty-one named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The fifty-two named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

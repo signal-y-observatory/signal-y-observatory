@@ -1703,3 +1703,41 @@ theorem weight19A5ColumnCount
 #print axioms weight19OutsidePointAddresses
 #print axioms weight19A5ColumnCount
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- At the same outside address, eleven lines split across A4, A5 and A6. -/
+theorem weight19A6ColumnCount
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hFive : (fivePointRows I S).card = 6)
+    (hThree : (threePointRows I S).card = 37)
+    (hOne : (onePointRows I S).card = 68)
+    (hClass : ∀ l, (S.filter fun q => I l q = true).card = 1 ∨
+      (S.filter fun q => I l q = true).card = 3 ∨ (S.filter fun q => I l q = true).card = 5)
+    (pointDegree : ∀ p, (Finset.univ.filter fun l => I l p = true).card = 11)
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (hr1 : ∀ i, (S.filter fun p => I (r1 i) p = true).card = 5)
+    (hr2 : ∀ i, (S.filter fun p => I (r2 i) p = true).card = 3)
+    (hr3 : ∀ i, (S.filter fun p => I (r3 i) p = true).card = 1)
+    (c : Fin 92 ↪ Fin 111) (hc : ∀ j, c j ∉ S) (j : Fin 92) :
+    let a4 := (Finset.univ.filter fun i => I (r1 i) (c j) = true).card
+    let a5 := (Finset.univ.filter fun i => I (r2 i) (c j) = true).card
+    let a6 := (Finset.univ.filter fun i => I (r3 i) (c j) = true).card
+    a4 + a5 + a6 = 11 ∧ a6 = a4 + 7 ∧ (a6 = 7 ∨ a6 = 8 ∨ a6 = 9) := by
+  dsimp only
+  have h4 := addressedColumnDegree I S 5 6 r1
+    (completeProfileRowAddresses I S 5 6 r1 hFive hr1) (c j)
+  have h5 := addressedColumnDegree I S 3 37 r2
+    (completeProfileRowAddresses I S 3 37 r2 hThree hr2) (c j)
+  have h6 := addressedColumnDegree I S 1 68 r3
+    (completeProfileRowAddresses I S 1 68 r3 hOne hr3) (c j)
+  have ha5 := weight19A5ColumnCount I S hFive hThree hD r1 r2 hr1 hr2 c hc j
+  dsimp only at ha5
+  have ht := weight19ProfilePointDegree I S hClass pointDegree (c j)
+  omega
+
+#print axioms weight19A6ColumnCount
+end LeftToSolveOrder10
