@@ -1654,3 +1654,52 @@ theorem weight19A3Unique
 #print axioms weight19A3Unique
 
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- The outside columns enumerate the original point addresses off the support. -/
+theorem weight19OutsidePointAddresses (S : Finset (Fin 111)) (hS : S.card = 19) :
+    ∃ c : Fin 92 ↪ Fin 111, ∀ p, p ∉ S ↔ ∃ j, c j = p := by
+  classical
+  let C : Finset (Fin 111) := Finset.univ \ S
+  have hc : Fintype.card {p // p ∈ C} = 92 := by
+    rw [Fintype.card_coe]
+    change (Finset.univ \ S).card = 92
+    simp [Finset.card_sdiff, hS]
+  let e : Fin 92 ≃ {p // p ∈ C} := (Fintype.equivFinOfCardEq hc).symm
+  let c : Fin 92 ↪ Fin 111 := ⟨fun j => (e j).val, fun _ _ h => e.injective (Subtype.ext h)⟩
+  refine ⟨c, fun p => ⟨?_, ?_⟩⟩
+  · intro hp
+    have hm : p ∈ C := by simp [C, hp]
+    exact ⟨e.symm ⟨p, hm⟩, congrArg Subtype.val (e.apply_symm_apply ⟨p, hm⟩)⟩
+  · rintro ⟨j, rfl⟩
+    exact (Finset.mem_sdiff.mp (e j).property).2
+
+/-- The A5 column counts use the same outside points and row addresses as A4 and A2. -/
+theorem weight19A5ColumnCount
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (hFive : (fivePointRows I S).card = 6)
+    (hThree : (threePointRows I S).card = 37)
+    (hD : ∀ p, profileLineDegree I S p 3 + 2 * profileLineDegree I S p 5 =
+      if p ∈ S then 9 else 4)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111)
+    (hr1 : ∀ i, (S.filter fun p => I (r1 i) p = true).card = 5)
+    (hr2 : ∀ i, (S.filter fun p => I (r2 i) p = true).card = 3)
+    (c : Fin 92 ↪ Fin 111) (hc : ∀ j, c j ∉ S) (j : Fin 92) :
+    let a4 := (Finset.univ.filter fun i => I (r1 i) (c j) = true).card
+    let a5 := (Finset.univ.filter fun i => I (r2 i) (c j) = true).card
+    a5 + 2*a4 = 4 ∧ a5 = 4 - 2*a4 ∧ a4 ≤ 2 ∧ (a5 = 0 ∨ a5 = 2 ∨ a5 = 4) := by
+  dsimp only
+  have h4 := addressedColumnDegree I S 5 6 r1
+    (completeProfileRowAddresses I S 5 6 r1 hFive hr1) (c j)
+  have h5 := addressedColumnDegree I S 3 37 r2
+    (completeProfileRowAddresses I S 3 37 r2 hThree hr2) (c j)
+  have hd := hD (c j)
+  rw [if_neg (hc j)] at hd
+  rw [h4, h5]
+  omega
+
+#print axioms weight19OutsidePointAddresses
+#print axioms weight19A5ColumnCount
+end LeftToSolveOrder10

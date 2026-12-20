@@ -93,7 +93,13 @@ The theorem weight19A3ColumnCount checks this for each original column address a
 
 The theorem onePointRowsUnique proves that two one-point blocks with equal column totals differ only by a permutation of the rows. Each row places its single one at a unique point address. Equal totals let us match the rows at each address, then join those matches into a single row permutation.
 
-The theorem weight19A3Unique applies this to two A3 candidates with the same addressed A1 and column totals k + 2. It leaves all nineteen column addresses fixed. This is uniqueness up to row order, not existence of a completion. The next step is to account for the A5 columns on the 92 points outside the support.
+The theorem weight19A3Unique applies this to two A3 candidates with the same addressed A1 and column totals k + 2. It leaves all nineteen column addresses fixed. This is uniqueness up to row order, not existence of a completion.
+
+### The outside columns of A5
+
+The theorem weight19OutsidePointAddresses enumerates exactly the 92 points outside the support, keeping their original addresses. The theorem weight19A5ColumnCount uses the six A4 rows and the same 37 three-point lines as A2. At any outside point where A4 has k ones, the incidence identity gives (A5 column count) + 2k = 4. Thus A4 has at most two ones and A5 has 4, 2, or 0 when k is 0, 1, or 2, respectively.
+
+This fixes the column totals, not the placement of ones within those columns. No SAT case is excluded. The next step is to derive the A6 column totals on the same outside point addresses.
 
 ## What still has to rejoin
 
@@ -107,4 +113,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The forty-nine named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The fifty-one named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
