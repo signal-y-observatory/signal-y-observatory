@@ -131,3 +131,69 @@ theorem evenCombinationOrthogonal
 #print axioms evenCombinationOrthogonal
 
 end LeftToSolveOrder10
+
+open scoped BigOperators
+
+namespace LeftToSolveOrder10
+
+/-- The parity of the support on each line equals the coefficient parity. -/
+theorem lineSupportParity
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (a : Fin 111 → ZMod 2) (l : Fin 111) :
+    ((Finset.univ.filter fun p => incidence l p = true ∧
+      binaryCombination incidence a p = 1).card : ZMod 2) = ∑ m, a m := by
+  calc
+    _ = ∑ p ∈ Finset.univ.filter (fun p => incidence l p = true ∧
+        binaryCombination incidence a p = 1), (1 : ZMod 2) := by
+      simp
+    _ = ∑ p, binaryCombination incidence a p * binaryRow incidence l p := by
+      rw [Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro p _
+      by_cases h : binaryCombination incidence a p = 1
+      · cases hi : incidence l p <;> simp [h, hi, binaryRow]
+      · have hall : ∀ x : ZMod 2, x = 0 ∨ x = 1 := by decide
+        have h0 := (hall (binaryCombination incidence a p)).resolve_right h
+        simp [h0]
+    _ = ∑ m, a m := by
+      unfold binaryCombination
+      simp_rw [Finset.sum_mul]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro m _
+      calc
+        _ = ∑ p, a m * (binaryRow incidence m p * binaryRow incidence l p) := by
+          apply Finset.sum_congr rfl
+          intro p _
+          rw [mul_assoc]
+        _ = a m := by
+          rw [← Finset.mul_sum]
+          have h : (∑ p, binaryRow incidence m p * binaryRow incidence l p) = 1 :=
+            rowDotProduct incidence rowSize uniqueMeet m l
+          rw [h, mul_one]
+
+/-- An odd combination has a nonzero entry on every line. -/
+theorem oddCombinationMeetsEveryLine
+    (incidence : Fin 111 → Fin 111 → Bool)
+    (rowSize : ∀ l, (Finset.univ.filter fun p => incidence l p = true).card = 11)
+    (uniqueMeet : ∀ l m, l ≠ m →
+      ∃! p, incidence l p = true ∧ incidence m p = true)
+    (a : Fin 111 → ZMod 2) (ha : (∑ m, a m) = 1) (l : Fin 111) :
+    ∃ p, incidence l p = true ∧ binaryCombination incidence a p = 1 := by
+  by_contra h
+  have hempty : (Finset.univ.filter fun p => incidence l p = true ∧
+      binaryCombination incidence a p = 1) = ∅ := by
+    ext p
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty]
+    exact iff_false_intro (fun hp => h ⟨p, hp⟩)
+  have hp := lineSupportParity incidence rowSize uniqueMeet a l
+  rw [hempty, Finset.card_empty, Nat.cast_zero, ha] at hp
+  exact (zero_ne_one : (0 : ZMod 2) ≠ 1) hp
+
+#print axioms lineSupportParity
+#print axioms oddCombinationMeetsEveryLine
+
+end LeftToSolveOrder10
