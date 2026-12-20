@@ -1969,3 +1969,52 @@ theorem addressedRowCountUnderPermutation {n : Nat}
 #print axioms weight19SortA1Columns
 #print axioms addressedRowCountUnderPermutation
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- The most significant bit alone determines whether a column key exceeds 31. -/
+theorem a1ColumnKeyAbove31 (A : Fin 6 → Fin 19 → Bool) (j : Fin 19) :
+    31 < a1ColumnKey A j ↔ A 0 j = true := by
+  have bit (b : Bool) (w : Nat) : (if b then w else 0) ≤ w := by
+    cases b <;> simp
+  have h1 := bit (A 1 j) 16
+  have h2 := bit (A 2 j) 8
+  have h3 := bit (A 3 j) 4
+  have h4 := bit (A 4 j) 2
+  have h5 := bit (A 5 j) 1
+  unfold a1ColumnKey
+  cases h : A 0 j <;> simp only [h, Bool.false_eq_true, if_false, if_true, iff_false, iff_true] <;> omega
+
+/-- A sorted A1 with five ones in its first row has the prefix of exactly five ones. -/
+theorem weight19SortedA1FirstFive
+    (A : Fin 6 → Fin 19 → Bool)
+    (hsort : Antitone (a1ColumnKey A))
+    (hrow : (Finset.univ.filter fun j => A 0 j = true).card = 5) (j : Fin 19) :
+    A 0 j = true ↔ j.val < 5 := by
+  have hcount : (Finset.univ.filter fun j => 31 < a1ColumnKey A j).card = 5 := by
+    simpa only [a1ColumnKeyAbove31] using hrow
+  have hcut := Tuple.lt_card_gt_iff_apply_gt_of_antitone (j := j) (a := 31) hsort
+  rw [hcount] at hcut
+  exact (a1ColumnKeyAbove31 A j).symm.trans hcut.symm
+
+/-- An A2 row can hit at most one of the five leading columns of a sorted A1. -/
+theorem weight19A2NoTwoInFirstFive
+    (I : Fin 111 → Fin 111 → Bool)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (c : Fin 19 ↪ Fin 111)
+    (hSep : ∀ i, r1 0 ≠ r2 i)
+    (hMeet : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (hsort : Antitone (a1ColumnKey (fun i j => I (r1 i) (c j))))
+    (hrow : (Finset.univ.filter fun j => I (r1 0) (c j) = true).card = 5)
+    (i : Fin 37) (j k : Fin 19) (hj : j.val < 5) (hk : k.val < 5) (hjk : j ≠ k) :
+    ¬ (I (r2 i) (c j) = true ∧ I (r2 i) (c k) = true) := by
+  rintro ⟨hij, hik⟩
+  have a := (weight19SortedA1FirstFive (fun i j => I (r1 i) (c j)) hsort hrow j).mpr hj
+  have b := (weight19SortedA1FirstFive (fun i j => I (r1 i) (c j)) hsort hrow k).mpr hk
+  obtain ⟨p, _, huniq⟩ := hMeet (r1 0) (r2 i) (hSep i)
+  exact hjk (c.injective ((huniq (c j) ⟨a, hij⟩).trans (huniq (c k) ⟨b, hik⟩).symm))
+
+#print axioms a1ColumnKeyAbove31
+#print axioms weight19SortedA1FirstFive
+#print axioms weight19A2NoTwoInFirstFive
+end LeftToSolveOrder10

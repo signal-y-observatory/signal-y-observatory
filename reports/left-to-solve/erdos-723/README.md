@@ -123,7 +123,13 @@ This is the unsorted incidence matrix. It does not prove that the published list
 
 The definition a1ColumnKey reads a column as six bits, with the first row most significant. The theorem weight19SortA1Columns sorts those keys in descending order. The theorem weight19InsideRelabeling carries the same permutation through A1, A2, and A3, and leaves A4, A5, and A6 unchanged. Applying the inverse recovers every original entry. The theorem addressedRowCountUnderPermutation separately checks that the row totals do not change.
 
-This proves only the column-sorting step of [the published A1 normalization](https://arxiv.org/html/2012.04715v1#S2.SS1). Simultaneous row and column sorting and coverage of the enumerated cases still need separate proofs. The next step is to derive the leading five ones of the first row and what this forces in A2.
+This proves only the column-sorting step of [the published A1 normalization](https://arxiv.org/html/2012.04715v1#S2.SS1). Simultaneous row and column sorting and coverage of the enumerated cases still need separate proofs.
+
+### The first five columns
+
+The theorem a1ColumnKeyAbove31 checks that a column key exceeds 31 exactly when its first entry is one. With the columns sorted by that key and five ones in the first A1 row, weight19SortedA1FirstFive places those ones exactly in the first five columns. The theorem weight19A2NoTwoInFirstFive then shows that no A2 line can mark two of those columns: it would meet the first A1 line in two original points.
+
+This is the first-five-column restriction in [the A2 encoding](https://arxiv.org/html/2012.04715v1#S2.SS2), not a SAT exclusion. Next, use the checked column totals to determine the multiplicities of the five one-point patterns and the empty pattern in this prefix.
 
 ## What still has to rejoin
 
@@ -137,4 +143,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The fifty-nine named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The sixty-two named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
