@@ -141,7 +141,13 @@ This accounts for the sizes of the levels in [the A2 encoding](https://arxiv.org
 
 The theorem a2GroupPrefixRows sorts the 37 A2 rows by their first five entries. Each single-mark level is contiguous, ordered by its marked column from left to right, with the empty level last. The theorem weight19MiddleRowRelabeling applies the very same permutation to A5. The theorem weight19A2RowsGrouped checks that the inverse recovers the entire original matrix, with point addresses and the other two row groups unchanged.
 
-This describes the level order, not how to complete or prune a level. Next, isolate the fourteen remaining A2 columns and account for the two or three marks still needed on each row.
+This describes the level order, not how to complete or prune a level.
+
+### Marks still needed on each A2 row
+
+The theorem a2SplitRowCount separates the five prefix addresses from the fourteen remaining addresses and checks that their mark counts add back to the whole row count. The theorem weight19A2SuffixRowCount then checks that the remaining columns carry two marks on a row with a prefix mark, and three on a row with no prefix mark.
+
+These are row totals, not placements. Next, state the remaining 37-by-14 Boolean completion problem and check how its entries rejoin the fixed prefix.
 
 ## What still has to rejoin
 
@@ -155,4 +161,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The sixty-seven named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The sixty-nine named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

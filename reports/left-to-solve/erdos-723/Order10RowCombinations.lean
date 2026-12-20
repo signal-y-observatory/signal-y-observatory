@@ -2221,3 +2221,96 @@ theorem weight19A2RowsGrouped
 #print axioms weight19MiddleRowRelabeling
 #print axioms weight19A2RowsGrouped
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- The suffix keeps the original inside offsets: 5 through 18, zero-based. -/
+def a2SuffixPoint (j : Fin 14) : Fin 19 := ⟨5 + j.val, by omega⟩
+
+private theorem addressedSliceCount {m n : Nat} (f : Fin n → Bool)
+    (c : Fin m ↪ Fin n) (P : Fin n → Prop) [DecidablePred P]
+    (hc : ∀ p, P p ↔ ∃ j, c j = p) :
+    (Finset.univ.filter fun j => f (c j) = true).card =
+      (Finset.univ.filter fun p => f p = true ∧ P p).card := by
+  apply Finset.card_bij (fun j _ => c j)
+  · intro j hj
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, (Finset.mem_filter.mp hj).2, (hc (c j)).mpr ⟨j, rfl⟩⟩
+  · intro j _ k _ h
+    exact c.injective h
+  · intro p hp
+    obtain ⟨hf, hP⟩ := (Finset.mem_filter.mp hp).2
+    obtain ⟨j, hj⟩ := (hc p).mp hP
+    exact ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rwa [hj]⟩, hj⟩
+
+/-- The prefix and suffix counts recover the full row total on unchanged addresses. -/
+theorem a2SplitRowCount (f : Fin 19 → Bool) :
+    (Finset.univ.filter fun j => f (a2PrefixPoint j) = true).card +
+      (Finset.univ.filter fun j => f (a2SuffixPoint j) = true).card =
+      (Finset.univ.filter fun p => f p = true).card := by
+  let pre : Fin 5 ↪ Fin 19 := ⟨a2PrefixPoint, by
+    intro j k h
+    have hv := congrArg (fun x : Fin 19 => x.val) h
+    exact Fin.ext hv⟩
+  let suf : Fin 14 ↪ Fin 19 := ⟨a2SuffixPoint, by
+    intro j k h
+    have hv := congrArg (fun x : Fin 19 => x.val) h
+    change 5 + j.val = 5 + k.val at hv
+    exact Fin.ext (by omega)⟩
+  have hp (p : Fin 19) : p.val < 5 ↔ ∃ j, pre j = p := by
+    constructor
+    · intro h
+      exact ⟨⟨p.val, h⟩, Fin.ext rfl⟩
+    · rintro ⟨j, rfl⟩
+      exact j.isLt
+  have hs (p : Fin 19) : ¬ p.val < 5 ↔ ∃ j, suf j = p := by
+    constructor
+    · intro h
+      have hp := p.isLt
+      refine ⟨⟨p.val - 5, by omega⟩, Fin.ext ?_⟩
+      change 5 + (p.val - 5) = p.val
+      omega
+    · rintro ⟨j, rfl⟩
+      change ¬ 5 + j.val < 5
+      omega
+  have hpre := addressedSliceCount f pre (fun p => p.val < 5) hp
+  have hsuf := addressedSliceCount f suf (fun p => ¬ p.val < 5) hs
+  change (Finset.univ.filter fun j => f (pre j) = true).card +
+    (Finset.univ.filter fun j => f (suf j) = true).card = _
+  rw [hpre, hsuf]
+  simp only [Finset.card_filter, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro p _
+  by_cases hh : p.val < 5 <;> simp [hh]
+
+/-- A2's remaining fourteen columns must carry two or three marks per row. -/
+theorem weight19A2SuffixRowCount
+    (B : Fin 37 → Fin 19 → Bool)
+    (hRow : ∀ i, (Finset.univ.filter fun p => B i p = true).card = 3)
+    (hNo : ∀ (i : Fin 37) (j k : Fin 5), j ≠ k →
+      ¬ (B i (a2PrefixPoint j) = true ∧ B i (a2PrefixPoint k) = true))
+    (i : Fin 37) :
+    (Finset.univ.filter fun j => B i (a2SuffixPoint j) = true).card =
+      if a2PrefixMask (fun i j => B i (a2PrefixPoint j)) i = ∅ then 3 else 2 := by
+  classical
+  let M := a2PrefixMask (fun i j => B i (a2PrefixPoint j)) i
+  have hM : M.card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro j hj k hk
+    by_contra h
+    exact hNo i j k h ⟨(Finset.mem_filter.mp hj).2, (Finset.mem_filter.mp hk).2⟩
+  have h := a2SplitRowCount (B i)
+  rw [hRow] at h
+  change M.card + (Finset.univ.filter fun j => B i (a2SuffixPoint j) = true).card = 3 at h
+  change _ = if M = ∅ then 3 else 2
+  by_cases he : M = ∅
+  · simp [he] at h ⊢
+    exact h
+  · have hp : 0 < M.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr he)
+    rw [if_neg he]
+    omega
+
+#print axioms a2SplitRowCount
+#print axioms weight19A2SuffixRowCount
+end LeftToSolveOrder10
