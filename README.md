@@ -1,9 +1,10 @@
 # Signal Y: Proof-first architecture for recoverable observation
 
-This is a working harness that defines admissible movements via Lean proofs.  
-Point any AI (or other system) at the repository and the formalized invariants act as guardrails: a step is admitted only when geometry, exact membership witnesses, and residue compatibility agree under the locked relation (or an explicitly nested successor of it). Missing evidence leaves the step gated. Everything else is outside the harness by construction.
+Signal Y was designed from the start as a general-purpose agent harness driven by language and bounded by Lean proofs. A person or an AI can use words to state the problem, say what must stay fixed, and propose the next move. Those words direct the work: they can ask the harness to continue from the last verified step, propose a different route, or ask what evidence is missing. They are not just a description written after the math is done.
 
-It is a relation-locking, verification-native harness for recoverable observation—not a general-purpose agent execution loop.
+To count as verified, a proposed move has to be expressed in the mathematical model and checked against the original problem. The geometry, the witness for the specific step, and the alternatives still compatible with the observation must agree under the same locked relation. A new comparison can build on a checked result, but it has to keep the evidence that links it back. If the wording is ambiguous or the evidence is missing, the proposal stays open and the last verified result still stands.
+
+The same way of working can be used across different problems, each with its own mathematical rules. That is what makes it general. What counts as verified is still specific to the problem. The public viewer below demonstrates the boundary with integer inputs; it does not translate arbitrary English into Lean.
 
 ## Core primitive
 
