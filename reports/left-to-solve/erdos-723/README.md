@@ -117,7 +117,13 @@ This does not pick the outside entries or exclude a SAT case.
 
 The definition weight19JoinedEntry reads the six blocks as one matrix. Lines are indexed in groups of 6, 37, and 68, and points in groups of 19 and 92. The theorem weight19JoinedNoRectangle proves that the assembled address maps are bijective: each original line and point occurs exactly once. If two distinct rows both marked two distinct columns, their original lines would meet at two distinct original points. This contradicts unique line intersection even when the marked entries cross block boundaries.
 
-This is the unsorted incidence matrix. It does not prove that the published list of top-block cases covers every possible matrix, or exclude any case. Next, justify the first sorting step on A1 while carrying the same point permutation through A2 and A3.
+This is the unsorted incidence matrix. It does not prove that the published list of top-block cases covers every possible matrix, or exclude any case.
+
+### Sorting A1's columns without losing incidences
+
+The definition a1ColumnKey reads a column as six bits, with the first row most significant. The theorem weight19SortA1Columns sorts those keys in descending order. The theorem weight19InsideRelabeling carries the same permutation through A1, A2, and A3, and leaves A4, A5, and A6 unchanged. Applying the inverse recovers every original entry. The theorem addressedRowCountUnderPermutation separately checks that the row totals do not change.
+
+This proves only the column-sorting step of [the published A1 normalization](https://arxiv.org/html/2012.04715v1#S2.SS1). Simultaneous row and column sorting and coverage of the enumerated cases still need separate proofs. The next step is to derive the leading five ones of the first row and what this forces in A2.
 
 ## What still has to rejoin
 
@@ -131,4 +137,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The fifty-six named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The fifty-nine named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

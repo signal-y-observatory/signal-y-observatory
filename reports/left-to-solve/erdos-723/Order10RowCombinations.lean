@@ -1,3 +1,4 @@
+import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Logic.Equiv.Sum
 import Mathlib.InformationTheory.Hamming
@@ -1903,4 +1904,68 @@ theorem weight19JoinedNoRectangle
 
 #print axioms addressedNoRectangle
 #print axioms weight19JoinedNoRectangle
+end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- Six-bit column key, with row zero most significant. -/
+def a1ColumnKey (A : Fin 6 → Fin 19 → Bool) (j : Fin 19) : Nat :=
+  (if A 0 j then 32 else 0) + (if A 1 j then 16 else 0) +
+  (if A 2 j then 8 else 0) + (if A 3 j then 4 else 0) +
+  (if A 4 j then 2 else 0) + (if A 5 j then 1 else 0)
+
+/-- An inside relabeling extends to all columns by fixing the outside addresses. -/
+def weight19InsidePermutation (e : Equiv.Perm (Fin 19)) :
+    Equiv.Perm (Fin 19 ⊕ Fin 92) :=
+  Equiv.sumCongr e (Equiv.refl _)
+
+/-- A renamed inside column still has the same incidence in every row. -/
+theorem weight19InsideRelabeling
+    (I : Fin 111 → Fin 111 → Bool)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (cIn : Fin 19 ↪ Fin 111) (cOut : Fin 92 ↪ Fin 111)
+    (e : Equiv.Perm (Fin 19)) (i : Fin 6 ⊕ (Fin 37 ⊕ Fin 68))
+    (j : Fin 19 ⊕ Fin 92) :
+    weight19JoinedEntry I r1 r2 r3 (e.toEmbedding.trans cIn) cOut i j =
+      weight19JoinedEntry I r1 r2 r3 cIn cOut i (weight19InsidePermutation e j) := by
+  cases j <;> rfl
+
+/-- Sort the inside columns with ones first at the first differing A1 row.
+The inverse permutation recovers the entire original six-block matrix entry by entry. -/
+theorem weight19SortA1Columns
+    (I : Fin 111 → Fin 111 → Bool)
+    (r1 : Fin 6 ↪ Fin 111) (r2 : Fin 37 ↪ Fin 111) (r3 : Fin 68 ↪ Fin 111)
+    (cIn : Fin 19 ↪ Fin 111) (cOut : Fin 92 ↪ Fin 111) :
+    ∃ e : Equiv.Perm (Fin 19),
+      Antitone (a1ColumnKey (fun i j => I (r1 i) ((e.toEmbedding.trans cIn) j))) ∧
+      (∀ i j, weight19JoinedEntry I r1 r2 r3 (e.toEmbedding.trans cIn) cOut i
+          ((weight19InsidePermutation e).symm j) =
+        weight19JoinedEntry I r1 r2 r3 cIn cOut i j) := by
+  let f : Fin 19 → Natᵒᵈ := fun j => a1ColumnKey (fun i j => I (r1 i) (cIn j)) j
+  let e := Tuple.sort f
+  refine ⟨e, ?_, ?_⟩
+  · intro i j h
+    exact Tuple.monotone_sort f h
+  · intro i j
+    rw [weight19InsideRelabeling, Equiv.apply_symm_apply]
+
+/-- Any column permutation preserves the number of ones in each row. -/
+theorem addressedRowCountUnderPermutation {n : Nat}
+    (f : Fin n → Bool) (e : Equiv.Perm (Fin n)) :
+    (Finset.univ.filter fun j => f (e j) = true).card =
+      (Finset.univ.filter fun j => f j = true).card := by
+  apply Finset.card_bij (fun j _ => e j)
+  · intro j hj
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hj).2⟩
+  · intro i _ j _ h
+    exact e.injective h
+  · intro j hj
+    refine ⟨e.symm j, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, e.apply_symm_apply j⟩
+    rw [Equiv.apply_symm_apply]
+    exact (Finset.mem_filter.mp hj).2
+
+#print axioms weight19InsideRelabeling
+#print axioms weight19SortA1Columns
+#print axioms addressedRowCountUnderPermutation
 end LeftToSolveOrder10
