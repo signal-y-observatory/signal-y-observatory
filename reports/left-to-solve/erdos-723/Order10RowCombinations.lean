@@ -2753,3 +2753,158 @@ theorem a2ColumnCounterSATIff {n : Nat}
 #print axioms a2RowCounterSATIff
 #print axioms a2ColumnCounterSATIff
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- Separate original bits, row counters, and column counters by address type. -/
+inductive A2SatAddr where
+  | input (row : Fin 37) (col : Fin 14)
+  | rowCount (row : Fin 37) (position : Fin 20) (threshold : Fin 5)
+  | colCount (col : Fin 19) (position : Fin 38) (threshold : Fin 11)
+
+def a2SatNumber : A2SatAddr → Nat
+  | .input i j => 1 + 14 * i.val + j.val
+  | .rowCount i p q => 519 + 100 * i.val + 5 * p.val + q.val
+  | .colCount j p q => 4219 + 418 * j.val + 11 * p.val + q.val
+
+def a2SatDecode (n : Nat) : Option A2SatAddr :=
+  if n = 0 then none
+  else if h : n ≤ 518 then
+    some (.input ⟨(n - 1) / 14, by omega⟩ ⟨(n - 1) % 14, by omega⟩)
+  else if h : n ≤ 4218 then
+    some (.rowCount ⟨(n - 519) / 100, by omega⟩
+      ⟨((n - 519) % 100) / 5, by omega⟩ ⟨(n - 519) % 5, by omega⟩)
+  else if h : n ≤ 12160 then
+    some (.colCount ⟨(n - 4219) / 418, by omega⟩
+      ⟨((n - 4219) % 418) / 11, by omega⟩ ⟨(n - 4219) % 11, by omega⟩)
+  else none
+
+theorem a2SatNumberBounds (a : A2SatAddr) : 1 ≤ a2SatNumber a ∧ a2SatNumber a ≤ 12160 := by
+  cases a with
+  | input i j =>
+    have hi := i.isLt
+    have hj := j.isLt
+    simp only [a2SatNumber]
+    omega
+  | rowCount i p q =>
+    have hi := i.isLt
+    have hp := p.isLt
+    have hq := q.isLt
+    simp only [a2SatNumber]
+    omega
+  | colCount j p q =>
+    have hj := j.isLt
+    have hp := p.isLt
+    have hq := q.isLt
+    simp only [a2SatNumber]
+    omega
+
+set_option maxRecDepth 8000 in
+theorem a2SatDecodeNumber (a : A2SatAddr) : a2SatDecode (a2SatNumber a) = some a := by
+  cases a with
+  | input i j =>
+    have hi := i.isLt
+    have hj := j.isLt
+    let n : Nat := 1 + 14 * i.val + j.val
+    have hn : n ≠ 0 := by dsimp [n]; omega
+    have h1 : n ≤ 518 := by dsimp [n]; omega
+    change a2SatDecode n = some (.input i j)
+    rw [a2SatDecode, if_neg hn, dif_pos h1]
+    have hI (h : (n - 1) / 14 < 37) : (⟨(n - 1) / 14, h⟩ : Fin 37) = i := by
+      apply Fin.ext
+      change (n - 1) / 14 = i.val
+      dsimp [n]
+      omega
+    have hJ (h : (n - 1) % 14 < 14) : (⟨(n - 1) % 14, h⟩ : Fin 14) = j := by
+      apply Fin.ext
+      change (n - 1) % 14 = j.val
+      dsimp [n]
+      omega
+    rw [hI, hJ]
+  | rowCount i p q =>
+    have hi := i.isLt
+    have hp := p.isLt
+    have hq := q.isLt
+    let n := 519 + 100 * i.val + 5 * p.val + q.val
+    have hn : n ≠ 0 := by dsimp [n]; omega
+    have h1 : ¬ n ≤ 518 := by dsimp [n]; omega
+    have h2 : n ≤ 4218 := by dsimp [n]; omega
+    change a2SatDecode n = some (.rowCount i p q)
+    rw [a2SatDecode, if_neg hn, dif_neg h1, dif_pos h2]
+    have hI (h : (n - 519) / 100 < 37) : (⟨(n - 519) / 100, h⟩ : Fin 37) = i := by
+      apply Fin.ext
+      change (n - 519) / 100 = i.val
+      dsimp [n]
+      omega
+    have hP (h : ((n - 519) % 100) / 5 < 20) :
+        (⟨((n - 519) % 100) / 5, h⟩ : Fin 20) = p := by
+      apply Fin.ext
+      change ((n - 519) % 100) / 5 = p.val
+      dsimp [n]
+      omega
+    have hQ (h : (n - 519) % 5 < 5) : (⟨(n - 519) % 5, h⟩ : Fin 5) = q := by
+      apply Fin.ext
+      change (n - 519) % 5 = q.val
+      dsimp [n]
+      omega
+    rw [hI, hP, hQ]
+  | colCount j p q =>
+    have hj := j.isLt
+    have hp := p.isLt
+    have hq := q.isLt
+    let n := 4219 + 418 * j.val + 11 * p.val + q.val
+    have hn : n ≠ 0 := by dsimp [n]; omega
+    have h1 : ¬ n ≤ 518 := by dsimp [n]; omega
+    have h2 : ¬ n ≤ 4218 := by dsimp [n]; omega
+    have h3 : n ≤ 12160 := by dsimp [n]; omega
+    change a2SatDecode n = some (.colCount j p q)
+    rw [a2SatDecode, if_neg hn, dif_neg h1, dif_neg h2, dif_pos h3]
+    have hJ (h : (n - 4219) / 418 < 19) : (⟨(n - 4219) / 418, h⟩ : Fin 19) = j := by
+      apply Fin.ext
+      change (n - 4219) / 418 = j.val
+      dsimp [n]
+      omega
+    have hP (h : ((n - 4219) % 418) / 11 < 38) :
+        (⟨((n - 4219) % 418) / 11, h⟩ : Fin 38) = p := by
+      apply Fin.ext
+      change ((n - 4219) % 418) / 11 = p.val
+      dsimp [n]
+      omega
+    have hQ (h : (n - 4219) % 11 < 11) : (⟨(n - 4219) % 11, h⟩ : Fin 11) = q := by
+      apply Fin.ext
+      change (n - 4219) % 11 = q.val
+      dsimp [n]
+      omega
+    rw [hJ, hP, hQ]
+
+theorem a2SatNumberInjective : Function.Injective a2SatNumber := by
+  intro a b h
+  exact Option.some.inj ((a2SatDecodeNumber a).symm.trans
+    ((congrArg a2SatDecode h).trans (a2SatDecodeNumber b)))
+
+theorem a2SatNumberDecode (n : Nat) (h0 : 1 ≤ n) (hmax : n ≤ 12160) :
+    (a2SatDecode n).map a2SatNumber = some n := by
+  have hn : n ≠ 0 := by omega
+  by_cases h1 : n ≤ 518
+  · simp only [a2SatDecode, if_neg hn, dif_pos h1, if_pos h1,
+      Option.map_some, a2SatNumber, Option.some.injEq]
+    omega
+  · by_cases h2 : n ≤ 4218
+    · simp only [a2SatDecode, if_neg hn, dif_neg h1, if_neg h1, dif_pos h2, if_pos h2,
+        Option.map_some, a2SatNumber, Option.some.injEq]
+      omega
+    · simp only [a2SatDecode, if_neg hn, dif_neg h1, if_neg h1, dif_neg h2, if_neg h2,
+        dif_pos hmax, if_pos hmax, Option.map_some, a2SatNumber, Option.some.injEq]
+      omega
+
+/-- Row totals use 19 inputs and target three; a column uses 37 inputs and a target at most nine. -/
+theorem a2CounterNumberingFits (A : Fin 6 → Fin 19 → Bool) (j : Fin 19) :
+    9 - 2 * a2ColumnMarks A j + 1 < 11 := by omega
+
+#print axioms a2SatNumberBounds
+#print axioms a2SatDecodeNumber
+#print axioms a2SatNumberInjective
+#print axioms a2SatNumberDecode
+#print axioms a2CounterNumberingFits
+end LeftToSolveOrder10

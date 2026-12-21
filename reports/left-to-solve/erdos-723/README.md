@@ -69,7 +69,7 @@ This checks the reordering step for A4. The next result proves the equal-multipl
 
 The theorem a4PatternCountsFromPairCounts checks that the paired patterns and the row totals force every remaining pattern count. For a singleton pattern on one row, subtract all paired patterns using that row from its row total. The empty pattern is then the total number of columns minus the nonempty patterns.
 
-The theorem sameA1GivesA4Permutation makes the handoff explicit. Give it the same six-by-nineteen A1 block and two six-by-ninety-two A4 candidates. Each A4 row must have six ones; each column may have at most two; a pair pattern occurs once if those rows do not meet in A1 and otherwise not at all. Lean proves the candidates agree after a permutation of the outside columns alone. These are the row, column, and pair conditions derived above. This is uniqueness up to reordering, not existence of a completion or a proof that the SAT search exhausts all cases.
+The theorem sameA1GivesA4Permutation makes the handoff explicit. Give it the same six-by-nineteen A1 block and two six-by-ninety-five-two A4 candidates. Each A4 row must have six ones; each column may have at most two; a pair pattern occurs once if those rows do not meet in A1 and otherwise not at all. Lean proves the candidates agree after a permutation of the outside columns alone. These are the row, column, and pair conditions derived above. This is uniqueness up to reordering, not existence of a completion or a proof that the SAT search exhausts all cases.
 
 ## The second SAT block
 
@@ -171,7 +171,13 @@ The threshold test a2AtLeastBits follows the original addressed bits one by one.
 
 Each counter bit means that a suffix of the addressed bit list reaches a specified threshold. Four clauses check one counter step: the threshold stays the same on a zero and falls by one on a one. Unit conditions set the zero threshold, the empty-list boundary, and the required final thresholds k and k + 1.
 
-Lean proves that any satisfying wire assignment reports the true count, and constructs a satisfying assignment for every input with the correct count. The row and column corollaries connect these clauses to the original A2 totals. This is a finite clause schema, not yet a numbered SAT file or a solver result.
+Lean proves that any satisfying wire assignment reports the true count, and constructs a satisfying assignment for every input with the correct count. The row and column corollaries connect these clauses to the original A2 totals.
+
+### Reversible SAT variable numbers
+
+Numbers 1 through 518 name the original suffix cells in row order. Numbers 519 through 4,218 name the row counters; 4,219 through 12,160 name the column counters. The grid reserves a column counter even for each fixed prefix column; not every reserved number is needed by a given instance. Zero and numbers beyond the grid are rejected.
+
+Lean checks that the ranges do not collide, that decoding an encoded address recovers it, and that numbers within the reserved range round-trip. This preserves the route from solver numbers back to original suffix entries and to the separate auxiliary bits. The clauses have not yet been exported as a numbered file.
 
 ## What still has to rejoin
 
@@ -185,4 +191,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The ninety named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The ninety-five named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
