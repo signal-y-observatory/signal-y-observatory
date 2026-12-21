@@ -19,7 +19,7 @@ The [general-position extension question](https://lefttosolve.com/p/mo-491610) a
 
 ## What if the forbidden pattern is three pairwise midpoints?
 
-The [midpoint-triangle checkpoint](../problems/entries/a/e/a-variant-of-the-capset-problem--ea7142e08ff6/README.md) matches the forbidden configuration to the Lean statement. The original prints theta^p, which cannot hold uniformly in the dimension; the catalog proof addresses theta^n. The pinned proof of the dimension-dependent reading was independently replayed at trust level zero; OMA.solution does not depend on sorryAx.
+The [midpoint-triangle checkpoint](../problems/entries/a/e/a-variant-of-the-capset-problem--ea7142e08ff6/README.md) matches the forbidden configuration to the Lean statement. The original prints theta^p, which cannot hold uniformly in the dimension; the catalog proof addresses theta^n. The pinned proof of the dimension-dependent reading was independently replayed at trust level zero; OMA.solution does not depend on sorryAx. The [binary-cube proof](../problems/entries/a/e/a-variant-of-the-capset-problem--ea7142e08ff6/BinaryCube.lean) checks that the literal exponent fails already in characteristic three.
 
 [Lean](AffineConfigurations.lean) checks the shared translation rule and proves that the three labeled midpoints recover the original three vertices when two is nonzero in the field. That holds coordinate by coordinate in the finite affine spaces here. This explains exactly what the midpoint reading preserves; it does not establish either size bound or solve the spectrum question.
 
