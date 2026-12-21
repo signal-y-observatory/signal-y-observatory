@@ -22,8 +22,11 @@ The intuition from Sections 7 and 8 is that the translated pieces place substant
 
 When X is ternary and K is H-perp, the characters of Q label those frequencies in H. The file checks that two points are in the same quotient fiber exactly when their difference is in K. The identity uses neither line-freeness nor a density-increment bound. Lean 4.33.1 checked it at trust level zero with only propext, Classical.choice, and Quot.sound. The file does not yet check the nested decomposition or the contradiction.
 
+[NestedFiberVariance.lean](NestedFiberVariance.lean) checks the split in a product chart U x V. Each coarse label u indexes a row of fine labels v. The total squared deviation is the sum of the squared row-mean deviations weighted by |V| and the squared deviations within the rows. The mixed term vanishes because each row's deviations from its own mean sum to zero. Using the previously checked energy identity, the file also checks the Fourier normalization: total energy equals coarse energy plus the average of the locally normalized slice energies. This is the coordinate form of Proposition 8.3.
+Lean 4.33.1 checked the declarations at trust level zero with only standard Lean axioms. This does not prove the density contradiction.
+
 ## Next checkpoint
 
-Prove the nested variance split behind Proposition 8.3: with a second, finer quotient, separate variation between the coarse fibers from variation within them.
+Use the no-strong-increments bound to control the fibers: from a uniform upper bound on slice sizes and their fixed mean, bound how many can fall far below the mean.
 
 Nothing submitted to Left to Solve.
