@@ -89,8 +89,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [RetainedAmbientThreshold.lean](RetainedAmbientThreshold.lean) takes each retained piece threshold directly from the Fourier coefficients of the ambient retained set. The ternary dot product and the exact split generate the labels in the original quotient by H, and coefficient equality moves the threshold without a loss factor. Raw fiber density and energy estimates, ambient piece survival, and the numerical margins remain hypotheses.
 
+[BadFiberSpectralSurvival.lean](BadFiberSpectralSurvival.lean) deletes whole fibers and proves that the change of any ambient coefficient equals the coefficient of the removed set. An original magnitude at least s+t stays strictly above s when the removed magnitude is below t. For disjoint pieces of size at least m, Lean bounds the number of pieces losing at least half: that number times m is at most twice the removed density divided by t². Each surviving piece keeps its exact original coefficient identities and strictly more than half its coefficients.
+
 ## Next checkpoint
 
-Tie the ambient retained-set threshold to deletion of the bad fibers: compare the original and removed-set coefficients at each retained source witness.
+Bound the removed density from the bad-fiber count and the original fiber density ceiling, so the survivor budget can use the source density estimates.
 
 Nothing submitted to Left to Solve.
