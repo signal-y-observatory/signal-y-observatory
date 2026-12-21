@@ -25,8 +25,10 @@ When X is ternary and K is H-perp, the characters of Q label those frequencies i
 [NestedFiberVariance.lean](NestedFiberVariance.lean) checks the split in a product chart U x V. Each coarse label u indexes a row of fine labels v. The total squared deviation is the sum of the squared row-mean deviations weighted by |V| and the squared deviations within the rows. The mixed term vanishes because each row's deviations from its own mean sum to zero. Using the previously checked energy identity, the file also checks the Fourier normalization: total energy equals coarse energy plus the average of the locally normalized slice energies. This is the coordinate form of Proposition 8.3.
 Lean 4.33.1 checked the declarations at trust level zero with only standard Lean axioms. This does not prove the density contradiction.
 
+[SparseFiberBound.lean](SparseFiberBound.lean) checks the finite estimate used when discarding unusually sparse slices in Section 8. For M slices of mean mu, if every size is at most mu + a and k sizes are at most mu - b, then k*(a+b) <= M*a. For nonnegative mu and b and positive a+b, the discarded mass is at most a/(a+b) of the total. The bound uses the fixed total and the upper bound; it makes no claim yet about which frequencies survive the removal. Lean 4.33.1 checked it at trust level zero.
+
 ## Next checkpoint
 
-Use the no-strong-increments bound to control the fibers: from a uniform upper bound on slice sizes and their fixed mean, bound how many can fall far below the mean.
+Use additive Fourier coefficients and Plancherel to bound how many coefficients can change by a given amount when the sparse slices are removed.
 
 Nothing submitted to Left to Solve.
