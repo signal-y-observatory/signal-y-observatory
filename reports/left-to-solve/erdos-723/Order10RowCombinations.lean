@@ -2431,3 +2431,112 @@ theorem weight19A2CompletionIff (A : Fin 6 → Fin 19 → Bool) (P : Fin 37 → 
 #print axioms a2SuffixConstraints_iff
 #print axioms weight19A2CompletionIff
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+abbrev A2SuffixVar := Fin 37 × Fin 14
+
+inductive A2ClauseCell where
+  | fixed (value : Bool)
+  | free (address : A2SuffixVar)
+
+def a2ReadClauseCell (T : Fin 37 → Fin 14 → Bool) : A2ClauseCell → Bool
+  | .fixed b => b
+  | .free v => T v.1 v.2
+
+/-- The all-marked pattern is forbidden. A fixed zero makes its clause unnecessary. -/
+def a2ReduceNegativeClause : List A2ClauseCell → Option (List A2SuffixVar)
+  | [] => some []
+  | .fixed false :: _ => none
+  | .fixed true :: tail => a2ReduceNegativeClause tail
+  | .free v :: tail => (a2ReduceNegativeClause tail).map (v :: ·)
+
+/-- A negative clause holds if at least one listed variable is zero.
+An omitted clause is true; an empty emitted clause is false. -/
+def a2NegativeClauseHolds (T : Fin 37 → Fin 14 → Bool) :
+    Option (List A2SuffixVar) → Prop
+  | none => True
+  | some vars => ∃ v ∈ vars, T v.1 v.2 = false
+
+theorem a2ReduceNegativeClauseCorrect (T : Fin 37 → Fin 14 → Bool)
+    (cells : List A2ClauseCell) :
+    a2NegativeClauseHolds T (a2ReduceNegativeClause cells) ↔
+      ¬ (∀ c ∈ cells, a2ReadClauseCell T c = true) := by
+  induction cells with
+  | nil => simp [a2ReduceNegativeClause, a2NegativeClauseHolds]
+  | cons cell tail ih =>
+    cases cell with
+    | fixed b =>
+      cases b with
+      | false => simp [a2ReduceNegativeClause, a2NegativeClauseHolds, a2ReadClauseCell]
+      | true => simpa [a2ReduceNegativeClause, a2ReadClauseCell] using ih
+    | free v =>
+      cases h : a2ReduceNegativeClause tail with
+      | none =>
+        have hnot := ih.mp (by simp [h, a2NegativeClauseHolds])
+        rw [show a2ReduceNegativeClause (.free v :: tail) = none by simp [a2ReduceNegativeClause, h]]
+        exact ⟨fun _ hall => hnot (fun c hc => hall c (List.mem_cons_of_mem _ hc)), fun _ => trivial⟩
+      | some vs =>
+        have hrest : (∃ w ∈ vs, T w.1 w.2 = false) ↔
+            ¬ (∀ c ∈ tail, a2ReadClauseCell T c = true) := by
+          simpa [h, a2NegativeClauseHolds] using ih
+        cases hv : T v.1 v.2 <;>
+          simp [a2ReduceNegativeClause, h, a2NegativeClauseHolds, a2ReadClauseCell,
+            hv, hrest, List.mem_cons, exists_eq_or_imp]
+
+def a2ClauseCellAt (P : Fin 37 → Fin 5 → Bool) (i : Fin 37) (j : Fin 19) :
+    A2ClauseCell :=
+  if h : j.val < 5 then .fixed (P i ⟨j.val, h⟩)
+  else .free (i, ⟨j.val - 5, by have hj := j.isLt; omega⟩)
+
+theorem a2ClauseCellAtRead (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool)
+    (i : Fin 37) (j : Fin 19) :
+    a2ReadClauseCell T (a2ClauseCellAt P i j) = a2JoinPrefixSuffix P T i j := by
+  by_cases hj : j.val < 5 <;> simp [a2ClauseCellAt, a2JoinPrefixSuffix, hj, a2ReadClauseCell]
+
+def a2WithinClause (P : Fin 37 → Fin 5 → Bool) (i m : Fin 37) (j k : Fin 19) :
+    Option (List A2SuffixVar) :=
+  a2ReduceNegativeClause
+    [a2ClauseCellAt P i j, a2ClauseCellAt P m j, a2ClauseCellAt P i k, a2ClauseCellAt P m k]
+
+def a2AcrossClause (A : Fin 6 → Fin 19 → Bool) (P : Fin 37 → Fin 5 → Bool)
+    (i : Fin 6) (m : Fin 37) (j k : Fin 19) : Option (List A2SuffixVar) :=
+  a2ReduceNegativeClause
+    [.fixed (A i j), a2ClauseCellAt P m j, .fixed (A i k), a2ClauseCellAt P m k]
+
+theorem a2WithinClauseCorrect (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool) :
+    (∀ i m : Fin 37, i ≠ m → ∀ j k : Fin 19, j ≠ k →
+      a2NegativeClauseHolds T (a2WithinClause P i m j k)) ↔
+    a2NoCommonPair (a2JoinPrefixSuffix P T) (a2JoinPrefixSuffix P T) (· ≠ ·) := by
+  have h (i m : Fin 37) (j k : Fin 19) :
+      a2NegativeClauseHolds T (a2WithinClause P i m j k) ↔
+        ¬ (a2JoinPrefixSuffix P T i j = true ∧ a2JoinPrefixSuffix P T m j = true ∧
+           a2JoinPrefixSuffix P T i k = true ∧ a2JoinPrefixSuffix P T m k = true) := by
+    rw [a2WithinClause, a2ReduceNegativeClauseCorrect]
+    simp [a2ClauseCellAtRead]
+  unfold a2NoCommonPair
+  exact ⟨fun q i m hm j k hk => (h i m j k).mp (q i m hm j k hk),
+    fun q i m hm j k hk => (h i m j k).mpr (q i m hm j k hk)⟩
+
+theorem a2AcrossClauseCorrect (A : Fin 6 → Fin 19 → Bool) (P : Fin 37 → Fin 5 → Bool)
+    (T : Fin 37 → Fin 14 → Bool) :
+    (∀ (i : Fin 6) (m : Fin 37) (j k : Fin 19), j ≠ k →
+      a2NegativeClauseHolds T (a2AcrossClause A P i m j k)) ↔
+    a2NoCommonPair A (a2JoinPrefixSuffix P T) (fun _ _ => True) := by
+  have h (i : Fin 6) (m : Fin 37) (j k : Fin 19) :
+      a2NegativeClauseHolds T (a2AcrossClause A P i m j k) ↔
+        ¬ (A i j = true ∧ a2JoinPrefixSuffix P T m j = true ∧
+           A i k = true ∧ a2JoinPrefixSuffix P T m k = true) := by
+    rw [a2AcrossClause, a2ReduceNegativeClauseCorrect]
+    have fixed (b : Bool) : a2ReadClauseCell T (.fixed b) = b := rfl
+    simp [fixed, a2ClauseCellAtRead]
+  unfold a2NoCommonPair
+  exact ⟨fun q i m _ j k hk => (h i m j k).mp (q i m j k hk),
+    fun q i m j k hk => (h i m j k).mpr (q i m trivial j k hk)⟩
+
+#print axioms a2ReduceNegativeClauseCorrect
+#print axioms a2ClauseCellAtRead
+#print axioms a2WithinClauseCorrect
+#print axioms a2AcrossClauseCorrect
+end LeftToSolveOrder10

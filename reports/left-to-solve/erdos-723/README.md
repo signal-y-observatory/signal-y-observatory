@@ -153,7 +153,13 @@ These are row totals, not placements.
 
 A2SuffixConstraints states the local problem on 37 by 14 unknown bits, with A1 and the first five A2 columns fixed. It requires row totals, the A1-derived totals in both sets of columns, and the no-shared-pair rules within A2 and between A1 and A2. The join reads every entry at its original column. The inverse splits any full A2 back into the same five and fourteen columns.
 
-The theorem weight19A2CompletionIff proves both directions: a locally valid completion of the fourteen columns gives a locally valid full A2 with that prefix, and every such full A2 supplies a completion. This neither establishes that a completion exists nor extends one to a plane. Next, express the no-shared-pair constraints as Boolean clauses on the remaining entries, substituting the fixed prefix and A1 values.
+The theorem weight19A2CompletionIff proves both directions: a locally valid completion of the fourteen columns gives a locally valid full A2 with that prefix, and every such full A2 supplies a completion. This neither establishes that a completion exists nor extends one to a plane.
+
+### Boolean clauses for forbidden shared pairs
+
+The clause constructors a2WithinClause and a2AcrossClause address the unknown bits by A2 row and suffix column. For any forbidden rectangle, a fixed zero makes the clause unnecessary, and a fixed one needs no variable. The emitted clause requires at least one remaining entry to be zero. An empty emitted clause records a contradiction entirely among fixed entries; it is not an omitted clause.
+
+Lean checks that these clauses are equivalent to the no-shared-pair constraints within A2 and between A1 and A2. This does not yet encode the row and column totals into clauses, run a solver, or exclude a SAT case.
 
 ## What still has to rejoin
 
@@ -167,4 +173,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The seventy-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The seventy-eight named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
