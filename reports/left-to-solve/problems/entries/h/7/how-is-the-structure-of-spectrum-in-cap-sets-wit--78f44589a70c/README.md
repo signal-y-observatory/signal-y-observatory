@@ -83,8 +83,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [AmbientFourierGap.lean](AmbientFourierGap.lean) derives the finite contradiction from ambient and raw fiber inputs: the compatible frequency chart, sparse offsets, surviving pieces and coefficient thresholds, fiber densities, raw energy caps, and explicit size margins. It derives the distinct draw pool, stall rate, good-fiber count and normalized caps. [ConcreteFourierGap.lean](ConcreteFourierGap.lean) requires the self-pair cap only for draws of positive probability, where the span dimension is bounded by d. The ambient source inputs themselves are not verified by this theorem.
 
+[QuotientFrequencyChart.lean](QuotientFrequencyChart.lean) constructs the quotient frequency embedding from restriction to the fine space. Its kernel consists exactly of characters trivial on that space. The paired coarse and fine labels are injective for the standard ternary dot product; their product reproduces the ambient character. The normalized coefficient of the charted indicator equals that of the original set, including the denominator. The splitting is an input.
+
 ## Next checkpoint
 
-Build the quotient-to-character chart from Section 8 and verify that its nonzero frequency labels agree with the ambient Fourier transform.
+For the specified frequency subspace H, take the fine space to be its annihilator and verify that the chart kernel is exactly H.
 
 Nothing submitted to Left to Solve.
