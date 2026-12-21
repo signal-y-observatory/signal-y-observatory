@@ -15,17 +15,17 @@
     "absent_from_bulk_release": 29
   },
   "audit_state_counts": {
-    "compared_original_statement": 35,
+    "compared_original_statement": 55,
     "lean_located_shape_not_compared": 35616,
     "original_text_available_not_compared": 12798,
-    "typed_clue_not_compared": 1040,
+    "typed_clue_not_compared": 1020,
     "original_source_link_not_compared": 79,
     "statement_located_not_reviewed": 5,
     "statement_source_missing": 29
   },
   "typed_clue_counts_nonexclusive": {
     "linear_subspace_or_map": 947,
-    "affine_span_and_collinearity": 51,
+    "affine_span_and_collinearity": 31,
     "metric_preserving_map": 2,
     "finite_incidence_and_recovery": 25,
     "common_shift_and_displacement": 14,
@@ -35,7 +35,7 @@
   "input_sha256": "f4cba89481aff46122a9369fed6cc7340261cfe9da97e4ef4d3737cebef7386d",
   "prior_audit_sha256": "785abf3bfba7fb428b774d910bffa3dac92de452237ddf99d4b02c6d9eee3a0a",
   "parquet_sha256": "0860c9216615ed1a46f5b13b1c4be73c0126a3509b5787c24e93d86c2d441907",
-  "output_sha256": "7f17a4712e29406c2b26bc19feb4c69b91b94b02a24db3a93e466b539ccdbf1c",
+  "output_sha256": "9654f0d593860990de3b8ad7585a4c5dc1cf921b27b5d59cc5dd283f4a4727b6",
   "examples": {
     "linear_subspace_or_map": [
       {
@@ -187,15 +187,6 @@
         "source_link": "https://mathoverflow.net/questions/121899"
       },
       {
-        "problem": "Barycentric interpolation in hyperbolic triangles",
-        "catalogue": "https://lefttosolve.com/p/mo-212113",
-        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-212113.lean",
-        "symbols": [
-          "AffineIndependent"
-        ],
-        "source_link": "https://mathoverflow.net/questions/212113"
-      },
-      {
         "problem": "Basic question about discrete minimal surfaces",
         "catalogue": "https://lefttosolve.com/p/mo-215848",
         "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-215848.lean",
@@ -214,15 +205,6 @@
         "source_link": "https://mathoverflow.net/questions/225732"
       },
       {
-        "problem": "Minimal covers instead of tilings in Maxwell Allman's problem",
-        "catalogue": "https://lefttosolve.com/p/mo-248225",
-        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-248225.lean",
-        "symbols": [
-          "AffineSubspace"
-        ],
-        "source_link": "https://mathoverflow.net/questions/248225"
-      },
-      {
         "problem": "Totally distance non-preserving transformations",
         "catalogue": "https://lefttosolve.com/p/mo-279670",
         "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-279670.lean",
@@ -230,16 +212,6 @@
           "AffineIndependent"
         ],
         "source_link": "https://mathoverflow.net/questions/279670"
-      },
-      {
-        "problem": "Does this iterated Delaunay triangulation process always \"explode\"?",
-        "catalogue": "https://lefttosolve.com/p/mo-283093",
-        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-283093.lean",
-        "symbols": [
-          "AffineIndependent",
-          "Collinear"
-        ],
-        "source_link": "https://mathoverflow.net/questions/283093"
       },
       {
         "problem": "Generalizing a theorem of Kostant to arbitrary parabolics",
@@ -278,33 +250,6 @@
         "source_link": "https://mathoverflow.net/questions/304307"
       },
       {
-        "problem": "Shapes defined by points",
-        "catalogue": "https://lefttosolve.com/p/mo-306703",
-        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-306703.lean",
-        "symbols": [
-          "Collinear"
-        ],
-        "source_link": "https://mathoverflow.net/questions/306703"
-      },
-      {
-        "problem": "An new equilateral triangle related to the Morley triangle",
-        "catalogue": "https://lefttosolve.com/p/mo-314154",
-        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-314154.lean",
-        "symbols": [
-          "Collinear"
-        ],
-        "source_link": "https://mathoverflow.net/questions/314154"
-      },
-      {
-        "problem": "Number of lattice points on spheres with center not at the origin",
-        "catalogue": "https://lefttosolve.com/p/mo-318747",
-        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-318747.lean",
-        "symbols": [
-          "AffineSubspace"
-        ],
-        "source_link": "https://mathoverflow.net/questions/318747"
-      },
-      {
         "problem": "Can a polytope with vertex-transitive edge graph or face lattice be made vertex-transitive?",
         "catalogue": "https://lefttosolve.com/p/mo-359409",
         "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-359409.lean",
@@ -312,6 +257,61 @@
           "affineSpan"
         ],
         "source_link": "https://mathoverflow.net/questions/359409"
+      },
+      {
+        "problem": "A problem on configuration of Dao's theorem on six circumcenters",
+        "catalogue": "https://lefttosolve.com/p/mo-393669",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-393669.lean",
+        "symbols": [
+          "AffineIndependent",
+          "AffineSubspace"
+        ],
+        "source_link": "https://mathoverflow.net/questions/393669"
+      },
+      {
+        "problem": "Multi-variate secant method for solving F(x)=0",
+        "catalogue": "https://lefttosolve.com/p/mo-41896",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-41896.lean",
+        "symbols": [
+          "AffineIndependent"
+        ],
+        "source_link": "https://mathoverflow.net/questions/41896"
+      },
+      {
+        "problem": "Eulerian polynomial from Bruhat interval - h of something?",
+        "catalogue": "https://lefttosolve.com/p/mo-463238",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-463238.lean",
+        "symbols": [
+          "affineSpan"
+        ],
+        "source_link": "https://mathoverflow.net/questions/463238"
+      },
+      {
+        "problem": "Twin circles in a quadrilateral",
+        "catalogue": "https://lefttosolve.com/p/mo-477497",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-477497.lean",
+        "symbols": [
+          "AffineIndependent"
+        ],
+        "source_link": "https://mathoverflow.net/questions/477497"
+      },
+      {
+        "problem": "Triangulation of spacelike convex Polytopes into spacelike simplices",
+        "catalogue": "https://lefttosolve.com/p/mo-509617",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-509617.lean",
+        "symbols": [
+          "AffineIndependent"
+        ],
+        "source_link": "https://mathoverflow.net/questions/509617"
+      },
+      {
+        "problem": "Two-convexity \u21d2 Lefschetz?",
+        "catalogue": "https://lefttosolve.com/p/mo-55788",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-55788.lean",
+        "symbols": [
+          "AffineSubspace"
+        ],
+        "source_link": "https://mathoverflow.net/questions/55788"
       }
     ],
     "metric_preserving_map": [

@@ -107,7 +107,30 @@ batch_compared={
  'mo-124919':('mixed_affine_and_metric','triangle_angle_and_side_comparison'),
  'mo-390751':('mixed_affine_and_metric','affine_grassmannian_symmetry'),
 }
+metric_compared={
+    'mo-348289': ('mixed_affine_and_metric','sphere/two_distance_relations'),
+    'mo-344268': ('mixed_affine_and_metric','disk/angular_ratio'),
+    'mo-314154': ('mixed_affine_and_metric','triangle/morley_perspector'),
+    'mo-212113': ('weighted_hyperbolic_geometry','triangle/karcher_energy'),
+    'mo-461054': ('mixed_affine_and_metric','partition/area_perimeter'),
+    'mo-379560': ('mixed_affine_and_rigid_motion','cage/rigid_escape'),
+    'mo-477283': ('mixed_affine_and_metric','simplex/tangent_facets'),
+    'mo-25052': ('affine_hull_with_algorithm_obligation','convex_hull/constructive_moments'),
+    'mo-442003': ('mixed_affine_and_metric','partition/equal_diameter'),
+    'mo-283093': ('mixed_affine_and_metric','delaunay/circumcenter_iteration'),
+    'mo-26663': ('affine_incidence_with_finite_average','tetrahedralization/expected_degree'),
+    'mo-65374': ('mixed_affine_and_metric','interpolation/local_simplex'),
+    'mo-73734': ('affine_line_incidence','incidence/common_pencil_points'),
+    'mo-248225': ('affine_line_incidence','cover/private_point_and_line_limit'),
+    'mo-318747': ('mixed_affine_metric_and_lattice','sphere/lattice_count_uniformity'),
+    'mo-370111': ('mixed_affine_and_metric','triangle/perimeter_equalities'),
+    'mo-161218': ('affine_measure_with_algorithm_obligation','convex_hull/sampling_cost'),
+    'mo-306703': ('mixed_affine_and_metric','circle/uniqueness_among_shapes'),
+    'mo-403370': ('mixed_affine_and_metric','ellipse/area_vs_perimeter'),
+    'mo-382731': ('mixed_affine_and_metric','polyhedron/prescribed_defect'),
+}
 compared_bulk.update(batch_compared)
+compared_bulk.update(metric_compared)
 n_bulk=0;n_bulk_lean=0;n_new=0
 for r in rows:
     i=urlid(r['url']); old=previous[r['url']]; rec=bulk.get(i)
@@ -135,7 +158,7 @@ for r in rows:
     elif i in compared_bulk and form and ref:
         state='compared_original_statement'; group,relkey=compared_bulk[i]
         syms='; '.join(sorted({t for vs in clues(form).values() for t in vs}))
-        old=dict(old,reviewed_question=relkey,existing_docs=('affine-audit/bulk-statements/LINE-SPAN-BATCH.md' if i in batch_compared else 'affine-audit/bulk-statements/SHAPE-NOTES.md'))
+        old=dict(old,reviewed_question=relkey,existing_docs=('affine-audit/bulk-statements/METRIC-BATCH.md' if i in metric_compared else 'affine-audit/bulk-statements/LINE-SPAN-BATCH.md' if i in batch_compared else 'affine-audit/bulk-statements/SHAPE-NOTES.md'))
     elif form and not safety.search(r['title']+' '+form):
         sh=clues(form)
         if sh:
