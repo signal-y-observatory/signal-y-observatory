@@ -8,6 +8,11 @@ level zero.
 `CoverWitness.lean` passed without warnings. The reported axioms for the
 four printed theorems were `propext`, `Classical.choice`, and `Quot.sound`.
 
+ColumnBudget.lean also passed at trust level zero. Its three printed
+theorems use only the standard Lean axioms; neither a placeholder nor
+native evaluation is used.
+
+
 ## Upstream bound
 
 Both original files are pinned at Left to Solve commit

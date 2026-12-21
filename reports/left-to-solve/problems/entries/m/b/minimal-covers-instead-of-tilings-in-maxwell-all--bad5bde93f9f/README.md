@@ -47,16 +47,22 @@ The local lemmas do not prove the interior count. The two-dimensional
 coordinate model uses nondegenerate polygons. No claim about a sharp
 bound or a higher-dimensional bound is made.
 
+[ColumnBudget.lean](ColumnBudget.lean) checks the finite-incidence step used
+inside the recurrence. A fresh polygon uses one unit on the witness columns
+it meets and none on other columns. The smaller group fits the reduced
+budget; returning to the original group adds at most one witness.
+[Column budget and next checkpoint](COLUMN-BUDGET.md).
+
+
 Replay in a mathlib checkout with Lean 4.33.1, mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```sh
 lake env lean --trust=0 /path/to/CoverWitness.lean
+lake env lean --trust=0 /path/to/ColumnBudget.lean
 ```
 
 ## Next checkpoint
 
-Map the interior step in the coordinates of the witnesses: fix the polygons
-already accounted for, add one polygon that meets a witness column, and track
-exactly which columns lose one unit of line budget. Keep that separate from
-the boundary count.
+Find the vertical gap around each retained witness, then trace how the
+upstream proof counts groups of gaps with the same lower and upper polygons.
