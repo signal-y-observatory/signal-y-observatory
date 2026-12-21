@@ -73,8 +73,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SameFamilyOverlap.lean](SameFamilyOverlap.lean) retains the upper density constant R in ρ ≤ R/t⁶. The margins 4RK ≤ t and 4RQt¹² ≤ M recover the required pointwise and self-pair caps. The finite comparison uses one probability law and one overlap payoff: the lower bound on every family of positive probability contradicts the upper expectation, under the stated inputs. Both ordered-pair bounds include the diagonal.
 
+[ConcreteFourierGap.lean](ConcreteFourierGap.lean) identifies the payoff for two sampled spans with their mean normalized Fourier mass across all fibers. The lower and upper bounds now contradict each other in one theorem for the concrete without-replacement sampler, with replacement only between independently sampled spans. The theorem assumes the frequency labels, offset-pool sparsity and stall bound, good-fiber fraction and threshold for supported draws, and the pointwise and self-pair caps. It does not derive those inputs from the source structure theorem.
+
 ## Next checkpoint
 
-Bind the finite comparison to the concrete Fourier payoff and draw law in one Lean statement; document separately which source-side estimates remain hypotheses.
+Audit how the source offsets enter the quotient pool: separate surviving coefficient multiplicity from distinct projected offsets, and verify the available count and sparsity after projection.
 
 Nothing submitted to Left to Solve.
