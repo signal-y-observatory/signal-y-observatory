@@ -1,0 +1,19 @@
+# Maps in the Künneth theorem for K-theory of C-algebras
+
+## Original question
+
+- [Original source](https://mathoverflow.net/questions/453118)
+- [Catalog statement and evidence](https://lefttosolve.com/p/mo-453118)
+
+## Affine shape
+
+Original text located; a shape has not been established.
+No reviewed move or invariant recorded yet.
+
+## Current checkpoint
+
+A checked Lean statement has not been located for this intake lane.
+
+## Next checkpoint
+
+Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.

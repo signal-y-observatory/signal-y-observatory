@@ -1,0 +1,19 @@
+# Action of diagonal automorphisms on the set of irreducible characters of Dₙ(q)
+
+## Original question
+
+- [Original source](https://mathoverflow.net/questions/396320)
+- [Catalog statement and evidence](https://lefttosolve.com/p/mo-396320)
+
+## Affine shape
+
+Original text located; a shape has not been established.
+No reviewed move or invariant recorded yet.
+
+## Current checkpoint
+
+A Lean proof was accepted; its match to the original still needs review.
+
+## Next checkpoint
+
+Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.

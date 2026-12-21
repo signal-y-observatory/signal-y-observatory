@@ -1,0 +1,20 @@
+# A265740: a(1)=1; a(n+1) is the smallest positive integer not yet used such that all the digits of a(n) and a(n+1) are present in the decima
+
+## Original question
+
+- [Original source](https://oeis.org/A265740)
+- [Catalog statement and evidence](https://lefttosolve.com/p/oeis-a265740)
+- [Pinned Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/oeis-a265740.lean)
+
+## Affine shape
+
+Lean source located; a shape has not been established.
+No reviewed move or invariant recorded yet.
+
+## Current checkpoint
+
+A Lean proof was accepted; its match to the original still needs review.
+
+## Next checkpoint
+
+Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.

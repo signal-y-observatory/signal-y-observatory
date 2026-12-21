@@ -1,0 +1,19 @@
+# Action of left ℂ\_q\[SL₂\]-crossed modules
+
+## Original question
+
+- [Original source](https://mathoverflow.net/questions/116080)
+- [Catalog statement and evidence](https://lefttosolve.com/p/mo-116080)
+
+## Affine shape
+
+Original text located; a shape has not been established.
+No reviewed move or invariant recorded yet.
+
+## Current checkpoint
+
+Original research question; no accepted resolution recorded.
+
+## Next checkpoint
+
+Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.

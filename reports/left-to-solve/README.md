@@ -14,6 +14,8 @@ Work at each checkpoint: pin the whole problem, check the parts, then check what
 
 ## Intake record
 
+Use the [individual problem READMEs](problems/README.md) to resume a question without rewriting the rest of the inventory.
+
 Start with [what still needs to be solved](PROBLEMS.md), grouped by the original questions and their shared affine structure. The [affine notes](AFFINE.md) give the corresponding moves and invariants. The [dated catalogue and proof-review snapshot](intake-2026-12-20/README.md) gives a per-ID inventory and separates research, formalization, and statement review from checked results. The catalogue is fully indexed; affine classification is only recorded where the original statement supports it.
 
 | Problem | Checked here | Still open |

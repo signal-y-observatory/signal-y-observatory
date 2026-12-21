@@ -1,0 +1,20 @@
+# A353944: Productn\>=1 1 / (1 - a(n)xⁿ) = Sumn\>=0 Bell(n)xⁿ, where Bell = A000110.
+
+## Original question
+
+- [Original source](https://oeis.org/A353944)
+- [Catalog statement and evidence](https://lefttosolve.com/p/oeis-a353944)
+- [Pinned Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/oeis-a353944.lean)
+
+## Affine shape
+
+Lean source located; a shape has not been established.
+No reviewed move or invariant recorded yet.
+
+## Current checkpoint
+
+A Lean proof was accepted; its match to the original still needs review.
+
+## Next checkpoint
+
+Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.

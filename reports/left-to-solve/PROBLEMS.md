@@ -1,6 +1,6 @@
 # What still needs to be solved
 
-The unit of work is the original mathematical question. Keep a variant underneath its question. When two entries ask the same thing, work on that question once. When two questions use the same affine structure but ask for different results, share the construction and keep both goals.
+[Individual problem READMEs](problems/README.md) give every frozen entry its own editable checkpoint. The unit of work is the original mathematical question. Keep a variant underneath its question. When two entries ask the same thing, work on that question once. When two questions use the same affine structure but ask for different results, share the construction and keep both goals.
 
 ## Finite incidence: can the readings recover a cell?
 

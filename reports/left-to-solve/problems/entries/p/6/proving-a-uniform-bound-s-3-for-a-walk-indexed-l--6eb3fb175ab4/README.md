@@ -1,0 +1,20 @@
+# Proving a uniform bound φ(s)\<3 for a walk-indexed linear program
+
+## Original question
+
+- [Original source](https://mathoverflow.net/questions/508893)
+- [Catalog statement and evidence](https://lefttosolve.com/p/mo-508893)
+- [Pinned Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-508893.lean)
+
+## Affine shape
+
+Lean source located; a shape has not been established.
+No reviewed move or invariant recorded yet.
+
+## Current checkpoint
+
+A Lean proof was accepted; its match to the original still needs review.
+
+## Next checkpoint
+
+Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.

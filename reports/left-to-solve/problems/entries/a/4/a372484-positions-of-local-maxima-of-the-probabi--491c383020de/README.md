@@ -1,0 +1,20 @@
+# A372484: Positions of local maxima of the probability that the procedure described in A372422 successfully ends with the selection of a sin
+
+## Original question
+
+- [Original source](https://oeis.org/A372484)
+- [Catalog statement and evidence](https://lefttosolve.com/p/oeis-a372484)
+- [Pinned Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/oeis-a372484.lean)
+
+## Affine shape
+
+Lean source located; a shape has not been established.
+No reviewed move or invariant recorded yet.
+
+## Current checkpoint
+
+A Lean proof was accepted; its match to the original still needs review.
+
+## Next checkpoint
+
+Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.

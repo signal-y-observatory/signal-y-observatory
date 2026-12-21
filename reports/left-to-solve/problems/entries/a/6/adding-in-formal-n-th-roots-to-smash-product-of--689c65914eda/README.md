@@ -1,0 +1,19 @@
+# Adding in formal n-th roots to smash product of ∞-Spaces/Spectra
+
+## Original question
+
+- [Original source](https://mathoverflow.net/questions/474584)
+- [Catalog statement and evidence](https://lefttosolve.com/p/mo-474584)
+
+## Affine shape
+
+Original text located; a shape has not been established.
+No reviewed move or invariant recorded yet.
+
+## Current checkpoint
+
+A Lean proof was accepted; its match to the original still needs review.
+
+## Next checkpoint
+
+Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.

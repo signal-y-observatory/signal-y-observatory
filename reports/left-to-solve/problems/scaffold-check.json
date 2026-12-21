@@ -1,0 +1,165 @@
+{
+  "frozen_entries": 49602,
+  "readmes_verified": 49602,
+  "index_pages": 323,
+  "generated_in_batches": 25,
+  "batch_size": 2000,
+  "batches": [
+    {
+      "number": 1,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 2,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 3,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 4,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 5,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 6,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 7,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 8,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 9,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 10,
+      "entries": 2000,
+      "added": 2000,
+      "retained": 0
+    },
+    {
+      "number": 11,
+      "entries": 2000,
+      "added": 240,
+      "retained": 1760
+    },
+    {
+      "number": 12,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 13,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 14,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 15,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 16,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 17,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 18,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 19,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 20,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 21,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 22,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 23,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 24,
+      "entries": 2000,
+      "added": 0,
+      "retained": 2000
+    },
+    {
+      "number": 25,
+      "entries": 1602,
+      "added": 0,
+      "retained": 1602
+    }
+  ],
+  "reviewed_shapes_in_seed": 55,
+  "same_original_crosslinks": 2,
+  "input_queue_sha256": "f4cba89481aff46122a9369fed6cc7340261cfe9da97e4ef4d3737cebef7386d",
+  "input_audit_sha256": "9654f0d593860990de3b8ad7585a4c5dc1cf921b27b5d59cc5dd283f4a4727b6",
+  "path_index_sha256": "bfba6689fa88643f9878cf76e1802f6ed04b3c82dde15764bd7a42c7abb1608c",
+  "retained_readme_edits": null
+}
