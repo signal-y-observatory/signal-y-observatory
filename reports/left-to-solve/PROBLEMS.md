@@ -10,13 +10,9 @@ In the prime-power model, the cells are points in a finite affine plane. Two dif
 - **Can three mutually orthogonal Latin squares exist at order 10?** Two are known. Ruling out nine doesn't rule out three. [Original catalog question and its reductions](https://lefttosolve.com/p/aist-three-mols-order-10).
 - **How many orthogonal Latin squares can always be guaranteed as the order grows?** The target is one square-root lower bound for all large orders. Prime powers already have enough; the unresolved guarantee is on the other orders. A result for order 10 alone would not settle the growing-order question. [Checked reduction](erdos-724/README.md).
 
-## Ternary affine configurations: which triples form a line?
+## Finite affine configurations: which point patterns are forbidden?
 
-Common translation leaves the equal-difference test unchanged. That test can be shared without merging these goals.
-
-- **How large can a cap set be?** The [listed refutation](https://lefttosolve.com/p/wp-cap-set) is of a mistranslated formal statement, not a solution of the size question.
-- **What does the spectrum of a cap set satisfying the extra density condition look like?** The [spectrum question](https://lefttosolve.com/p/mo-201269) asks about another quantity. A size bound alone doesn't answer it.
-- **Can a general-position set make every added point create the same number of flats?** This [extension question](https://lefttosolve.com/p/mo-491610) shares affine incidence, but its target is uniformity across added points.
+The [configuration map](finite-affine-configurations/README.md) keeps the all-dimension size question, its dimension-eight case, spectrum structure, point-extension multiplicity, and the midpoint-triangle bound separate. They share affine relations but need different witnesses. A lower bound is not an exact maximum, and counting coefficients is not describing their arrangement.
 
 ## Lattice tilings: can the tile be put into Voronoi form?
 

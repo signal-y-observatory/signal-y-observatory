@@ -1,0 +1,26 @@
+# Finite affine configurations
+
+A common translation preserves equal differences. For a three-term progression, the two steps have the same displacement. In a ternary space, a line has exactly three points, so the cap condition forbids a full line. That gives a reusable relation, not a reusable conclusion about size, spectra, or how the set extends.
+
+## How large can the set be?
+
+- [All dimensions](https://lefttosolve.com/p/wp-cap-set): determine the largest cap size as a function of dimension. The listed theorem described a maximum using a maximum-size function. That does not determine its value. The catalog marked the formal statement as mismatched.
+- [Dimension eight](https://lefttosolve.com/p/aist-cap-set-dimension-8): determine the actual value. The checked witness proves that a set of size 512 exists. An exact answer also needs an upper bound matching a valid lower bound. The catalog marked the lower-bound-only statement as mismatched, not the witness as false.
+
+The dimension-eight case belongs under the size question. It is not another general-dimension result.
+
+## What can be said about the spectrum?
+
+The [large-spectrum question](https://lefttosolve.com/p/mo-201269) asks about coset structure under cap and density conditions. The displayed Lean statement proves a Fourier energy identity and a bound on how many coefficients are large, for a nonempty set. Neither identifies how those coefficients are arranged in cosets. The accepted proof is awaiting statement review; do not mark the original question solved.
+
+## What happens when a point is added?
+
+The [general-position extension question](https://lefttosolve.com/p/mo-491610) asks for constant, positive multiplicity over the outside points. The catalog lists an accepted known result for existence with a prime field order and a nonempty complement. Reuse that witness for the matching existence question; do not read it as a classification for every field, dimension, or set.
+
+## What if the forbidden pattern is three pairwise midpoints?
+
+The [midpoint-triangle question](https://lefttosolve.com/p/mo-362228) uses three simultaneous midpoint relations. It asks for a dimension-uniform exponential bound with a base smaller than the field order. The formal proof is accepted pending source review. It is not a proof about ordinary cap sets.
+
+[Lean](AffineConfigurations.lean) checks the shared translation rule and proves that the three labeled midpoints recover the original three vertices when two is nonzero in the field. That holds coordinate by coordinate in the finite affine spaces here. This explains exactly what the midpoint reading preserves; it does not establish either size bound or solve the spectrum question.
+
+Nothing submitted to Left to Solve.
