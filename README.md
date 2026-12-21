@@ -1,55 +1,55 @@
 # Proof-first architecture for recoverable observation
 
-This is a working harness. A person or an agent can use language to state the problem, suggest a move, or ask what evidence is missing. The harness doesn't choose the move. It checks what can go into the verified record.
+A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.
 
-Think of a climbing harness. It doesn't tell you which hold to try. If a hold won't take your weight, you can come back to your last secure point and try another route. You don't have to change where you're going, and you don't have to pretend the route works.
+A climbing harness does not select the next hold. If a hold will not bear weight, return to the last secure point and try another route. The destination remains fixed. An unsupported route is not recorded as supported.
 
-**Pin what stays fixed** and name the result you're working toward. Lean checks proposed moves against the rules written for that problem. A move belongs in the verified record only if it respects the pinned relation, the evidence establishes that exact step, and the record accounts for alternatives that still fit after a projection. If the evidence stops, the checked record stays where it is.
+**Pin what stays fixed** and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when three conditions hold: it respects the pinned relation, the evidence establishes that exact step, and the record accounts for every alternative that still fits after projection. When the evidence stops, the checked record stops.
 
 ## Example
 
-Pin `B − A = 2` for `A = -1` and `B = 1`. Shift both points by `-4`. The new pair is `(-5, -3)`, and the signed difference is still `2`. Both points moved; the relationship didn't.
+Pin $B - A = 2$ with $A = -1$ and $B = 1$. Translate both points by $-4$. The new pair is $(-5, -3)$. The signed difference remains $2$. Both points moved. The relation did not.
 
-A correct proof about another pair with difference `3` is still correct math. It just doesn't answer this question. And if two paths give the same reading, that reading doesn't tell you which path was taken.
+A correct proof about a pair whose difference is $3$ is still correct mathematics. It does not answer this question. When two paths produce the same reading, the reading alone does not identify which path was taken.
 
 ## How the work moves
 
-**Orbit toward the eventuality. If a step won’t go through, audit why.** Start from the last checked result and find the first step you can't account for. If the missing evidence needs work of its own, give that smaller problem its own pin, scope, and gate. Use the same process there. Then bring its evidence back to the **same gate** in the original problem. The goal hasn't changed, and the smaller proof only counts if it establishes what that gate asked for.
+**Orbit toward the eventuality. If a step will not go through, audit why.** Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own pin, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.
 
-That's the recursion: a blocked step becomes a smaller problem without replacing the one you started with. Another route may still be open. An audit can also show that a route can't work under the current rules.
+A blocked step becomes a smaller problem without replacing the original. Other routes may remain open. An audit may also show that a route is impossible under the current rules.
 
 <details>
 <summary>Follow a nested replay</summary>
 
-The [finite ternary replay](tools/proof-view/LAYER-EVIDENCE.md) keeps two histories distinct: `202 → 40 → 13 → 1` and `202 → 40 → 1`. Both end at `1`. If the witness for `40 → 13` is withheld on the first route, that replay keeps `202 → 40` and stops there. Reaching `1` by the other route doesn't supply the missing witness.
+The [finite ternary replay](tools/proof-view/LAYER-EVIDENCE.md) keeps two histories distinct: $202 \to 40 \to 13 \to 1$ and $202 \to 40 \to 1$. Both terminate at $1$. When the witness for $40 \to 13$ is withheld on the first route, that replay retains $202 \to 40$ and stops. Reaching $1$ by the second route does not supply the missing witness.
 
-In the workflow, the smaller problem would be to establish that exact `40 → 13` step. If its evidence fits the original gate, the first route can continue from `40`. A statement that merely gets you to `1` doesn't do that job.
+In the workflow the smaller problem is to establish the exact step $40 \to 13$. If its evidence satisfies the original gate, the first route continues from $40$. A statement that merely reaches $1$ does not perform that work.
 
-The [nested-gate Lean proof](SignalY/ProofViewNestedGate.lean) checks the handoff in this model: the next step uses the exact point and carrier produced by the first, and the chain keeps its origin. The [architecture](ARCHITECTURE.md) describes what the record must retain: the affine relation, the witness for the exact step, and the alternatives that still fit after projection. These are checks of the stated model, not a claim that the viewer runs the whole workflow.
+The [nested-gate Lean proof](SignalY/ProofViewNestedGate.lean) checks the handoff in this model: the next step consumes the exact point and carrier produced by the preceding step, and the chain retains its origin. The [architecture](ARCHITECTURE.md) states what the record must retain: the affine relation, the witness for the exact step, and the alternatives that remain after projection. These are checks of the stated model, not a claim that the viewer executes the full workflow.
 
 </details>
 
 ## Working language
 
-- **Pin:** Say what stays fixed while the work moves.
-- **Eventuality:** Name the result you're working toward. It's the goal, not a promise.
-- **Bound the problem:** Set the constraints, preconditions, and success conditions (CPS): what may change, what has to be true to start, and what counts as done.
-- **Gate the step:** Check the evidence for this move. If it's missing or doesn't fit the problem, don't advance the checkpoint.
-- **Orbit:** Start where you are and follow the next supported moves toward the eventuality.
-- **Audit:** If the work stops, find the first step you can't account for and find out why.
-- **Recover:** Follow the retained evidence back to the source. A source that merely fits the result is still only a candidate.
-- **C:** Tell the person or agent to continue from the last checked checkpoint under the same pin. It doesn't mean publish.
+- **Pin:** Declare what remains fixed while the work moves.
+- **Eventuality:** Name the result under construction. It is the goal, not a promise.
+- **Bound the problem:** Fix the constraints, preconditions, and success conditions (CPS): what may change, what must hold to begin, and what counts as done.
+- **Gate the step:** Examine the evidence for this move. If it is absent or does not fit, the checkpoint does not advance.
+- **Orbit:** From the current position, follow the next supported moves toward the eventuality.
+- **Audit:** When progress stops, locate the first unaccounted step and determine why.
+- **Recover:** Follow retained evidence back to its source. A source that merely fits the result remains a candidate.
+- **C:** Instruct the person or agent to continue from the last checked checkpoint under the same pin. It does not mean publish.
 
-One word can be enough when the record already holds the rest. The original request, the attempts, and the verified steps stay in their own lanes. That’s what **sterile environment** means here: a proposal stays a proposal until the evidence fits, and a proof doesn't move from one problem to another without a shown connection.
+One word suffices when the record already holds the remainder. The original request, the attempts, and the verified steps remain in separate lanes. That is the **sterile environment**: a proposal remains a proposal until the evidence fits, and a proof does not migrate from one problem to another without an exhibited connection.
 
 ## Proofs and examples
 
-- **Start with the basic checks:** [common shift](#example), [ternary recovery](tools/proof-view/LAYER-EVIDENCE.md), then [discrete balls](BALL-GRAPH.md).
+- **Basic checks:** [common shift](#example), [ternary recovery](tools/proof-view/LAYER-EVIDENCE.md), then [discrete balls](BALL-GRAPH.md).
 - **Cage models:** [C₆₀ and related cages](EXAMPLES.md#cage-models).
 - **Root systems and unfolding:** [E₈, H₄, the 24-cell, and a Hurwitz shell](EXAMPLES.md#root-systems-and-unfolding).
 - **Broadcast channels:** [from deterministic projection to public feedback](EXAMPLES.md#broadcast-channels).
 
-The [example index](EXAMPLES.md) gives the order, the question each example answers, and its proof scope. The integer viewer checks displacement only; ternary source recovery is a separate replay. The [verification record](VERIFICATION.md) distinguishes historical builds from separately replayed proofs.
+The [example index](EXAMPLES.md) supplies order, the question each example answers, and its proof scope. The integer viewer checks displacement only; ternary source recovery is a separate replay. The [verification record](VERIFICATION.md) separates historical builds from independently replayed proofs.
 
 <details>
 <summary>Build the Lean proofs</summary>
@@ -67,7 +67,7 @@ lake build
 
 The [viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) takes `A B r shift`. Lean accepts `-1 1 2 -4` and rejects `-1 1 3 -4`. The shift is the same. The claim about the difference is not.
 
-Run from the repository root (requires Rust and the repository's Lean toolchain):
+Run from the repository root (requires Rust and the repository’s Lean toolchain):
 
 ```powershell
 cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referent-balls
@@ -79,7 +79,7 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 
 [Left to Solve](https://lefttosolve.com/) lists math problems: some need a proof, some need a faithful Lean statement, and some are known results that still need a checked proof.
 
-[Browse all 49,602 tracking pages](reports/left-to-solve/problems/README.md) or [open the map by affine structure](reports/left-to-solve/PROBLEMS.md). Each problem keeps its original question, checked work, and next step. The [working record](reports/left-to-solve/README.md) explains how we track that evidence.
+[Browse all 49,602 tracking pages](reports/left-to-solve/problems/README.md) or [open the map by affine structure](reports/left-to-solve/PROBLEMS.md). Each problem keeps its original question, checked work, and next step. The [working record](reports/left-to-solve/README.md) explains how that evidence is tracked.
 
 **Eventuality: nothing left to solve.** A checkpoint published here is not a submission to Left to Solve.
 
