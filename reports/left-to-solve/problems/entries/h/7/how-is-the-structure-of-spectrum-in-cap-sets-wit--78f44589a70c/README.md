@@ -71,8 +71,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SurvivorScale.lean](SurvivorScale.lean) checks the finite exponents corresponding to [Bateman–Katz §8](https://arxiv.org/pdf/1101.5851#page=35). With N = t⁶, the survivor count is at least t¹⁰/F and magnitude at least ρ/(t⁶G); the raw span ceiling is Qρ²/t² and ρ ≥ 1/(t⁶J). For hi ≤ 2ρ, the checked thresholds give ηq ≥ 1/t⁹ when 8JQF²G⁴ ≤ t, so the previous normalized lower bound is at least 1/t¹⁸. The finite loss bounds are explicit hypotheses, not extracted constants from the paper.
 
+[SameFamilyOverlap.lean](SameFamilyOverlap.lean) retains the upper density constant R in ρ ≤ R/t⁶. The margins 4RK ≤ t and 4RQt¹² ≤ M recover the required pointwise and self-pair caps. The finite comparison uses one probability law and one overlap payoff: the lower bound on every family of positive probability contradicts the upper expectation, under the stated inputs. Both ordered-pair bounds include the diagonal.
+
 ## Next checkpoint
 
-Match the upper bounds to the source with its density constant retained; then compare both bounds on the same sampled family.
+Bind the finite comparison to the concrete Fourier payoff and draw law in one Lean statement; document separately which source-side estimates remain hypotheses.
 
 Nothing submitted to Left to Solve.
