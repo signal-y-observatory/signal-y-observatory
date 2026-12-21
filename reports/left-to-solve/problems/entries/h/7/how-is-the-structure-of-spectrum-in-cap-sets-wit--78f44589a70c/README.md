@@ -47,8 +47,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [TwoListSpanSampling.lean](TwoListSpanSampling.lean) checks the concrete one-draw rule and the reset between lists. Within a list, choosing an offset removes it from the remaining pool. Between lists, the full pool becomes available again, but the accumulated span and occurrence count stay fixed. The final span is the join of the two list spans, and the final count is the sum of their lengths. A nonempty draw row has total probability one. Under the sparsity cap the mass of choices leaving rank unchanged is at most C divided by the number of remaining choices. Lean 4.33.1 checked these local rules at trust level zero.
 
+[TwoListOverlapBound.lean](TwoListOverlapBound.lean) iterates the concrete draw rule, with the reset between the two lists. For list lengths a and b, pool size N, each length at most L < N, and at most C offsets in any span of dimension up to a+b, the uniform conditional stall bound is p = C/(N-L). If a terminal payoff is bounded by cap times (3^k - 1) at final deficiency k, its expectation is at most cap times ((1+2p)^(a+b) - 1). Lean also checked the comparison with the earlier weighted lower bound, conditional on a stated link scaling the family sum to that draw expectation. This does not establish that link, the per-frequency payoff cap for the paper, or the final contradiction.
+
 ## Next checkpoint
 
-Iterate the checked draw rows across both lists and apply the exponential moment bound to the final deficiency. Then compare the resulting expected shared frequency count with the weighted overlap lower bound.
+Bind the actual family of sampled spans to the two-draw expectation, handling the self-pairs separately. Then insert the paper's sparsity and energy estimates on the same normalization and test for a strict contradiction.
 
 Nothing submitted to Left to Solve.
