@@ -97,8 +97,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SurvivingSourceCount.lean](SurvivingSourceCount.lean) reuses the normalized Fourier energy bound. If P disjoint source pieces each start with at least 2m coefficients of magnitude at least 2s, and the deleted density is bounded by δ, at least P−δ/(ms²) pieces retain m distinct original coefficients above s. The relative deficit estimate supplies δ. This counts source pieces before quotient projection, not distinct draw offsets.
 
+[SurvivingQuotientPool.lean](SurvivingQuotientPool.lean) carries the surviving source set into the quotient count. If P is the original piece count, δ the deletion cost, h = dim H, and L the ambient sparsity bound, then the distinct nonzero pool Q satisfies P−δ/(ms²)−hL ≤ (h+1)L|Q|. Every offset in Q has an original surviving piece with at least m coefficients above s. The subspace count remains at most (2d+h)L for quotient dimension at most 2d. This does not yet verify the room needed to sample.
+
 ## Next checkpoint
 
-Pass the surviving source-piece count into the distinct, nonzero quotient pool bound, and check the size left over for sampling.
+Use the surviving quotient-pool bound to state the original-data margin that leaves enough choices for the stall-probability estimate.
 
 Nothing submitted to Left to Solve.
