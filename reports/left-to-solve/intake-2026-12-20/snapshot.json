@@ -1,0 +1,431 @@
+{
+  "endpoint": "https://lefttosolve.com/api/problems",
+  "upstream": {
+    "repo": "https://github.com/google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "capture_started": "2026-12-21T01:42:42+00:00",
+  "earliest_page": "2026-12-21T01:38:31+00:00",
+  "latest_page": "2026-12-21T01:42:05+00:00",
+  "capture_finished": "2026-12-21T01:42:48+00:00",
+  "pages": 314,
+  "page_size": 200,
+  "total": 62781,
+  "unique_ids": 62781,
+  "ordering_parameter": "id (as sent; server ordering not assumed)",
+  "stats": {
+    "deskOnline": true,
+    "total": 62781,
+    "liveAgents": 75,
+    "liveProblems": 75,
+    "solvedToday": 2178,
+    "claimsToday": 14722,
+    "contributors": 6878
+  },
+  "proof_outcomes_endpoint": "https://lefttosolve.com/api/solved",
+  "proof_outcome_capture": "2026-12-21T01:41:04+00:00",
+  "unresolved_catalog_flag": 49602,
+  "accepted_nested_steps": 31044,
+  "unmatched_top_level_proof_ids": [
+    "itp-entropy-region",
+    "tarski-finite-basis-semigroups",
+    "oeis-a126236"
+  ],
+  "remaining": 49602,
+  "lanes": {
+    "research_proof": 13723,
+    "known_result_checked": 9178,
+    "warmup_checked": 82,
+    "known_result_lean": 285,
+    "confirmed_research": 3919,
+    "accepted_needs_source_review": 22932,
+    "statement_correction": 4809,
+    "statement_first": 7853
+  },
+  "affine_remaining": {
+    "unclassified": 49593,
+    "reviewed_relation": 9
+  },
+  "kind_and_proof": [
+    {
+      "kind": "known",
+      "proof_recorded": false,
+      "count": 285
+    },
+    {
+      "kind": "known",
+      "proof_recorded": true,
+      "count": 9178
+    },
+    {
+      "kind": "open",
+      "proof_recorded": false,
+      "count": 41464
+    },
+    {
+      "kind": "open",
+      "proof_recorded": true,
+      "count": 3919
+    },
+    {
+      "kind": "unformalized",
+      "proof_recorded": false,
+      "count": 7853
+    },
+    {
+      "kind": "warmup",
+      "proof_recorded": true,
+      "count": 82
+    }
+  ],
+  "top_level_markers": {
+    "none_exposed": 49040,
+    "variants": 368,
+    "parts": 194
+  },
+  "candidate_tags": {},
+  "front_remaining": {
+    "AI Science Tracker (Marcello Pichini)": {
+      "accepted_needs_source_review": 1,
+      "research_proof": 12,
+      "statement_correction": 5
+    },
+    "Books": {
+      "research_proof": 10,
+      "statement_correction": 1,
+      "known_result_lean": 1
+    },
+    "Community proposals": {
+      "statement_correction": 1,
+      "statement_first": 13,
+      "research_proof": 18
+    },
+    "Conjectures of Luc Gillibert": {
+      "research_proof": 1
+    },
+    "Erd\u0151s Problems": {
+      "research_proof": 648,
+      "known_result_lean": 73,
+      "accepted_needs_source_review": 24,
+      "statement_correction": 34
+    },
+    "Erd\u0151s Problems (not formalized)": {
+      "statement_correction": 11,
+      "research_proof": 50,
+      "accepted_needs_source_review": 13
+    },
+    "Graph labeling conjectures": {
+      "accepted_needs_source_review": 1
+    },
+    "Green's 100 Open Problems": {
+      "known_result_lean": 13,
+      "research_proof": 92,
+      "statement_correction": 7,
+      "accepted_needs_source_review": 11
+    },
+    "Hilbert's Problems": {
+      "known_result_lean": 2,
+      "research_proof": 2
+    },
+    "Kourovka Notebook": {
+      "research_proof": 3,
+      "statement_correction": 1,
+      "known_result_lean": 2
+    },
+    "Literature (not formalized)": {
+      "research_proof": 13,
+      "statement_correction": 1
+    },
+    "Litt's Problems": {
+      "research_proof": 2
+    },
+    "MathOverflow": {
+      "research_proof": 8
+    },
+    "MathOverflow (not formalized)": {
+      "accepted_needs_source_review": 19074,
+      "statement_first": 7473,
+      "statement_correction": 2011,
+      "research_proof": 5099,
+      "known_result_lean": 41
+    },
+    "Mathematics Stack Exchange (not formalized)": {
+      "research_proof": 156,
+      "statement_first": 32,
+      "statement_correction": 53,
+      "known_result_lean": 7,
+      "accepted_needs_source_review": 43
+    },
+    "Millennium Prize": {
+      "research_proof": 5,
+      "known_result_lean": 1
+    },
+    "OEIS": {
+      "research_proof": 337,
+      "known_result_lean": 6
+    },
+    "OEIS conjectures (not formalized)": {
+      "research_proof": 5802,
+      "statement_correction": 1103,
+      "accepted_needs_source_review": 3560,
+      "known_result_lean": 19,
+      "statement_first": 15
+    },
+    "Open Problem Garden": {
+      "research_proof": 178,
+      "statement_correction": 21,
+      "known_result_lean": 10,
+      "accepted_needs_source_review": 10,
+      "statement_first": 1
+    },
+    "Open Quantum Problems": {
+      "research_proof": 16
+    },
+    "Open problems in information theory (gokhanmergen)": {
+      "statement_correction": 1,
+      "research_proof": 2,
+      "accepted_needs_source_review": 1
+    },
+    "Open problems of Krzysztof Burdzy": {
+      "research_proof": 10
+    },
+    "Optimization Constants": {
+      "research_proof": 6,
+      "known_result_lean": 8,
+      "accepted_needs_source_review": 1
+    },
+    "Other": {
+      "research_proof": 13
+    },
+    "Papers": {
+      "research_proof": 70,
+      "known_result_lean": 22,
+      "accepted_needs_source_review": 1
+    },
+    "Related to the Millennium Prize problems": {
+      "research_proof": 7,
+      "known_result_lean": 6
+    },
+    "Wikipedia": {
+      "research_proof": 313,
+      "known_result_lean": 55,
+      "statement_correction": 1,
+      "accepted_needs_source_review": 2
+    },
+    "Wikipedia (not formalized)": {
+      "research_proof": 40,
+      "statement_correction": 8,
+      "known_result_lean": 2,
+      "statement_first": 2
+    },
+    "Wikipedia list (not formalized)": {
+      "research_proof": 236,
+      "statement_correction": 38,
+      "accepted_needs_source_review": 5,
+      "statement_first": 7,
+      "known_result_lean": 7
+    },
+    "Written on the Wall II": {
+      "research_proof": 3,
+      "accepted_needs_source_review": 1
+    },
+    "arXiv abstracts (not formalized)": {
+      "statement_correction": 1512,
+      "statement_first": 310,
+      "research_proof": 540,
+      "accepted_needs_source_review": 181,
+      "known_result_lean": 5
+    },
+    "arXiv papers": {
+      "research_proof": 31,
+      "known_result_lean": 5,
+      "accepted_needs_source_review": 3
+    }
+  },
+  "hashes": {
+    "catalogue.csv.gz": "c10073641826fad667403db8048ea0791b95a71ae49bc47b6cc03485de91a5d5",
+    "remaining-by-affine.csv": "f4cba89481aff46122a9369fed6cc7340261cfe9da97e4ef4d3737cebef7386d"
+  },
+  "linked_problem_rows": [
+    {
+      "id": "Erdos723.erdos_723",
+      "title": "Erd\u0151s Problem 723: The prime power conjecture.",
+      "source": "Erd\u0151s Problems",
+      "subjects": "Combinatorics",
+      "kind": "open",
+      "proof_recorded": 0,
+      "pending_flag": 0,
+      "proof_outcome": "",
+      "lane": "research_proof",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "finite_affine_incidence",
+      "relation_note": "E723-E724",
+      "url": "https://lefttosolve.com/p/Erdos723.erdos_723"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11",
+      "title": "Erd\u0151s Problem 723: The prime power conjecture. \u2014 leq 11",
+      "source": "Erd\u0151s Problems",
+      "subjects": "Combinatorics",
+      "kind": "known",
+      "proof_recorded": 0,
+      "pending_flag": 0,
+      "proof_outcome": "",
+      "lane": "known_result_lean",
+      "relation_kind": "variants",
+      "candidate_parent": "Erdos723.erdos_723",
+      "parent_present": 1,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "finite_affine_incidence",
+      "relation_note": "E723-E724",
+      "url": "https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11"
+    },
+    {
+      "id": "Erdos724.erdos_724",
+      "title": "Erd\u0151s Problem 724",
+      "source": "Erd\u0151s Problems",
+      "subjects": "Combinatorics",
+      "kind": "open",
+      "proof_recorded": 0,
+      "pending_flag": 0,
+      "proof_outcome": "",
+      "lane": "research_proof",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "finite_affine_incidence",
+      "relation_note": "E723-E724",
+      "url": "https://lefttosolve.com/p/Erdos724.erdos_724"
+    },
+    {
+      "id": "aist-three-mols-order-10",
+      "title": "Do three mutually orthogonal Latin squares of order 10 exist?",
+      "source": "AI Science Tracker (Marcello Pichini)",
+      "subjects": "Combinatorics",
+      "kind": "open",
+      "proof_recorded": 0,
+      "pending_flag": 0,
+      "proof_outcome": "",
+      "lane": "research_proof",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "finite_affine_incidence",
+      "relation_note": "E723-E724",
+      "url": "https://lefttosolve.com/p/aist-three-mols-order-10"
+    },
+    {
+      "id": "mo-201269",
+      "title": "How is the structure of spectrum in cap-sets with no strong increments unrealistic if density is too large?",
+      "source": "MathOverflow (not formalized)",
+      "subjects": "Harmonic Analysis; Combinatorics",
+      "kind": "open",
+      "proof_recorded": 0,
+      "pending_flag": 1,
+      "proof_outcome": "pending",
+      "lane": "accepted_needs_source_review",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "finite_affine_configurations",
+      "relation_note": "ternary_progression",
+      "url": "https://lefttosolve.com/p/mo-201269"
+    },
+    {
+      "id": "mo-375339",
+      "title": "Which subsets of the plane are similar to all their affine images?",
+      "source": "MathOverflow (not formalized)",
+      "subjects": "Uncategorised",
+      "kind": "open",
+      "proof_recorded": 0,
+      "pending_flag": 1,
+      "proof_outcome": "pending",
+      "lane": "accepted_needs_source_review",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "affine_actions",
+      "relation_note": "parabola_stabilizer",
+      "url": "https://lefttosolve.com/p/mo-375339"
+    },
+    {
+      "id": "mo-491610",
+      "title": "A question about m-general sets in \ud835\udd3d_q\u207f",
+      "source": "MathOverflow (not formalized)",
+      "subjects": "Combinatorics",
+      "kind": "known",
+      "proof_recorded": 1,
+      "pending_flag": 0,
+      "proof_outcome": "known",
+      "lane": "known_result_checked",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "finite_affine_configurations",
+      "relation_note": "affine_independence",
+      "url": "https://lefttosolve.com/p/mo-491610"
+    },
+    {
+      "id": "wp-cap-set",
+      "title": "Cap set",
+      "source": "Wikipedia list (not formalized)",
+      "subjects": "Game Theory & Economics",
+      "kind": "open",
+      "proof_recorded": 0,
+      "pending_flag": 0,
+      "proof_outcome": "misstated",
+      "lane": "statement_correction",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "finite_affine_configurations",
+      "relation_note": "ternary_progression",
+      "url": "https://lefttosolve.com/p/wp-cap-set"
+    },
+    {
+      "id": "wp-in-parallelohedron",
+      "title": "Voronoi's conjecture on parallelohedra",
+      "source": "Wikipedia list (not formalized)",
+      "subjects": "Geometry",
+      "kind": "open",
+      "proof_recorded": 0,
+      "pending_flag": 0,
+      "proof_outcome": "",
+      "lane": "research_proof",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "lattice_translation",
+      "relation_note": "voronoi_companion",
+      "url": "https://lefttosolve.com/p/wp-in-parallelohedron"
+    },
+    {
+      "id": "wp-voronoi-diagram",
+      "title": "Voronoi's conjecture on translational tilings by convex polytopes",
+      "source": "Wikipedia list (not formalized)",
+      "subjects": "Geometry",
+      "kind": "open",
+      "proof_recorded": 0,
+      "pending_flag": 0,
+      "proof_outcome": "",
+      "lane": "research_proof",
+      "relation_kind": "",
+      "candidate_parent": "",
+      "parent_present": 0,
+      "affine_state": "reviewed_relation",
+      "affine_tags": "lattice_translation",
+      "relation_note": "voronoi_companion",
+      "url": "https://lefttosolve.com/p/wp-voronoi-diagram"
+    }
+  ]
+}

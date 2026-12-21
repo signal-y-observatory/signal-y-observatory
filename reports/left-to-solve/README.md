@@ -14,7 +14,7 @@ Work at each checkpoint: pin the whole problem, check the parts, then check what
 
 ## Intake record
 
-The [December 20, 2026 board](https://lefttosolve.com/board) audit counted 26,866 remaining top-level targets: 18,654 open with Lean statements, 7,927 open without them, and 285 known results missing checked proofs. These are audit counts, not a frozen per-entry inventory. The board changes; the dated inventory still needs to be recorded.
+[Affine map](AFFINE.md) groups original statements by the relationship they use. The [dated catalogue and proof-review snapshot](intake-2026-12-20/README.md) gives a per-ID inventory and separates research, formalization, and statement review from checked results. The catalogue is fully indexed; affine classification is only recorded where the original statement supports it.
 
 | Problem | Checked here | Still open |
 | --- | --- | --- |
