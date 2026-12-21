@@ -1,0 +1,682 @@
+{
+  "queue_rows": 49602,
+  "release_url": "https://huggingface.co/datasets/Left-To-Solve/open-problems/tree/6a910b8454eea6d437f493e00e257c187a700517",
+  "release_revision": "6a910b8454eea6d437f493e00e257c187a700517",
+  "source_commit": "3211839da681b6e2eb741bb15065194e640d95f4",
+  "release_rows": 62767,
+  "release_overlap": 49573,
+  "source_coverage": {
+    "bulk_has_lean": 36695,
+    "new_lean_source": 34853,
+    "new_contributed_lean_source": 34848,
+    "has_informal_text": 48703,
+    "informal_text_only": 12799,
+    "reference_only": 79,
+    "absent_from_bulk_release": 29
+  },
+  "audit_state_counts": {
+    "compared_original_statement": 23,
+    "lean_located_shape_not_compared": 35616,
+    "original_text_available_not_compared": 12798,
+    "typed_clue_not_compared": 1052,
+    "original_source_link_not_compared": 79,
+    "statement_located_not_reviewed": 5,
+    "statement_source_missing": 29
+  },
+  "typed_clue_counts_nonexclusive": {
+    "linear_subspace_or_map": 947,
+    "affine_span_and_collinearity": 63,
+    "metric_preserving_map": 2,
+    "finite_incidence_and_recovery": 25,
+    "common_shift_and_displacement": 14,
+    "affine_transport": 5,
+    "midpoint_operation_only": 3
+  },
+  "input_sha256": "f4cba89481aff46122a9369fed6cc7340261cfe9da97e4ef4d3737cebef7386d",
+  "prior_audit_sha256": "785abf3bfba7fb428b774d910bffa3dac92de452237ddf99d4b02c6d9eee3a0a",
+  "parquet_sha256": "0860c9216615ed1a46f5b13b1c4be73c0126a3509b5787c24e93d86c2d441907",
+  "output_sha256": "300a9f2b80331f1e53a28e02addc210ab5f63c25289866ff307a446be13a8995",
+  "examples": {
+    "linear_subspace_or_map": [
+      {
+        "problem": "What odd-length binary codes have Hamming weights restricted to be multiples of eight?",
+        "catalogue": "https://lefttosolve.com/p/mo-101362",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-101362.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/101362"
+      },
+      {
+        "problem": "The meaning of a \"subcomplex\" of the Cartan-Eilenberg of a Lie algebra",
+        "catalogue": "https://lefttosolve.com/p/mo-104258",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-104258.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/104258"
+      },
+      {
+        "problem": "Extensions of completely positive mappings",
+        "catalogue": "https://lefttosolve.com/p/mo-104373",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-104373.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/104373"
+      },
+      {
+        "problem": "The real group orbits on the flag variety always contains the holomorphic directions?",
+        "catalogue": "https://lefttosolve.com/p/mo-106100",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-106100.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/106100"
+      },
+      {
+        "problem": "Density of adjoint operators",
+        "catalogue": "https://lefttosolve.com/p/mo-111079",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-111079.lean",
+        "symbols": [
+          "ContinuousLinearMap"
+        ],
+        "source_link": "https://mathoverflow.net/questions/111079"
+      },
+      {
+        "problem": "Generalization of traces",
+        "catalogue": "https://lefttosolve.com/p/mo-112017",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-112017.lean",
+        "symbols": [
+          "LinearMap"
+        ],
+        "source_link": "https://mathoverflow.net/questions/112017"
+      },
+      {
+        "problem": "Cameron-Martin like RKHS",
+        "catalogue": "https://lefttosolve.com/p/mo-117083",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-117083.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/117083"
+      },
+      {
+        "problem": "Uniform closure of subspaces of Baire class 1",
+        "catalogue": "https://lefttosolve.com/p/mo-117837",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-117837.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/117837"
+      },
+      {
+        "problem": "Intersections of anisotropic tori with split Levi subgroups",
+        "catalogue": "https://lefttosolve.com/p/mo-121018",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-121018.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/121018"
+      },
+      {
+        "problem": "Is every graded subalgebra of gr(A) equal to gr(B) for some subalgebra B of A?",
+        "catalogue": "https://lefttosolve.com/p/mo-124897",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-124897.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/124897"
+      },
+      {
+        "problem": "Bi-invariant Riemannian metrics on So(n)",
+        "catalogue": "https://lefttosolve.com/p/mo-126421",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-126421.lean",
+        "symbols": [
+          "LinearMap"
+        ],
+        "source_link": "https://mathoverflow.net/questions/126421"
+      },
+      {
+        "problem": "Which orbits of a separable representation of the infinite unitary group are closed?",
+        "catalogue": "https://lefttosolve.com/p/mo-127956",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-127956.lean",
+        "symbols": [
+          "LinearIsometryEquiv",
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/127956"
+      },
+      {
+        "problem": "Does this Linear Algebra Construction have a Name?",
+        "catalogue": "https://lefttosolve.com/p/mo-129909",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-129909.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/129909"
+      },
+      {
+        "problem": "Does the canonical basis of a tensor product of quantum group representations span the isotypic components of tilting modules?",
+        "catalogue": "https://lefttosolve.com/p/mo-13198",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-13198.lean",
+        "symbols": [
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/13198"
+      },
+      {
+        "problem": "On avoiding a linear subspace of an algebra",
+        "catalogue": "https://lefttosolve.com/p/mo-132005",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-132005.lean",
+        "symbols": [
+          "LinearMap",
+          "Submodule"
+        ],
+        "source_link": "https://mathoverflow.net/questions/132005"
+      }
+    ],
+    "affine_span_and_collinearity": [
+      {
+        "problem": "Extending simplicial complex to a manifold",
+        "catalogue": "https://lefttosolve.com/p/mo-121899",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-121899.lean",
+        "symbols": [
+          "AffineIndependent"
+        ],
+        "source_link": "https://mathoverflow.net/questions/121899"
+      },
+      {
+        "problem": "Angles of a triangle, in Hilbert spaces and in metric spaces",
+        "catalogue": "https://lefttosolve.com/p/mo-124919",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-124919.lean",
+        "symbols": [
+          "Collinear"
+        ],
+        "source_link": "https://mathoverflow.net/questions/124919"
+      },
+      {
+        "problem": "Simplex in convex polytope, pulling triangulation",
+        "catalogue": "https://lefttosolve.com/p/mo-162197",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-162197.lean",
+        "symbols": [
+          "AffineIndependent",
+          "affineSpan"
+        ],
+        "source_link": "https://mathoverflow.net/questions/162197"
+      },
+      {
+        "problem": "Barycentric interpolation in hyperbolic triangles",
+        "catalogue": "https://lefttosolve.com/p/mo-212113",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-212113.lean",
+        "symbols": [
+          "AffineIndependent"
+        ],
+        "source_link": "https://mathoverflow.net/questions/212113"
+      },
+      {
+        "problem": "Basic question about discrete minimal surfaces",
+        "catalogue": "https://lefttosolve.com/p/mo-215848",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-215848.lean",
+        "symbols": [
+          "Coplanar"
+        ],
+        "source_link": "https://mathoverflow.net/questions/215848"
+      },
+      {
+        "problem": "Face structures of chain polytopes",
+        "catalogue": "https://lefttosolve.com/p/mo-225732",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-225732.lean",
+        "symbols": [
+          "affineSpan"
+        ],
+        "source_link": "https://mathoverflow.net/questions/225732"
+      },
+      {
+        "problem": "Minimal covers instead of tilings in Maxwell Allman's problem",
+        "catalogue": "https://lefttosolve.com/p/mo-248225",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-248225.lean",
+        "symbols": [
+          "AffineSubspace"
+        ],
+        "source_link": "https://mathoverflow.net/questions/248225"
+      },
+      {
+        "problem": "Totally distance non-preserving transformations",
+        "catalogue": "https://lefttosolve.com/p/mo-279670",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-279670.lean",
+        "symbols": [
+          "AffineIndependent"
+        ],
+        "source_link": "https://mathoverflow.net/questions/279670"
+      },
+      {
+        "problem": "Does this iterated Delaunay triangulation process always \"explode\"?",
+        "catalogue": "https://lefttosolve.com/p/mo-283093",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-283093.lean",
+        "symbols": [
+          "AffineIndependent",
+          "Collinear"
+        ],
+        "source_link": "https://mathoverflow.net/questions/283093"
+      },
+      {
+        "problem": "Generalizing a theorem of Kostant to arbitrary parabolics",
+        "catalogue": "https://lefttosolve.com/p/mo-284479",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-284479.lean",
+        "symbols": [
+          "AffineSubspace"
+        ],
+        "source_link": "https://mathoverflow.net/questions/284479"
+      },
+      {
+        "problem": "Dimensions of faces of convex hull of convex bodies",
+        "catalogue": "https://lefttosolve.com/p/mo-291812",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-291812.lean",
+        "symbols": [
+          "AffineIndependent",
+          "affineSpan"
+        ],
+        "source_link": "https://mathoverflow.net/questions/291812"
+      },
+      {
+        "problem": "Szemeredi-Trotter bounds when the lines are implicitly described by a point set",
+        "catalogue": "https://lefttosolve.com/p/mo-292406",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-292406.lean",
+        "symbols": [
+          "collinear"
+        ],
+        "source_link": "https://mathoverflow.net/questions/292406"
+      },
+      {
+        "problem": "A strange planar set and the Continuum Hypothesis",
+        "catalogue": "https://lefttosolve.com/p/mo-293843",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-293843.lean",
+        "symbols": [
+          "Collinear"
+        ],
+        "source_link": "https://mathoverflow.net/questions/293843"
+      },
+      {
+        "problem": "\"Reflexive\" differentials on Gorenstein affine toric variety",
+        "catalogue": "https://lefttosolve.com/p/mo-300205",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-300205.lean",
+        "symbols": [
+          "affineSpan"
+        ],
+        "source_link": "https://mathoverflow.net/questions/300205"
+      },
+      {
+        "problem": "Miquel circles on sphere",
+        "catalogue": "https://lefttosolve.com/p/mo-304307",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-304307.lean",
+        "symbols": [
+          "affineSpan"
+        ],
+        "source_link": "https://mathoverflow.net/questions/304307"
+      }
+    ],
+    "metric_preserving_map": [
+      {
+        "problem": "Which orbits of a separable representation of the infinite unitary group are closed?",
+        "catalogue": "https://lefttosolve.com/p/mo-127956",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-127956.lean",
+        "symbols": [
+          "LinearIsometryEquiv"
+        ],
+        "source_link": "https://mathoverflow.net/questions/127956"
+      },
+      {
+        "problem": "Are a map with constant singular values and its inverse always conjugate through isometries?",
+        "catalogue": "https://lefttosolve.com/p/mo-368145",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-368145.lean",
+        "symbols": [
+          "AffineIsometry"
+        ],
+        "source_link": "https://mathoverflow.net/questions/368145"
+      }
+    ],
+    "finite_incidence_and_recovery": [
+      {
+        "problem": "Lower bound on the number of k-plexes in a Latin square",
+        "catalogue": "https://lefttosolve.com/p/mo-194467",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-194467.lean",
+        "symbols": [
+          "IsLatin"
+        ],
+        "source_link": "https://mathoverflow.net/questions/194467"
+      },
+      {
+        "problem": "How to choose a random proper coloring",
+        "catalogue": "https://lefttosolve.com/p/mo-200822",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-200822.lean",
+        "symbols": [
+          "IsLatin"
+        ],
+        "source_link": "https://mathoverflow.net/questions/200822"
+      },
+      {
+        "problem": "Graph over unit vectors with adjacent vertices a fixed angle",
+        "catalogue": "https://lefttosolve.com/p/mo-294898",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-294898.lean",
+        "symbols": [
+          "ProjectivePlane"
+        ],
+        "source_link": "https://mathoverflow.net/questions/294898"
+      },
+      {
+        "problem": "Anti-flag transitive affine planes",
+        "catalogue": "https://lefttosolve.com/p/mo-420847",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-420847.lean",
+        "symbols": [
+          "AffinePlane"
+        ],
+        "source_link": "https://mathoverflow.net/questions/420847"
+      },
+      {
+        "problem": "Non-Desarguesian finite projective planes with \u22643 (non-collinear) chosen points, and coordinatisation",
+        "catalogue": "https://lefttosolve.com/p/mo-427957",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-427957.lean",
+        "symbols": [
+          "ProjectivePlane"
+        ],
+        "source_link": "https://mathoverflow.net/questions/427957"
+      },
+      {
+        "problem": "Are quadruples abcd and dcba always projectively equivalent in any projective plane?",
+        "catalogue": "https://lefttosolve.com/p/mo-468552",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-468552.lean",
+        "symbols": [
+          "ProjectivePlane"
+        ],
+        "source_link": "https://mathoverflow.net/questions/468552"
+      },
+      {
+        "problem": "Nontrivial vertex basis transformation that keeps the value of F and R invariant in modular tensor categories",
+        "catalogue": "https://lefttosolve.com/p/mo-499319",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-499319.lean",
+        "symbols": [
+          "IsOrthogonal"
+        ],
+        "source_link": "https://mathoverflow.net/questions/499319"
+      },
+      {
+        "problem": "Can arbitrarily large Latin squares have bounded rank?",
+        "catalogue": "https://lefttosolve.com/p/mo-515241",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-515241.lean",
+        "symbols": [
+          "IsLatin"
+        ],
+        "source_link": "https://mathoverflow.net/questions/515241"
+      },
+      {
+        "problem": "Conjectures about Latin Squares \u2014 oddOrderLeq9LatinSquareTransversal",
+        "catalogue": "https://lefttosolve.com/p/LatinSquare.oddOrderLeq9LatinSquareTransversal",
+        "statement": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/LatinSquare.lean",
+        "symbols": [
+          "LatinSquare"
+        ],
+        "source_link": "https://users.monash.edu.au/~iwanless/papers/transurveyBCC.pdf"
+      },
+      {
+        "problem": "Minimum imbalance of Latin squares of order n \u2261 1 (mod 3)",
+        "catalogue": "https://lefttosolve.com/p/aist-latin-square-imbalance-1-mod-3",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/aist-latin-square-imbalance-1-mod-3.lean",
+        "symbols": [
+          "IsLatin"
+        ],
+        "source_link": "https://arxiv.org/abs/2603.08322"
+      },
+      {
+        "problem": "Measuring how closely a missing projective plane can be approached by an equivalent structure",
+        "catalogue": "https://lefttosolve.com/p/mo-191593",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-191593.lean",
+        "symbols": [
+          "IsLatin"
+        ],
+        "source_link": "https://mathoverflow.net/questions/191593"
+      },
+      {
+        "problem": "Has the existence of a 3-MOLS(10) containing a self-orthogonal Latin square and its transpose been eliminated?",
+        "catalogue": "https://lefttosolve.com/p/mo-309010",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-309010.lean",
+        "symbols": [
+          "IsLatin"
+        ],
+        "source_link": "https://mathoverflow.net/questions/309010"
+      },
+      {
+        "problem": "A progress in Lenz-Barlotti classification of projective planes",
+        "catalogue": "https://lefttosolve.com/p/mo-496290",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-496290.lean",
+        "symbols": [
+          "ProjectivePlane"
+        ],
+        "source_link": "https://mathoverflow.net/questions/496290"
+      },
+      {
+        "problem": "A001438: Maximal number of mutually orthogonal Latin squares (or MOLS) of order n.",
+        "catalogue": "https://lefttosolve.com/p/oeis-a001438",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/oeis-a001438.lean",
+        "symbols": [
+          "maxMOLS"
+        ],
+        "source_link": "https://oeis.org/A001438"
+      },
+      {
+        "problem": "A070830: Number of wide partitions of n.",
+        "catalogue": "https://lefttosolve.com/p/oeis-a070830",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/oeis-a070830.lean",
+        "symbols": [
+          "IsLatin"
+        ],
+        "source_link": "https://oeis.org/A070830"
+      }
+    ],
+    "common_shift_and_displacement": [
+      {
+        "problem": "The evaluation fibration of a transitive, effective topological group action",
+        "catalogue": "https://lefttosolve.com/p/mo-211770",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-211770.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/211770"
+      },
+      {
+        "problem": "Generalize \u2124/p-space for irrational \u03b1",
+        "catalogue": "https://lefttosolve.com/p/mo-307559",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-307559.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/307559"
+      },
+      {
+        "problem": "A generalized Furstenberg's \u00d7 p,\u00d7 q-conjecture",
+        "catalogue": "https://lefttosolve.com/p/mo-316009",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-316009.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/316009"
+      },
+      {
+        "problem": "Is the determinant map det:M(r,d)\u2192 Pic^d(X) on moduli space of semistable vector bundles a fibration?",
+        "catalogue": "https://lefttosolve.com/p/mo-347975",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-347975.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/347975"
+      },
+      {
+        "problem": "Bruhat-Tits theory: how does the normalizer act on an apartment?",
+        "catalogue": "https://lefttosolve.com/p/mo-364375",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-364375.lean",
+        "symbols": [
+          "vadd"
+        ],
+        "source_link": "https://mathoverflow.net/questions/364375"
+      },
+      {
+        "problem": "When does a subgroup of GL(n, \u211a) have a bounded fundamental domain on \u211d\u207f?",
+        "catalogue": "https://lefttosolve.com/p/mo-380746",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-380746.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/380746"
+      },
+      {
+        "problem": "Complexity to find \"short\" (e.g. polynomial in diameter) decomposition of the permutation into the product of generators?",
+        "catalogue": "https://lefttosolve.com/p/mo-481936",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-481936.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/481936"
+      },
+      {
+        "problem": "Modules over two-variable polynomial rings",
+        "catalogue": "https://lefttosolve.com/p/mo-499156",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-499156.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/499156"
+      },
+      {
+        "problem": "Which connections annihilate the curvature of a given connection?",
+        "catalogue": "https://lefttosolve.com/p/mo-63272",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-63272.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/63272"
+      },
+      {
+        "problem": "Spin-c structures for a closed,oriented 3-manifold equipped with a null homologous knot",
+        "catalogue": "https://lefttosolve.com/p/mo-91023",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-91023.lean",
+        "symbols": [
+          "+\u1d65",
+          "-\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/91023"
+      },
+      {
+        "problem": "The ergodic theorem and Lorentz norms",
+        "catalogue": "https://lefttosolve.com/p/mo-99180",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-99180.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/99180"
+      },
+      {
+        "problem": "Equivariant zero dimensional extension recovering a given measure",
+        "catalogue": "https://lefttosolve.com/p/mo-136201",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-136201.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://mathoverflow.net/questions/136201"
+      },
+      {
+        "problem": "A071880: Number of combinatorial types of n-dimensional parallelohedra.",
+        "catalogue": "https://lefttosolve.com/p/oeis-a071880",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/oeis-a071880.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://oeis.org/A071880"
+      },
+      {
+        "problem": "A One-Step Cascade Symmetric Model: Rank-1 Packets, Binary Shielding, and the Even Exact-Cardinality Profile",
+        "catalogue": "https://lefttosolve.com/p/arxiv-2603.25950",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/arxiv-2603.25950.lean",
+        "symbols": [
+          "+\u1d65"
+        ],
+        "source_link": "https://arxiv.org/abs/2603.25950"
+      }
+    ],
+    "affine_transport": [
+      {
+        "problem": "Equivalence of local and global geodesics in projective spaces",
+        "catalogue": "https://lefttosolve.com/p/mo-229041",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-229041.lean",
+        "symbols": [
+          "AffineMap"
+        ],
+        "source_link": "https://mathoverflow.net/questions/229041"
+      },
+      {
+        "problem": "Theorems in affine geometry which can be proved using only dilations, generalized to metric spaces",
+        "catalogue": "https://lefttosolve.com/p/mo-32798",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-32798.lean",
+        "symbols": [
+          "AffineMap"
+        ],
+        "source_link": "https://mathoverflow.net/questions/32798"
+      },
+      {
+        "problem": "Moving on Riemannian manifolds",
+        "catalogue": "https://lefttosolve.com/p/mo-365521",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-365521.lean",
+        "symbols": [
+          "AffineMap"
+        ],
+        "source_link": "https://mathoverflow.net/questions/365521"
+      },
+      {
+        "problem": "How to realize this polytope as the weight polytope of a Demazure module",
+        "catalogue": "https://lefttosolve.com/p/mo-504313",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-504313.lean",
+        "symbols": [
+          "AffineMap"
+        ],
+        "source_link": "https://mathoverflow.net/questions/504313"
+      },
+      {
+        "problem": "Extremal curves with a \"should pass through\" constraint",
+        "catalogue": "https://lefttosolve.com/p/mo-58885",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-58885.lean",
+        "symbols": [
+          "AffineMap"
+        ],
+        "source_link": "https://mathoverflow.net/questions/58885"
+      }
+    ],
+    "midpoint_operation_only": [
+      {
+        "problem": "A strange planar set and the Continuum Hypothesis",
+        "catalogue": "https://lefttosolve.com/p/mo-293843",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-293843.lean",
+        "symbols": [
+          "midpoint"
+        ],
+        "source_link": "https://mathoverflow.net/questions/293843"
+      },
+      {
+        "problem": "Moving on Riemannian manifolds",
+        "catalogue": "https://lefttosolve.com/p/mo-365521",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-365521.lean",
+        "symbols": [
+          "midpoint"
+        ],
+        "source_link": "https://mathoverflow.net/questions/365521"
+      },
+      {
+        "problem": "Combinatorial interpretation of a pfaffian identity?",
+        "catalogue": "https://lefttosolve.com/p/mo-467010",
+        "statement": "https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-467010.lean",
+        "symbols": [
+          "midpoint"
+        ],
+        "source_link": "https://mathoverflow.net/questions/467010"
+      }
+    ]
+  }
+}

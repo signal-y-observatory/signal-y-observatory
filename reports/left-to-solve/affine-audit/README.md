@@ -18,7 +18,11 @@ A reviewed placement has a statement-level note. A typed clue only records an ex
 - [All rows, ordered by audit state and shape (compressed CSV)](first-pass.csv.gz)
 - [Exact input, counts, and statement examples](coverage.json)
 
-## Next source gap
+## Contributed statement sources
+
+The [bulk statement join](bulk-statements/README.md) now supplies thousands of additional original texts and Lean propositions. It preserves the frozen review lanes. The following note records the gap at the first pinned-checkout pass.
+
+## First-pass source gap
 
 The pinned Formal Conjectures checkout is only one source of statements. Obtain the catalog's contributed formal statements or source originals for the rows not found there. For the located statements without an explicit affine clue, inspect definitions and hypotheses; do not make placement from a topic label or force an affine reading.
 
