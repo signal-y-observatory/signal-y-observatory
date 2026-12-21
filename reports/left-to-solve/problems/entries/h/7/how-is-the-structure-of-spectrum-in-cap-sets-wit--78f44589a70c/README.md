@@ -27,8 +27,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SparseFiberBound.lean](SparseFiberBound.lean) checks the finite estimate used when discarding unusually sparse slices in Section 8. For M slices of mean mu, if every size is at most mu + a and k sizes are at most mu - b, then k*(a+b) <= M*a. For nonnegative mu and b and positive a+b, the discarded mass is at most a/(a+b) of the total. The bound uses the fixed total and the upper bound; it makes no claim yet about which frequencies survive the removal. Lean 4.33.1 checked it at trust level zero.
 
+[FourierRemoval.lean](FourierRemoval.lean) checks the next transfer. If B is what remains of A, the Fourier difference is the transform of A minus B as a set difference. With the same ambient normalization, the sum of squared coefficient changes is exactly the density of the removed points. At threshold t > 0, at most removed density / t^2 coefficients change by at least t. Outside that set, a coefficient of magnitude at least s + t remains above s. This does not yet show how many of the original translated frequency pieces retain enough coefficients. Lean 4.33.1 checked the result at trust level zero.
+
 ## Next checkpoint
 
-Use additive Fourier coefficients and Plancherel to bound how many coefficients can change by a given amount when the sparse slices are removed.
+Apply the global coefficient-change budget to the disjoint translated pieces: bound how many pieces can lose a specified fraction of their coefficients.
 
 Nothing submitted to Left to Solve.
