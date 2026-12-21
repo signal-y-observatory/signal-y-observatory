@@ -45,8 +45,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SpanDeficiencyMoment.lean](SpanDeficiencyMoment.lean) checks the expectation bound for a finite draw process. A state can retain the entire chosen prefix. Each row of next-draw probabilities must sum to one, and each nonzero transition either keeps the deficiency or adds one. If the conditional probability of adding one is at most p in every row, the conditional multiplier for 3^k is at most 1+2p. Starting at deficiency zero, after n steps the expected value of any payoff bounded by 3^k - 1 is at most (1+2p)^n - 1. Lean 4.33.1 checked the one-step identity and its iteration at trust level zero. No independence assumption is used. This is an upper-bound template for the shared nonzero count; the concrete two-list sampling rule must still be linked to these hypotheses.
 
+[TwoListSpanSampling.lean](TwoListSpanSampling.lean) checks the concrete one-draw rule and the reset between lists. Within a list, choosing an offset removes it from the remaining pool. Between lists, the full pool becomes available again, but the accumulated span and occurrence count stay fixed. The final span is the join of the two list spans, and the final count is the sum of their lengths. A nonempty draw row has total probability one. Under the sparsity cap the mass of choices leaving rank unchanged is at most C divided by the number of remaining choices. Lean 4.33.1 checked these local rules at trust level zero.
+
 ## Next checkpoint
 
-Build the transition rows for two generator lists sampled without replacement within each list. When the second list begins, reset the list of unavailable choices but keep the span of all generators seen. Check that the concrete sampling process satisfies the rank and conditional probability hypotheses.
+Iterate the checked draw rows across both lists and apply the exponential moment bound to the final deficiency. Then compare the resulting expected shared frequency count with the weighted overlap lower bound.
 
 Nothing submitted to Left to Solve.
