@@ -11,7 +11,7 @@ The dimension-eight case belongs under the size question. It is not another gene
 
 ## What can be said about the spectrum?
 
-The [large-spectrum checkpoint](../problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/README.md) separates the paper's disjoint translated frequency pieces and its affine-fiber argument from the catalog's global energy and cardinality estimates. The catalog proof does not prove the structural theorem or the contradiction.
+The [large-spectrum checkpoint](../problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/README.md) separates the paper's disjoint translated frequency pieces and its affine-fiber argument from the catalog's global energy and cardinality estimates. The catalog proof does not prove the structural theorem or the contradiction. The [quotient energy identity](../problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/AffineFiberEnergy.lean) is now Lean-checked: nonzero spectral energy is normalized variance of affine fiber sizes.
 
 ## What happens when a point is added?
 

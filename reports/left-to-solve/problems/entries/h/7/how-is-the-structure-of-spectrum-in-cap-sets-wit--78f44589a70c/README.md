@@ -16,8 +16,14 @@ The [catalog theorem](https://lefttosolve.com/p/mo-201269) and its [Lean proof](
 
 The intuition from Sections 7 and 8 is that the translated pieces place substantial Fourier energy in many organized frequency directions. In the original space, no strong increments keeps the affine fibers from being unusually dense. After discarding unusually sparse fibers, the paper transfers the frequency information to Fourier energy within the remaining fibers. This forces many spans of selected offsets to share more Fourier mass than is possible under the offsets' low-dimensional sparsity and the per-frequency bound. The contradiction compares these two estimates, not just the number of large coefficients.
 
+[AffineFiberEnergy.lean](AffineFiberEnergy.lean) proves the quotient form of Proposition 8.2. For an ambient finite abelian group X and subgroup K, let Q = X/K, and let n_v count points of A above v. The total squared Fourier norm of the nontrivial characters pulled back from Q, with ambient normalization, is
+
+    (|Q| / |X|^2) * sum_v (n_v - |A|/|Q|)^2.
+
+When X is ternary and K is H-perp, the characters of Q label those frequencies in H. The file checks that two points are in the same quotient fiber exactly when their difference is in K. The identity uses neither line-freeness nor a density-increment bound. Lean 4.33.1 checked it at trust level zero with only propext, Classical.choice, and Quot.sound. The file does not yet check the nested decomposition or the contradiction.
+
 ## Next checkpoint
 
-Formalize the first transfer in Proposition 8.2: the energy on the nonzero frequencies of H is a normalized sum of squared deviations of the sizes of the H-perp fibers from their mean. This is a local identity, not the Section 8 contradiction.
+Prove the nested variance split behind Proposition 8.3: with a second, finer quotient, separate variation between the coarse fibers from variation within them.
 
 Nothing submitted to Left to Solve.
