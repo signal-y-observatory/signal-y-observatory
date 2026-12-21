@@ -69,8 +69,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [RetainedOverlapLower.lean](RetainedOverlapLower.lean) bounds the all-fiber, all-ordered-pair average below by (ηq)² if each sampled span has normalized mass at least q on at least a fraction η of fibers. The good fibers may differ by span. Empty discarded fibers contribute zero but stay in the averaging denominator. The surviving coefficient count and magnitude imply the good-fiber fraction under the stated raw energy bounds.
 
+[SurvivorScale.lean](SurvivorScale.lean) checks the finite exponents corresponding to [Bateman–Katz §8](https://arxiv.org/pdf/1101.5851#page=35). With N = t⁶, the survivor count is at least t¹⁰/F and magnitude at least ρ/(t⁶G); the raw span ceiling is Qρ²/t² and ρ ≥ 1/(t⁶J). For hi ≤ 2ρ, the checked thresholds give ηq ≥ 1/t⁹ when 8JQF²G⁴ ≤ t, so the previous normalized lower bound is at least 1/t¹⁸. The finite loss bounds are explicit hypotheses, not extracted constants from the paper.
+
 ## Next checkpoint
 
-Pin the source estimates for the surviving coefficient count, magnitude, and raw span energy. Check whether they give ηq ≥ 1/t⁹ on the fixed normalization.
+Match the upper bounds to the source with its density constant retained; then compare both bounds on the same sampled family.
 
 Nothing submitted to Left to Solve.
