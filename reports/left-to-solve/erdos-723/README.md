@@ -220,7 +220,15 @@ gzip -dc published-a1/A1ArchivedLean.lrat.gz > A1Archived.lrat
 lean --trust=0 --run published-a1/CheckPublishedA1LRAT.lean /path/to/a1.check.cnf A1Archived.lrat
 ~~~
 
-The result is that the archived CNF with its blocking clauses is unsatisfiable. To turn it into the 66-class coverage statement, we still need to verify that every blocker names its archived matrix and every rejected matrix maps to a recorded representative. It does not rule out a weight-19 plane.
+The result is that the archived CNF with its blocking clauses is unsatisfiable.
+
+### Every archive blocker and isomorphism label
+
+The [Lean replay](published-a1/CheckA1ArchiveCoverage.lean) and [independent Python audit](published-a1/audit_a1_classes.py) matched each of the 3,366 blockers to its exact archived matrix in order. They checked each of the 3,300 rejected matrices against a recorded representative by verifying the supplied row and column permutations. Python independently checked all 720 row orders per representative, comparing the complete column multiset at each order; the 66 recorded representatives are pairwise nonisomorphic. The [class audit receipt](published-a1/A1ArchivedClassAudit.json) retains the member digests and counts.
+
+Lean also proves why a blocker excludes exactly that marked matrix when each row has five marks, and why equality after relabeling transports the original addresses. The bulk archive replay was executed, not reduced as one kernel proof.
+
+The archived blocked CNF is unsatisfiable and its blockers and equivalence labels are accounted for. The remaining bridge is to prove that every admissible geometric A1 can be represented by a satisfying assignment of the archived base CNF. This does not rule out a weight-19 plane.
 
 ## What still has to rejoin
 
