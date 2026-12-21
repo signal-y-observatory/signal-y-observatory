@@ -53,8 +53,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [FourierOverlapPayoff.lean](FourierOverlapPayoff.lean) binds the terminal payoff to the same weighted nonzero intersection mass used in the lower bound. For M sampled lists of length n, pool size N, sparsity cap C through dimension 2n, per-frequency energy cap delta, and a separate self-pair cap D, the expected total is at most M*(M-1)*delta*((1+2*C/(N-n))^(2n)-1) + M*D. Lean checked the actual payoff, the expectation bound, and the strict-gap comparison at trust level zero. It does not assert the paper-specific inequalities supplying delta, D, or a lower bound averaged over retained fibers.
 
+[FiberFamilyGap.lean](FiberFamilyGap.lean) checks a finite version of the comparison in [Section 8](https://arxiv.org/pdf/1101.5851#page=35). Divide the masses and caps in each retained fiber by that fiber's positive total mass. If each sampled span reaches normalized mass q in at least nu of H fibers, the lower bound per fiber and ordered pair is (nu*q/H)^2. Counting the good incidences in either order avoids assuming all spans are large on the same fibers. For M sample positions the matching upper bound is ((M-1)/M)*B + D/M, with B the distinct-draw mean cap and D the self-pair cap. Lean also checks the exact sufficient comparison t^-10 + t^-11 < t^-9 for t >= 2. These are conditional bounds: the paper-specific hypotheses have not yet been shown to supply those envelopes.
+
 ## Next checkpoint
 
-Put the dimension-dependent self-pair cap and the many-fiber lower bound from Section 8 in the same normalized units. Then discharge the strict numerical gap, rather than comparing a per-pair estimate to a whole-family sum.
+Discharge the remaining input bounds from the pinned spectrum hypotheses: show that each possible sampled span has enough good retained fibers, then derive the normalized caps and verify that the resulting numerical envelopes apply.
 
 Nothing submitted to Left to Solve.
