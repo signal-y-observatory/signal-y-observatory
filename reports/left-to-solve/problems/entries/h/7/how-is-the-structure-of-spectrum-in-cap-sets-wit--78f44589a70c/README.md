@@ -87,8 +87,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [FrequencyAnnihilator.lean](FrequencyAnnihilator.lean) proves that restriction to H⊥ has kernel exactly H for the standard ternary dot product. It chooses a separate coarse complement to H⊥ and transports the chart to the original quotient by H. The quotient label is zero exactly on H and agrees with the fine label of the ambient coefficient. This does not assume H and H⊥ are complementary.
 
+[RetainedAmbientThreshold.lean](RetainedAmbientThreshold.lean) takes each retained piece threshold directly from the Fourier coefficients of the ambient retained set. The ternary dot product and the exact split generate the labels in the original quotient by H, and coefficient equality moves the threshold without a loss factor. Raw fiber density and energy estimates, ambient piece survival, and the numerical margins remain hypotheses.
+
 ## Next checkpoint
 
-Use the exact quotient chart for the retained source pieces and convert their coefficient thresholds into the inputs of the ambient contradiction.
+Tie the ambient retained-set threshold to deletion of the bad fibers: compare the original and removed-set coefficients at each retained source witness.
 
 Nothing submitted to Left to Solve.
