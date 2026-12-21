@@ -55,8 +55,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [FiberFamilyGap.lean](FiberFamilyGap.lean) checks a finite version of the comparison in [Section 8](https://arxiv.org/pdf/1101.5851#page=35). Divide the masses and caps in each retained fiber by that fiber's positive total mass. If each sampled span reaches normalized mass q in at least nu of H fibers, the lower bound per fiber and ordered pair is (nu*q/H)^2. Counting the good incidences in either order avoids assuming all spans are large on the same fibers. For M sample positions the matching upper bound is ((M-1)/M)*B + D/M, with B the distinct-draw mean cap and D the self-pair cap. Lean also checks the exact sufficient comparison t^-10 + t^-11 < t^-9 for t >= 2. These are conditional bounds: the paper-specific hypotheses have not yet been shown to supply those envelopes.
 
+[RetainedFiberInputs.lean](RetainedFiberInputs.lean) checks the inputs for one chosen span. For an indicator fiber of density rho, Parseval minus the zero coefficient gives total nonzero energy rho*(1-rho) in the local normalization. The full product transform uses ambient size |U|*|V|, so its slice transform uses |V|, exactly the denominator for this identity. For retained densities between lo and hi, with 0 < lo and hi < 1, the total lies between lo*(1-hi) and hi. A raw cap therefore becomes at most cap/(lo*(1-hi)) after normalization. A raw energy of q*hi is enough to reach normalized mass q; applying the earlier average and count bounds gives a lower count of such retained fibers. Empty fibers contribute zero to the raw average and are not normalized. Lean checked these transfers at trust level zero. The paper-specific bounds must still supply the raw caps and the surviving coefficient counts for all sampled spans.
+
 ## Next checkpoint
 
-Discharge the remaining input bounds from the pinned spectrum hypotheses: show that each possible sampled span has enough good retained fibers, then derive the normalized caps and verify that the resulting numerical envelopes apply.
+Derive the dimension-dependent raw span cap from the no-strong-increment hypothesis. Use the quotient variance identity to turn a ceiling on all the affine subfiber densities into an upper bound on nonzero energy.
 
 Nothing submitted to Left to Solve.
