@@ -18,6 +18,6 @@ The [December 20, 2026 board](https://lefttosolve.com/board) audit counted 26,86
 
 | Problem | Checked here | Still open |
 | --- | --- | --- |
-| [Erdős 723, orders through 11](erdos-723/README.md) | Ninety-six named Lean lemmas and a synthetic A2 fixture with an independently replayed UNSAT certificate. | Rule out order 10 in Lean under the exact catalog statement. |
+| [Erdős 723, orders through 11](erdos-723/README.md) | A synthetic A2 UNSAT replay and a checked address map for the first published A1 record. | Rule out order 10 in Lean under the exact catalog statement. |
 
 This directory is our working record. A proof checked here is not a submission to Left to Solve. Track local verification, submission, and acceptance separately. Nothing in this section has been submitted there.

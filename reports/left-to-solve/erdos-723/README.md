@@ -201,7 +201,15 @@ The 263 MB uncompressed certificate is reproducible rather than committed. From 
 python a2-fixture/replay_a2_lrat.py PATH_TO_CADICAL OUTPUT_DIR
 ~~~
 
-The result rules out only this fixed synthetic A1 and prefix's local A2 completion. It is neither an exclusion of a published case nor a Lean proof of order-10 nonexistence. A published case still needs its own exact correspondence and certificate replay.
+The result rules out only this fixed synthetic A1 and prefix's local A2 completion. It is neither an exclusion of a published case nor a Lean proof of order-10 nonexistence.
+
+### The first published A1 record
+
+The input is line 1 of a1.recorded in the [authors' weight-19 A1 archive](https://zenodo.org/records/4310317), not the synthetic A2 fixture. An archive variable names one original cell as 100 times its one-based row plus its one-based column. [Lean](published-a1/PublishedA1Addresses.lean) checks the round trip for all 114 cell addresses, five marks per row, at most one shared point for distinct rows, and the exact five leading marks in the first row.
+
+The [archive audit](published-a1/pin_published_a1.py) checks the labeled row and column permutations and their inverse. The archive's 5,660 base clauses are the ordered prefix of the 9,026-clause check file, and clause 5,661 negates exactly the 30 positive variables of this representative. The [receipt](published-a1/PublishedA1Replay.json) pins the archive, record, CNF, and proof digests.
+
+This pins an A1 representative to its archived blocking clause; it does not replay the archive's proof, verify coverage of all A1s, or rule out an A2 or a plane.
 
 ## What still has to rejoin
 
