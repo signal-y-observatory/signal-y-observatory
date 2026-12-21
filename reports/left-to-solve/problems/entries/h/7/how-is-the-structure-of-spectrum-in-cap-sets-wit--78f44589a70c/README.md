@@ -65,8 +65,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [OffsetPoolBudget.lean](OffsetPoolBudget.lean) checks the available-pool denominator: if 2d ≤ P and 2Ct⁷ ≤ P, then C/(P−d) ≤ 1/t⁷. The file derives both premises from explicit pool-size, span-sparsity, and list-size bounds with room for loss factors. These are sufficient finite bounds, not a verification that the paper supplies the chosen constants.
 
+[RetainedOverlapCaps.lean](RetainedOverlapCaps.lean) divides both raw estimates by the same nonzero Fourier mass as the lower bound. With an explicit retained density window and size margins, the per-frequency contribution is at most 1/t¹⁷ and the self-pair contribution after division by family size is at most 1/t²⁰. The raw estimates and the margins are hypotheses.
+
 ## Next checkpoint
 
-Derive the normalized per-frequency cap and self-pair bound for the retained fibers, keeping both on the scale used in the overlap comparison.
+Translate the surviving coefficient count, threshold, and good-fiber count into a lower bound on the same normalized pair average. Keep each source estimate explicit.
 
 Nothing submitted to Left to Solve.
