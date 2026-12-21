@@ -91,8 +91,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [BadFiberSpectralSurvival.lean](BadFiberSpectralSurvival.lean) deletes whole fibers and proves that the change of any ambient coefficient equals the coefficient of the removed set. An original magnitude at least s+t stays strictly above s when the removed magnitude is below t. For disjoint pieces of size at least m, Lean bounds the number of pieces losing at least half: that number times m is at most twice the removed density divided by t². Each surviving piece keeps its exact original coefficient identities and strictly more than half its coefficients.
 
+[DeletedFiberDensity.lean](DeletedFiberDensity.lean) proves that the removed ambient density equals the sum of the deleted fiber densities divided by the total number of fibers. If a fraction at most β is removed and each removed fiber has density at most b, the removed density is at most βb. For disjoint source pieces of size at least m, the number of pieces that fail the majority-survival test times m is therefore at most 2βb/t² at tolerance t.
+
 ## Next checkpoint
 
-Bound the removed density from the bad-fiber count and the original fiber density ceiling, so the survivor budget can use the source density estimates.
+Derive the bad-fiber fraction from the average density and the upper ceiling on the original fibers.
 
 Nothing submitted to Left to Solve.
