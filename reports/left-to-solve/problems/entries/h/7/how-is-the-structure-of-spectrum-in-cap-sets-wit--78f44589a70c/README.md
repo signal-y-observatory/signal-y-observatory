@@ -49,8 +49,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [TwoListOverlapBound.lean](TwoListOverlapBound.lean) iterates the concrete draw rule, with the reset between the two lists. For list lengths a and b, pool size N, each length at most L < N, and at most C offsets in any span of dimension up to a+b, the uniform conditional stall bound is p = C/(N-L). If a terminal payoff is bounded by cap times (3^k - 1) at final deficiency k, its expectation is at most cap times ((1+2p)^(a+b) - 1). Lean also checked the comparison with the earlier weighted lower bound, conditional on a stated link scaling the family sum to that draw expectation. This does not establish that link, the per-frequency payoff cap for the paper, or the final contradiction.
 
+[SampledSpanFamily.lean](SampledSpanFamily.lean) and [TwoDrawFamilyBridge.lean](TwoDrawFamilyBridge.lean) connect the concrete draws to an indexed sampled family. Each sample position draws its own set with the fresh-pool rule. Two distinct positions have the product law for their selected sets, even when the sets happen to coincide. For M sample positions, expected off-diagonal overlap is exactly M*(M-1) times the two-list expectation. The M self-pairs use a separate bound; if each self-pair has mass at most D, their total contributes at most M*D. Lean 4.33.1 checked the factorization and both bounds at trust level zero. This still leaves the paper-specific terminal Fourier payoff bound and the strict comparison of its estimates.
+
 ## Next checkpoint
 
-Bind the actual family of sampled spans to the two-draw expectation, handling the self-pairs separately. Then insert the paper's sparsity and energy estimates on the same normalization and test for a strict contradiction.
+Bind the terminal Fourier payoff: multiply the nonzero intersection count by the per-frequency energy cap in the same fiber normalization. Then check the numerical upper and lower estimates, including the separate self-pair term.
 
 Nothing submitted to Left to Solve.
