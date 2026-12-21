@@ -1,0 +1,63 @@
+{
+  "inventory": 49602,
+  "upstream_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "input_sha256": "f4cba89481aff46122a9369fed6cc7340261cfe9da97e4ef4d3737cebef7386d",
+  "output_sha256": "785abf3bfba7fb428b774d910bffa3dac92de452237ddf99d4b02c6d9eee3a0a",
+  "scanned_formal_files": 1901,
+  "unique_statement_matches": 1842,
+  "state_counts": {
+    "compared_original_statement": 18,
+    "typed_shape_anchor": 5,
+    "statement_read_no_affine_anchor": 1827,
+    "statement_not_located_in_pinned_checkout": 47752
+  },
+  "shape_counts_nonexclusive": {
+    "affine_change_of_coordinates": 3,
+    "affine_flats_in_sumsets": 3,
+    "finite_affine_configurations": 4,
+    "finite_incidence_and_recovery": 10,
+    "mixed_affine_and_metric": 2,
+    "linear_subspace_or_map": 1
+  },
+  "examples": {
+    "finite_incidence_and_recovery": [
+      {
+        "problem": "Conjectures about Latin Squares \u2014 latinSquareNearTransversal",
+        "source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/LatinSquare.lean#L94",
+        "symbols": [
+          "LatinSquare"
+        ]
+      },
+      {
+        "problem": "Conjectures about Latin Squares \u2014 latinSquareOrder11Transversal",
+        "source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/LatinSquare.lean#L79",
+        "symbols": [
+          "LatinSquare"
+        ]
+      },
+      {
+        "problem": "Conjectures about Latin Squares \u2014 oddOrderLatinSquareTransversal",
+        "source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/LatinSquare.lean#L63",
+        "symbols": [
+          "LatinSquare"
+        ]
+      },
+      {
+        "problem": "Conjectures about Latin Squares \u2014 oddOrderLeq9LatinSquareTransversal",
+        "source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Paper/LatinSquare.lean#L71",
+        "symbols": [
+          "LatinSquare"
+        ]
+      }
+    ],
+    "linear_subspace_or_map": [
+      {
+        "problem": "Ben Green's Open Problem 68 \u2014 blocking set",
+        "source": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/68.lean#L166",
+        "symbols": [
+          "Submodule"
+        ]
+      }
+    ]
+  }
+}

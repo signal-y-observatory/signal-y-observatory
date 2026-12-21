@@ -24,4 +24,6 @@ The [configuration map](finite-affine-configurations/README.md) keeps the all-di
 
 ## The rest of the intake
 
+[Initial affine-shape audit](affine-audit/README.md) records evidence and gaps for the frozen inventory. [The new statement notes](affine-audit/SHAPE-NOTES.md) group binary sumsets and distinguish pure incidence from metric circle counting.
+
 The [catalogue snapshot](intake-2026-12-20/README.md) records what has a proof, needs a Lean statement, or needs review. It is not a count of independent questions. The groups above are the statement-level comparisons checked so far; the rest still needs that pass. Do not sort it by title or call two entries duplicates because they share a family.
