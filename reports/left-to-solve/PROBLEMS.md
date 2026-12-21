@@ -33,7 +33,7 @@ The [configuration map](finite-affine-configurations/README.md) keeps the all-di
 
 ## Affine images: which sets stay similar?
 
-- **Which plane sets are similar to all their affine images?** The [catalog proof](https://lefttosolve.com/p/mo-375339) concerns the maps that fix a parabola and how they compose. That is not a classification of all such plane sets. Keep the original question visible.
+- [Which plane sets are similar to all their affine images?](problems/entries/w/4/which-subsets-of-the-plane-are-similar-to-all-th--4c475729dd5e/README.md) (MathOverflow). Lean checks that a horizontal stretch rules out every bounded noncollinear set. The catalog proof checks the separate parabola stabilizer question.
 
 ## The rest of the intake
 

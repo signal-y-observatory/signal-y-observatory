@@ -1,22 +1,36 @@
 # Which subsets of the plane are similar to all their affine images?
 
-## Original question
+[Original question](https://mathoverflow.net/questions/375339/which-subsets-of-the-plane-are-similar-to-all-their-affine-images) · [Left to Solve](https://lefttosolve.com/p/mo-375339) · [Affine problem map](../../../../../PROBLEMS.md)
 
-- [Original source](https://mathoverflow.net/questions/375339)
-- [Catalog statement and evidence](https://lefttosolve.com/p/mo-375339)
-- [Pinned Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-375339.lean)
+The question asks which planar sets are similar to their images under every
+invertible affine map. The parabola is an example. The [catalog's formal
+statement](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-375339.lean)
+instead checks the maps that preserve the parabola itself and how they
+compose. That answers the addendum, not the whole question.
 
-## Affine shape
+## Bounded sets not contained in a line
 
-Reviewed against the original statement.
-**Shape:** Affine changes of coordinates.
+One sufficiently large horizontal stretch rules out every such set.
+Squared distances and squared triangle areas cannot both obey the same
+similarity scale after the stretch. The [bounded stretch
+argument](BOUNDED-STRETCH.md) keeps the exact pair and triangle witnesses and
+gives an explicit stretch factor.
 
-[Existing shape notes or Lean work](../../../../../PROBLEMS.md).
+[AffineStretch.lean](AffineStretch.lean) states the all-affine-images
+property and checks this obstruction. It uses the existence of a uniform
+distance bound and a noncollinear triple, with no convexity, closedness,
+or measurability assumption. Unbounded sets, including the parabola, are
+outside this result.
 
-## Current checkpoint
+Replay in a mathlib checkout with Lean 4.33.1 and mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`:
 
-A Lean proof was accepted; its match to the original still needs review.
+```sh
+lake env lean --trust=0 /path/to/AffineStretch.lean
+```
 
 ## Next checkpoint
 
-Resume from the existing notes. Record the next supported connection or the exact missing condition here.
+Check the converse for sets contained in a line: the affine map on that
+line can be matched by one plane similarity. This would close the bounded
+classification without saying anything about unbounded sets.
