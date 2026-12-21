@@ -1,0 +1,31 @@
+# What still needs to be solved
+
+The unit of work is the original mathematical question. Keep a variant underneath its question. When two entries ask the same thing, work on that question once. When two questions use the same affine structure but ask for different results, share the construction and keep both goals.
+
+## Finite incidence: can the readings recover a cell?
+
+In the prime-power model, the cells are points in a finite affine plane. Two different slope readings recover the point. This is the shared construction, not three solutions.
+
+- **Must every finite projective plane have prime-power order?** The bounded result through order 11 still needs order 10 ruled out in Lean. The published result already rules out a full family of nine orthogonal Latin squares at order 10. [Checked work and remaining steps](erdos-723/README.md).
+- **Can three mutually orthogonal Latin squares exist at order 10?** Two are known. Ruling out nine doesn't rule out three. [Original catalog question and its reductions](https://lefttosolve.com/p/aist-three-mols-order-10).
+- **How many orthogonal Latin squares can always be guaranteed as the order grows?** The target is one square-root lower bound for all large orders. Prime powers already have enough; the unresolved guarantee is on the other orders. A result for order 10 alone would not settle the growing-order question. [Checked reduction](erdos-724/README.md).
+
+## Ternary affine configurations: which triples form a line?
+
+Common translation leaves the equal-difference test unchanged. That test can be shared without merging these goals.
+
+- **How large can a cap set be?** The [listed refutation](https://lefttosolve.com/p/wp-cap-set) is of a mistranslated formal statement, not a solution of the size question.
+- **What does the spectrum of a cap set satisfying the extra density condition look like?** The [spectrum question](https://lefttosolve.com/p/mo-201269) asks about another quantity. A size bound alone doesn't answer it.
+- **Can a general-position set make every added point create the same number of flats?** This [extension question](https://lefttosolve.com/p/mo-491610) shares affine incidence, but its target is uniformity across added points.
+
+## Lattice tilings: can the tile be put into Voronoi form?
+
+- **Is every parallelohedron affinely equivalent to a lattice Voronoi cell?** The two listings [here](https://lefttosolve.com/p/wp-in-parallelohedron) and [here](https://lefttosolve.com/p/wp-voronoi-diagram) give the same original question. The two Lean encodings still need a verified correspondence. Work from the question once; keep both statements as evidence.
+
+## Affine images: which sets stay similar?
+
+- **Which plane sets are similar to all their affine images?** The [catalog proof](https://lefttosolve.com/p/mo-375339) concerns the maps that fix a parabola and how they compose. That is not a classification of all such plane sets. Keep the original question visible.
+
+## The rest of the intake
+
+The [catalogue snapshot](intake-2026-12-20/README.md) records what has a proof, needs a Lean statement, or needs review. It is not a count of independent questions. The groups above are the statement-level comparisons checked so far; the rest still needs that pass. Do not sort it by title or call two entries duplicates because they share a family.
