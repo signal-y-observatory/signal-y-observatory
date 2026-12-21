@@ -51,8 +51,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SampledSpanFamily.lean](SampledSpanFamily.lean) and [TwoDrawFamilyBridge.lean](TwoDrawFamilyBridge.lean) connect the concrete draws to an indexed sampled family. Each sample position draws its own set with the fresh-pool rule. Two distinct positions have the product law for their selected sets, even when the sets happen to coincide. For M sample positions, expected off-diagonal overlap is exactly M*(M-1) times the two-list expectation. The M self-pairs use a separate bound; if each self-pair has mass at most D, their total contributes at most M*D. Lean 4.33.1 checked the factorization and both bounds at trust level zero. This still leaves the paper-specific terminal Fourier payoff bound and the strict comparison of its estimates.
 
+[FourierOverlapPayoff.lean](FourierOverlapPayoff.lean) binds the terminal payoff to the same weighted nonzero intersection mass used in the lower bound. For M sampled lists of length n, pool size N, sparsity cap C through dimension 2n, per-frequency energy cap delta, and a separate self-pair cap D, the expected total is at most M*(M-1)*delta*((1+2*C/(N-n))^(2n)-1) + M*D. Lean checked the actual payoff, the expectation bound, and the strict-gap comparison at trust level zero. It does not assert the paper-specific inequalities supplying delta, D, or a lower bound averaged over retained fibers.
+
 ## Next checkpoint
 
-Bind the terminal Fourier payoff: multiply the nonzero intersection count by the per-frequency energy cap in the same fiber normalization. Then check the numerical upper and lower estimates, including the separate self-pair term.
+Put the dimension-dependent self-pair cap and the many-fiber lower bound from Section 8 in the same normalized units. Then discharge the strict numerical gap, rather than comparing a per-pair estimate to a whole-family sum.
 
 Nothing submitted to Left to Solve.
