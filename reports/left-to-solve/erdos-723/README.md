@@ -159,7 +159,13 @@ The theorem weight19A2CompletionIff proves both directions: a locally valid comp
 
 The clause constructors a2WithinClause and a2AcrossClause address the unknown bits by A2 row and suffix column. For any forbidden rectangle, a fixed zero makes the clause unnecessary, and a fixed one needs no variable. The emitted clause requires at least one remaining entry to be zero. An empty emitted clause records a contradiction entirely among fixed entries; it is not an omitted clause.
 
-Lean checks that these clauses are equivalent to the no-shared-pair constraints within A2 and between A1 and A2. This does not yet encode the row and column totals into clauses, run a solver, or exclude a SAT case.
+Lean checks that these clauses are equivalent to the no-shared-pair constraints within A2 and between A1 and A2.
+
+### Boolean tests for the exact totals
+
+The threshold test a2AtLeastBits follows the original addressed bits one by one. The exact test requires that the target threshold is reached and the next one is not. Lean checks the row totals across prefix and suffix and the column totals on both sets of addresses. The theorem a2BooleanChecksIffSuffixConstraints joins these tests with the verified forbidden-pair clauses and proves equivalence to the local A2 completion constraints.
+
+The counts are Boolean computations at this stage, not an exported all-clause SAT instance. No case has been excluded.
 
 ## What still has to rejoin
 
@@ -173,4 +179,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The seventy-eight named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The eighty-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

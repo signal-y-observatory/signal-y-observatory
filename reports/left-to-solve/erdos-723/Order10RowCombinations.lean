@@ -2540,3 +2540,114 @@ theorem a2AcrossClauseCorrect (A : Fin 6 → Fin 19 → Bool) (P : Fin 37 → Fi
 #print axioms a2WithinClauseCorrect
 #print axioms a2AcrossClauseCorrect
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+def a2CountBits : List Bool → Nat
+  | [] => 0
+  | b :: bs => (if b then 1 else 0) + a2CountBits bs
+
+/-- Threshold test with no numerical approximation or auxiliary witness. -/
+def a2AtLeastBits : List Bool → Nat → Bool
+  | _, 0 => true
+  | [], _ + 1 => false
+  | true :: bs, k + 1 => a2AtLeastBits bs k
+  | false :: bs, k + 1 => a2AtLeastBits bs (k + 1)
+
+def a2ExactlyBits (bs : List Bool) (k : Nat) : Bool :=
+  a2AtLeastBits bs k && !(a2AtLeastBits bs (k + 1))
+
+theorem a2AtLeastBitsCorrect (bs : List Bool) (k : Nat) :
+    a2AtLeastBits bs k = true ↔ k ≤ a2CountBits bs := by
+  induction bs generalizing k with
+  | nil => cases k <;> simp [a2AtLeastBits, a2CountBits]
+  | cons b bs ih =>
+    cases k with
+    | zero => simp [a2AtLeastBits]
+    | succ k =>
+      cases b <;> simp [a2AtLeastBits, a2CountBits, ih, Nat.add_comm]
+
+theorem a2ExactlyBitsCorrect (bs : List Bool) (k : Nat) :
+    a2ExactlyBits bs k = true ↔ a2CountBits bs = k := by
+  have hn : (!(a2AtLeastBits bs (k + 1))) = true ↔ ¬ k + 1 ≤ a2CountBits bs := by
+    rw [← a2AtLeastBitsCorrect]
+    cases a2AtLeastBits bs (k + 1) <;> simp
+  simp only [a2ExactlyBits, Bool.and_eq_true, a2AtLeastBitsCorrect, hn]
+  omega
+
+private theorem a2CountBitsAppend (a b : List Bool) :
+    a2CountBits (a ++ b) = a2CountBits a + a2CountBits b := by
+  induction a with
+  | nil => simp [a2CountBits]
+  | cons x xs ih => simp [a2CountBits, ih, Nat.add_assoc]
+
+private theorem a2ListFinsetCount {X : Type*} [DecidableEq X] (f : X → Bool)
+    (xs : List X) (hxs : xs.Nodup) :
+    a2CountBits (xs.map f) = (xs.toFinset.filter fun x => f x = true).card := by
+  induction xs with
+  | nil => simp [a2CountBits]
+  | cons x xs ih =>
+    obtain ⟨hx, htail⟩ := List.nodup_cons.mp hxs
+    have hnot : x ∉ xs.toFinset.filter fun x => f x = true := by
+      intro h
+      exact hx (by simpa using (Finset.mem_filter.mp h).1)
+    cases hf : f x <;> simp [a2CountBits, Finset.filter_insert, hf, hnot, ih htail, Nat.add_comm]
+
+def a2Bits {n : Nat} (f : Fin n → Bool) : List Bool := (List.finRange n).map f
+
+theorem a2AddressedBitsCount {n : Nat} (f : Fin n → Bool) :
+    a2CountBits (a2Bits f) = (Finset.univ.filter fun j => f j = true).card := by
+  have h : (List.finRange n).toFinset = (Finset.univ : Finset (Fin n)) := by
+    ext j
+    simp
+  simpa only [a2Bits, h] using a2ListFinsetCount f (List.finRange n) (List.nodup_finRange n)
+
+def a2RowTotalCheck (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool)
+    (i : Fin 37) : Bool := a2ExactlyBits (a2Bits (P i) ++ a2Bits (T i)) 3
+
+theorem a2RowTotalCheckCorrect
+    (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool) (i : Fin 37) :
+    a2RowTotalCheck P T i = true ↔
+      (Finset.univ.filter fun j => P i j = true).card +
+      (Finset.univ.filter fun j => T i j = true).card = 3 := by
+  rw [a2RowTotalCheck, a2ExactlyBitsCorrect, a2CountBitsAppend,
+    a2AddressedBitsCount, a2AddressedBitsCount]
+
+def a2ColumnTotalCheck {n : Nat} (M : Fin 37 → Fin n → Bool) (j : Fin n) (k : Nat) : Bool :=
+  a2ExactlyBits (a2Bits fun i => M i j) k
+
+theorem a2ColumnTotalCheckCorrect {n : Nat}
+    (M : Fin 37 → Fin n → Bool) (j : Fin n) (k : Nat) :
+    a2ColumnTotalCheck M j k = true ↔ a2ColumnMarks M j = k := by
+  rw [a2ColumnTotalCheck, a2ExactlyBitsCorrect, a2AddressedBitsCount, a2ColumnMarks]
+
+/-- Boolean counts plus the verified negative clauses enforce the local completion. -/
+theorem a2BooleanChecksIffSuffixConstraints (A : Fin 6 → Fin 19 → Bool)
+    (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool) :
+    ((∀ i, a2RowTotalCheck P T i = true) ∧
+     (∀ j, a2ColumnTotalCheck P j (9 - 2 * a2ColumnMarks A (a2PrefixPoint j)) = true) ∧
+     (∀ j, a2ColumnTotalCheck T j (9 - 2 * a2ColumnMarks A (a2SuffixPoint j)) = true) ∧
+     (∀ i m : Fin 37, i ≠ m → ∀ j k : Fin 19, j ≠ k →
+       a2NegativeClauseHolds T (a2WithinClause P i m j k)) ∧
+     (∀ (i : Fin 6) (m : Fin 37) (j k : Fin 19), j ≠ k →
+       a2NegativeClauseHolds T (a2AcrossClause A P i m j k))) ↔ A2SuffixConstraints A P T := by
+  constructor
+  · rintro ⟨hr, hp, ht, hw, ha⟩
+    exact ⟨fun i => (a2RowTotalCheckCorrect P T i).mp (hr i),
+      fun j => (a2ColumnTotalCheckCorrect P j _).mp (hp j),
+      fun j => (a2ColumnTotalCheckCorrect T j _).mp (ht j),
+      (a2WithinClauseCorrect P T).mp hw, (a2AcrossClauseCorrect A P T).mp ha⟩
+  · intro h
+    exact ⟨fun i => (a2RowTotalCheckCorrect P T i).mpr (h.row i),
+      fun j => (a2ColumnTotalCheckCorrect P j _).mpr (h.prefixCol j),
+      fun j => (a2ColumnTotalCheckCorrect T j _).mpr (h.suffixCol j),
+      (a2WithinClauseCorrect P T).mpr h.within, (a2AcrossClauseCorrect A P T).mpr h.across⟩
+
+#print axioms a2AtLeastBitsCorrect
+#print axioms a2ExactlyBitsCorrect
+#print axioms a2AddressedBitsCount
+#print axioms a2RowTotalCheckCorrect
+#print axioms a2ColumnTotalCheckCorrect
+#print axioms a2BooleanChecksIffSuffixConstraints
+end LeftToSolveOrder10
