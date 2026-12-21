@@ -61,8 +61,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SurvivingSpanBridge.lean](SurvivingSpanBridge.lean) checks the route from a sampled set of good offsets to the retained-fiber lower bound. If each of k sampled pieces starts with at least 2m coefficients and loses less than half to the affected set, at least k*m distinct coefficients remain. Each surviving coefficient keeps its recorded nonzero label in the chosen span. The argument uses disjointness of the pieces, not of their whole containing cosets. With the surviving magnitude threshold, Lean carries k*m directly into the normalized good-fiber count. The proof still takes the piece sizes, survival, and magnitude threshold as inputs.
 
+[SmallStallBudget.lean](SmallStallBudget.lean) checks the small-stall arithmetic. For n draws, if 2*n*p is at most one half, then (1+2*p)^n - 1 is at most 4*n*p. For two lists of length d with d*p at most 1/8, the normalized family upper bound is therefore at most 8*delta*d*p + D/M, retaining the self-pair term. Lean also checks an explicit sufficient strict gap: for t >= 4, take d <= t^4, p <= t^-7, delta <= t^-17, D/M <= t^-20, and lower >= t^-18. The resulting upper bound is at most 9*t^-20, strictly below the lower bound. These envelopes are hypotheses; this check does not establish that the paper supplies them.
+
 ## Next checkpoint
 
-Put the paper-specific sizes, retained density bounds, and offset sparsity on the checked numerical comparison. In particular, convert the exponential draw bound into a usable estimate when the draw count times the conditional stall probability is small.
+Tie the numerical envelopes to the retained-spectrum data: first derive the stall bound from the offset pool size and the sparsity ceiling, with list length subtracted from the available choices.
 
 Nothing submitted to Left to Solve.
