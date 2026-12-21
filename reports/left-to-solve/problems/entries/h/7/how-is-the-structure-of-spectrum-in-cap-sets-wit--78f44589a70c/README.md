@@ -75,8 +75,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [ConcreteFourierGap.lean](ConcreteFourierGap.lean) identifies the payoff for two sampled spans with their mean normalized Fourier mass across all fibers. The lower and upper bounds now contradict each other in one theorem for the concrete without-replacement sampler, with replacement only between independently sampled spans. The theorem assumes the frequency labels, offset-pool sparsity and stall bound, good-fiber fraction and threshold for supported draws, and the pointwise and self-pair caps. It does not derive those inputs from the source structure theorem.
 
+[QuotientOffsetPool.lean](QuotientOffsetPool.lean) transfers the ambient offset sparsity statement in [Bateman–Katz Theorem 7.1](https://arxiv.org/pdf/1101.5851#page=30) to the distinct nonzero quotient pool. With ambient offset set S, h = dim H, and at most L source offsets per dimension, at most hL offsets project to zero and at most (h+1)L project to one nonzero offset. Thus |S|−hL ≤ (h+1)L|pool| (with truncated natural subtraction); a quotient subspace of dimension at most 2d contains at most (2d+h)L pool offsets. Disjoint coefficient pieces are not assumed to have distinct projected offsets.
+
 ## Next checkpoint
 
-Audit how the source offsets enter the quotient pool: separate surviving coefficient multiplicity from distinct projected offsets, and verify the available count and sparsity after projection.
+Choose and retain one source piece per nonzero quotient offset. Check that any sampled list still has the requisite distinct surviving Fourier witnesses, and use the quotient pool count in the stall bound.
 
 Nothing submitted to Left to Solve.
