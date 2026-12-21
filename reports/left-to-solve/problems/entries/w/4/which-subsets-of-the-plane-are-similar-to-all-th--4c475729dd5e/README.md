@@ -37,8 +37,17 @@ matching the affine map everywhere on that line and combines it with the
 stretch obstruction. [Bounded classification](BOUNDED-CLASSIFICATION.md)
 gives the direction match and replay instructions.
 
+## An unbounded example: the parabola
+
+[AffineParabola.lean](AffineParabola.lean) checks that every invertible
+affine image of the parabola is its image under a plane similarity.
+The proof shifts the curve parameter, matches two perpendicular
+directions, and recovers every parameter in the image.
+[Parabola images](PARABOLA-IMAGES.md) gives the construction and replay
+instructions. This is distinct from finding the maps that fix the graph.
+
 ## Next checkpoint
 
-Start the unbounded case with the parabola itself. Construct a similarity
-from an arbitrary invertible affine image back to its usual form. This is
-not the same as listing the maps that fix the parabola.
+Check whether the same similarity transports the regions above and
+below the parabola, and hence its complement. Leave the general
+unbounded classification open.
