@@ -55,8 +55,17 @@ swap the sides or turn a point off the curve into a point on it.
 matches the affine images of both open sides and the entire complement.
 [Regions and replay](PARABOLA-REGIONS.md) gives the exact transformation.
 
+## Whole parallel lines at arbitrary offsets
+
+One similarity matches the affine image of every whole line in the
+family, with no restriction on the set of offsets. The change that
+relates the two maps acts along each line and is onto that line.
+[ParallelLines.lean](ParallelLines.lean) checks the common map and the
+normal reading for every offset. [Construction and replay](PARALLEL-LINES.md).
+
 ## Next checkpoint
 
-Test the parallel-line family from the original question: an arbitrary
-set of offsets, with an entire line at each offset. Determine which
-differences between offsets the affine move preserves up to one common scale.
+Check the boundary cases from the original question: an open half-plane
+with an arbitrary subset of its boundary, and the complement of a line
+with an arbitrary subset of the line restored. The map must respect
+the individual points on the boundary, not just the whole line.

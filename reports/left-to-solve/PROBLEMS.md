@@ -33,7 +33,7 @@ The [configuration map](finite-affine-configurations/README.md) keeps the all-di
 
 ## Affine images: which sets stay similar?
 
-- [Which plane sets are similar to all their affine images?](problems/entries/w/4/which-subsets-of-the-plane-are-similar-to-all-th--4c475729dd5e/README.md) (MathOverflow). Lean checks the bounded classification and the parabola, its two sides, and its complement as unbounded examples. The catalog proof checks the separate parabola stabilizer question.
+- [Which plane sets are similar to all their affine images?](problems/entries/w/4/which-subsets-of-the-plane-are-similar-to-all-th--4c475729dd5e/README.md) (MathOverflow). Lean checks the bounded classification, the parabola and its regions, and all families of whole parallel lines. The catalog proof checks the separate parabola stabilizer question.
 
 ## The rest of the intake
 
