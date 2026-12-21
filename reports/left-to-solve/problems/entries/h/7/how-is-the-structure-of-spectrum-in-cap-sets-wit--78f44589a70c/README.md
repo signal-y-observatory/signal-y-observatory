@@ -35,8 +35,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SpanFiberEnergy.lean](SpanFiberEnergy.lean) keeps a chosen set of fine-frequency labels instead of summing over the whole dual space. For each label, Parseval in the coarse coordinate makes the global energy above that label equal to the average local energy, using global normalization D and local normalization D/|U| for U coarse labels. If m distinct global coefficients above the chosen nonzero labels have magnitude at least s, the average local energy on those labels is at least m*s^2. Lean 4.33.1 checked this in a product chart at trust level zero. The average includes empty fibers with zero contribution; it does not imply that every retained fiber has large energy.
 
+[FiberEnergyCount.lean](FiberEnergyCount.lean) checks the counting step. For M fibers with average energy at least a, and each energy at most C, at least M*(a-t)/(C-t) fibers reach threshold t when t < C. A fiber below t contributes at most t; a fiber at or above t can contribute at most C. The spectral version takes a = m*s^2 from the preceding proof and keeps only the chosen nonzero frequency labels. Lean 4.33.1 checked the bound at trust level zero. It takes the per-fiber cap as an input; this step does not establish the dimension-dependent cap used in the paper.
+
 ## Next checkpoint
 
-Combine the average lower bound with a uniform upper bound on the energy of each fiber to count how many fibers must carry a specified share of that energy.
+In one fiber, count how often each nonzero frequency lies in a family of selected spans. Use that multiplicity to lower-bound the summed Fourier mass of pairwise span intersections.
 
 Nothing submitted to Left to Solve.
