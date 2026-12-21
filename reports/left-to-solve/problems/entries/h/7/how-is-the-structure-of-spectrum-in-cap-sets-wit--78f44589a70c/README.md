@@ -31,8 +31,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [DisjointSpectrumPieces.lean](DisjointSpectrumPieces.lean) applies the budget to the disjoint translated pieces, not their whole cosets. If every piece has at least m coefficients and D is the set of coefficients that changed by at least t, then m times the number of pieces with at least half their coefficients in D is at most 2 times the size of D. Disjointness is what lets each affected coefficient be counted once. Every other piece keeps more than half its coefficients above s if they all started at or above s + t. Lean 4.33.1 checked both conclusions and the resulting Fourier bound at trust level zero. This does not yet give an upper bound on Fourier coefficients inside individual retained point fibers.
 
+[TernarySliceFourier.lean](TernarySliceFourier.lean) checks the finite estimate behind [equation (8.1)](https://arxiv.org/pdf/1101.5851#page=34). The three residue counts add to the size of the retained point fiber. A nontrivial cube root of unity gives three phases that add to zero, so subtracting a common upper count U leaves the coefficient unchanged. The three deficits are nonnegative and total 3U minus the fiber size. With ambient normalization N, this bounds the coefficient by (3U - fiber size)/N. In particular a per-slice cap of mu + a and a total at least 3mu - b give (3a + b)/N. Lean 4.33.1 checked the count, regrouping, and bounds at trust level zero. The hypotheses in the paper must still supply those caps at the claimed scale.
+
 ## Next checkpoint
 
-For a nonzero ternary frequency in a retained point fiber, split the fiber into the three parallel level sets and bound the coefficient using the counts on those level sets. This is the finite estimate behind [equation (8.1)](https://arxiv.org/pdf/1101.5851#page=34).
+Use the nested Fourier energy identity to turn many surviving large coefficients above a chosen span into a lower bound on the average energy in the retained point fibers. Keep the nonzero frequency restriction and ambient normalization visible.
 
 Nothing submitted to Left to Solve.
