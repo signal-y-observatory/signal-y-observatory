@@ -43,7 +43,7 @@ alternative. It also checks:
 - The two horizontal boundary lines together account for at most $2k$
   chosen private points.
 
-The local lemmas do not prove the interior count. The two-dimensional
+The private-point and boundary lemmas alone do not prove the interior count. The two-dimensional
 coordinate model uses nondegenerate polygons. No claim about a sharp
 bound or a higher-dimensional bound is made.
 
@@ -68,8 +68,11 @@ lake env lean --trust=0 /path/to/ColumnBudget.lean
 lake env lean --trust=0 /path/to/GapCount.lean
 ```
 
-## Next checkpoint
+## Bound assembled
 
-Assemble the interior recurrence from the column step and the gap count,
-then add the boundary term. The full upstream proof has already replayed;
-this checkpoint completes the explanatory map.
+[Bound assembly](BOUND-ASSEMBLY.md) links the interior base case, the
+one-unit column step, the gap count, and the two boundary lines. With
+those component conditions, [CoverAssembly.lean](CoverAssembly.lean) checks
+the recursion and the final sum. It runs with Lean 4.33.1 alone.
+The planar existence proof and its explanatory map are complete here.
+No claim is made about the best possible bound.

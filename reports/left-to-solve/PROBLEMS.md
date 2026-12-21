@@ -11,7 +11,7 @@ The hull and midpoint constructions use affine combinations. Angle, norm, and vo
 
 ## Line and facet incidence
 
-- [Minimal polygon covers of a square](problems/entries/m/b/minimal-covers-instead-of-tilings-in-maxwell-all--bad5bde93f9f/README.md) (MathOverflow). The upstream Lean proof gives a bound for every line budget. The local checks identify private points and count the two horizontal boundaries.
+- [Minimal polygon covers of a square](problems/entries/m/b/minimal-covers-instead-of-tilings-in-maxwell-all--bad5bde93f9f/README.md) (MathOverflow). The upstream Lean proof gives a bound for every line budget. The proof map connects private points, the column step, the gap count, and the boundary contribution.
 - [Intersection of pencils in the plane](problems/entries/i/a/intersection-of-pencils-in-r2--a9cf4389882f/README.md) (MathOverflow). The catalog checks a linear bound for distinct centers. Lean checks a counterexample when centers may repeat and a quadratic bound for either case.
 - [Constructing a simplex from tangent hyperplanes](problems/entries/c/a/constructing-an-n-simplex-at-the-border-of-a-n-b--a199c0f91f0d/README.md) (MathOverflow). Lean checks that a valid base can give parallel, disjoint side lines. An affine change of coordinates cannot add the missing intersection.
 

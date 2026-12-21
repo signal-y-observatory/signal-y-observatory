@@ -22,6 +22,7 @@ There are at most k possible polygons on one crossing line. If each such Q meets
 
 The [upstream proof](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/proofs/mo-248225.lean#L93-L402) establishes the geometric statements, including the construction of the open gaps and the separating lines. [GapCount.lean](GapCount.lean) checks the counting once those witnesses are supplied. It allows multiple valid labels without treating one fit as the unique source.
 
-## Next checkpoint
+## Closing the count
 
-Put the gap count together with [the column step](COLUMN-BUDGET.md): substitute the smaller-branch bound plus one for m, show where the recurrence starts, and restore the two horizontal boundaries to close the map.
+[Bound assembly](BOUND-ASSEMBLY.md) puts this count into the recurrence and
+restores the two boundary lines.
