@@ -95,8 +95,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [OriginalFiberDeficit.lean](OriginalFiberDeficit.lean) identifies the original ambient density ρ with the mean fiber density. If all fibers have density at most ρ(1+ε), the fraction at or below ρ(1−τ) is at most ε/(ε+τ). Removing them costs at most ρ(1−τ)ε/(ε+τ) of ambient density. The upper ceiling and the deviation parameters are explicit inputs.
 
+[SurvivingSourceCount.lean](SurvivingSourceCount.lean) reuses the normalized Fourier energy bound. If P disjoint source pieces each start with at least 2m coefficients of magnitude at least 2s, and the deleted density is bounded by δ, at least P−δ/(ms²) pieces retain m distinct original coefficients above s. The relative deficit estimate supplies δ. This counts source pieces before quotient projection, not distinct draw offsets.
+
 ## Next checkpoint
 
-Use the deleted-density bound and the original coefficient threshold to give an explicit lower bound on how many source pieces retain the required number of witnesses.
+Pass the surviving source-piece count into the distinct, nonzero quotient pool bound, and check the size left over for sampling.
 
 Nothing submitted to Left to Solve.
