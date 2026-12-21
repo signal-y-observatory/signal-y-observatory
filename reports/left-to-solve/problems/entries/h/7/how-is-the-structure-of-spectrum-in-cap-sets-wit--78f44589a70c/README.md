@@ -33,8 +33,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [TernarySliceFourier.lean](TernarySliceFourier.lean) checks the finite estimate behind [equation (8.1)](https://arxiv.org/pdf/1101.5851#page=34). The three residue counts add to the size of the retained point fiber. A nontrivial cube root of unity gives three phases that add to zero, so subtracting a common upper count U leaves the coefficient unchanged. The three deficits are nonnegative and total 3U minus the fiber size. With ambient normalization N, this bounds the coefficient by (3U - fiber size)/N. In particular a per-slice cap of mu + a and a total at least 3mu - b give (3a + b)/N. Lean 4.33.1 checked the count, regrouping, and bounds at trust level zero. The hypotheses in the paper must still supply those caps at the claimed scale.
 
+[SpanFiberEnergy.lean](SpanFiberEnergy.lean) keeps a chosen set of fine-frequency labels instead of summing over the whole dual space. For each label, Parseval in the coarse coordinate makes the global energy above that label equal to the average local energy, using global normalization D and local normalization D/|U| for U coarse labels. If m distinct global coefficients above the chosen nonzero labels have magnitude at least s, the average local energy on those labels is at least m*s^2. Lean 4.33.1 checked this in a product chart at trust level zero. The average includes empty fibers with zero contribution; it does not imply that every retained fiber has large energy.
+
 ## Next checkpoint
 
-Use the nested Fourier energy identity to turn many surviving large coefficients above a chosen span into a lower bound on the average energy in the retained point fibers. Keep the nonzero frequency restriction and ambient normalization visible.
+Combine the average lower bound with a uniform upper bound on the energy of each fiber to count how many fibers must carry a specified share of that energy.
 
 Nothing submitted to Left to Solve.
