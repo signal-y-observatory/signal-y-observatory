@@ -93,8 +93,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [DeletedFiberDensity.lean](DeletedFiberDensity.lean) proves that the removed ambient density equals the sum of the deleted fiber densities divided by the total number of fibers. If a fraction at most β is removed and each removed fiber has density at most b, the removed density is at most βb. For disjoint source pieces of size at least m, the number of pieces that fail the majority-survival test times m is therefore at most 2βb/t² at tolerance t.
 
+[OriginalFiberDeficit.lean](OriginalFiberDeficit.lean) identifies the original ambient density ρ with the mean fiber density. If all fibers have density at most ρ(1+ε), the fraction at or below ρ(1−τ) is at most ε/(ε+τ). Removing them costs at most ρ(1−τ)ε/(ε+τ) of ambient density. The upper ceiling and the deviation parameters are explicit inputs.
+
 ## Next checkpoint
 
-Derive the bad-fiber fraction from the average density and the upper ceiling on the original fibers.
+Use the deleted-density bound and the original coefficient threshold to give an explicit lower bound on how many source pieces retain the required number of witnesses.
 
 Nothing submitted to Left to Solve.
