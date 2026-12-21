@@ -15,8 +15,12 @@ Reviewed against the original statement.
 
 ## Current checkpoint
 
+**Lean checked a positive volume lower bound on the original question.** [Statement and proof scope](VOLUME-PROOF.md) · [Lean file](L1VolumeBound.lean). The frozen catalog lane below is unchanged.
+
 Original research question; no accepted resolution recorded.
 
 ## Next checkpoint
+
+This supplies a lower bound. A separate sharp-bound or catalog handoff requires its own check.
 
 Resume from the existing notes. Record the next supported connection or the exact missing condition here.

@@ -15,8 +15,12 @@ Reviewed against the original statement.
 
 ## Current checkpoint
 
+**Paper proof for the original angular ratio.** [Proof notes](ANGULAR-PROOF.md). This is not Lean-verified; the catalog result uses a different ratio.
+
 The checked statement did not match the original question.
 
 ## Next checkpoint
+
+Formalize the angular statement and check the convex-sublevel proof in Lean.
 
 Resume from the existing notes. Record the next supported connection or the exact missing condition here.
