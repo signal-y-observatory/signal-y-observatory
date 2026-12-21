@@ -49,11 +49,20 @@ Every pair belongs to exactly one such fiber. Thus the sum of outside
 multiplicities equals the number of unordered old pairs, with no
 uniformity assumption. [Lean proof](TernaryPairCount.lean).
 
+## Screen candidate sizes
+
+[The size screen](TERNARY-SIZE-SCREEN.md) combines divisibility with
+disjoint endpoint pairs at each outside point. Lean rules out all
+sizes in the ternary plane. In the 27-point space only (size,
+multiplicity) = (9,2) or (14,7) passes this test. The nine-point
+example is checked; passing the arithmetic does not establish a
+14-point cap.
+
 ## Next checkpoint
 
-Use the pair count as a divisibility test on the size of a cap with
-uniform positive multiplicity. Separate numerical candidates from
-sets that actually realize them.
+At size 14 and multiplicity 7, every old point is paired at each
+outside point. Check whether pairing them around two distinct
+outside points forces a whole line back into the cap.
 
 Replay this file from a mathlib checkout with Lean 4.33.1 and mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474`:
