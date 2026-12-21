@@ -14,10 +14,10 @@ This is not the ordinary cap condition. For example, {0,1,2} in F_5 contains a t
 
 ## Current checkpoint
 
-The forbidden configuration matches the source. The conclusion matches the dimension-dependent reading, not the printed exponent. [Left to Solve](https://lefttosolve.com/p/mo-362228) reports acceptance of the [pinned proof](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/proofs/mo-362228.lean) pending review. The proof bounds the neighbors in the midpoint graph by an ordinary progression-free bound, then averages over affine maps. No independent Lean replay or novelty finding is recorded here.
+The forbidden configuration matches the source. The conclusion matches the dimension-dependent reading, not the printed exponent. [Left to Solve](https://lefttosolve.com/p/mo-362228) reports acceptance of the [pinned proof](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/proofs/mo-362228.lean) pending review. The proof bounds the neighbors in the midpoint graph by an ordinary progression-free bound, then averages over affine maps. Independent replay passed with Lean 4.33.1 at trust level zero and mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474. The pinned statement and proof were replayed without edits. The statement stub has a sorry; the checked OMA.solution does not depend on it. Its reported axioms are propext, Classical.choice, and Quot.sound. This is not a novelty finding or a proof of the printed theta^p claim.
 
 ## Next checkpoint
 
-Replay the pinned OMA.solution against the exact statement and inspect its axioms.
+Formalize the counterexample to the printed exponent at p = 3: binary vectors avoid the forbidden pattern and their count 2^n is unbounded.
 
 Nothing submitted to Left to Solve.
