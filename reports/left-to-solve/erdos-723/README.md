@@ -189,7 +189,19 @@ Replay from this directory with Python 3:
 python a2-fixture/emit_a2_fixture.py
 ```
 
-The emitter and fixture replay are executable evidence, not Lean proofs of the Python program. No solver result, published-case exclusion, or order-10 contradiction is established here.
+The emitter and fixture replay are executable evidence, not Lean proofs of the Python program.
+
+### Checked UNSAT for the synthetic fixture
+
+CaDiCaL 2.1.2 reported UNSAT on the exact 91,290-clause DIMACS file. The [Lean replay](a2-fixture/CheckA2FixtureLRAT.lean) preserved the original DIMACS numbers and clause order and accepted all the way to a contradiction in the LRAT trace. The [receipt](a2-fixture/A2FixtureUNSATReplay.json) pins both digests and the 1,550,421-action trace. The proof checker ran as a Lean program; this records an executable replay rather than a kernel reduction of the full trace. The wrapper also typechecks the theorem connecting acceptance to unsatisfiability of the parsed CNF.
+
+The 263 MB uncompressed certificate is reproducible rather than committed. From this directory, using Lean 4.33.1 and CaDiCaL 2.1.2:
+
+~~~sh
+python a2-fixture/replay_a2_lrat.py PATH_TO_CADICAL OUTPUT_DIR
+~~~
+
+The result rules out only this fixed synthetic A1 and prefix's local A2 completion. It is neither an exclusion of a published case nor a Lean proof of order-10 nonexistence. A published case still needs its own exact correspondence and certificate replay.
 
 ## What still has to rejoin
 

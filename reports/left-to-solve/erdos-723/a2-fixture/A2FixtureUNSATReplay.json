@@ -1,0 +1,18 @@
+{
+    "scope":  "synthetic local A2 fixture only",
+    "result":  "UNSAT",
+    "solver":  "CaDiCaL 2.1.2",
+    "solver_flags":  [
+                         "--lrat",
+                         "--no-binary"
+                     ],
+    "solver_exit":  20,
+    "cnf_sha256":  "be226c305a92ea03aabc9af937dbdb95c16b58ad372a173e7ab493b769064590",
+    "clauses":  91290,
+    "lrat_sha256":  "cc855bb6ac75c086c3e2efb9fde2f9ed00d8b417c3c171e10d63117e7175ca6d",
+    "lrat_bytes":  263122362,
+    "lrat_actions":  1550421,
+    "checker":  "Lean 4.33.1 Std compact LRAT checker, executed with lean --run",
+    "checker_exit":  0,
+    "empty_proof_rejected":  true
+}
