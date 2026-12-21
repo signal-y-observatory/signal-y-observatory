@@ -85,8 +85,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [QuotientFrequencyChart.lean](QuotientFrequencyChart.lean) constructs the quotient frequency embedding from restriction to the fine space. Its kernel consists exactly of characters trivial on that space. The paired coarse and fine labels are injective for the standard ternary dot product; their product reproduces the ambient character. The normalized coefficient of the charted indicator equals that of the original set, including the denominator. The splitting is an input.
 
+[FrequencyAnnihilator.lean](FrequencyAnnihilator.lean) proves that restriction to H⊥ has kernel exactly H for the standard ternary dot product. It chooses a separate coarse complement to H⊥ and transports the chart to the original quotient by H. The quotient label is zero exactly on H and agrees with the fine label of the ambient coefficient. This does not assume H and H⊥ are complementary.
+
 ## Next checkpoint
 
-For the specified frequency subspace H, take the fine space to be its annihilator and verify that the chart kernel is exactly H.
+Use the exact quotient chart for the retained source pieces and convert their coefficient thresholds into the inputs of the ambient contradiction.
 
 Nothing submitted to Left to Solve.
