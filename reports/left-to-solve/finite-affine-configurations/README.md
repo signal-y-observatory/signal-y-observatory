@@ -15,7 +15,7 @@ The [large-spectrum question](https://lefttosolve.com/p/mo-201269) asks about co
 
 ## What happens when a point is added?
 
-The [general-position extension question](https://lefttosolve.com/p/mo-491610) asks for constant, positive multiplicity over the outside points. The catalog lists an accepted known result for existence with a prime field order and a nonempty complement. Reuse that witness for the matching existence question; do not read it as a classification for every field, dimension, or set.
+The [general-position extension question](https://lefttosolve.com/p/mo-491610) asks for constant, positive multiplicity over the outside points. The [whole-flat checkpoint](general-position-extension/README.md) checks that for field size greater than two only a ternary line can be completed. The catalog counts dependent subsets instead; the two counts agree for ternary lines but differ in general.
 
 ## What if the forbidden pattern is three pairwise midpoints?
 
