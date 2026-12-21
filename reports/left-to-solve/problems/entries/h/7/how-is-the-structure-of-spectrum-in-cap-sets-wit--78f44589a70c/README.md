@@ -101,8 +101,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SurvivingSamplingMargin.lean](SurvivingSamplingMargin.lean) gives a sufficient original count before deletion: P ≥ δ/(ms²) + hL + B(d+1+Ct⁷), where B=(h+1)L and C=(2d+h)L. The surviving pool Q has more than d distinct nonzero offsets and C/(|Q|−d) ≤ 1/t⁷. It retains the subspace cap and the original coefficient witnesses. The numerical margin is a hypothesis, not a claim that the source theorem has already supplied it.
 
+[SurvivingDrawStall.lean](SurvivingDrawStall.lean) gives the conditional stall bound for the actual two-list draw rule on the surviving pool. Its probability of drawing an offset already in the accumulated span is at most 1/t⁷ whenever the used offsets lie in the pool, at most d choices have been used in the current list, and the span has dimension at most 2d. The same pool retains the source-piece witnesses. The original sampling margin remains an assumption.
+
 ## Next checkpoint
 
-Apply the checked sampling margin to the actual two-list draw rule on the surviving pool.
+Use the same surviving pool for the lower bound: verify that supported draws carry the required distinct Fourier witnesses in their sampled span.
 
 Nothing submitted to Left to Solve.
