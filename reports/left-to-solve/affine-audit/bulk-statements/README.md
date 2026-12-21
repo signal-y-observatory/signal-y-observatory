@@ -9,6 +9,8 @@ This is a source join, not a new catalog or a proof run. The working queue is st
 - **12,799** entries have an informal statement in the export but no Lean proposition located there; **79** have only a source link. Use the originals in these lanes, not a guess based on a title.
 - [Five new statement comparisons](SHAPE-NOTES.md) separate midpoint geometry from metric obligations, and projection fibers from sections of a fixed carrier. A typed clue does not count as a reviewed shape.
 
+[Line, span, and projection comparisons](LINE-SPAN-BATCH.md) add twelve reviewed entries representing eleven original questions. The current reviewed-placement count is 35; a pending result or a preprint claim stays separate from that count.
+
 ## Files
 
 - [Statement-source map (compressed CSV)](statement-bound-audit.csv.gz) includes the original link or pinned Lean link, proof lane, shape-review status, and existing docs.

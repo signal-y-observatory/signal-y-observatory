@@ -93,6 +93,21 @@ compared_bulk={
     'mo-195905':('affine_projection_fibers','convex_geometry/neighborly_lift'),
     'mo-196467':('affine_sections_of_fixed_carrier','convex_geometry/cone_sections'),
 }
+batch_compared={
+ 'opg-big-line-or-big-clique-in-planar-point-sets':('planar_incidence_and_visibility','line_or_visible_clique'),
+ 'wp-big-line-big-clique-conjecture':('planar_incidence_and_visibility','line_or_visible_clique'),
+ 'opg-generalised-empty-hexagon-conjecture':('planar_incidence_and_visibility','line_or_empty_hexagon'),
+ 'opg-diracs-conjecture':('planar_incidence_and_visibility','dirac_point_degree'),
+ 'wp-dirac-motzkin-conjecture':('planar_incidence_and_visibility','dirac_motzkin_ordinary_lines'),
+ 'mo-292406':('planar_incidence_and_visibility','two_set_incidence_bound'),
+ 'mo-155196':('affine_faces_and_subdivisions','triangular_bounded_chambers'),
+ 'mo-162197':('affine_faces_and_subdivisions','polytope_triangulation_boundary'),
+ 'mo-291812':('affine_faces_and_subdivisions','well_separated_hull_facet'),
+ 'mo-461308':('mixed_affine_and_metric','rectangle_nearest_point_angles'),
+ 'mo-124919':('mixed_affine_and_metric','triangle_angle_and_side_comparison'),
+ 'mo-390751':('mixed_affine_and_metric','affine_grassmannian_symmetry'),
+}
+compared_bulk.update(batch_compared)
 n_bulk=0;n_bulk_lean=0;n_new=0
 for r in rows:
     i=urlid(r['url']); old=previous[r['url']]; rec=bulk.get(i)
@@ -120,7 +135,7 @@ for r in rows:
     elif i in compared_bulk and form and ref:
         state='compared_original_statement'; group,relkey=compared_bulk[i]
         syms='; '.join(sorted({t for vs in clues(form).values() for t in vs}))
-        old=dict(old,reviewed_question=relkey,existing_docs='affine-audit/bulk-statements/SHAPE-NOTES.md')
+        old=dict(old,reviewed_question=relkey,existing_docs=('affine-audit/bulk-statements/LINE-SPAN-BATCH.md' if i in batch_compared else 'affine-audit/bulk-statements/SHAPE-NOTES.md'))
     elif form and not safety.search(r['title']+' '+form):
         sh=clues(form)
         if sh:

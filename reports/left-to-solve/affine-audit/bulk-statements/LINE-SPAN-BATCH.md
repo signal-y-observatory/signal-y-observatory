@@ -1,0 +1,29 @@
+# Lines, sections, and projections: statement comparisons
+
+## Planar incidence and visibility
+
+Under an invertible affine change of coordinates, the same point set moves with its lines and open segments. Collinearity, incidence multiplicities, convex position, and which points block a segment are preserved. What the question counts or guarantees still changes from row to row.
+
+| Original question | What we keep separate |
+| --- | --- |
+| **Many collinear points or many pairwise visible points.** [Original question](https://www.openproblemgarden.org/op/big_line_or_big_clique_in_planar_point_sets) · [first Lean entry](https://lefttosolve.com/p/opg-big-line-or-big-clique-in-planar-point-sets) · [second Lean entry](https://lefttosolve.com/p/wp-big-line-big-clique-conjecture) | One original question, not two. Both mean an empty open segment in the whole point set. One Lean statement uses coordinate pairs and lower bounds; the other uses a Euclidean plane, exact-size subsets, and also allows the trivial parameter value 1. Retain both statements; importing one proof into the other still needs the coordinate and subset correspondence. [Sarkar's December 2026 preprint](https://arxiv.org/abs/2612.20478) claims the finite result; verify the proof before treating it as settled. The [infinite counterexample](https://arxiv.org/abs/1008.2988) does not refute the finite question. |
+| **Many collinear points or an empty hexagon.** [Original question](https://www.openproblemgarden.org/op/generalised_empty_hexagon_conjecture) · [Lean entry](https://lefttosolve.com/p/opg-generalised-empty-hexagon-conjecture) | The hexagon needs six points in convex position and no other point in its convex hull. A visible clique is not an empty hexagon. General position is the known special case, not the full variable collinearity threshold. |
+| **Many determined lines through one point.** [Original question](https://www.openproblemgarden.org/op/diracs_conjecture) · [Lean entry](https://lefttosolve.com/p/opg-diracs-conjecture) | Dirac's point-degree target counts distinct lines through one point of the set, including lines with more than two points. Preserve the universal additive constant in the bound. |
+| **Many ordinary lines in the whole set.** [Lean entry](https://lefttosolve.com/p/wp-dirac-motzkin-conjecture) | This counts all lines with exactly two points, not the lines through one chosen point. [Green and Tao](https://arxiv.org/abs/1208.4714) establish the bound for sufficiently large sets; the catalog target uses the integer floor of half the size for all finite noncollinear sets. Do not drop the size threshold in a handoff. |
+| **Incidences with lines determined by another set.** [Original question](https://mathoverflow.net/questions/292406) · [Lean entry](https://lefttosolve.com/p/mo-292406) | Two sets have different roles: a general-position set generates the lines; the other supplies the queried points. The checked statement gives one incidence bound. It does not determine the sharp range or establish a uniform improvement over the classical bound. |
+
+## Convexity, faces, and triangulation
+
+An invertible affine map carries convex hulls, faces, dimensions, and boundary incidence together. The witness needed for a facet is not the witness needed for a triangulation.
+
+- [Extend a finite line arrangement](https://mathoverflow.net/questions/155196) so every bounded complementary region is a triangle. Keep the original lines and add finitely many. Boundedness and the triangular regions survive invertible affine maps of the plane. The [Lean target](https://lefttosolve.com/p/mo-155196) asks for that extension, not a triangulation of an unrelated polygon.
+- [Triangulate a polytope using its existing vertices](https://mathoverflow.net/questions/162197) with a prescribed boundary property, and ask how pulling triangulations behave. The [Lean entry](https://lefttosolve.com/p/mo-162197) contains several conditional and cube-specific claims. A simplex containing one point with a boundary base is not a full compatible triangulation.
+- [A facet of the hull of well-separated convex bodies](https://mathoverflow.net/questions/291812): the [Lean target](https://lefttosolve.com/p/mo-291812) uses a common supporting functional and affinely independent contact points. This is a facet witness for the combined hull, not a triangulation or a claim about all ill-separated families.
+
+## Affine carriers with a metric obligation
+
+- [Compare two nearest-point directions in a rectangle](https://mathoverflow.net/questions/461308). One endpoint comes from orthogonal projection onto the whole flat; the other from minimizing distance in the clipped flat. The [Lean target](https://lefttosolve.com/p/mo-461308) asks for a uniform positive bound on the absolute cosine. Affine incidence alone does not preserve orthogonality, minimizers, or the angle.
+- [Compare the largest and smallest triangle angles with their opposite sides](https://mathoverflow.net/questions/124919). The [Lean statement](https://lefttosolve.com/p/mo-124919) uses an inner product and noncollinearity. This supports the Hilbert-space lane; it does not establish the metric-space or arbitrary-field lanes.
+- [Is the affine Grassmannian symmetric?](https://mathoverflow.net/questions/390751) moves affine flats by Euclidean motions and asks about the homogeneous-space structure. The [Lean statement](https://lefttosolve.com/p/mo-390751) compares the stabilizer with the fixed points of an involution on the motion group. This is not the claim that every affine change of basis preserves the relevant geometry.
+
+These are twelve reviewed catalog entries and eleven original questions in this batch. Proof status is unchanged; this is an audit of the statement and where it belongs, not a Lean proof or an external review submission.
