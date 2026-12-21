@@ -41,12 +41,19 @@ distinct completed lines at every one of the 18 outside points. The
 answer and checks that no line was already in the nine-point set.
 Both existence readings agree on this particular example.
 
+## General ternary count
+
+[The pair count](TERNARY-PAIR-COUNT.md) checks that removing the outside
+point from a completed line recovers exactly one unordered old pair.
+Every pair belongs to exactly one such fiber. Thus the sum of outside
+multiplicities equals the number of unordered old pairs, with no
+uniformity assumption. [Lean proof](TernaryPairCount.lean).
+
 ## Next checkpoint
 
-Check the general ternary pair count. Each unordered pair of old points
-should account for exactly one completed line at its unique outside
-third point. This gives the multiplicity sum before any assumption of
-uniformity.
+Use the pair count as a divisibility test on the size of a cap with
+uniform positive multiplicity. Separate numerical candidates from
+sets that actually realize them.
 
 Replay this file from a mathlib checkout with Lean 4.33.1 and mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474`:
