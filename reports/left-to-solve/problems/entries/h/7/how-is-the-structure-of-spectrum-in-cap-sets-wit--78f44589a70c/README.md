@@ -81,8 +81,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [ProjectedStallBudget.lean](ProjectedStallBudget.lean) derives the actual conditional stall bound after quotient projection. Put h = dim H, B = (h+1)L, C = (2d+h)L, and Q equal to the distinct nonzero projected pool. The explicit room condition |S|−hL ≥ B(d+1+Ct⁷) gives |Q| > d and C/(|Q|−d) ≤ 1/t⁷. This bounds the conditional probability in every draw state with at most d used offsets and accumulated rank at most 2d. The room condition remains an input.
 
+[AmbientFourierGap.lean](AmbientFourierGap.lean) derives the finite contradiction from ambient and raw fiber inputs: the compatible frequency chart, sparse offsets, surviving pieces and coefficient thresholds, fiber densities, raw energy caps, and explicit size margins. It derives the distinct draw pool, stall rate, good-fiber count and normalized caps. [ConcreteFourierGap.lean](ConcreteFourierGap.lean) requires the self-pair cap only for draws of positive probability, where the span dimension is bounded by d. The ambient source inputs themselves are not verified by this theorem.
+
 ## Next checkpoint
 
-Combine the quotient draw witnesses and projected stall bound with the concrete Fourier contradiction, so the remaining inputs are stated on the ambient source data.
+Build the quotient-to-character chart from Section 8 and verify that its nonzero frequency labels agree with the ambient Fourier transform.
 
 Nothing submitted to Left to Solve.
