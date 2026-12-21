@@ -63,8 +63,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SmallStallBudget.lean](SmallStallBudget.lean) checks the small-stall arithmetic. For n draws, if 2*n*p is at most one half, then (1+2*p)^n - 1 is at most 4*n*p. For two lists of length d with d*p at most 1/8, the normalized family upper bound is therefore at most 8*delta*d*p + D/M, retaining the self-pair term. Lean also checks an explicit sufficient strict gap: for t >= 4, take d <= t^4, p <= t^-7, delta <= t^-17, D/M <= t^-20, and lower >= t^-18. The resulting upper bound is at most 9*t^-20, strictly below the lower bound. These envelopes are hypotheses; this check does not establish that the paper supplies them.
 
+[OffsetPoolBudget.lean](OffsetPoolBudget.lean) checks the available-pool denominator: if 2d ≤ P and 2Ct⁷ ≤ P, then C/(P−d) ≤ 1/t⁷. The file derives both premises from explicit pool-size, span-sparsity, and list-size bounds with room for loss factors. These are sufficient finite bounds, not a verification that the paper supplies the chosen constants.
+
 ## Next checkpoint
 
-Tie the numerical envelopes to the retained-spectrum data: first derive the stall bound from the offset pool size and the sparsity ceiling, with list length subtracted from the available choices.
+Derive the normalized per-frequency cap and self-pair bound for the retained fibers, keeping both on the scale used in the overlap comparison.
 
 Nothing submitted to Left to Solve.
