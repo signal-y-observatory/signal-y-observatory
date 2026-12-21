@@ -29,8 +29,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [FourierRemoval.lean](FourierRemoval.lean) checks the next transfer. If B is what remains of A, the Fourier difference is the transform of A minus B as a set difference. With the same ambient normalization, the sum of squared coefficient changes is exactly the density of the removed points. At threshold t > 0, at most removed density / t^2 coefficients change by at least t. Outside that set, a coefficient of magnitude at least s + t remains above s. This does not yet show how many of the original translated frequency pieces retain enough coefficients. Lean 4.33.1 checked the result at trust level zero.
 
+[DisjointSpectrumPieces.lean](DisjointSpectrumPieces.lean) applies the budget to the disjoint translated pieces, not their whole cosets. If every piece has at least m coefficients and D is the set of coefficients that changed by at least t, then m times the number of pieces with at least half their coefficients in D is at most 2 times the size of D. Disjointness is what lets each affected coefficient be counted once. Every other piece keeps more than half its coefficients above s if they all started at or above s + t. Lean 4.33.1 checked both conclusions and the resulting Fourier bound at trust level zero. This does not yet give an upper bound on Fourier coefficients inside individual retained point fibers.
+
 ## Next checkpoint
 
-Apply the global coefficient-change budget to the disjoint translated pieces: bound how many pieces can lose a specified fraction of their coefficients.
+For a nonzero ternary frequency in a retained point fiber, split the fiber into the three parallel level sets and bound the coefficient using the counts on those level sets. This is the finite estimate behind [equation (8.1)](https://arxiv.org/pdf/1101.5851#page=34).
 
 Nothing submitted to Left to Solve.
