@@ -7,10 +7,11 @@
 The hull and midpoint constructions use affine combinations. Angle, norm, and volume need additional Euclidean or metric information. These are separate original questions.
 
 - [Triangle in the unit disk](problems/entries/a/6/a-question-on-triangles-in-the-disk--6fdb89b6e044/README.md) (MathOverflow). Lean proves the angle bound for every point in the triangle except the anchor, where its denominator is zero.
-- [Intersection of two ?? balls](problems/entries/l/f/lower-bound-on-the-intersection-of-l1-n-balls--f6d6121b0608/README.md) (MathOverflow). Lean checks a volume lower bound using a cube centered at the midpoint. The bound is not claimed to be sharp.
+- [Intersection of two ℓ¹ balls](problems/entries/l/f/lower-bound-on-the-intersection-of-l1-n-balls--f6d6121b0608/README.md) (MathOverflow). Lean checks a volume lower bound using a cube centered at the midpoint. The bound is not claimed to be sharp.
 
 ## Line and facet incidence
 
+- [Intersection of pencils in the plane](problems/entries/i/a/intersection-of-pencils-in-r2--a9cf4389882f/README.md) (MathOverflow). Lean checks the elementary quadratic bound; the catalog has a stronger linear bound for distinct centers.
 - [Constructing a simplex from tangent hyperplanes](problems/entries/c/a/constructing-an-n-simplex-at-the-border-of-a-n-b--a199c0f91f0d/README.md) (MathOverflow). Lean checks that a valid base can give parallel, disjoint side lines. An affine change of coordinates cannot add the missing intersection.
 
 ## Finite incidence: can the readings recover a cell?

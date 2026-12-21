@@ -10,7 +10,7 @@ The scope is the full mathematics intake from [Left to Solve](https://lefttosolv
 - [Read the problem map by affine structure](PROBLEMS.md) for reviewed questions and their checkpoints.
 - [Read the dated catalogue and proof-review snapshot](intake-2026-12-20/README.md) for coverage and gaps.
 
-The map includes questions from Erd?s, MathOverflow, and other sources. It groups them by the math they share, not by where they came from. A tracking page is not a proof.
+The map includes questions from Erdős, MathOverflow, and other sources. It groups them by the math they share, not by where they came from. A tracking page is not a proof.
 
 ## Constraints, preconditions, and success conditions
 
