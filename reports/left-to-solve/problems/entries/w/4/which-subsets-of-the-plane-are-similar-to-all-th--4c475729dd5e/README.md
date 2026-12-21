@@ -63,9 +63,17 @@ relates the two maps acts along each line and is onto that line.
 [ParallelLines.lean](ParallelLines.lean) checks the common map and the
 normal reading for every offset. [Construction and replay](PARALLEL-LINES.md).
 
-## Next checkpoint
+## Arbitrary boundary points
 
-Check the boundary cases from the original question: an open half-plane
-with an arbitrary subset of its boundary, and the complement of a line
-with an arbitrary subset of the line restored. The map must respect
-the individual points on the boundary, not just the whole line.
+[BoundaryPoints.lean](BoundaryPoints.lean) gives one similarity that agrees
+with the affine map on every boundary point and has the same image on each
+whole open side. It therefore covers both the half-plane with selected
+boundary points and the complement of a line with selected points restored.
+[Boundary construction and replay](BOUNDARY-POINTS.md).
+
+## Scope
+
+The bounded classification and the listed examples are checked here. The
+general unbounded classification is not proved. The next catalog checkpoint
+is [general-position extension multiplicity](https://lefttosolve.com/p/mo-491610)
+in the [finite affine configurations map](../../../../../finite-affine-configurations/README.md).
