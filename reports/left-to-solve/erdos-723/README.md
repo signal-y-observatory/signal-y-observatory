@@ -165,7 +165,13 @@ Lean checks that these clauses are equivalent to the no-shared-pair constraints 
 
 The threshold test a2AtLeastBits follows the original addressed bits one by one. The exact test requires that the target threshold is reached and the next one is not. Lean checks the row totals across prefix and suffix and the column totals on both sets of addresses. The theorem a2BooleanChecksIffSuffixConstraints joins these tests with the verified forbidden-pair clauses and proves equivalence to the local A2 completion constraints.
 
-The counts are Boolean computations at this stage, not an exported all-clause SAT instance. No case has been excluded.
+
+
+### SAT clauses for the exact totals
+
+Each counter bit means that a suffix of the addressed bit list reaches a specified threshold. Four clauses check one counter step: the threshold stays the same on a zero and falls by one on a one. Unit conditions set the zero threshold, the empty-list boundary, and the required final thresholds k and k + 1.
+
+Lean proves that any satisfying wire assignment reports the true count, and constructs a satisfying assignment for every input with the correct count. The row and column corollaries connect these clauses to the original A2 totals. This is a finite clause schema, not yet a numbered SAT file or a solver result.
 
 ## What still has to rejoin
 
@@ -179,4 +185,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The eighty-four named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The ninety named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.

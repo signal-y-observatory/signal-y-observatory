@@ -2651,3 +2651,105 @@ theorem a2BooleanChecksIffSuffixConstraints (A : Fin 6 → Fin 19 → Bool)
 #print axioms a2ColumnTotalCheckCorrect
 #print axioms a2BooleanChecksIffSuffixConstraints
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- Four SAT clauses for o = if b then l else r. -/
+def a2CounterMuxClauses (b l r o : Bool) : Bool :=
+  (!b || !l || o) && (!b || l || !o) &&
+  (b || !r || o) && (b || r || !o)
+
+theorem a2CounterMuxClausesCorrect (b l r o : Bool) :
+    a2CounterMuxClauses b l r o = true ↔ o = (if b then l else r) := by
+  cases b <;> cases l <;> cases r <;> cases o <;> decide
+
+/-- Finite gate conditions for one counter. Only rows 0 through bs.length and
+thresholds 0 through cap are read from the wire assignment. -/
+def a2CounterGridClauses : List Bool → Nat → (Nat → Nat → Bool) → Prop
+  | [], cap, wire =>
+      wire 0 0 = true ∧ ∀ q < cap, wire 0 (q + 1) = false
+  | b :: bs, cap, wire =>
+      wire 0 0 = true ∧
+      (∀ q < cap, a2CounterMuxClauses b (wire 1 q) (wire 1 (q + 1)) (wire 0 (q + 1)) = true) ∧
+      a2CounterGridClauses bs cap (fun i q => wire (i + 1) q)
+
+theorem a2CounterGridHeadCorrect (bs : List Bool) (cap : Nat) (wire : Nat → Nat → Bool)
+    (h : a2CounterGridClauses bs cap wire) (q : Nat) (hq : q ≤ cap) :
+    wire 0 q = a2AtLeastBits bs q := by
+  induction bs generalizing wire q with
+  | nil =>
+    change wire 0 0 = true ∧ (∀ k < cap, wire 0 (k + 1) = false) at h
+    cases q with
+    | zero => exact h.1
+    | succ k => exact h.2 k (by omega)
+  | cons b bs ih =>
+    change wire 0 0 = true ∧
+      (∀ k < cap, a2CounterMuxClauses b (wire 1 k) (wire 1 (k + 1)) (wire 0 (k + 1)) = true) ∧
+      a2CounterGridClauses bs cap (fun i k => wire (i + 1) k) at h
+    cases q with
+    | zero => exact h.1
+    | succ k =>
+      have hg := (a2CounterMuxClausesCorrect _ _ _ _).mp (h.2.1 k (by omega))
+      have hl := ih (fun i q => wire (i + 1) q) h.2.2 k (by omega)
+      have hr := ih (fun i q => wire (i + 1) q) h.2.2 (k + 1) hq
+      change wire 1 k = a2AtLeastBits bs k at hl
+      change wire 1 (k + 1) = a2AtLeastBits bs (k + 1) at hr
+      rw [hg, hl, hr]
+      cases b <;> rfl
+
+theorem a2CounterGridHasCanonicalWires (bs : List Bool) (cap : Nat) :
+    a2CounterGridClauses bs cap (fun i q => a2AtLeastBits (bs.drop i) q) := by
+  induction bs with
+  | nil =>
+    change true = true ∧ (∀ q < cap, false = false)
+    exact ⟨rfl, fun _ _ => rfl⟩
+  | cons b bs ih =>
+    unfold a2CounterGridClauses
+    refine ⟨rfl, fun q _ => ?_, ?_⟩
+    · apply (a2CounterMuxClausesCorrect _ _ _ _).mpr
+      cases b <;> rfl
+    · simpa using ih
+
+/-- Boundary unit clauses assert threshold k and reject threshold k+1. -/
+def a2ExactCounterClauses (bs : List Bool) (k : Nat) (wire : Nat → Nat → Bool) : Prop :=
+  a2CounterGridClauses bs (k + 1) wire ∧ wire 0 k = true ∧ wire 0 (k + 1) = false
+
+theorem a2ExactCounterSATIff (bs : List Bool) (k : Nat) :
+    (∃ wire, a2ExactCounterClauses bs k wire) ↔ a2CountBits bs = k := by
+  constructor
+  · rintro ⟨wire, h, hk, hk1⟩
+    have hyes := a2CounterGridHeadCorrect bs (k + 1) wire h k (by omega)
+    have hno := a2CounterGridHeadCorrect bs (k + 1) wire h (k + 1) (by omega)
+    have hc : a2ExactlyBits bs k = true := by
+      unfold a2ExactlyBits
+      rw [← hyes, ← hno, hk, hk1]
+      rfl
+    exact (a2ExactlyBitsCorrect bs k).mp hc
+  · intro h
+    have hc := (a2ExactlyBitsCorrect bs k).mpr h
+    have hbit : a2AtLeastBits bs k = true ∧ a2AtLeastBits bs (k + 1) = false := by
+      simpa [a2ExactlyBits] using hc
+    exact ⟨fun i q => a2AtLeastBits (bs.drop i) q,
+      a2CounterGridHasCanonicalWires bs (k + 1), hbit.1, hbit.2⟩
+
+theorem a2RowCounterSATIff
+    (P : Fin 37 → Fin 5 → Bool) (T : Fin 37 → Fin 14 → Bool) (i : Fin 37) :
+    (∃ wire, a2ExactCounterClauses (a2Bits (P i) ++ a2Bits (T i)) 3 wire) ↔
+      (Finset.univ.filter fun j => P i j = true).card +
+        (Finset.univ.filter fun j => T i j = true).card = 3 := by
+  rw [a2ExactCounterSATIff, a2CountBitsAppend, a2AddressedBitsCount, a2AddressedBitsCount]
+
+theorem a2ColumnCounterSATIff {n : Nat}
+    (M : Fin 37 → Fin n → Bool) (j : Fin n) (k : Nat) :
+    (∃ wire, a2ExactCounterClauses (a2Bits fun i => M i j) k wire) ↔
+      a2ColumnMarks M j = k := by
+  rw [a2ExactCounterSATIff, a2AddressedBitsCount, a2ColumnMarks]
+
+#print axioms a2CounterMuxClausesCorrect
+#print axioms a2CounterGridHeadCorrect
+#print axioms a2CounterGridHasCanonicalWires
+#print axioms a2ExactCounterSATIff
+#print axioms a2RowCounterSATIff
+#print axioms a2ColumnCounterSATIff
+end LeftToSolveOrder10
