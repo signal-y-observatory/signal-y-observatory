@@ -37,8 +37,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [FiberEnergyCount.lean](FiberEnergyCount.lean) checks the counting step. For M fibers with average energy at least a, and each energy at most C, at least M*(a-t)/(C-t) fibers reach threshold t when t < C. A fiber below t contributes at most t; a fiber at or above t can contribute at most C. The spectral version takes a = m*s^2 from the preceding proof and keeps only the chosen nonzero frequency labels. Lean 4.33.1 checked the bound at trust level zero. It takes the per-fiber cap as an input; this step does not establish the dimension-dependent cap used in the paper.
 
+[SpanOverlapEnergy.lean](SpanOverlapEnergy.lean) checks the weighted overlap step. A frequency appearing in k selected spans contributes its weight to k^2 ordered pairs, including self-pairs. If each of m spans carries mass at least q and the total ambient mass is W > 0, weighted Cauchy-Schwarz gives summed overlap at least (m*q)^2/W. Removing the self-pairs subtracts exactly the sum of the individual span masses. The frequency set can exclude zero. Lean 4.33.1 checked these bounds at trust level zero; they do not yet give the opposing upper bound on randomly chosen spans.
+
 ## Next checkpoint
 
-In one fiber, count how often each nonzero frequency lies in a family of selected spans. Use that multiplicity to lower-bound the summed Fourier mass of pairwise span intersections.
+Bound the dimension of the intersection of two ternary spans by the rank deficiency of their combined generator list, keeping repeated generators as separate occurrences. Convert that dimension bound into a bound on the number of nonzero frequencies in the intersection.
 
 Nothing submitted to Left to Solve.
