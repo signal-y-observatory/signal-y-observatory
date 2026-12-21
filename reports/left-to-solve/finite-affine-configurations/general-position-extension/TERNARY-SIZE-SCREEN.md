@@ -30,9 +30,10 @@ equation, and 2k ≤ a. It checks every integer choice in the finite range.
 | Three-dimensional space | 27 | (9,2), (14,7) |
 
 The nine-point case has a [verified witness](TERNARY-WITNESS.md).
-The 14-point case only passes this screen. It would use every old point
-in the pairs at every outside point. The next check is whether that
-forces incompatible symmetries at two distinct outside points.
+The 14-point case passes only this screen. It would use every old point
+in the pairs at every outside point. The subsequent
+[saturation check](TERNARY-SATURATION.md) rules it out: two distinct
+complete pairings force a full line inside the cap.
 
 To replay, copy this Lean file and [TernaryPairCount.lean](TernaryPairCount.lean)
 to the same temporary folder. From the mathlib checkout pinned in the

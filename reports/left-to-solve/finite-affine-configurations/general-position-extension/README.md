@@ -58,11 +58,17 @@ multiplicity) = (9,2) or (14,7) passes this test. The nine-point
 example is checked; passing the arithmetic does not establish a
 14-point cap.
 
-## Next checkpoint
+## The 27-point case closes
 
-At size 14 and multiplicity 7, every old point is paired at each
-outside point. Check whether pairing them around two distinct
-outside points forces a whole line back into the cap.
+[The saturation obstruction](TERNARY-SATURATION.md) rules out size 14.
+Pairing every old point at two different outside points forces a
+nonzero translation of the cap into itself and hence a whole line.
+[Lean](CapSaturation.lean) checks that only size 9 and multiplicity 2
+remain in the 27-point space, with existence verified above.
+
+This is a classification of the possible size and multiplicity in
+that space, not of cap shapes up to equivalence or of larger dimensions.
+The next catalog checkpoint is the [midpoint-triangle bound](https://lefttosolve.com/p/mo-362228).
 
 Replay this file from a mathlib checkout with Lean 4.33.1 and mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474`:
