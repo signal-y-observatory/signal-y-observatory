@@ -13,6 +13,9 @@ theorems use only the standard Lean axioms; neither a placeholder nor
 native evaluation is used.
 
 
+GapCount.lean also passed at trust level zero. Its three printed theorems
+do not depend on placeholders or native evaluation.
+
 ## Upstream bound
 
 Both original files are pinned at Left to Solve commit

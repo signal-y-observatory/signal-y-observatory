@@ -15,4 +15,5 @@ In particular, Q need not contain P's private point. It only has to meet the sam
 
 ## Next checkpoint
 
-For each retained witness, find its vertical gap between the polygons already counted, using the square edges where needed. Explain how the upstream argument groups those gaps and counts a group using lines that cross them.
+[Counting the gaps](GAP-COUNT.md) records the next checked step and explains
+how crossing lines count the groups.

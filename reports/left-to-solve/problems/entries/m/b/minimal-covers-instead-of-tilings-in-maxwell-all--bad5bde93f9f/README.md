@@ -54,15 +54,22 @@ budget; returning to the original group adds at most one witness.
 [Column budget and next checkpoint](COLUMN-BUDGET.md).
 
 
+[GapCount.lean](GapCount.lean) checks the count once the crossing lines are
+given. One line accounts for at most k times the maximum column count per
+polygon. At most two lines are needed per endpoint pair in the upstream
+geometry. [Gap argument](GAP-COUNT.md) explains why.
+
 Replay in a mathlib checkout with Lean 4.33.1, mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```sh
 lake env lean --trust=0 /path/to/CoverWitness.lean
 lake env lean --trust=0 /path/to/ColumnBudget.lean
+lake env lean --trust=0 /path/to/GapCount.lean
 ```
 
 ## Next checkpoint
 
-Find the vertical gap around each retained witness, then trace how the
-upstream proof counts groups of gaps with the same lower and upper polygons.
+Assemble the interior recurrence from the column step and the gap count,
+then add the boundary term. The full upstream proof has already replayed;
+this checkpoint completes the explanatory map.
