@@ -39,8 +39,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SpanOverlapEnergy.lean](SpanOverlapEnergy.lean) checks the weighted overlap step. A frequency appearing in k selected spans contributes its weight to k^2 ordered pairs, including self-pairs. If each of m spans carries mass at least q and the total ambient mass is W > 0, weighted Cauchy-Schwarz gives summed overlap at least (m*q)^2/W. Removing the self-pairs subtracts exactly the sum of the individual span masses. The frequency set can exclude zero. Lean 4.33.1 checked these bounds at trust level zero; they do not yet give the opposing upper bound on randomly chosen spans.
 
+[SpanIntersectionRank.lean](SpanIntersectionRank.lean) checks the geometric part of the upper bound. The dimension of the intersection is at most k, the combined number of generator occurrences minus the dimension of their joined span. The bound counts repeated generators as separate occurrences rather than silently deleting them. Over F_3 this leaves at most 3^k - 1 shared nonzero frequencies. Lean 4.33.1 checked the dimension and counting bounds at trust level zero. This is a deterministic bound for one pair; it does not control how often large k occurs.
+
 ## Next checkpoint
 
-Bound the dimension of the intersection of two ternary spans by the rank deficiency of their combined generator list, keeping repeated generators as separate occurrences. Convert that dimension bound into a bound on the number of nonzero frequencies in the intersection.
+Track rank as generators are selected one at a time. Use the offset sparsity bound to count choices that fall in the current span and therefore fail to increase rank.
 
 Nothing submitted to Left to Solve.
