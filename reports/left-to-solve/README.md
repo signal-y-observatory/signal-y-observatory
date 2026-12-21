@@ -18,6 +18,7 @@ The [December 20, 2026 board](https://lefttosolve.com/board) audit counted 26,86
 
 | Problem | Checked here | Still open |
 | --- | --- | --- |
-| [Erdős 723, orders through 11](erdos-723/README.md) | Lean checks the conditional A1 coverage theorem; concrete archive instantiation is open. | Rule out order 10 in Lean under the exact catalog statement. |
+| [Erdős 723, orders through 11](erdos-723/README.md) | Lean checks the four numbered A1 clause families and the conditional coverage theorem. | Parked, not closed: the concrete archive join and weight-16 and primitive weight-19 exclusions remain. |
+| [Erdős 724, mutually orthogonal Latin squares](erdos-724/README.md) | Lean reduces the square-root question to orders that are not prime powers, using the accepted prime-power bound. | Prove a uniform square-root lower bound on the remaining orders. |
 
 This directory is our working record. A proof checked here is not a submission to Left to Solve. Track local verification, submission, and acceptance separately. Nothing in this section has been submitted there.
