@@ -1,5 +1,7 @@
 # Erdős 723: Projective planes of order at most 11
 
+[Left to Solve overview](../README.md) ? [Problem map](../PROBLEMS.md)
+
 **Eventuality.** Prove in Lean that every finite projective plane of order at most 11 has prime-power order. This is the [bounded catalog problem](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11), not the full prime-power conjecture.
 
 **What remains.** Rule out order 10: no 111-by-111 point–line incidence matrix has eleven marks in every row and column, exactly one common mark for each pair of rows, and exactly one for each pair of columns. The catalog already handles the arithmetic and order 6. The nonexistence proof for order 10 is published; the task here is to check the argument in Lean.

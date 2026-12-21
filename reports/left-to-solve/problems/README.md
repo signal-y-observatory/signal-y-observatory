@@ -1,5 +1,7 @@
 # Problem READMEs
 
+[Left to Solve overview](../README.md)
+
 One editable README per entry in the frozen 49,602-entry intake. A README is a place to continue the audit, not evidence that the shape was reviewed or the problem solved.
 
 Start with [the problem map](../PROBLEMS.md) for reviewed relationships, or [the searchable path index](paths.csv.gz) for the whole list. Related listings link back to one original question while retaining their distinct statement evidence.

@@ -4,6 +4,14 @@
 
 The scope is the full mathematics intake from [Left to Solve](https://lefttosolve.com/board), fixed to a dated inventory. New entries belong to the next intake. The eventuality names the goal; it does not promise a route to every result.
 
+## Start here
+
+- [Browse all 49,602 tracking pages](problems/README.md).
+- [Read the problem map by affine structure](PROBLEMS.md) for reviewed questions and their checkpoints.
+- [Read the dated catalogue and proof-review snapshot](intake-2026-12-20/README.md) for coverage and gaps.
+
+The map includes questions from Erd?s, MathOverflow, and other sources. It groups them by the math they share, not by where they came from. A tracking page is not a proof.
+
 ## Constraints, preconditions, and success conditions
 
 - **Constraints.** Work down the inventory one original problem at a time. Keep its source, exact statement, and hypotheses. Reuse an existing proof only where it matches. If we split a problem, keep the proof that the pieces cover the original and check the step that joins them again.
@@ -12,15 +20,8 @@ The scope is the full mathematics intake from [Left to Solve](https://lefttosolv
 
 Work at each checkpoint: pin the whole problem, check the parts, then check what follows when they rejoin. A reduction is a route into a problem, not another solved problem. Keep the reason a route stopped so the next pass can start there.
 
-## Intake record
+## Evidence and coverage
 
-Use the [individual problem READMEs](problems/README.md) to resume a question without rewriting the rest of the inventory.
-
-Start with [what still needs to be solved](PROBLEMS.md), grouped by the original questions and their shared affine structure. The [affine notes](AFFINE.md) give the corresponding moves and invariants. The [dated catalogue and proof-review snapshot](intake-2026-12-20/README.md) gives a per-ID inventory and separates research, formalization, and statement review from checked results. The catalogue is fully indexed; affine classification is only recorded where the original statement supports it.
-
-| Problem | Checked here | Still open |
-| --- | --- | --- |
-| [Erdős 723, orders through 11](erdos-723/README.md) | Lean checks the four numbered A1 clause families and the conditional coverage theorem. | Parked, not closed: the concrete archive join and weight-16 and primitive weight-19 exclusions remain. |
-| [Erdős 724, mutually orthogonal Latin squares](erdos-724/README.md) | Lean reduces the square-root question to orders that are not prime powers, using the accepted prime-power bound. | Prove a uniform square-root lower bound on the remaining orders. |
+The [affine notes](AFFINE.md) explain what moves and what stays fixed in the reviewed groups. The catalogue is fully indexed; affine classification is only recorded where the original statement supports it.
 
 This directory is our working record. A proof checked here is not a submission to Left to Solve. Track local verification, submission, and acceptance separately. Nothing in this section has been submitted there.

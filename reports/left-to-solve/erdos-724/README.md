@@ -1,5 +1,7 @@
 # Erdős 724: How many orthogonal Latin squares are guaranteed?
 
+[Left to Solve overview](../README.md) ? [Problem map](../PROBLEMS.md)
+
 **Problem.** Let f(n) be the maximum size of a mutually orthogonal family of Latin squares of order n. Is there one constant c > 0 such that f(n) ≥ c√n for every sufficiently large n? [Exact Lean target](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/724.lean#L64-L72).
 
 A Latin square uses each symbol once per row and column. Orthogonality means that the two symbols read from a cell, one from each square, determine the cell uniquely.

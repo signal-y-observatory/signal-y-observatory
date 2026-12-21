@@ -1,6 +1,17 @@
-# What still needs to be solved
+# Problem map by affine structure
 
 [Individual problem READMEs](problems/README.md) give every frozen entry its own editable checkpoint. The unit of work is the original mathematical question. Keep a variant underneath its question. When two entries ask the same thing, work on that question once. When two questions use the same affine structure but ask for different results, share the construction and keep both goals.
+
+## Convex combinations and metric conditions
+
+The hull and midpoint constructions use affine combinations. Angle, norm, and volume need additional Euclidean or metric information. These are separate original questions.
+
+- [Triangle in the unit disk](problems/entries/a/6/a-question-on-triangles-in-the-disk--6fdb89b6e044/README.md) (MathOverflow). Lean proves the angle bound for every point in the triangle except the anchor, where its denominator is zero.
+- [Intersection of two ?? balls](problems/entries/l/f/lower-bound-on-the-intersection-of-l1-n-balls--f6d6121b0608/README.md) (MathOverflow). Lean checks a volume lower bound using a cube centered at the midpoint. The bound is not claimed to be sharp.
+
+## Line and facet incidence
+
+- [Constructing a simplex from tangent hyperplanes](problems/entries/c/a/constructing-an-n-simplex-at-the-border-of-a-n-b--a199c0f91f0d/README.md) (MathOverflow). Lean checks that a valid base can give parallel, disjoint side lines. An affine change of coordinates cannot add the missing intersection.
 
 ## Finite incidence: can the readings recover a cell?
 
