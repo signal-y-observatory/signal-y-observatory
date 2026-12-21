@@ -59,8 +59,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [QuotientDensityCeiling.lean](QuotientDensityCeiling.lean) checks the finite energy and counting steps behind [Proposition 3.3](https://arxiv.org/pdf/1101.5851#page=10). A density distribution with mean rho and ceiling rho+delta has variance at most rho*delta. The quotient variance identity makes this the raw nonzero Fourier-energy cap. With a relative ceiling rho*(1+d*tau), the cap is rho^2*d*tau; m nontrivial coefficients of magnitude at least s spend at least m*s^2 of it. The proof checks that the density denominator is the actual coset size. It also keeps the ambient and retained-fiber densities separate: an ambient ceiling of 1+a times ambient density and a retained loss of at most b give a local excess fraction (a+b)/(1-b). Lean checked these finite implications at trust level zero. The ceiling and dimension budget remain hypotheses, not a proof that every retained fiber satisfies the paper's quantitative estimates.
 
+[SurvivingSpanBridge.lean](SurvivingSpanBridge.lean) checks the route from a sampled set of good offsets to the retained-fiber lower bound. If each of k sampled pieces starts with at least 2m coefficients and loses less than half to the affected set, at least k*m distinct coefficients remain. Each surviving coefficient keeps its recorded nonzero label in the chosen span. The argument uses disjointness of the pieces, not of their whole containing cosets. With the surviving magnitude threshold, Lean carries k*m directly into the normalized good-fiber count. The proof still takes the piece sizes, survival, and magnitude threshold as inputs.
+
 ## Next checkpoint
 
-For each sampled set of surviving offsets, count the checked large coefficients above its span without double-counting translated pieces. Carry that count into the good-fiber bound before comparing the paper-specific parameter envelopes.
+Put the paper-specific sizes, retained density bounds, and offset sparsity on the checked numerical comparison. In particular, convert the exponential draw bound into a usable estimate when the draw count times the conditional stall probability is small.
 
 Nothing submitted to Left to Solve.
