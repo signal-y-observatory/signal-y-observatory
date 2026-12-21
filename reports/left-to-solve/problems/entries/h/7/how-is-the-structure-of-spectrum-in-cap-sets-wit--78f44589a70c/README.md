@@ -43,8 +43,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SpanRankStep.lean](SpanRankStep.lean) checks both branches of a single draw. An offset already in the current span leaves rank unchanged and adds one to the deficiency. An offset outside it increases rank by one and leaves the deficiency unchanged. If the sparsity hypothesis permits at most C offsets inside a span of the current dimension, then at most C unused offsets can leave rank unchanged. A uniform draw from M remaining offsets therefore has a stall fraction at most C/M. Lean 4.33.1 checked the rank updates and the finite ratio at trust level zero. The cap is a hypothesis, and the bound is conditional on the already chosen prefix.
 
+[SpanDeficiencyMoment.lean](SpanDeficiencyMoment.lean) checks the expectation bound for a finite draw process. A state can retain the entire chosen prefix. Each row of next-draw probabilities must sum to one, and each nonzero transition either keeps the deficiency or adds one. If the conditional probability of adding one is at most p in every row, the conditional multiplier for 3^k is at most 1+2p. Starting at deficiency zero, after n steps the expected value of any payoff bounded by 3^k - 1 is at most (1+2p)^n - 1. Lean 4.33.1 checked the one-step identity and its iteration at trust level zero. No independence assumption is used. This is an upper-bound template for the shared nonzero count; the concrete two-list sampling rule must still be linked to these hypotheses.
+
 ## Next checkpoint
 
-Combine the conditional one-step bounds to control the expected value of 3^k for the final deficiency k. This uses a bound at each prefix, not independent draws, and connects directly to the upper bound 3^k - 1 on nonzero intersections.
+Build the transition rows for two generator lists sampled without replacement within each list. When the second list begins, reset the list of unavailable choices but keep the span of all generators seen. Check that the concrete sampling process satisfies the rank and conditional probability hypotheses.
 
 Nothing submitted to Left to Solve.
