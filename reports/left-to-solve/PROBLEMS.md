@@ -4,7 +4,7 @@ The unit of work is the original mathematical question. Keep a variant underneat
 
 ## Finite incidence: can the readings recover a cell?
 
-In the prime-power model, the cells are points in a finite affine plane. Two different slope readings recover the point. This is the shared construction, not three solutions.
+In the prime-power model, the cells are points in a finite affine plane. Two different slope readings recover the point. This is the shared construction, not three solutions. [Exact Lean targets and checked shared result](finite-incidence/README.md).
 
 - **Must every finite projective plane have prime-power order?** The bounded result through order 11 still needs order 10 ruled out in Lean. The published result already rules out a full family of nine orthogonal Latin squares at order 10. [Checked work and remaining steps](erdos-723/README.md).
 - **Can three mutually orthogonal Latin squares exist at order 10?** Two are known. Ruling out nine doesn't rule out three. [Original catalog question and its reductions](https://lefttosolve.com/p/aist-three-mols-order-10).
