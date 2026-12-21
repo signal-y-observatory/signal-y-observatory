@@ -1,42 +1,28 @@
-# Erdős 723: Rule out an order-10 projective plane
+# Erdős 723: Projective planes of order at most 11
 
-**Problem.** Prove in Lean that no projective plane of order 10 exists: there is no incidence table with 111 points and 111 lines, eleven incidences per point and per line, and exactly one common line for each pair of points and one common point for each pair of lines.
+**Problem.** Prove in Lean that every finite projective plane of order at most 11 has prime-power order. This is the [bounded catalog problem](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11), not the full prime-power conjecture.
 
-This closes the remaining order-10 step for the [orders-through-11 variant](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11). That variant asks whether a finite projective plane of order at most 11 must have prime-power order. It does not ask about order 12 or the full prime-power conjecture.
+**What remains.** Rule out order 10: no 111-by-111 point–line incidence matrix has eleven marks in every row and column, exactly one common mark for each pair of rows, and exactly one for each pair of columns. The catalog already handles the arithmetic and order 6. The nonexistence proof for order 10 is published; the task here is to check the argument in Lean.
 
-## Map
+## Proof map
 
-```text
-Orders through 11: prime-power order
-├─ arithmetic and order 6                    checked in the catalog
-└─ order 10: no such incidence table        open
-   └─ checked reduction: one of three codeword cases must occur
-      ├─ weight 15                          exclusion checked in the catalog
-      ├─ weight 16                          exclusion open in Lean
-      └─ primitive weight 19                exclusion open in Lean
-         ├─ intersection profile           checked
-         ├─ A1: six rows on the 19 points   geometric block checked
-         │  ├─ geometric A1 → clause families checked
-         │  └─ archived CNF → 66 classes    certificate and archive records replayed
-         └─ A2 coverage and final exclusions still need to be joined in Lean
-```
+| Step | Status |
+| --- | --- |
+| [Reduce order 10 to codeword weights 15, 16, and primitive 19](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11.R1.H2) | Checked in the catalog |
+| Exclude weight 15 | Checked in the catalog |
+| Exclude weight 16 | Open in Lean |
+| [Classify the intersections in primitive weight 19](https://github.com/lefttosolve2/open-math-agents/pull/174042) | Checked: six lines meet the 19 points in five, 37 in three, and 68 in one |
+| Cover all possibilities for the first six rows (A1) by 66 classes | Geometry checked; archive replayed; joining the concrete archive to the Lean theorem is still open |
+| Extend those classes through the next rows (A2) and exclude all remaining tables | Open in Lean |
 
-The [order-10 incidence reduction](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11.R1.H2) gives the branch obligations. The [accepted primitive profile](https://github.com/lefttosolve2/open-math-agents/pull/174042) fixes the support and line classes; it is not a contradiction. The exclusions are published mathematics. The work here is to connect the evidence to the exact Lean theorem.
+## Current checkpoint: A1
 
-## Next checkpoint
+The six rows make a 6-by-19 block with five marks per row and no all-marked rectangle. [Lean checks](published-a1/A1GeometricHandoff.lean) that it can be relabeled to satisfy the four families of constraints. The [clause audit](published-a1/A1BaseClauseMap.json) matches those families to all 5,660 base clauses. The [certificate replay](published-a1/A1ArchivedCertificateReplay.json) and [blocker audit](published-a1/A1ArchivedClassAudit.json) check the published enumeration separately. The [coverage theorem](published-a1/A1GeometricCoverageJoin.lean) shows how those inputs would imply the 66-class result; it does not yet supply the concrete inputs inside Lean.
 
-**Instantiate the A1 coverage theorem on the pinned archive.** Lean now joins the geometric witness, the LRAT checker acceptance, and the representative maps into one conditional theorem. The base-formula realization and the concrete archive data still have to be supplied as Lean premises. The executable replays support these premises; they are not a kernel-checked instantiation.
+[Numbered A1 variables](published-a1/A1NumberedVariables.lean) now gives a single Lean assignment with the witness values at the original variable addresses. Lean proves it satisfies the numbered rectangle clauses (2,565 of the 5,660 clauses by the separate archive audit).
 
-A1 coverage narrows the primitive weight-19 case. It cannot close weight 19 without the A2 and final exclusions, and it cannot substitute for the separate weight-16 branch.
+**Next:** Prove the same for the numbered row-total and row/column ordering clauses. Then use the exact archive and label witnesses in the coverage theorem. A1 coverage narrows primitive weight 19; it does not rule it out.
 
-## What counts as done
+[Incidence lemmas](Order10RowCombinations.lean) · [Full technical record](PROOF-LEDGER.md)
 
-Close the bounded target only when Lean checks the exact catalog theorem using the checked reductions and both remaining exclusions, without placeholders or new trusted assumptions. Executable certificate replays are evidence; until they are attached to the precise Lean claim, they are not the final proof. Nothing has been submitted to Left to Solve.
-
-## Evidence
-
-- [Lean incidence and block results](Order10RowCombinations.lean)
-- [Geometric A1 and archive clause witnesses](published-a1/A1GeometricHandoff.lean) and [exact clause map](published-a1/A1BaseClauseMap.json)
-- [Lean theorem joining the A1 coverage steps](published-a1/A1GeometricCoverageJoin.lean)
-- [Archived A1 certificate replay](published-a1/A1ArchivedCertificateReplay.json) and [3,366-blocker audit](published-a1/A1ArchivedClassAudit.json)
-- [Technical record and earlier experiments](PROOF-LEDGER.md)
+Nothing has been submitted to Left to Solve.
