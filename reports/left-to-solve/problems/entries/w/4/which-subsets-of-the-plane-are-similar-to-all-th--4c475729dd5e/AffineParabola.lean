@@ -7,11 +7,22 @@ def curve (t : ℝ) : Point := (t, t^2)
 
 def Parabola : Set Point := Set.range curve
 
-/-- Complete the square in the parameter, then match the two perpendicular directions. -/
-theorem parabola_match (a b c d e f : ℝ) (hdet : a*d-b*c ≠ 0) :
+/-- Extend the curve reparameterization to the whole plane. -/
+def parabolaParam (k h : ℝ) (p : Point) : Point :=
+  (k + h*p.1, k^2 + 2*k*h*p.1 + h^2*p.2)
+
+theorem parabolaParam_curve (k h s : ℝ) :
+    parabolaParam k h (curve s) = curve (k+h*s) := by
+  apply Prod.ext
+  · rfl
+  · change k^2+2*k*h*s+h^2*s^2 = (k+h*s)^2
+    ring
+
+/-- Match the full plane after the affine change that preserves the parabola. -/
+theorem parabola_plane_match (a b c d e f : ℝ) (hdet : a*d-b*c ≠ 0) :
     ∃ (g : Point → Point) (u k h : ℝ), 0 < u ∧ h ≠ 0 ∧
       (∀ p q, dist2 (g p) (g q) = u * dist2 p q) ∧
-      ∀ s : ℝ, g (curve s) = affine a b c d e f (curve (k + h*s)) := by
+      ∀ p : Point, g p = affine a b c d e f (parabolaParam k h p) := by
   let N : ℝ := b^2 + d^2
   have hN : 0 < N := by
     by_cases hb : b = 0
@@ -42,18 +53,27 @@ theorem parabola_match (a b c d e f : ℝ) (hdet : a*d-b*c ≠ 0) :
     unfold dist2
     dsimp only [g, N]
     ring
-  · intro s
+  · intro p
     apply Prod.ext
-    · change a*k + b*k^2 + e + h^2*(d*s + b*s^2) =
-        a*(k+h*s) + b*(k+h*s)^2 + e
+    · change a*k + b*k^2 + e + h^2*(d*p.1 + b*p.2) =
+        a*(k+h*p.1) + b*(k^2+2*k*h*p.1+h^2*p.2) + e
       have hx' : a = h*d - 2*k*b := by linarith only [hx]
       rw [hx']
       ring
-    · change c*k + d*k^2 + f + h^2*(-b*s + d*s^2) =
-        c*(k+h*s) + d*(k+h*s)^2 + f
+    · change c*k + d*k^2 + f + h^2*(-b*p.1 + d*p.2) =
+        c*(k+h*p.1) + d*(k^2+2*k*h*p.1+h^2*p.2) + f
       have hy' : c = -h*b - 2*k*d := by linarith only [hy]
       rw [hy']
       ring
+
+/-- Restrict the plane match to the original curve. -/
+theorem parabola_match (a b c d e f : ℝ) (hdet : a*d-b*c ≠ 0) :
+    ∃ (g : Point → Point) (u k h : ℝ), 0 < u ∧ h ≠ 0 ∧
+      (∀ p q, dist2 (g p) (g q) = u * dist2 p q) ∧
+      ∀ s : ℝ, g (curve s) = affine a b c d e f (curve (k + h*s)) := by
+  obtain ⟨g,u,k,h,hu,hh,hd,hm⟩ := parabola_plane_match a b c d e f hdet
+  refine ⟨g,u,k,h,hu,hh,hd,fun s => ?_⟩
+  rw [hm (curve s), parabolaParam_curve]
 
 theorem parabola_all_affine_images : AllAffineImages Parabola := by
   intro a b c d e f hdet
@@ -75,6 +95,7 @@ theorem parabola_all_affine_images : AllAffineImages Parabola := by
     rw [hparam] at hmatch
     exact ⟨curve s, ⟨s,rfl⟩, hmatch⟩
 
+#print axioms parabola_plane_match
 #print axioms parabola_match
 #print axioms parabola_all_affine_images
 

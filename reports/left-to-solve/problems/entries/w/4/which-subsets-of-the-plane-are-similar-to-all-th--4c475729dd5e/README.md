@@ -46,8 +46,17 @@ directions, and recovers every parameter in the image.
 [Parabola images](PARABOLA-IMAGES.md) gives the construction and replay
 instructions. This is distinct from finding the maps that fix the graph.
 
+## The two sides and the complement
+
+The curve's change of parameter extends to the whole plane. It multiplies
+the signed height relative to the graph by a positive number, so it cannot
+swap the sides or turn a point off the curve into a point on it.
+[ParabolaRegions.lean](ParabolaRegions.lean) checks that one similarity
+matches the affine images of both open sides and the entire complement.
+[Regions and replay](PARABOLA-REGIONS.md) gives the exact transformation.
+
 ## Next checkpoint
 
-Check whether the same similarity transports the regions above and
-below the parabola, and hence its complement. Leave the general
-unbounded classification open.
+Test the parallel-line family from the original question: an arbitrary
+set of offsets, with an entire line at each offset. Determine which
+differences between offsets the affine move preserves up to one common scale.
