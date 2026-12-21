@@ -99,8 +99,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SurvivingQuotientPool.lean](SurvivingQuotientPool.lean) carries the surviving source set into the quotient count. If P is the original piece count, δ the deletion cost, h = dim H, and L the ambient sparsity bound, then the distinct nonzero pool Q satisfies P−δ/(ms²)−hL ≤ (h+1)L|Q|. Every offset in Q has an original surviving piece with at least m coefficients above s. The subspace count remains at most (2d+h)L for quotient dimension at most 2d. This does not yet verify the room needed to sample.
 
+[SurvivingSamplingMargin.lean](SurvivingSamplingMargin.lean) gives a sufficient original count before deletion: P ≥ δ/(ms²) + hL + B(d+1+Ct⁷), where B=(h+1)L and C=(2d+h)L. The surviving pool Q has more than d distinct nonzero offsets and C/(|Q|−d) ≤ 1/t⁷. It retains the subspace cap and the original coefficient witnesses. The numerical margin is a hypothesis, not a claim that the source theorem has already supplied it.
+
 ## Next checkpoint
 
-Use the surviving quotient-pool bound to state the original-data margin that leaves enough choices for the stall-probability estimate.
+Apply the checked sampling margin to the actual two-list draw rule on the surviving pool.
 
 Nothing submitted to Left to Solve.
