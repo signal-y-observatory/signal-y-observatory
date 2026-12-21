@@ -33,11 +33,20 @@ catalog definition of multiplicity](https://github.com/lefttosolve2/open-math-ag
 counts the dependent subsets. Its existence result and the whole-flat
 restriction are different statements.
 
+## Ternary existence witness
+
+[The verified nine-point witness](TERNARY-WITNESS.md) gives exactly two
+distinct completed lines at every one of the 18 outside points. The
+[Lean check](TernaryExtension.lean) uses the coordinates in the source
+answer and checks that no line was already in the nine-point set.
+Both existence readings agree on this particular example.
+
 ## Next checkpoint
 
-Replay the nine-point ternary witness from the source answer and check
-the count at every outside point. In this case the two counts coincide:
-three collinear points already make a whole ternary line.
+Check the general ternary pair count. Each unordered pair of old points
+should account for exactly one completed line at its unique outside
+third point. This gives the multiplicity sum before any assumption of
+uniformity.
 
 Replay this file from a mathlib checkout with Lean 4.33.1 and mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474`:
