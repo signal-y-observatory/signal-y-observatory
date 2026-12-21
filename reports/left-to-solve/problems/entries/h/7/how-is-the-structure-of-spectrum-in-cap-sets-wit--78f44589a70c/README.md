@@ -67,8 +67,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [RetainedOverlapCaps.lean](RetainedOverlapCaps.lean) divides both raw estimates by the same nonzero Fourier mass as the lower bound. With an explicit retained density window and size margins, the per-frequency contribution is at most 1/t¹⁷ and the self-pair contribution after division by family size is at most 1/t²⁰. The raw estimates and the margins are hypotheses.
 
+[RetainedOverlapLower.lean](RetainedOverlapLower.lean) bounds the all-fiber, all-ordered-pair average below by (ηq)² if each sampled span has normalized mass at least q on at least a fraction η of fibers. The good fibers may differ by span. Empty discarded fibers contribute zero but stay in the averaging denominator. The surviving coefficient count and magnitude imply the good-fiber fraction under the stated raw energy bounds.
+
 ## Next checkpoint
 
-Translate the surviving coefficient count, threshold, and good-fiber count into a lower bound on the same normalized pair average. Keep each source estimate explicit.
+Pin the source estimates for the surviving coefficient count, magnitude, and raw span energy. Check whether they give ηq ≥ 1/t⁹ on the fixed normalization.
 
 Nothing submitted to Left to Solve.
