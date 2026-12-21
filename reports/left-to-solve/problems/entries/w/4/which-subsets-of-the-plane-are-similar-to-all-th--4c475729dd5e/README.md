@@ -29,8 +29,16 @@ Replay in a mathlib checkout with Lean 4.33.1 and mathlib
 lake env lean --trust=0 /path/to/AffineStretch.lean
 ```
 
+## Bounded classification
+
+A bounded set passes the test exactly when it is contained in a line.
+[AffineLineCase.lean](AffineLineCase.lean) constructs a plane similarity
+matching the affine map everywhere on that line and combines it with the
+stretch obstruction. [Bounded classification](BOUNDED-CLASSIFICATION.md)
+gives the direction match and replay instructions.
+
 ## Next checkpoint
 
-Check the converse for sets contained in a line: the affine map on that
-line can be matched by one plane similarity. This would close the bounded
-classification without saying anything about unbounded sets.
+Start the unbounded case with the parabola itself. Construct a similarity
+from an arbitrary invertible affine image back to its usual form. This is
+not the same as listing the maps that fix the parabola.
