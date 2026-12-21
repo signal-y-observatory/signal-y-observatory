@@ -6,7 +6,7 @@
 - [Catalog statement and accepted proof](https://lefttosolve.com/p/mo-73734)
 - [Pinned catalog Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/3211839da681b6e2eb741bb15065194e640d95f4/statements/mo-73734.lean)
 
-Do (9n) pencils with noncollinear centers and at most (n) lines each have only (O(n)) common points?
+Do 9n pencils with noncollinear centers and at most n lines each have only O(n) common points?
 
 ## Affine shape
 
@@ -14,8 +14,8 @@ Do (9n) pencils with noncollinear centers and at most (n) lines each have only (
 
 ## Current checkpoint
 
-[Lean](PencilSplit.lean) verifies the split and the resulting quadratic upper bound (n^2). The [proof notes](PENCIL-SPLIT.md) compare this with the catalog's already accepted linear bound for distinct centers and give a paper counterexample if centers may repeat. Statement review is separate from proof acceptance.
+- **Distinct centers:** The catalog has an accepted linear bound. Its review against the original statement is separate.
+- **Centers may repeat:** [Lean](RepeatedCenters.lean) constructs a counterexample to every proposed linear constant. The centers are still not all collinear.
+- **Elementary affine count:** [Lean](PencilSplit.lean) checks a quadratic upper bound of n² without requiring all labels to have distinct centers.
 
-## Next checkpoint
-
-Formalize the repeated-center counterexample if we want both readings checked in Lean. The quadratic result does not solve the linear-bound question.
+[Proof notes and replay](PENCIL-SPLIT.md). No result here was submitted to Left to Solve.

@@ -11,7 +11,7 @@ The hull and midpoint constructions use affine combinations. Angle, norm, and vo
 
 ## Line and facet incidence
 
-- [Intersection of pencils in the plane](problems/entries/i/a/intersection-of-pencils-in-r2--a9cf4389882f/README.md) (MathOverflow). Lean checks the elementary quadratic bound; the catalog has a stronger linear bound for distinct centers.
+- [Intersection of pencils in the plane](problems/entries/i/a/intersection-of-pencils-in-r2--a9cf4389882f/README.md) (MathOverflow). The catalog checks a linear bound for distinct centers. Lean checks a counterexample when centers may repeat and a quadratic bound for either case.
 - [Constructing a simplex from tangent hyperplanes](problems/entries/c/a/constructing-an-n-simplex-at-the-border-of-a-n-b--a199c0f91f0d/README.md) (MathOverflow). Lean checks that a valid base can give parallel, disjoint side lines. An affine change of coordinates cannot add the missing intersection.
 
 ## Finite incidence: can the readings recover a cell?
