@@ -209,7 +209,18 @@ The input is line 1 of a1.recorded in the [authors' weight-19 A1 archive](https:
 
 The [archive audit](published-a1/pin_published_a1.py) checks the labeled row and column permutations and their inverse. The archive's 5,660 base clauses are the ordered prefix of the 9,026-clause check file, and clause 5,661 negates exactly the 30 positive variables of this representative. The [receipt](published-a1/PublishedA1Replay.json) pins the archive, record, CNF, and proof digests.
 
-This pins an A1 representative to its archived blocking clause; it does not replay the archive's proof, verify coverage of all A1s, or rule out an A2 or a plane.
+This pins an A1 representative to its archived blocking clause. The following replay concerns the entire archived check file, not exclusion of this representative as a plane.
+
+### The archived A1 certificate replay
+
+[DRAT-trim](https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985) accepted the authors' original a1.proof against the exact 9,026-clause a1.check.cnf and emitted LRAT. The unmodified LRAT passed the separate lrat-check executable. The compact checker in Lean requires consecutive derived clause IDs, so [normalization](published-a1/normalize_archived_lrat.py) renumbers derived IDs and their references only. Input clause IDs and all literal numbers stay unchanged. The [Lean replay](published-a1/CheckPublishedA1LRAT.lean) accepted that trace against the same ordered input clauses. Its soundness theorem connects checker success to unsatisfiability of the parsed CNF. The [receipt](published-a1/A1ArchivedCertificateReplay.json) pins the input, original proof, and both converted traces. This is an executable replay using Lean's verified checker, not a kernel reduction of the full trace. The [compressed LRAT](published-a1/A1ArchivedLean.lrat.gz) is a conversion of the authors' certificate from [Zenodo 4310317](https://doi.org/10.5281/zenodo.4310317), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+~~~sh
+gzip -dc published-a1/A1ArchivedLean.lrat.gz > A1Archived.lrat
+lean --trust=0 --run published-a1/CheckPublishedA1LRAT.lean /path/to/a1.check.cnf A1Archived.lrat
+~~~
+
+The result is that the archived CNF with its blocking clauses is unsatisfiable. To turn it into the 66-class coverage statement, we still need to verify that every blocker names its archived matrix and every rejected matrix maps to a recorded representative. It does not rule out a weight-19 plane.
 
 ## What still has to rejoin
 

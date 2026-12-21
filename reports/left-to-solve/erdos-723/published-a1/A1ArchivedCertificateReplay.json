@@ -1,0 +1,17 @@
+{
+    "scope":  "archived A1 blocking-clause coverage input only",
+    "archive":  "https://zenodo.org/records/4310317",
+    "dimacs_sha256":  "0757f2db449a61f1693f1ff656bed7a0f5671d4c39c1c4c8426d339d268d9d36",
+    "original_drat_sha256":  "7a6e4327bb015cea792941b19187cc05b71d7c3c707e525d0672a5223f3da9e6",
+    "drat_trim_commit":  "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "drat_trim_result":  "VERIFIED",
+    "original_lrat_checker_result":  "VERIFIED",
+    "converted_lrat_sha256":  "a0cbca7b745ca6a2ce4696594b21a939f115973bd17ba404b71860ac8134d9de",
+    "normalized_lrat_sha256":  "8988f62d2e3dd699e9a7325deee96fe1ea0f189336233d5f71b5b06784685420",
+    "normalization":  "Renumber derived clause IDs and their references only; original clause IDs and all literal numbers stay fixed.",
+    "lrat_actions":  7484,
+    "clauses":  9026,
+    "lean":  "4.33.1",
+    "execution":  "Lean Std compact LRAT checker under lean --run",
+    "lean_replay_exit":  0
+}
