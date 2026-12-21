@@ -1,0 +1,23 @@
+{
+  "reserved_ids": 12160,
+  "clauses": 91290,
+  "literal_occurrences": 324652,
+  "empty_clauses": 0,
+  "suffix_column_targets": [
+    5,
+    5,
+    5,
+    7,
+    7,
+    5,
+    5,
+    7,
+    7,
+    5,
+    7,
+    7,
+    5,
+    7
+  ],
+  "sha256_uncompressed": "be226c305a92ea03aabc9af937dbdb95c16b58ad372a173e7ab493b769064590"
+}

@@ -2908,3 +2908,23 @@ theorem a2CounterNumberingFits (A : Fin 6 → Fin 19 → Bool) (j : Fin 19) :
 #print axioms a2SatNumberDecode
 #print axioms a2CounterNumberingFits
 end LeftToSolveOrder10
+
+
+namespace LeftToSolveOrder10
+
+/-- DIMACS uses the sign as polarity and the magnitude as the reversible address. -/
+def a2SignedLiteral (positive : Bool) (a : A2SatAddr) : Int :=
+  if positive then Int.ofNat (a2SatNumber a) else -(Int.ofNat (a2SatNumber a))
+
+def a2ReadSignedLiteral (v : Int) : Option (Bool × A2SatAddr) :=
+  (a2SatDecode v.natAbs).map fun addr => (decide (0 < v), addr)
+
+theorem a2SignedLiteralRoundTrip (positive : Bool) (a : A2SatAddr) :
+    a2ReadSignedLiteral (a2SignedLiteral positive a) = some (positive, a) := by
+  have h := (a2SatNumberBounds a).1
+  cases positive
+  · simp [a2ReadSignedLiteral, a2SignedLiteral, a2SatDecodeNumber] <;> omega
+  · simp [a2ReadSignedLiteral, a2SignedLiteral, a2SatDecodeNumber] <;> omega
+
+#print axioms a2SignedLiteralRoundTrip
+end LeftToSolveOrder10

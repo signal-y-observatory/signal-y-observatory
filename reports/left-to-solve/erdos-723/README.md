@@ -69,7 +69,7 @@ This checks the reordering step for A4. The next result proves the equal-multipl
 
 The theorem a4PatternCountsFromPairCounts checks that the paired patterns and the row totals force every remaining pattern count. For a singleton pattern on one row, subtract all paired patterns using that row from its row total. The empty pattern is then the total number of columns minus the nonempty patterns.
 
-The theorem sameA1GivesA4Permutation makes the handoff explicit. Give it the same six-by-nineteen A1 block and two six-by-ninety-five-two A4 candidates. Each A4 row must have six ones; each column may have at most two; a pair pattern occurs once if those rows do not meet in A1 and otherwise not at all. Lean proves the candidates agree after a permutation of the outside columns alone. These are the row, column, and pair conditions derived above. This is uniqueness up to reordering, not existence of a completion or a proof that the SAT search exhausts all cases.
+The theorem sameA1GivesA4Permutation makes the handoff explicit. Give it the same six-by-nineteen A1 block and two six-by-ninety-six-two A4 candidates. Each A4 row must have six ones; each column may have at most two; a pair pattern occurs once if those rows do not meet in A1 and otherwise not at all. Lean proves the candidates agree after a permutation of the outside columns alone. These are the row, column, and pair conditions derived above. This is uniqueness up to reordering, not existence of a completion or a proof that the SAT search exhausts all cases.
 
 ## The second SAT block
 
@@ -177,7 +177,19 @@ Lean proves that any satisfying wire assignment reports the true count, and cons
 
 Numbers 1 through 518 name the original suffix cells in row order. Numbers 519 through 4,218 name the row counters; 4,219 through 12,160 name the column counters. The grid reserves a column counter even for each fixed prefix column; not every reserved number is needed by a given instance. Zero and numbers beyond the grid are rejected.
 
-Lean checks that the ranges do not collide, that decoding an encoded address recovers it, and that numbers within the reserved range round-trip. This preserves the route from solver numbers back to original suffix entries and to the separate auxiliary bits. The clauses have not yet been exported as a numbered file.
+Lean checks that the ranges do not collide, that decoding an encoded address recovers it, and that numbers within the reserved range round-trip. This preserves the route from solver numbers back to original suffix entries and to the separate auxiliary bits.
+
+### One emitted and replayed DIMACS fixture
+
+The [fixture](a2-fixture/A2Fixture.json) fixes one synthetic A1 and one five-column A2 prefix. It is not one of the published SAT cases. The [numbered clauses](a2-fixture/A2Fixture.cnf.gz) reserve 12,160 IDs and contain 91,290 clauses. Lean checks the sign-and-address round trip in a2SignedLiteralRoundTrip. Separately, the [replay script](a2-fixture/emit_a2_fixture.py) reads the generated DIMACS and compares the complete decoded clause multiset against a symbolic reconstruction, including fixed-bit substitution and the exact-count gates. The [replay receipt](a2-fixture/A2FixtureReplay.json) records the uncompressed SHA-256.
+
+Replay from this directory with Python 3:
+
+```sh
+python a2-fixture/emit_a2_fixture.py
+```
+
+The emitter and fixture replay are executable evidence, not Lean proofs of the Python program. No solver result, published-case exclusion, or order-10 contradiction is established here.
 
 ## What still has to rejoin
 
@@ -191,4 +203,4 @@ This standalone file was checked with Lean 4.33.1 and the Mathlib checkout used 
 lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
-The ninety-five named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+The ninety-six named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
