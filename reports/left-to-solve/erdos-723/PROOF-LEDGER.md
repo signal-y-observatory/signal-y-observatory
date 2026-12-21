@@ -245,3 +245,9 @@ lake env lean --trust=0 /path/to/Order10RowCombinations.lean
 ```
 
 The ninety-six named declarations report only `propext`, `Classical.choice`, and `Quot.sound`. This file is not part of the Signal Y default build. No Left to Solve result or submission is claimed.
+
+## The geometric A1 and the published base formula
+
+The theorem geometricA1AdmitsArchiveSchema constructs one pair of reversible point and line permutations that meets both lexicographic orders, with the incidence constraints intact. It gives threshold bits for the row counters and equality-of-prefix bits for the lex gates. The [author's A1 SAT generator](https://zenodo.org/records/4310317) is the source for the four clause families.
+
+The [clause-map replay](published-a1/match_a1_base_formula.py) matched 2,565 intersection clauses, 2,532 exact-row-count clauses, 288 column lex clauses, and 275 row lex clauses to the pinned original CNF. It evaluated the original 5,660 clauses on witness assignments for all 3,366 archived matrices. This is an exact byte-pinned comparison of clause multisets run as an executable check, not a Lean proof about the Python parser. Together these are the geometric-to-encoding handoff; the coverage conclusion still needs to be joined as a Lean theorem.

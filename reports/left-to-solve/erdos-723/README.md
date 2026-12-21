@@ -16,7 +16,7 @@ Orders through 11: prime-power order
       └─ primitive weight 19                exclusion open in Lean
          ├─ intersection profile           checked
          ├─ A1: six rows on the 19 points   geometric block checked
-         │  ├─ geometric A1 → archived CNF  open
+         │  ├─ geometric A1 → clause families checked
          │  └─ archived CNF → 66 classes    certificate and archive records replayed
          └─ A2 coverage and final exclusions still need to be joined in Lean
 ```
@@ -25,7 +25,7 @@ The [order-10 incidence reduction](https://lefttosolve.com/p/Erdos723.erdos_723.
 
 ## Next checkpoint
 
-**Prove that every A1 from a hypothetical plane, after row and column relabeling, can be extended to a satisfying assignment of the authors' exact base A1 CNF.** Include both sorting assumptions and the auxiliary variables. Prove that direction once for every A1, then use the already checked archive coverage. Do not rebuild the search or check 66 cases one at a time.
+**Join the geometric witness to the archived coverage theorem.** Lean now supplies both sorting permutations and witnesses for all four A1 clause families. An independent replay matched those families to all 5,660 clauses in the archived base CNF and checked the assignments for all 3,366 archived matrices. The remaining A1 step is to make the coverage conclusion from those pieces explicit in Lean.
 
 A1 coverage narrows the primitive weight-19 case. It cannot close weight 19 without the A2 and final exclusions, and it cannot substitute for the separate weight-16 branch.
 
@@ -36,5 +36,6 @@ Close the bounded target only when Lean checks the exact catalog theorem using t
 ## Evidence
 
 - [Lean incidence and block results](Order10RowCombinations.lean)
+- [Geometric A1 and archive clause witnesses](published-a1/A1GeometricHandoff.lean) and [exact clause map](published-a1/A1BaseClauseMap.json)
 - [Archived A1 certificate replay](published-a1/A1ArchivedCertificateReplay.json) and [3,366-blocker audit](published-a1/A1ArchivedClassAudit.json)
 - [Technical record and earlier experiments](PROOF-LEDGER.md)

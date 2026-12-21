@@ -1,0 +1,14 @@
+{
+  "scope": "archived A1 base formula only",
+  "cnf_sha256": "21182fb700286772e91770b75eaa4c3ead36f6b8c0f34deae3395499e14a1ada",
+  "matched_clauses": 5660,
+  "family_counts": {
+    "rectangles": 2565,
+    "row_totals": 2532,
+    "lex_columns": 288,
+    "lex_rows": 275
+  },
+  "first_recorded_A1_extension_checked": true,
+  "all_archived_A1_extensions_checked": 3366,
+  "universal_geometry_to_CNF_lean_proof": false
+}
