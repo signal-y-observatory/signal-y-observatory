@@ -251,3 +251,9 @@ The ninety-six named declarations report only `propext`, `Classical.choice`, and
 The theorem geometricA1AdmitsArchiveSchema constructs one pair of reversible point and line permutations that meets both lexicographic orders, with the incidence constraints intact. It gives threshold bits for the row counters and equality-of-prefix bits for the lex gates. The [author's A1 SAT generator](https://zenodo.org/records/4310317) is the source for the four clause families.
 
 The [clause-map replay](published-a1/match_a1_base_formula.py) matched 2,565 intersection clauses, 2,532 exact-row-count clauses, 288 column lex clauses, and 275 row lex clauses to the pinned original CNF. It evaluated the original 5,660 clauses on witness assignments for all 3,366 archived matrices. This is an exact byte-pinned comparison of clause multisets run as an executable check, not a Lean proof about the Python parser. Together these are the geometric-to-encoding handoff; the coverage conclusion still needs to be joined as a Lean theorem.
+
+## The A1 coverage theorem
+
+In [A1GeometricCoverageJoin.lean](published-a1/A1GeometricCoverageJoin.lean), a blocker is false exactly when its 30 marks describe the normalized matrix, with both matrices having five marks per row. Assuming the same base and ordered blockers accepted by the LRAT checker, a satisfying base assignment cannot avoid every blocker. The theorem composes the corresponding record's permutations with the inverse of the geometric A1's sorting permutation.
+
+The checked theorem takes an explicit base-realization proof, the checker success on the CNF with those exact ordered blockers, and the record shape and class assignments. We have executable evidence for the pinned archive correspondence, but we have not supplied the concrete data and all its witnesses to this theorem in the Lean kernel. No weight-19 exclusion follows from A1 coverage alone.
