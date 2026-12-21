@@ -77,8 +77,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [QuotientOffsetPool.lean](QuotientOffsetPool.lean) transfers the ambient offset sparsity statement in [Bateman–Katz Theorem 7.1](https://arxiv.org/pdf/1101.5851#page=30) to the distinct nonzero quotient pool. With ambient offset set S, h = dim H, and at most L source offsets per dimension, at most hL offsets project to zero and at most (h+1)L project to one nonzero offset. Thus |S|−hL ≤ (h+1)L|pool| (with truncated natural subtraction); a quotient subspace of dimension at most 2d contains at most (2d+h)L pool offsets. Disjoint coefficient pieces are not assumed to have distinct projected offsets.
 
+[QuotientDrawWitnesses.lean](QuotientDrawWitnesses.lean) fixes one source representative per nonzero draw offset before sampling. Each draw with positive probability uses exactly d distinct offsets. If each retained source piece has at least m qualifying coefficients in its recorded quotient class, the draw supplies at least dm distinct qualifying coefficients. Their nonzero quotient labels lie in the sampled span. This does not assume the original offset list was injective under projection.
+
 ## Next checkpoint
 
-Choose and retain one source piece per nonzero quotient offset. Check that any sampled list still has the requisite distinct surviving Fourier witnesses, and use the quotient pool count in the stall bound.
+Insert the quotient pool count and the lifted sparsity ceiling into the without-replacement stall bound, retaining the loss from projection.
 
 Nothing submitted to Left to Solve.
