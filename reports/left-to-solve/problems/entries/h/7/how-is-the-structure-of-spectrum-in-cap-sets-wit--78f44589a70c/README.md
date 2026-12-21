@@ -79,8 +79,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [QuotientDrawWitnesses.lean](QuotientDrawWitnesses.lean) fixes one source representative per nonzero draw offset before sampling. Each draw with positive probability uses exactly d distinct offsets. If each retained source piece has at least m qualifying coefficients in its recorded quotient class, the draw supplies at least dm distinct qualifying coefficients. Their nonzero quotient labels lie in the sampled span. This does not assume the original offset list was injective under projection.
 
+[ProjectedStallBudget.lean](ProjectedStallBudget.lean) derives the actual conditional stall bound after quotient projection. Put h = dim H, B = (h+1)L, C = (2d+h)L, and Q equal to the distinct nonzero projected pool. The explicit room condition |S|−hL ≥ B(d+1+Ct⁷) gives |Q| > d and C/(|Q|−d) ≤ 1/t⁷. This bounds the conditional probability in every draw state with at most d used offsets and accumulated rank at most 2d. The room condition remains an input.
+
 ## Next checkpoint
 
-Insert the quotient pool count and the lifted sparsity ceiling into the without-replacement stall bound, retaining the loss from projection.
+Combine the quotient draw witnesses and projected stall bound with the concrete Fourier contradiction, so the remaining inputs are stated on the ambient source data.
 
 Nothing submitted to Left to Solve.
