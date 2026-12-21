@@ -41,8 +41,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SpanIntersectionRank.lean](SpanIntersectionRank.lean) checks the geometric part of the upper bound. The dimension of the intersection is at most k, the combined number of generator occurrences minus the dimension of their joined span. The bound counts repeated generators as separate occurrences rather than silently deleting them. Over F_3 this leaves at most 3^k - 1 shared nonzero frequencies. Lean 4.33.1 checked the dimension and counting bounds at trust level zero. This is a deterministic bound for one pair; it does not control how often large k occurs.
 
+[SpanRankStep.lean](SpanRankStep.lean) checks both branches of a single draw. An offset already in the current span leaves rank unchanged and adds one to the deficiency. An offset outside it increases rank by one and leaves the deficiency unchanged. If the sparsity hypothesis permits at most C offsets inside a span of the current dimension, then at most C unused offsets can leave rank unchanged. A uniform draw from M remaining offsets therefore has a stall fraction at most C/M. Lean 4.33.1 checked the rank updates and the finite ratio at trust level zero. The cap is a hypothesis, and the bound is conditional on the already chosen prefix.
+
 ## Next checkpoint
 
-Track rank as generators are selected one at a time. Use the offset sparsity bound to count choices that fall in the current span and therefore fail to increase rank.
+Combine the conditional one-step bounds to control the expected value of 3^k for the final deficiency k. This uses a bound at each prefix, not independent draws, and connects directly to the upper bound 3^k - 1 on nonzero intersections.
 
 Nothing submitted to Left to Solve.
