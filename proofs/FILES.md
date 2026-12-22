@@ -85,6 +85,7 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`ProjectedStallBudget.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/ProjectedStallBudget.lean)
 - [`PopularDifferenceEnergy.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularDifferenceEnergy.lean)
 - [`PopularOffsetCover.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularOffsetCover.lean)
+- [PopularPoolRankBound.lean](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularPoolRankBound.lean)
 - [`PopularityScale.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularityScale.lean)
 - [`QuotientDensityCeiling.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/QuotientDensityCeiling.lean)
 - [`QuotientDrawWitnesses.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/QuotientDrawWitnesses.lean)

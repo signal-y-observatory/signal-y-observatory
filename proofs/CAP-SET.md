@@ -29,6 +29,8 @@ Each supported draw of the surviving offsets carries many distinct large coeffic
 | Cover a source block with retained offsets | [PopularOffsetCover](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularOffsetCover.lean) | Popularity and disjoint pieces give a distinct cover with explicit center and mass bounds. |
 | Stabilize the asymmetric popularity scale | [PopularityScale](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularityScale.lean) | Popularity forces mixed energy; bounded nested growth supplies a scale for extraction and coverage. |
 
-**Open.** Use the original spectrum sparsity to bound the high-popularity difference pool, then bind the remaining source block and second-level popularity estimates. Stable-pool extraction and block cover are now checked with the explicit growth condition.
+| Bound the initial popular pool | [PopularPoolRankBound](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularPoolRankBound.lean) | Counts only low-rank translates; checks the original pool bound under explicit growth and rank budgets. |
+
+**Open.** Bind the original source block and second-level popularity estimates to the checked initial-pool bound; the non-smoothing and scale hypotheses remain.
 
 [Problem report](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/README.md) · [Scale audit](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SCALE-AUDIT.md)
