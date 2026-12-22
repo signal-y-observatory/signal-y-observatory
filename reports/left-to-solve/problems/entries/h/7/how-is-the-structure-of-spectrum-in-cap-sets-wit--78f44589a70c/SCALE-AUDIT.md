@@ -1,0 +1,23 @@
+# Scale audit for the finite comparison
+
+[Bateman–Katz, Section 8](https://arxiv.org/pdf/1101.5851#page=35) use draws of order N^(2/3) and families on the scale N^(8/3), with small exponent losses. Their [Theorem 7.1](https://arxiv.org/pdf/1101.5851#page=30) gives disjoint translated frequency pieces and ambient sparsity. Those are source statements, not Lean declarations in this example. The calculation below chooses explicit power envelopes for the finite comparison; it does not assign a numerical value to the paper’s exponent-loss function or its hidden constants.
+
+Write N = u^288 and t = u^48. This is a change of units, not a restriction to perfect-power dimensions. Assume u ≥ 200, and choose d between u^192/2 and u^192, with family size M ≥ u^768. Use slope τ = 20u^−288 from [Definition 1.3](https://arxiv.org/pdf/1101.5851#page=2) and cutoff loss b = u^−280. The following explicit input envelopes are sufficient for this audit:
+
+| Original input | Envelope used |
+| --- | --- |
+| Density ρ | u^−289 ≤ ρ ≤ u^−287 |
+| Frequency subspace rank h, ambient sparsity L | h, L ≤ u |
+| Number P of original pieces | P ≥ u^575 |
+| Coefficients per piece and initial magnitude | At least 2m and 2s, with m ≥ u^287 and s ≥ ρu^−289 |
+
+These envelopes leave room for fixed constants in asymptotic estimates when the source exponents are strictly inside the chosen margins. That conversion is not checked here. Disjointness, the recorded quotient class of each piece, and the original affine increment hypothesis are structural inputs, not consequences of the table.
+
+## Where the margins come from
+
+- **Deletion and sampling.** The cutoff gives ε = hτ ≤ 20u^−287 and δ ≤ ρε/b ≤ 20ρu^−7. Therefore the piece-loss charge δ/(ms²) is at most 20u^573. The zero-offset charge hL is at most u². The collision and span caps give B = (h+1)L ≤ 2u² and C_count = (2d+h)L ≤ 3u^193, so the sampling requirement B(d+1+C_count t⁷) is at most 10u^531. Their sum fits under u^575.
+- **Density and codimension.** The retained ceiling hi = ρ(1+ε) is at most 2ρ, and the retained density floor is at least ρ/2. The original codimension requirement is no larger than h+d ≤ 2u^192, below N/2. The pointwise requirement h+1 fits the same bound.
+- **Lower payoff.** Put γ=(h+1)τ+b and ζ=(h+d)τ+b. Then γ≤41u^−280 and 10u^−96≤ζ≤41u^−96. Thus the raw span cap C=hi·ρ·ζ lies between 10ρ²u^−96 and 82ρ²u^−96. Choose q=ρu^−100 and η=u^−4. Then q·hi<C, and q·hi+η(C−q·hi)≤84ρ²u^−100≤ρ²u^−99/2≤dm s². Also ηq≥u^−393≥t^−9.
+- **Upper payoff.** The pointwise cap 4ργ² is at most 6724u^−847≤t^−17. The self-pair contribution 4hiζ/M is at most 328u^−1151≤t^−20. These are different bounds; the second includes the family-size divisor.
+
+[PaperScaleMargins.lean](PaperScaleMargins.lean) checks the finite numerical comparisons in these rows. The inequalities transferring the original table into the padded power envelopes above are written out here, not yet connected into the Lean theorem. No full formalization of Theorem 7.1 or of the paper’s cap-set proof is claimed.

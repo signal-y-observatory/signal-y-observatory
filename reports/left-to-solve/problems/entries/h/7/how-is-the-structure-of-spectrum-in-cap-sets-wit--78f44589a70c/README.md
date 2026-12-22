@@ -123,8 +123,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [CutoffSamePoolGap.lean](CutoffSamePoolGap.lean) plugs the canonical cutoff into the finite contradiction. It removes independent hypotheses on the retained density range and removed mass. The remaining finite checks are: the codimension and draw budgets, the post-loss pool-size margin, the ceiling ρ(1+ε)≤1/2, the lower energy margin and ηq≥t⁻⁹, and the pointwise and self-pair upper margins. The spectrum pieces, their initial thresholds and sparsity, and the original no-strong-increment hypothesis still enter as source data.
 
+The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales with the finite margins. [PaperScaleMargins.lean](PaperScaleMargins.lean) checks the numerical comparisons for the deletion and sampling room, codimension and density ceilings, lower energy, and both upper bounds. These are checks on explicit padded power envelopes, not a claim that the source theorem has supplied them.
+
 ## Next checkpoint
 
-Audit the original scale choices against the remaining sampler and payoff margins, keeping the source structure theorem separate.
+Connect the explicit source envelopes to the padded power bounds in Lean, then identify exactly what must be imported from the source structure theorem.
 
 Nothing submitted to Left to Solve.
