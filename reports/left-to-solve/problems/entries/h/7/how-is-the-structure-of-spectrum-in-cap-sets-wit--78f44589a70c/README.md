@@ -149,8 +149,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [SpectrumPieceExtraction.lean](SpectrumPieceExtraction.lean) checks the finite extraction in the proof of [Theorem 7.1](https://arxiv.org/pdf/1101.5851#page=31). A center is retained only if its translate contains at least m new points. Lean checks that the pieces are disjoint, that subtracting the original center recovers the offsets in H, and that the covered subset splits exactly into the pieces and the remainder. The exact budget is `covered.card ≤ centers.card * (m - 1) + labels.card * K.card`, where K is the common offset set. This uses a supplied cover; it does not derive the source cover or the cutoff-scale label count.
 
+[SpectrumCoverBudget.lean](SpectrumCoverBudget.lean) checks the exact size step of [Theorem 7.1](https://arxiv.org/pdf/1101.5851#page=31). Let N be the dimension and B a positive integer covering the source losses. If the covered mass is at least N^3/B, the center count at most B*N^2, and the common offset set has at most B*N points, take m = floor(N/(2*B^2))+1. Lean proves that the allowed remainder budget is at most half the covered mass. Both the label count and each piece size satisfy the required scale with denominator 2*B^2: at least N^2/(2*B^2) labels and N/(2*B^2) offsets per piece. The original labels and offsets are recovered without changing H. A separate bound counts the union of centers from the disjoint blocks in Theorem 6.10: if N times each center count is at most Q times its block size and the total spectrum has at most R*N^3 points, the union has at most Q*R*N^2 centers. This step does not establish the common cover, its mass, or the rank bound from the cap-set hypotheses.
+
 ## Next checkpoint
 
-Check the source bounds for the common small-span cover, including the covered mass and number of centers, and choose a threshold that leaves enough mass for the cutoff.
+Trace the popularity refinement in Theorem 7.1: derive the common small-span offset set and a lower bound on distinct covered spectrum points, not just on representations.
 
 Nothing submitted to Left to Solve.
