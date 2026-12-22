@@ -42,6 +42,13 @@ The [nested-gate Lean proof](SignalY/ProofViewNestedGate.lean) checks the handof
 
 One word suffices when the record already holds the remainder. The original request, the attempts, and the verified steps remain in separate lanes. That is the **sterile environment**: a proposal remains a proposal until the evidence fits, and a proof does not migrate from one problem to another without an exhibited connection.
 
+<details>
+<summary>Controlling an AI conversation through language</summary>
+
+Use affine movement to test whether the AI preserves the original problem as its assumptions, wording and perspective change. [Read the complete working guide](guides/AI-WITH-LANGUAGE.md) for conversational tests, checkpoints, gates, audits and recovery.
+
+</details>
+
 ## Proofs and examples by affine shape
 
 The mathematics determines the placement, not the subject. A cage, a number sequence and an affine configuration can share a construction without sharing the same conclusion.
