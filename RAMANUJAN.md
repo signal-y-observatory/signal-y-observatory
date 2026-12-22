@@ -8,6 +8,15 @@ $$B-A=r$$
 
 This is a partial inventory; original-source reconciliation remains open. The examples below distinguish Ramanujan's formulas from the integer constructions checked in [Lean](RamanujanIntake.lean). The latter do not by themselves establish the original infinite-series identities.
 
+## Routes by operation
+
+- **Translation and coordinate recovery:** [triangular exponents](#1-two-triangles-one-square), [sum and difference](#3-changing-coordinates-without-losing-the-pair), [moving inward](#4-moving-inward), [complementary coordinates](#11-returning-to-complementary-coordinates).
+- **Residue and divisor witnesses:** [repeating classes](#2-selecting-a-repeating-class), [complementary divisors](#8-recovering-complementary-divisors).
+- **Iterated transport:** [geometric fold](#5-repeating-a-geometric-fold), [recurrence](#6-moving-through-a-recurrence), [successive terms](#9-from-one-term-to-the-next).
+- **Additional analytic structure:** [derivative relations](#7-differences-become-derivatives), [series for pi](#10-a-series-for-pi). Coefficient identities and infinite-series evaluation are separate gates.
+
+[Repository-wide affine proof map](proofs/README.md).
+
 ## 1. Two triangles, one square
 
 Ramanujan's general theta function is

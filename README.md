@@ -42,14 +42,24 @@ The [nested-gate Lean proof](SignalY/ProofViewNestedGate.lean) checks the handof
 
 One word suffices when the record already holds the remainder. The original request, the attempts, and the verified steps remain in separate lanes. That is the **sterile environment**: a proposal remains a proposal until the evidence fits, and a proof does not migrate from one problem to another without an exhibited connection.
 
-## Proofs and examples
+## Proofs and examples by affine shape
 
-- **Basic checks:** [common shift](#example), [ternary recovery](tools/proof-view/LAYER-EVIDENCE.md), then [discrete balls](BALL-GRAPH.md).
-- **Cage models:** [cage families by affine operation](CAGE-FAMILIES.md), from classical fullerenes to generalized, theoretical, and degree/girth cages. [Lean-checked examples](EXAMPLES.md#cage-models) are listed separately from families awaiting verification.
-- **Root systems and unfolding:** [E₈, H₄, the 24-cell, and a Hurwitz shell](EXAMPLES.md#root-systems-and-unfolding).
-- **Broadcast channels:** [from deterministic projection to public feedback](EXAMPLES.md#broadcast-channels).
+The mathematics determines the placement, not the subject. A cage, a number sequence and an affine configuration can share a construction without sharing the same conclusion.
 
-The [example index](EXAMPLES.md) supplies order, the question each example answers, and its proof scope. The integer viewer checks displacement only; ternary source recovery is a separate replay. The [verification record](VERIFICATION.md) separates historical builds from independently replayed proofs.
+| Shape | Movement |
+| --- | --- |
+| [Translation and coordinate change](proofs/README.md#translation-and-change-of-coordinates) | Move the carrier while preserving or transporting the directed difference. |
+| [Affine combinations and new sites](proofs/README.md#affine-combinations-and-new-sites) | Form new points from existing points, retaining the parent construction. |
+| [Projection, fibers and residues](proofs/README.md#projection-fibers-and-residues) | Reduce a reading and retain the witness needed to recover its source. |
+| [Iterated and conditional transport](proofs/README.md#iterated-and-conditional-transport) | Compose movements and recover the path through its intermediate witnesses. |
+| [Incidence, intersection and bounded configurations](proofs/README.md#incidence-intersection-and-bounded-configurations) | Join, intersect or extend exact configurations without losing their incidence. |
+| [Additive relations and spectral counts](proofs/README.md#additive-relations-and-spectral-counts) | Count original sums, differences and translated pieces without losing multiplicity. |
+
+A discrete ball records which anchors are reachable under a specified movement budget. The witness records how an anchor was reached. [Discrete balls](BALL-GRAPH.md) · [Cage families by affine operation](CAGE-FAMILIES.md) · [Examples](EXAMPLES.md)
+
+Where an argument depends on [metric, probabilistic, algebraic or analytic structure](proofs/README.md#additional-structure-metric-algebraic-and-analytic-conditions), the additional conditions remain explicit. The shared affine shape does not establish a stronger result.
+
+[Full proof area](proofs/README.md) · [Lean source index](proofs/FILES.md) · [Verification record](VERIFICATION.md)
 
 <details>
 <summary>Build the Lean proofs</summary>

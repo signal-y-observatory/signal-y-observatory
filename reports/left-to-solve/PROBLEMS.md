@@ -2,6 +2,8 @@
 
 [Individual problem READMEs](problems/README.md) give every frozen entry its own editable checkpoint. The unit of work is the original mathematical question. Keep a variant underneath its question. When two entries ask the same thing, work on that question once. When two questions use the same affine structure but ask for different results, share the construction and keep both goals.
 
+[Repository-wide affine proof map](../../proofs/README.md) groups shared operations across all projects; the original problem and its remaining obligation stay here.
+
 ## Convex combinations and metric conditions
 
 The hull and midpoint constructions use affine combinations. Angle, norm, and volume need additional Euclidean or metric information. These are separate original questions.

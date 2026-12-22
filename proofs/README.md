@@ -1,17 +1,74 @@
-# Proof area
+# Proofs by affine shape
 
-Start with what moves and what stays fixed. Follow the shape to its proof, and check where that proof stops.
+<a name="proof-area"></a>
 
-| Shape | What stays fixed | Where to look |
-| --- | --- | --- |
-| Common shifts and bounded walks | Both endpoints can move while their directed difference stays fixed. A move budget bounds the reachable anchors, not the number of paths to each anchor. | [Affine movement](../SignalY/AffineTranslationMovement.lean), [path witnesses](../SignalY/AffinePathWitness.lean), [discrete balls](../BALL-GRAPH.md) |
-| Projection, residue, and recovery | Different sources can share one reading. A witness distinguishes the source when the reading alone cannot. | [Basic checks and ternary recovery](../EXAMPLES.md#the-basic-checks), [occurrence and residue audits](FILES.md) |
-| Cages, roots, and unfolding | The operation acts on an exact finite carrier. The fold may merge readings; the retained coordinate, side, or facet tag records what it lost. | [Cage models](../EXAMPLES.md#cage-models), [root systems and unfolding](../EXAMPLES.md#root-systems-and-unfolding) |
-| Channel readings | An input change can leave both readings fixed. Changing probabilities or feedback changes a different part of the question. | [Broadcast examples](../EXAMPLES.md#broadcast-channels) |
-| Identities and series | Keep the object, index, and hypotheses attached to each identity as it is rewritten or specialized. | [Ramanujan proof record](../RAMANUJAN.md) |
-| Affine configurations, incidence, and metric bounds | The same affine carrier can support different targets. Keep metric conditions and source hypotheses explicit rather than treating them as affine invariants. | [Left to Solve proofs by shape](LEFT-TO-SOLVE.md) |
-| Fourier spectrum and sampled spans | Translations of a common direction supply pieces, quotient readings can collide, and the lower and upper estimates must use the same surviving pool. | [Cap-set proof map](CAP-SET.md) |
+Start with the mathematical operation, not the object it happens to act on. For an affine map $f(x)=Mx+t$, the transported displacement is $Mr$ when $B-A=r$. Only a common translation or a map fixing $r$ leaves the displacement unchanged. A projection can lose information; recovery requires its original witness.
 
-**What counts as checked?** Follow the linked proof record. A checked reduction or example is not a proof of its parent question. A source result replayed here is identified as upstream work. Files that state questions or reproduce historical experiments are not counted as solved theorems.
+The proof area has one route for each construction. Examples may appear in several routes; their original proof files and questions are not duplicated or renamed.
 
-[Lean file index](FILES.md) lists the tracked sources. [Verification](../VERIFICATION.md) records how checks were run and distinguishes replays from saved evidence.
+## Translation and change of coordinates
+
+**Move:** translate, change basis, or transport both endpoints. **Fixed:** the directed difference for a common translation, or its prescribed image under the linear part.
+
+- [Locked movement](../SignalY/AffineTranslationMovement.lean), [linear reconstruction](../SignalY/AffineLinearReconstruction.lean), [discrete balls](../BALL-GRAPH.md).
+- [Plane sets similar to affine images](LEFT-TO-SOLVE.md): similarity requires more than affine equivalence.
+- [Ramanujan: sum and difference coordinates](../RAMANUJAN.md#3-changing-coordinates-without-losing-the-pair).
+
+## Affine combinations and new sites
+
+**Move:** form a midpoint, affine hull, or an interpolated site; extend a carrier. **Fixed:** the exact parent endpoints, coefficients summing to one, and incidence where required.
+
+- [C60 oriented-edge truncation](../BUCKYBALL.md), [Gaudiene edge subdivision](../GAUDIENE-PROJECTION.md), [other cage constructions](../CAGE-FAMILIES.md).
+- [Finite affine configurations and point extensions](../reports/left-to-solve/finite-affine-configurations/README.md).
+- [Hull and projection](../SignalY/AffineProjection.lean): closure in the stated word carrier.
+
+## Projection, fibers and residues
+
+**Move:** apply a potentially many-to-one reading, quotient or residue map. **Fixed:** the source relation and its exact membership and recovery witness; equal readings alone never establish equal sources.
+
+- [Ternary recovery](../tools/proof-view/LAYER-EVIDENCE.md), [exact residue lift](../SignalY/ExactResidueLift.lean), [Leech coordinate reconstruction](../SignalY/LeechCoordinateRecovery.lean).
+- [C20](../C20-FOLD.md), [E8 reflection](../E8-FOLD.md), [H4 shell separation](../H4-FOLD.md), [Cubene](../CUBENE-FOLD.md), [quadricyclene](../QUADRICYCLENE-FOLD.md).
+- [Deterministic broadcast projection](../BROADCAST-PROJECTION.md): recover the receiver readings, not the unobserved input.
+- [Ramanujan residue classes](../RAMANUJAN.md#2-selecting-a-repeating-class).
+
+## Iterated and conditional transport
+
+**Move:** compose legal steps, change charts or follow a residue-selected branch. **Fixed:** the original target and each intermediate address; compose the actual maps, not just their projected endpoints.
+
+- [Path composition](../SignalY/AffinePathComposition.lean), [nested-gate replay](../SignalY/ProofViewNestedGate.lean), [24-cell chain recovery](../24-CELL-RECOVERY.md).
+- [Collatz: residue-gated affine itinerary](../reports/affine/iterated-transport/collatz/README.md): the finite affine receipt and branch recovery are checked; the universal convergence conjecture remains open.
+- [Ramanujan: cubic fold](../RAMANUJAN.md#5-repeating-a-geometric-fold), [recurrence](../RAMANUJAN.md#6-moving-through-a-recurrence), [successive terms](../RAMANUJAN.md#9-from-one-term-to-the-next).
+- [Finite broadcast repair](../BROADCAST-FINITE-REPAIR.md), [round and resume](../BROADCAST-FINITE-ROUND.md): retained packet histories, not a global affine channel.
+
+## Incidence, intersection and bounded configurations
+
+**Move:** join, intersect, extend or traverse a specified incidence structure. **Fixed:** original points, lines, edges or cell addresses; an affine carrier may supply the geometry, but graph incidence is a separate witness.
+
+- [Finite incidence](../reports/left-to-solve/finite-incidence/README.md), [Erdős 723](../reports/left-to-solve/erdos-723/README.md), [Erdős 724](../reports/left-to-solve/erdos-724/README.md).
+- [Line pencils, polygon covers, tangent sides and forbidden configurations](LEFT-TO-SOLVE.md).
+- [Cage adjacency and generation](../CAGE-FAMILIES.md): graph enumeration, incidence changes and physical realization have different gates.
+
+## Additive relations and spectral counts
+
+**Move:** take sums, equal differences, translated pieces or quotient-frequency readings. **Fixed:** the original tuple positions, exact collision multiplicities, and the same pool on both sides of a bound.
+
+- [Cap-set spectrum proof map](CAP-SET.md): Fourier estimates and affine pieces; the remaining source construction is identified.
+- [Finite affine configurations](../reports/left-to-solve/finite-affine-configurations/README.md): distinguish forbidden-pattern counts, midpoint triangles and extension counts.
+
+## Additional structure: metric, algebraic and analytic conditions
+
+These are not automatically affine invariants. State the extra structure before reusing an affine result.
+
+- [Hurwitz radial inversion](../RADIAL-INVERSION.md): a fixed-shell scale; inversion across shells is nonlinear.
+- [Triangle and norm-ball metric conditions](LEFT-TO-SOLVE.md); [Niemeier Gram and inverse receipts](../SignalY/NiemeierIdentity.lean) in the specified carrier.
+- [Ramanujan formula studies](../RAMANUJAN.md): integer/algebraic correspondences do not alone prove infinite-series or analytic identities.
+- [Broadcast erasure and feedback comparisons](../EXAMPLES.md#broadcast-channels): probability and capacity need their own hypotheses.
+- [Exact commutator](../SignalY/ExactGroupCommutator.lean), [Setspace fibers](../SignalY/SetspaceFibers.lean), [atomic configuration model](../SignalY/AtomicConfiguration.lean): keep model-specific definitions and evidence; no general physical conclusion follows from a source listing.
+
+## Scope and provenance
+
+[The Lean file index](FILES.md) includes all 620 tracked sources, including the Collatz addition. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
+
+[Left to Solve by shape](LEFT-TO-SOLVE.md) covers reviewed proof tracks. The [49,602-entry catalog](../reports/left-to-solve/problems/README.md) is fully indexed, but original-statement affine classification is still in progress. An unresolved, non-affine or mixed-structure question belongs in the register with its own conditions, not in a forced affine class.
+
+[Example routes](../EXAMPLES.md) · [Problem map](../reports/left-to-solve/PROBLEMS.md) · [Repository overview](../README.md)

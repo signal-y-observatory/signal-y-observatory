@@ -1,59 +1,95 @@
-# Signal Y examples
+# Examples by affine operation
 
-Start with a shift, then a projection, then a bounded walk. The other examples are grouped by what they change. Each report says what its Lean file checks and what remains outside that check.
+Start with the operation, then follow it into a concrete carrier. The same operation can reappear in a chemical model, an arithmetic orbit or a communication channel. Each link retains its original question and proof scope.
 
-## The basic checks
+## Translation and change of coordinates
 
-| Example | Question it answers |
+| Example | What stays fixed |
 | --- | --- |
-| [Common shift in the Windows viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) | Does moving both endpoints by the same amount preserve their directed difference? |
-| [Ternary affine displacement](SignalY/AffineTranslationMovement.lean) | What does the formal displacement statement say in the ternary model? See `movementPair_displacement`. |
-| [Ternary recovery](tools/proof-view/LAYER-EVIDENCE.md) | When two sources share a projected value, what distinguishes the witnessed source? This is a separate replay from the viewer's integer shift. |
-| [Discrete balls](BALL-GRAPH.md) | Which anchors can be reached within a move budget? A reachable anchor does not identify the walk that reached it. |
+| [Common shift in the Windows viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) | The directed difference under common translation. |
+| [Ternary affine movement](SignalY/AffineTranslationMovement.lean) | The locked displacement in the stated ternary model. |
+| [Discrete balls](BALL-GRAPH.md) | The allowed step rule and displacement; a budget bounds reachable anchors, not their path identity. |
 
-## Cage models
+## Affine combinations and new sites
 
-[**Cage families by affine operation**](CAGE-FAMILIES.md) maps the existing examples, classical fullerene isomers, theoretical and generalized cages, and degree/girth graph cages. The operation, original carrier and recovery witness determine placement; the molecular formula does not.
-
-| Affine operation | Existing model and recovery check |
+| Example | What changes and what must be retained |
 | --- | --- |
-| Project a fixed ideal carrier | [C20 dodecahedral cage](C20-FOLD.md): keep the missing height side to distinguish projected sites. |
-| Create sites by oriented-edge interpolation | [C60 buckyball](BUCKYBALL.md): truncate the icosahedron, retain the original oriented edge, then check reachability on the new cage graph. |
-| Subdivide selected edges, then project | [Gaudiene C72](GAUDIENE-PROJECTION.md): retain parent junctions, subdivide selected edges, and recover sites with the retained height. |
-| Reflect and project labels on a fixed graph | [Cubene](CUBENE-FOLD.md) and [1,7-quadricyclene](QUADRICYCLENE-FOLD.md): exact label and side recovery in a shared Lean file, not molecular coordinates. |
+| [C60 buckyball](BUCKYBALL.md) | Oriented-edge interpolation creates sites; keep the parent edge and check the new graph. |
+| [Gaudiene C72](GAUDIENE-PROJECTION.md) | Subdivision retains junctions and creates new sites; record parent edge, interpolation fraction and projected height. |
+| [Finite affine configurations](reports/left-to-solve/finite-affine-configurations/README.md) | Add points, complete patterns or count midpoint configurations under distinct original hypotheses. |
 
-The family map keeps theoretical models, graph-generation completeness and chemical realization separate from the five existing mathematical certificates.
+## Projection, fibers and residues
 
-## Root systems and unfolding
-
-| Example | Where the information changes |
+| Example | Information lost and recovered |
 | --- | --- |
-| [E₈ reflection](E8-FOLD.md) | A linear reading identifies reflected roots; a side witness distinguishes them. |
-| [E₈ to H₄](H4-FOLD.md) | The linear map keeps 240 distinct images on two shells. Normalizing to one shell merges pairs; the shell bit recovers the image. |
-| [24-cell unfolding](24-CELL-OVERLAP.md) | Two points from different facet charts share one unfolded reading. Lean checks the selected overlap, not the entire unfolding. |
-| [24-cell chain recovery](24-CELL-RECOVERY.md) | Check all thirteen hinges and recover exactly the two tagged sources of one overlap reading. |
-| [Hurwitz shell inversion](RADIAL-INVERSION.md) | Inversion on one shell has a fixed scale. Keeping only the radius loses direction; the off-shell example shows why the displacement rule does not extend unchanged. |
+| [Ternary recovery](tools/proof-view/LAYER-EVIDENCE.md) | Two sources share a reading; distinguish the witnessed source. |
+| [C20 dodecahedral cage](C20-FOLD.md) | Height distinguishes projected sites on the ideal carrier. |
+| [Cubene](CUBENE-FOLD.md) and [1,7-quadricyclene](QUADRICYCLENE-FOLD.md) | Reflect and project labels on a fixed graph; recover the label, not a measured molecular coordinate. |
+| [E8 reflection](E8-FOLD.md) | A linear reading identifies reflected roots; retain the side witness. |
+| [E8 to H4](H4-FOLD.md) | The linear map has two shells; subsequent normalization merges pairs, and the shell bit distinguishes them. |
+| [Deterministic broadcast projection](BROADCAST-PROJECTION.md) | Preserve both receiver readings while an unobserved bit is dropped. |
 
-## Broadcast channels
+## Iterated and conditional transport
 
-Follow in order. Each step changes one part of the channel or the decoding task.
+| Example | What connects successive steps |
+| --- | --- |
+| [Finite nested replay](tools/proof-view/LAYER-EVIDENCE.md) | Same final reading is not the same witnessed path. |
+| [24-cell overlap](24-CELL-OVERLAP.md) and [chain recovery](24-CELL-RECOVERY.md) | Tagged original facet charts and local hinge maps; the checked overlap is not every unfolded point. |
+| [Collatz finite itinerary](reports/affine/iterated-transport/collatz/README.md) | Parity gates each affine branch; the common offset cancels and the branch bit recovers the input. The convergence conjecture is open. |
+| [Ramanujan cubic fold, recurrence and successive terms](RAMANUJAN.md) | Retain coefficients, previous term and divisibility or nonzero-factor witness. |
+| [Finite broadcast repair](BROADCAST-FINITE-REPAIR.md) and [round and resume](BROADCAST-FINITE-ROUND.md) | Exact decoded prefix, unresolved suffix and original packet positions. |
 
-1. [Deterministic projection](BROADCAST-PROJECTION.md): discard a bit neither receiver observes and preserve both readings. This is a bounded example, not a general capacity algorithm.
-2. [Shared erasure](BROADCAST-ERASURE-PROJECTION.md): keep the possible readings but change their probabilities.
-3. [Shared versus independent erasures](BROADCAST-ERASURE-COUPLING.md): keep individual reception laws fixed and compare separate decoding with pooled outputs.
-4. [Public feedback](BROADCAST-ERASURE-FEEDBACK.md): use prior delivery flags to select a repair transmission without pooling the readings.
-5. [Symmetric feedback family](BROADCAST-FEEDBACK-FAMILY.md): vary how often at least one receiver gets the shared bit, keeping each receiver's success rate fixed.
-6. [Finite repair](BROADCAST-FINITE-REPAIR.md): verify each decoded prefix and pending suffix for any finite erasure trace.
-7. [Finite round and resume](BROADCAST-FINITE-ROUND.md): reconstruct packets in their original positions and check what stays unresolved after interruption.
+## Incidence, intersection and bounded configurations
 
-The Lean files check the specified finite, algebraic, or code-transfer statements. The reports give separate mathematical arguments for asymptotic capacity.
+- [Cage families by affine operation](CAGE-FAMILIES.md) distinguishes construction, graph reachability, complete enumeration and chemical realization.
+- [Left to Solve problem map](reports/left-to-solve/PROBLEMS.md) groups reviewed incidence and configuration questions by what moves; different requested conclusions stay separate.
 
-## Formula studies
+## Additive relations and spectral counts
 
-[Ramanujan: The Shape of Mathematical Thought](RAMANUJAN.md) is a separate reading path, with its own formula examples and declaration register.
+- [Cap-set spectrum proof map](proofs/CAP-SET.md): equal-difference fibers, translated pieces and Fourier bounds on one retained pool. The full original proof remains a separate obligation.
 
-## External problem intake
+## Additional structure
 
-[Left to Solve](reports/left-to-solve/README.md) keeps the original statements, checked work, and remaining obligations together. The first entry follows [Erdős 723](reports/left-to-solve/erdos-723/README.md) to the order-10 case.
+- [Hurwitz shell inversion](RADIAL-INVERSION.md): one shell has a fixed scaling rule; across shells inversion is not affine. The direction witness recovers what a radius-only reading loses.
+- [Ramanujan formula studies](RAMANUJAN.md): preserve the exact correspondence between coefficient and index; analytic identities have a separate proof gate.
+- [Metric and other mixed-structure problems](proofs/LEFT-TO-SOLVE.md): affine maps need not preserve norms, angles or volumes.
 
-[Verification record](VERIFICATION.md) · [Architecture](ARCHITECTURE.md) · [Repository overview](README.md)
+## Subject routes
+
+These routes are retained for readers approaching the mathematics from a particular domain. They do not define the primary proof lanes.
+
+### The basic checks
+
+[Translation and change of coordinates](#translation-and-change-of-coordinates) · [Projection and recovery](#projection-fibers-and-residues) · [Discrete balls](BALL-GRAPH.md).
+
+### Cage models
+
+[All cage families, including theoretical models](CAGE-FAMILIES.md), with the five existing checks separated from proposed constructions.
+
+### Root systems and unfolding
+
+[E8](E8-FOLD.md) · [H4](H4-FOLD.md) · [24-cell overlap](24-CELL-OVERLAP.md) · [24-cell chain](24-CELL-RECOVERY.md) · [Hurwitz shell](RADIAL-INVERSION.md).
+
+### Broadcast channels
+
+The comparison first distinguishes deterministic readings, then the probability law, then the feedback rule and finite replay.
+
+1. [Deterministic projection](BROADCAST-PROJECTION.md).
+2. [Shared erasure](BROADCAST-ERASURE-PROJECTION.md).
+3. [Shared versus independent erasures](BROADCAST-ERASURE-COUPLING.md).
+4. [Public feedback](BROADCAST-ERASURE-FEEDBACK.md).
+5. [Symmetric feedback family](BROADCAST-FEEDBACK-FAMILY.md).
+6. [Finite repair](BROADCAST-FINITE-REPAIR.md).
+7. [Finite round and resume](BROADCAST-FINITE-ROUND.md).
+
+Lean checks the stated finite, algebraic or code-transfer statements. The reports give separate arguments for asymptotic capacity; this is not a general capacity algorithm.
+
+### Formula studies
+
+[Ramanujan](RAMANUJAN.md) retains the original mathematical formulas and a separate declaration register.
+
+### External problem intake
+
+[Left to Solve](reports/left-to-solve/README.md) keeps original statements, checked work and remaining obligations together.
+
+[Proofs by affine shape](proofs/README.md) · [Verification record](VERIFICATION.md) · [Architecture](ARCHITECTURE.md) · [Repository overview](README.md)

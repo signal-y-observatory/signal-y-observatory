@@ -2,6 +2,10 @@
 
 Generated from the tracked proof sources. Files listed here can contain definitions, statements, checks, or historical evidence. A file listing is not a verification receipt. See the [proof area](README.md) for the mathematical routes and their scope.
 
+## Residue-gated affine transport
+
+- [`CollatzAffineReceipt.lean`](../reports/affine/iterated-transport/collatz/CollatzAffineReceipt.lean)
+
 ## Left to Solve
 
 ### [Erdős 723: Projective planes of order at most 11](../reports/left-to-solve/erdos-723/README.md)
