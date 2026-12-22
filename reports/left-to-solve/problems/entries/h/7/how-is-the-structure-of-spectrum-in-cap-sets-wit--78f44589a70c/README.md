@@ -121,8 +121,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [OriginalCutoffBudget.lean](OriginalCutoffBudget.lean) applies the original no-increment bound to the starting affine fibers themselves, of codimension h. Set ε=hτ and retain exactly the fibers of density above ρ(1−b), with 0<b≤1/2. Retained densities are at least ρ/2 and no greater than ρ(1+ε); discarded fibers contribute zero. The discarded fraction is at most ε/(ε+b), and the total ambient density removed is at most [ε/(ε+b)]ρ(1−b). This derives all those inputs from one cutoff, not from separate assumptions on the retained set. The source densities and the condition ρ(1+ε)≤1/2 used for normalization still need the stated numerical bounds.
 
+[CutoffSamePoolGap.lean](CutoffSamePoolGap.lean) plugs the canonical cutoff into the finite contradiction. It removes independent hypotheses on the retained density range and removed mass. The remaining finite checks are: the codimension and draw budgets, the post-loss pool-size margin, the ceiling ρ(1+ε)≤1/2, the lower energy margin and ηq≥t⁻⁹, and the pointwise and self-pair upper margins. The spectrum pieces, their initial thresholds and sparsity, and the original no-strong-increment hypothesis still enter as source data.
+
 ## Next checkpoint
 
-Feed the checked cutoff directly into the same-pool contradiction, and check which numerical margins still need separate estimates.
+Audit the original scale choices against the remaining sampler and payoff margins, keeping the source structure theorem separate.
 
 Nothing submitted to Left to Solve.
