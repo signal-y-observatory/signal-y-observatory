@@ -133,8 +133,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [SourceExponentContradiction.lean](SourceExponentContradiction.lean) shows that exponents at most 1/576 give the power bounds used in rounding. It instantiates the cutoff theorem with the actual ambient dimension N, the exact integer codimension limit floor(N/2), and the rounded draw and family sizes. This closes the conditional numerical and sampling argument from the original density and spectrum estimates. Lean still assumes that the input set has the disjoint pieces and sparsity supplied by the source structure theorem.
 
+[PaperSpectrumStructure.lean](PaperSpectrumStructure.lean) states the rank-local form of Theorem 7.1 and checks that translation preserves the piece sizes and the quotient labels. A scope audit found that the all-subspaces bound used in the existing cutoff interface is incompatible with the required number of labels at the audited scales: apply it to the whole ambient space. [RankBoundedOffsetPool.lean](RankBoundedOffsetPool.lean) checks the quotient-pool estimates using only low-rank preimages, for any surviving subset of the labels. The rest of the cutoff still needs to be switched to that local interface.
+
 ## Next checkpoint
 
-State the source structure theorem as one Lean hypothesis that returns the original translated pieces, and identify what remains to prove it from the cap-set assumptions.
+Thread the checked rank-local bound through fiber deletion, the sampling margin, and the cutoff contradiction. Do not use whole-space sparsity.
 
 Nothing submitted to Left to Solve.
