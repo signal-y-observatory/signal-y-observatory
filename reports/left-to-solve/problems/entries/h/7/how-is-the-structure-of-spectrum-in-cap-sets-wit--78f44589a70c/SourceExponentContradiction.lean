@@ -26,6 +26,24 @@ theorem small_power {v a : ℝ} (hv : 1 ≤ v) (ha : a ≤ 1 / 576) :
   exact ⟨Real.rpow_pos_of_pos (pow_pos hv₀ _) _,
     (Real.rpow_le_rpow_of_exponent_le (one_le_pow₀ hv) ha).trans_eq he⟩
 
+/-- The rounded two-draw preimages fit the same finite dimension
+limit used for the source sparsity estimate. -/
+theorem draw_rank_fits {v : ℝ} {h d : ℕ} (hv : 4 ≤ v)
+    (hh : (h : ℝ) ≤ v ^ 2) (hd : (d : ℝ) ≤ v ^ 384) :
+    d + d + h ≤ ⌊v ^ 576 / 2⌋₊ := by
+  have hv1 : 1 ≤ v := by linarith
+  have hsq : 6 ≤ v ^ 2 := by nlinarith only [hv, mul_nonneg (sub_nonneg.mpr hv) (show 0 ≤ v + 4 by linarith)]
+  have h192 : (6 : ℝ) ≤ v ^ 192 := hsq.trans (pow_le_pow_right₀ hv1 (by norm_num))
+  have hv2 : v ^ 2 ≤ v ^ 384 := pow_le_pow_right₀ hv1 (by norm_num)
+  have hv0 : 0 ≤ v ^ 384 := pow_nonneg (by linarith) _
+  have hbig : 6 * v ^ 384 ≤ v ^ 576 := by
+    calc
+      6 * v ^ 384 ≤ v ^ 192 * v ^ 384 := mul_le_mul_of_nonneg_right h192 hv0
+      _ = v ^ 576 := (pow_add v 192 384).symm
+  apply Nat.le_floor
+  push_cast
+  linarith only [hh, hd, hv2, hbig]
+
 private theorem p_nat (u : ℝ) (n : ℕ) : p u (n : ℤ) = u ^ n :=
   zpow_natCast u n
 
@@ -53,7 +71,8 @@ theorem no_data_at_small_exponents (H B : Submodule K X) (hB : IsCompl B (fineSp
     (hsize : ∀ i ∈ S, Ddim / (C * Real.rpow Ddim f) ≤ ((piece i).card : ℝ))
     (hlarge : ∀ i ∈ S, ∀ x ∈ piece i,
       QuotientDensityCeiling.density A ^ 2 / C ≤ ‖FourierRemoval.fourier A (ambientChar x)‖)
-    (hsparse : ∀ W : Submodule K X, ((S.filter (· ∈ W)).card : ℝ) ≤
+    (hsparse : ∀ W : Submodule K X, H ≤ W → finrank K W ≤ ⌊Ddim / 2⌋₊ →
+      ((S.filter (· ∈ W)).card : ℝ) ≤
       (finrank K W : ℝ) * (C * Real.rpow Ddim f))
     (hlabel : ∀ i ∈ S, ∀ x ∈ piece i, H.mkQ x = H.mkQ i)
     (hno : ∀ W : Submodule K X, finrank K (X ⧸ W) ≤ ⌊Ddim / 2⌋₊ → ∀ x,
@@ -138,14 +157,22 @@ theorem no_data_at_small_exponents (H B : Submodule K X) (hB : IsCompl B (fineSp
     exact htwo.trans (Nat.ceil_le.mpr (hsize i hi))
   · intro i hi x hx
     exact hβ.trans (hlarge i hi x hx)
-  · intro W
+  · intro W hHW hW
+    have hd' : (drawSize v : ℝ) ≤ v ^ 384 := by
+      change (drawSize v : ℝ) ≤ (v ^ 2) ^ 192 at hdhi
+      rw [← pow_mul] at hdhi
+      exact hdhi
+    have hr : drawSize v + drawSize v + finrank K H ≤ ⌊Ddim / 2⌋₊ := by
+      rw [← hN]
+      exact draw_rank_fits (by linarith only [hvC, hD]) hrk' hd'
     apply rounded_sparsity
-    exact (hsparse W).trans <| mul_le_mul_of_nonneg_left
+    exact (hsparse W hHW (hW.trans hr)).trans <| mul_le_mul_of_nonneg_left
       ((mul_le_mul_of_nonneg_left hFv hC₀.le).trans
         (mul_le_mul_of_nonneg_right hCD hv₀.le)) (Nat.cast_nonneg _)
   · simpa only [eτ] using hno
 
 #print axioms small_power
+#print axioms draw_rank_fits
 #print axioms no_data_at_small_exponents
 end
 end SourceExponentContradiction

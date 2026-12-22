@@ -1,5 +1,5 @@
 import SurvivingSourceCount
-import QuotientOffsetPool
+import RankBoundedOffsetPool
 
 /-! Count distinct nonzero quotient offsets after the bad-fiber deletion,
 without equating the number of retained source pieces with the pool size. -/
@@ -17,13 +17,14 @@ set_option maxHeartbeats 800000 in
 theorem pool_after_deletion (H : Submodule K E) (A : Finset G)
     (loc : G → U) (R : Finset U) (χ : E ↪ AddChar G ℂ)
     (I : Finset E) (piece : E → Finset E) (m L d : ℕ)
-    {s δ : ℝ} (hs : 0 < s) (hmpos : 0 < m)
+    {s δ : ℝ} (hs : 0 < s) (hmpos : 0 < m) (hdpos : 0 < d)
     (hmass : OriginalFiberDeficit.originalDensity
       (BadFiberSpectralSurvival.removed A loc R) ≤ δ)
     (hdis : (I : Set E).PairwiseDisjoint piece)
     (hsize : ∀ i ∈ I, 2 * m ≤ (piece i).card)
     (hlarge : ∀ i ∈ I, ∀ x ∈ piece i, 2 * s ≤ ‖FourierRemoval.fourier A (χ x)‖)
-    (hsparse : ∀ W : Submodule K E, (I.filter (· ∈ W)).card ≤ finrank K W * L) :
+    (hsparse : ∀ W : Submodule K E, H ≤ W → finrank K W ≤ d + d + finrank K H →
+      (I.filter (· ∈ W)).card ≤ finrank K W * L) :
     ∃ J ⊆ I,
       let h := finrank K H
       let Q := QuotientOffsetPool.pool H.mkQ J
@@ -40,10 +41,11 @@ theorem pool_after_deletion (H : Submodule K E) (A : Finset G)
   let h := finrank K H
   let Q := QuotientOffsetPool.pool H.mkQ J
   let B := (h + 1) * L
-  have hJ_sparse (W : Submodule K E) :
+  have hJ_sparse (W : Submodule K E) (hHW : H ≤ W)
+      (hW : finrank K W ≤ d + d + finrank K H) :
       (J.filter (· ∈ W)).card ≤ finrank K W * L :=
-    (Finset.card_le_card (Finset.filter_subset_filter (· ∈ W) hJ)).trans (hsparse W)
-  obtain ⟨hq, hq_sparse⟩ := QuotientOffsetPool.quotient_for_draws H J L d hJ_sparse
+    (Finset.card_le_card (Finset.filter_subset_filter (· ∈ W) hJ)).trans (hsparse W hHW hW)
+  obtain ⟨hq, hq_sparse⟩ := RankBoundedOffsetPool.quotient_for_draws H J L d hdpos hJ_sparse
   have hq' : J.card - h * L ≤ B * Q.card := hq
   have hj : J.card ≤ B * Q.card + h * L := by omega
   have hj' : (J.card : ℝ) ≤ (B : ℝ) * (Q.card : ℝ) + ((h * L : ℕ) : ℝ) := by

@@ -17,13 +17,14 @@ set_option maxHeartbeats 1200000 in
 theorem draws_after_deletion (H : Submodule K E) (A : Finset G)
     (loc : G → U) (R : Finset U) (χ : E ↪ AddChar G ℂ)
     (I : Finset E) (piece : E → Finset E) (m L d : ℕ)
-    {s δ t : ℝ} (ht : 0 < t) (hL : 0 < L) (hs : 0 < s) (hmpos : 0 < m)
+    {s δ t : ℝ} (ht : 0 < t) (hL : 0 < L) (hs : 0 < s) (hmpos : 0 < m) (hdpos : 0 < d)
     (hmass : OriginalFiberDeficit.originalDensity
       (BadFiberSpectralSurvival.removed A loc R) ≤ δ)
     (hdis : (I : Set E).PairwiseDisjoint piece)
     (hsize : ∀ i ∈ I, 2 * m ≤ (piece i).card)
     (hlarge : ∀ i ∈ I, ∀ x ∈ piece i, 2 * s ≤ ‖FourierRemoval.fourier A (χ x)‖)
-    (hsparse : ∀ W : Submodule K E, (I.filter (· ∈ W)).card ≤ finrank K W * L)
+    (hsparse : ∀ W : Submodule K E, H ≤ W → finrank K W ≤ d + d + finrank K H →
+      (I.filter (· ∈ W)).card ≤ finrank K W * L)
     (hlabel : ∀ i ∈ I, ∀ x ∈ piece i, H.mkQ x = H.mkQ i)
     (hroom : ((((finrank K H + 1) * L : ℕ) : ℝ) *
       ((d : ℝ) + 1 + (((d + d + finrank K H) * L : ℕ) : ℝ) * t ^ 7) ≤
@@ -47,7 +48,7 @@ theorem draws_after_deletion (H : Submodule K E) (A : Finset G)
             ∃ q ∈ D, H.mkQ x = q ∧ x ∈ piece (r q) := by
   obtain ⟨J, hJ, hd, hratio, hcap, hstall, hwitness⟩ :=
     SurvivingDrawStall.stall_after_deletion H A loc R χ I piece m L d
-      ht hL hs hmpos hmass hdis hsize hlarge hsparse hroom
+      ht hL hs hmpos hdpos hmass hdis hsize hlarge hsparse hroom
   let Q := QuotientOffsetPool.pool H.mkQ J
   let survived (i : E) := BadFiberSpectralSurvival.survivors A loc R χ (piece i) s
   have lift (q : E ⧸ H) (hq : q ∈ Q) :

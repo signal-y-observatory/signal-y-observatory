@@ -30,13 +30,14 @@ theorem no_data_at_cutoff (H B : Submodule K X) (hB : IsCompl B (fineSpace H))
     [Fintype B] [Fintype (fineSpace H)] [Fintype (X ⧸ H)]
     (A : Finset X) (S : Finset X) (piece : X → Finset X)
     (d m L budget : ℕ) {s t b τ η q : ℝ}
-    (ht : 4 ≤ t) (hd : (d : ℝ) ≤ t ^ 4) (hm : 0 < m) (hL : 0 < L) (hs : 0 < s)
+    (ht : 4 ≤ t) (hd : (d : ℝ) ≤ t ^ 4) (hm : 0 < m) (hdpos : 0 < d) (hL : 0 < L) (hs : 0 < s)
     (hb : 0 < b) (hbHalf : b ≤ 1 / 2) (hτ : 0 ≤ τ) (hη : 0 ≤ η) (hq : 0 < q)
     (hbudget₁ : finrank K H + 1 ≤ budget) (hbudget : finrank K H + d ≤ budget)
     (hdis : (S : Set X).PairwiseDisjoint piece)
     (hsize : ∀ i ∈ S, 2 * m ≤ (piece i).card)
     (hlarge : ∀ i ∈ S, ∀ x ∈ piece i, 2 * s ≤ ‖FourierRemoval.fourier A (ambientChar x)‖)
-    (hsparse : ∀ W : Submodule K X, (S.filter (· ∈ W)).card ≤ finrank K W * L)
+    (hsparse : ∀ W : Submodule K X, H ≤ W → finrank K W ≤ d + d + finrank K H →
+      (S.filter (· ∈ W)).card ≤ finrank K W * L)
     (hlabel : ∀ i ∈ S, ∀ x ∈ piece i, H.mkQ x = H.mkQ i)
     (hroom : ((((finrank K H + 1) * L : ℕ) : ℝ) *
       ((d : ℝ) + 1 + (((d + d + finrank K H) * L : ℕ) : ℝ) * t ^ 7) ≤
@@ -65,7 +66,7 @@ theorem no_data_at_cutoff (H B : Submodule K X) (hB : IsCompl B (fineSpace H))
     unfold fiberCeiling
     have he : 0 ≤ (finrank K H : ℝ) * τ := by positivity
     exact mul_pos hρ (by linarith only [he])
-  exact no_shared_data (I := I) H B hB A R S piece d m L budget ht hd hm hL hs hb.le
+  exact no_shared_data (I := I) H B hB A R S piece d m L budget ht hd hm hdpos hL hs hb.le
     hpos.le hτ hη hq hbudget₁ hbudget hdis hsize hlarge hsparse hlabel hmass hroom
     hno hρ (fun u hu => (hlo u hu).1) (fun u hu => (hlo u hu).2)
     hhi hhiHalf hpt hdiag hpos henergy hηq

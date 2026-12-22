@@ -49,7 +49,8 @@ theorem no_original_data_at_scale (H B : Submodule K X) (hB : IsCompl B (fineSpa
     (hdis : (S : Set X).PairwiseDisjoint piece)
     (hsize : ∀ i ∈ S, 2 * m ≤ (piece i).card)
     (hlarge : ∀ i ∈ S, ∀ x ∈ piece i, 2 * s ≤ ‖FourierRemoval.fourier A (ambientChar x)‖)
-    (hsparse : ∀ W : Submodule K X, (S.filter (· ∈ W)).card ≤ finrank K W * L)
+    (hsparse : ∀ W : Submodule K X, H ≤ W → finrank K W ≤ d + d + finrank K H →
+      (S.filter (· ∈ W)).card ≤ finrank K W * L)
     (hlabel : ∀ i ∈ S, ∀ x ∈ piece i, H.mkQ x = H.mkQ i)
     (hno : ∀ N : Submodule K X, finrank K (X ⧸ N) ≤ budget → ∀ x,
       affineDensity A N x ≤ QuotientDensityCeiling.density A *
@@ -65,6 +66,8 @@ theorem no_original_data_at_scale (H B : Submodule K X) (hB : IsCompl B (fineSpa
   have hu₁ : 1 ≤ u := by linarith
   have pp (n : ℤ) : 0 < p u n := zpow_pos hu₀ _
   have hρ : 0 < ρ := (pp (-289)).trans_le hρlo
+  have hdpos : 0 < d := by
+    exact_mod_cast ((div_pos (pp 192) (by norm_num)).trans_le hdlo)
   have hm₀ : 0 < m := by exact_mod_cast (pp 287).trans_le hm
   have hs₀ : 0 < s := (mul_pos hρ (pp (-289))).trans_le hs
   have ht : 4 ≤ t := by
@@ -90,7 +93,7 @@ theorem no_original_data_at_scale (H B : Submodule K X) (hB : IsCompl B (fineSpa
     (Nat.le_floor (by simpa only [Nat.cast_add] using hbd)).trans hbudget
   refine CutoffSamePoolGap.no_data_at_cutoff (I := I) H B hB A S piece d m L budget
     (s := s) (t := t) (b := b) (τ := τ) (η := η) (q := q)
-    ht (by simpa only [ht4] using hdhi) hm₀ hL hs₀ hb hbHalf hτ hη hq hb1' hbd'
+    ht (by simpa only [ht4] using hdhi) hm₀ hdpos hL hs₀ hb hbHalf hτ hη hq hb1' hbd'
     hdis hsize hlarge hsparse hlabel ?_ hno hρ hhi ?_ ?_ ?_ ?_
   · simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ht7, deletionBudget]
     linarith only [hr]

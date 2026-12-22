@@ -16,13 +16,14 @@ set_option maxHeartbeats 1200000 in
 theorem sampling_margin (H : Submodule K E) (A : Finset G)
     (loc : G → U) (R : Finset U) (χ : E ↪ AddChar G ℂ)
     (I : Finset E) (piece : E → Finset E) (m L d : ℕ)
-    {s δ t : ℝ} (ht : 0 < t) (hL : 0 < L) (hs : 0 < s) (hmpos : 0 < m)
+    {s δ t : ℝ} (ht : 0 < t) (hL : 0 < L) (hs : 0 < s) (hmpos : 0 < m) (hdpos : 0 < d)
     (hmass : OriginalFiberDeficit.originalDensity
       (BadFiberSpectralSurvival.removed A loc R) ≤ δ)
     (hdis : (I : Set E).PairwiseDisjoint piece)
     (hsize : ∀ i ∈ I, 2 * m ≤ (piece i).card)
     (hlarge : ∀ i ∈ I, ∀ x ∈ piece i, 2 * s ≤ ‖FourierRemoval.fourier A (χ x)‖)
-    (hsparse : ∀ W : Submodule K E, (I.filter (· ∈ W)).card ≤ finrank K W * L)
+    (hsparse : ∀ W : Submodule K E, H ≤ W → finrank K W ≤ d + d + finrank K H →
+      (I.filter (· ∈ W)).card ≤ finrank K W * L)
     (hroom : ((((finrank K H + 1) * L : ℕ) : ℝ) *
       ((d : ℝ) + 1 + (((d + d + finrank K H) * L : ℕ) : ℝ) * t ^ 7) ≤
       (I.card : ℝ) - δ / ((m : ℝ) * s ^ 2) - ((finrank K H * L : ℕ) : ℝ))) :
@@ -39,7 +40,7 @@ theorem sampling_margin (H : Submodule K E) (A : Finset G)
           s < ‖FourierRemoval.fourier (BadFiberSpectralSurvival.retained A loc R) (χ x)‖ := by
   obtain ⟨J, hJ, hpool, hcap, hwitness⟩ :=
     SurvivingQuotientPool.pool_after_deletion H A loc R χ I piece m L d
-      hs hmpos hmass hdis hsize hlarge hsparse
+      hs hmpos hdpos hmass hdis hsize hlarge hsparse
   let Q := QuotientOffsetPool.pool H.mkQ J
   let C := (d + d + finrank K H) * L
   let B := (finrank K H + 1) * L

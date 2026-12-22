@@ -48,7 +48,7 @@ structure Conclusion (A : Finset X) (C f : ℝ) where
   offset_count : ∀ i ∈ labels, Ddim / (C * Real.rpow Ddim f) ≤ ((offsets i).card : ℝ)
   disjoint : (labels : Set X).PairwiseDisjoint (fun i => translate i (offsets i))
   in_spectrum : ∀ i ∈ labels, ∀ x ∈ translate i (offsets i), x ∈ spectrum A C
-  sparse : ∀ W : Submodule K X, finrank K ↥(W ⊔ H : Submodule K X) ≤ ⌊Ddim / 2⌋₊ →
+  sparse : ∀ W : Submodule K X, H ≤ W → finrank K W ≤ ⌊Ddim / 2⌋₊ →
     ((labels.filter (· ∈ W)).card : ℝ) ≤
       (finrank K W : ℝ) * (C * Real.rpow Ddim f)
 
@@ -130,24 +130,6 @@ theorem unrestricted_at_source_scale (S : Finset X) {v C f : ℝ}
   have hpos : 0 < Ddim := by rw [← hN]; exact pow_pos hv₀ _
   exact unrestricted_sparsity_impossible S hpos hL hgap hcount hs
 
-/-- The rounded two-draw preimages fit the same finite dimension
-limit used for the source sparsity estimate. -/
-theorem draw_rank_fits {v : ℝ} {h d : ℕ} (hv : 4 ≤ v)
-    (hh : (h : ℝ) ≤ v ^ 2) (hd : (d : ℝ) ≤ v ^ 384) :
-    d + d + h ≤ ⌊v ^ 576 / 2⌋₊ := by
-  have hv1 : 1 ≤ v := by linarith
-  have hsq : 6 ≤ v ^ 2 := by nlinarith only [hv, mul_nonneg (sub_nonneg.mpr hv) (show 0 ≤ v + 4 by linarith)]
-  have h192 : (6 : ℝ) ≤ v ^ 192 := hsq.trans (pow_le_pow_right₀ hv1 (by norm_num))
-  have hv2 : v ^ 2 ≤ v ^ 384 := pow_le_pow_right₀ hv1 (by norm_num)
-  have hv0 : 0 ≤ v ^ 384 := pow_nonneg (by linarith) _
-  have hbig : 6 * v ^ 384 ≤ v ^ 576 := by
-    calc
-      6 * v ^ 384 ≤ v ^ 192 * v ^ 384 := mul_le_mul_of_nonneg_right h192 hv0
-      _ = v ^ 576 := (pow_add v 192 384).symm
-  apply Nat.le_floor
-  push_cast
-  linarith only [hh, hd, hv2, hbig]
-
 /-- A subset of the translated-piece labels (in particular the
 surviving labels after deletion) satisfies the local sampler inputs. -/
 theorem Conclusion.local_draw_pool {A : Finset X} {C f : ℝ} (T : Conclusion A C f)
@@ -161,17 +143,35 @@ theorem Conclusion.local_draw_pool {A : Finset X} {C f : ℝ} (T : Conclusion A 
         (Q.filter (· ∈ W)).card ≤ (d + d + h) * L := by
   apply RankBoundedOffsetPool.quotient_for_draws T.H J _ d hd
   intro U hHU hU
-  have hcut : finrank K ↥(U ⊔ T.H : Submodule K X) ≤ ⌊Ddim / 2⌋₊ := by
-    rw [sup_eq_left.mpr hHU]
-    exact hU.trans hr
   exact (Finset.card_le_card (Finset.filter_subset_filter (· ∈ U) hJ)).trans
-    (SourceScaleRounding.rounded_sparsity (T.sparse U hcut))
+    (SourceScaleRounding.rounded_sparsity (T.sparse U hHU (hU.trans hr)))
 
+set_option maxHeartbeats 2200000 in
+/-- Conditional on the source spectrum structure, the rank-local cutoff
+rules out the large set with no strong increments. -/
+theorem Conclusion.contradicts_cutoff {A : Finset X} {v C e f : ℝ}
+    (T : Conclusion A C f)
+    (hN : v ^ 576 = Ddim) (hv200 : 200 ≤ v ^ 2)
+    (hC : 1 ≤ C) (hvC : 4 * C ^ 2 ≤ v) (he : e ≤ 1 / 576) (hf : f ≤ 1 / 576)
+    (hlo : LargeAt A C e) (hhi : dens A ≤ C / Ddim)
+    (hno : NoStrongIncrements A) : False := by
+  obtain ⟨B, hB⟩ := FrequencyAnnihilator.has_splitting T.H
+  let : Fintype B := Fintype.ofFinite B
+  let : Fintype (fineSpace T.H) := Fintype.ofFinite _
+  let : Fintype (X ⧸ T.H) := Fintype.ofFinite _
+  refine SourceExponentContradiction.no_data_at_small_exponents T.H B hB
+    A T.labels (fun i => translate i (T.offsets i))
+    hN hv200 hC hvC he hf hlo hhi T.rank_bound T.label_count
+    T.disjoint (fun _ hi => T.piece_count hi)
+    (fun i hi x hx => (T.in_spectrum i hi x hx).2) ?_
+    (fun _ hi _ hx => T.label_eq hi hx) hno
+  exact T.sparse
+
+#print axioms Conclusion.contradicts_cutoff
 #print axioms Conclusion.piece_count
 #print axioms Conclusion.label_eq
 #print axioms unrestricted_sparsity_impossible
 #print axioms unrestricted_at_source_scale
-#print axioms draw_rank_fits
 #print axioms Conclusion.local_draw_pool
 end
 end PaperSpectrumStructure

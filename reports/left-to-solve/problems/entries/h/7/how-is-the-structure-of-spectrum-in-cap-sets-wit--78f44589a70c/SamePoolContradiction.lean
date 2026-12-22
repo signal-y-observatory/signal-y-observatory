@@ -62,13 +62,14 @@ theorem no_shared_data (H B : Submodule K X) (hB : IsCompl B (fineSpace H))
     [Fintype B] [Fintype (fineSpace H)] [Fintype (X ⧸ H)]
     (A : Finset X) (R : Finset B) (S : Finset X) (piece : X → Finset X)
     (d m L budget : ℕ) {s δ t b hi τ η q : ℝ}
-    (ht : 4 ≤ t) (hd : (d : ℝ) ≤ t ^ 4) (hm : 0 < m) (hL : 0 < L) (hs : 0 < s)
+    (ht : 4 ≤ t) (hd : (d : ℝ) ≤ t ^ 4) (hm : 0 < m) (hdpos : 0 < d) (hL : 0 < L) (hs : 0 < s)
     (hb : 0 ≤ b) (hhi : 0 ≤ hi) (hτ : 0 ≤ τ) (hη : 0 ≤ η) (hq : 0 < q)
     (hbudget₁ : finrank K H + 1 ≤ budget) (hbudget : finrank K H + d ≤ budget)
     (hdis : (S : Set X).PairwiseDisjoint piece)
     (hsize : ∀ i ∈ S, 2 * m ≤ (piece i).card)
     (hlarge : ∀ i ∈ S, ∀ x ∈ piece i, 2 * s ≤ ‖FourierRemoval.fourier A (ambientChar x)‖)
-    (hsparse : ∀ W : Submodule K X, (S.filter (· ∈ W)).card ≤ finrank K W * L)
+    (hsparse : ∀ W : Submodule K X, H ≤ W → finrank K W ≤ d + d + finrank K H →
+      (S.filter (· ∈ W)).card ≤ finrank K W * L)
     (hlabel : ∀ i ∈ S, ∀ x ∈ piece i, H.mkQ x = H.mkQ i)
     (hmass : OriginalFiberDeficit.originalDensity
       (BadFiberSpectralSurvival.removed A (coarseAt H B hB) R) ≤ δ)
@@ -98,7 +99,7 @@ theorem no_shared_data (H B : Submodule K X) (hB : IsCompl B (fineSpace H))
   have ht₀ : 0 < t := by linarith
   obtain ⟨J, _, hdJ, hp, hS, _, r, _, hdraw⟩ :=
     SurvivingDrawWitnesses.draws_after_deletion H A (coarseAt H B hB) R ambientChar S piece m L d
-      ht₀ hL hs hm hmass hdis hsize hlarge hsparse hlabel hroom
+      ht₀ hL hs hm hdpos hmass hdis hsize hlarge hsparse hlabel hroom
   let Q := QuotientOffsetPool.pool H.mkQ J
   let Ω : Finset (X ⧸ H) := Finset.univ.erase 0
   let F := retained H B hB A R
