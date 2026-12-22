@@ -107,8 +107,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SurvivingDrawLower.lean](SurvivingDrawLower.lean) transfers the dm surviving witnesses per supported draw into a lower bound on the same ordered-pair payoff as the upper bound. The fine/coarse frequency chart must preserve the coefficients and include their nonzero quotient labels in the payoff set. For normalized threshold q and good-fiber fraction η, the margin dm·s² ≥ q·hi + η(C−q·hi) yields the expected average lower bound (ηq)². The retained density floor, density ceiling hi, empty discarded fibers, and raw energy ceiling C on supported spans are inputs. The upper comparison separately needs the per-frequency and self-pair caps.
 
+[SupportedSpanCeiling.lean](SupportedSpanCeiling.lean) transfers an absolute affine-subfiber density ceiling M to selected nonzero Fourier energy at most μ(M−μ), using the actual retained fiber density μ. A supported draw spans at most d dimensions. If the original density is ρ, the retained density lies between ρ(1−b) and hi, and the original subfiber ceiling at rank k is ρ(1+(h+k)τ), the uniform raw cap is hi·ρ·((h+d)τ+b). Empty discarded fibers contribute zero. The quotient character chart and the original affine-subfiber density ceiling are explicit inputs, as in the route through [Bateman–Katz Proposition 3.3](https://arxiv.org/pdf/1101.5851#page=10) and [Section 8](https://arxiv.org/pdf/1101.5851#page=35).
+
 ## Next checkpoint
 
-Check the original fiber estimates against the payoff bounds, starting with the raw energy ceiling on supported spans.
+Construct the quotient for a sampled span from its annihilator and verify the exact ambient codimension of its subfibers.
 
 Nothing submitted to Left to Solve.
