@@ -141,8 +141,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [SmallSubspaceSpectrum.lean](SmallSubspaceSpectrum.lean) checks the quantitative form of Proposition 3.3. If a frequency subspace W has rank d within the original budget, its annihilator has codimension d. The original affine ceilings on those cosets give nonzero Fourier energy at most rho^2 d tau. At threshold rho^2/C the number of modes is at most d C^2 tau/rho^2. Here rho is the original density and tau is the original increment slope (20/N in the paper). The count does not construct the spectrum pieces.
 
+[LocalLabelSpectrum.lean](LocalLabelSpectrum.lean) combines the two counts without assuming label sparsity. If the magnitude threshold is rho^2/Cs, the density lower bound is 1/(Cd N N^e), and each piece has at least N/(Cp N^f) points, slope 20/N gives a per-rank label multiplier 20 Cs^2 Cd^2 Cp N^(f+2e). This keeps the threshold constant apart from the piece-size and density constants. It does not construct the disjoint pieces.
+
 ## Next checkpoint
 
-Combine the spectrum count with the checked disjoint-piece count. Track the density lower bound and piece-size loss in the cutoff multiplier.
+Feed the explicit multiplier into the cutoff at a widened exponent and constant, keeping the original spectrum threshold for the piece witnesses.
 
 Nothing submitted to Left to Solve.
