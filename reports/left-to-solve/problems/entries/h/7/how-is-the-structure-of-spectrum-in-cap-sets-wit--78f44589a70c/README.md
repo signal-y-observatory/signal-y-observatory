@@ -115,8 +115,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [OriginalPointwiseFourier.lean](OriginalPointwiseFourier.lean) verifies that a single nonzero quotient frequency cuts each fiber into exactly three parallel slices. Its phases sum to zero, so subtracting the same slice ceiling M leaves the coefficient unchanged and gives magnitude at most M−μ, where μ is the retained density. The original affine density hypothesis gives the explicit bound ρ·((h+1)τ+b), for loss b, increment slope τ, and h+1 within the original codimension budget. This is a bound on the raw coefficient, before squaring or normalizing the payoff.
 
+[OriginalNormalizedUpper.lean](OriginalNormalizedUpper.lean) puts the original-data coefficient and span estimates on the same normalized payoff. Write γ=(h+1)τ+b and ζ=(h+d)τ+b. When retained densities are between ρ/2 and hi≤1/2, the averaged single-frequency weight is at most 4ργ² and the self-pair payoff of a supported draw is at most 4hiζ. Discarded fibers contribute zero but remain in the denominator. The explicit margins 4ργ²≤t⁻¹⁷ and 4hiζ≤M/t²⁰ give the two required upper scales, keeping the diagonal term divided by the family size M. The margins are not assumed to follow from the checked geometry alone.
+
 ## Next checkpoint
 
-Normalize the pointwise and sampled-span energy caps by the retained-fiber nonzero mass, and verify the resulting upper-bound margins.
+Put the lower and upper estimates into one finite contradiction on the surviving draw pool, and list the source margins still needed.
 
 Nothing submitted to Left to Solve.
