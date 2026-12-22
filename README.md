@@ -44,7 +44,6 @@ One word suffices when the record already holds the remainder. The original requ
 
 ## Proofs and examples
 
-- **Proof area:** [Browse the proof record by shape](proofs/README.md).
 - **Basic checks:** [common shift](#example), [ternary recovery](tools/proof-view/LAYER-EVIDENCE.md), then [discrete balls](BALL-GRAPH.md).
 - **Cage models:** [C₆₀ and related cages](EXAMPLES.md#cage-models).
 - **Root systems and unfolding:** [E₈, H₄, the 24-cell, and a Hurwitz shell](EXAMPLES.md#root-systems-and-unfolding).
@@ -81,6 +80,8 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 [Left to Solve](https://lefttosolve.com/) lists math problems: some need a proof, some need a faithful Lean statement, and some are known results that still need a checked proof.
 
 [Browse all 49,602 tracking pages](reports/left-to-solve/problems/README.md) or [open the map by affine structure](reports/left-to-solve/PROBLEMS.md). Each problem keeps its original question, checked work, and next step. The [working record](reports/left-to-solve/README.md) explains how that evidence is tracked.
+
+[Left to Solve proofs by shape](proofs/LEFT-TO-SOLVE.md) shows what Lean checked and what remains open. The [full proof area](proofs/README.md) also includes work outside the catalog.
 
 **Eventuality: nothing left to solve.** A checkpoint published here is not a submission to Left to Solve.
 
