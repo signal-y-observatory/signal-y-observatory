@@ -139,8 +139,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [LocalSpectrumPacking.lean](LocalSpectrumPacking.lean) checks the rank-local label count. In a small subspace W containing H, each label in W contributes its entire translated piece to the spectrum in W. Disjointness lets Lean count each spectrum point once. If each piece has at least m points and the local spectrum count is at most rank(W) times B, there are at most rank(W) times B/m labels. A cutoff multiplier L works whenever B <= Lm. Proposition 3.3's spectrum bound and the existence of the pieces are still inputs.
 
+[SmallSubspaceSpectrum.lean](SmallSubspaceSpectrum.lean) checks the quantitative form of Proposition 3.3. If a frequency subspace W has rank d within the original budget, its annihilator has codimension d. The original affine ceilings on those cosets give nonzero Fourier energy at most rho^2 d tau. At threshold rho^2/C the number of modes is at most d C^2 tau/rho^2. Here rho is the original density and tau is the original increment slope (20/N in the paper). The count does not construct the spectrum pieces.
+
 ## Next checkpoint
 
-Prove the small-subspace Fourier energy estimate from the original no-strong-increment ceiling, then turn that energy bound into the spectrum count in Proposition 3.3.
+Combine the spectrum count with the checked disjoint-piece count. Track the density lower bound and piece-size loss in the cutoff multiplier.
 
 Nothing submitted to Left to Solve.
