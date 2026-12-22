@@ -129,8 +129,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [OriginalScaleContradiction.lean](OriginalScaleContradiction.lean) combines the scale estimates and the cutoff contradiction. It rules out original data satisfying the explicit envelopes, the disjoint spectrum-piece hypotheses, and the affine no-increment ceiling. The codimension check uses the integer part of N/2, so the theorem does not require N to be even. The size, rank, coefficient and sparsity estimates for the original spectrum have not yet been derived in Lean from the source cap-set hypotheses.
 
+[SourceScaleRounding.lean](SourceScaleRounding.lean) keeps the source constants explicit and shows how to round the size and sparsity parameters without losing the two factors of two. It also converts the spectrum threshold proportional to density squared into the required density-relative threshold. The estimates still start from the paper’s density and spectrum hypotheses; the existence of those spectrum pieces has not been formalized.
+
 ## Next checkpoint
 
-Match the density and spectrum estimates in the source to the explicit envelopes, including the fixed constants and integer rounding.
+Instantiate the cutoff theorem with the rounded parameters and derive the explicit power bounds from the small exponents in the paper.
 
 Nothing submitted to Left to Solve.
