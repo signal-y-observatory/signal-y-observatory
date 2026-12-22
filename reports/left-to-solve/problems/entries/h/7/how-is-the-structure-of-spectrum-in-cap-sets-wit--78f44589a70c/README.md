@@ -125,8 +125,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales with the finite margins. [PaperScaleMargins.lean](PaperScaleMargins.lean) checks the numerical comparisons for the deletion and sampling room, codimension and density ceilings, lower energy, and both upper bounds. These are checks on explicit padded power envelopes, not a claim that the source theorem has supplied them.
 
+[ScaleEnvelopeBridge.lean](ScaleEnvelopeBridge.lean) derives the explicit numerical margins in the scale audit from the listed source envelopes. It checks the deletion charge, sampling room, original codimension budget, retained density ceiling, lower energy and payoff, and both upper caps with the family-size divisor. The remaining source work is to supply the affine increment ceiling, density bounds, and the size, threshold and sparsity envelopes for the disjoint pieces from the paper’s qualitative estimates.
+
 ## Next checkpoint
 
-Connect the explicit source envelopes to the padded power bounds in Lean, then identify exactly what must be imported from the source structure theorem.
+Feed the checked numerical margins into the cutoff contradiction and audit exactly which input envelopes still depend on the source structure theorem.
 
 Nothing submitted to Left to Solve.
