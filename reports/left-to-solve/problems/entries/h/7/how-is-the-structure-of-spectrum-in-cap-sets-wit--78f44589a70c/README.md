@@ -127,8 +127,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [ScaleEnvelopeBridge.lean](ScaleEnvelopeBridge.lean) derives the explicit numerical margins in the scale audit from the listed source envelopes. It checks the deletion charge, sampling room, original codimension budget, retained density ceiling, lower energy and payoff, and both upper caps with the family-size divisor. The remaining source work is to supply the affine increment ceiling, density bounds, and the size, threshold and sparsity envelopes for the disjoint pieces from the paper’s qualitative estimates.
 
+[OriginalScaleContradiction.lean](OriginalScaleContradiction.lean) combines the scale estimates and the cutoff contradiction. It rules out original data satisfying the explicit envelopes, the disjoint spectrum-piece hypotheses, and the affine no-increment ceiling. The codimension check uses the integer part of N/2, so the theorem does not require N to be even. The size, rank, coefficient and sparsity estimates for the original spectrum have not yet been derived in Lean from the source cap-set hypotheses.
+
 ## Next checkpoint
 
-Feed the checked numerical margins into the cutoff contradiction and audit exactly which input envelopes still depend on the source structure theorem.
+Match the density and spectrum estimates in the source to the explicit envelopes, including the fixed constants and integer rounding.
 
 Nothing submitted to Left to Solve.

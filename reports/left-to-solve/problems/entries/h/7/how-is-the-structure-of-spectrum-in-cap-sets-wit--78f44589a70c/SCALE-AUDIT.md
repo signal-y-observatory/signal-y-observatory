@@ -21,3 +21,11 @@ These envelopes leave room for fixed constants in asymptotic estimates when the 
 - **Upper payoff.** The pointwise cap 4ργ² is at most 6724u^−847≤t^−17. The self-pair contribution 4hiζ/M is at most 328u^−1151≤t^−20. These are different bounds; the second includes the family-size divisor.
 
 [PaperScaleMargins.lean](PaperScaleMargins.lean) checks the finite numerical comparisons in these rows. [ScaleEnvelopeBridge.lean](ScaleEnvelopeBridge.lean) now checks the transfer from the original table to the padded power estimates and finite margins. No full formalization of Theorem 7.1 or of the paper’s cap-set proof is claimed.
+
+## What still comes from the paper
+
+[OriginalScaleContradiction.lean](OriginalScaleContradiction.lean) feeds the checked margins into the same-pool contradiction. It does not need additional assumptions about the retained fibers, surviving pool, or the normalized payoff. The codimension bound uses floor(N/2), including when N is odd.
+
+- [Definition 1.3 and Theorem 1.4](https://arxiv.org/pdf/1101.5851#page=2) supply the setup: the affine no-increment ceiling at slope 20/N and the density regime under consideration. The exact two-sided density envelope still needs a Lean derivation.
+- [Theorem 7.1](https://arxiv.org/pdf/1101.5851#page=30) supplies the shape of the input: a frequency subspace, many disjoint translated pieces of the spectrum, and a bound on labels in each subspace. [Definition 3.1](https://arxiv.org/pdf/1101.5851#page=9) and [Section 8](https://arxiv.org/pdf/1101.5851#page=33) connect membership in the spectrum to the coefficient threshold. These estimates have not been converted in Lean to the explicit envelopes, including the factors of two in the size and magnitude thresholds.
+- The draw size and family size are parameters of the proof, not properties of the cap set. Their integer choices at the audited scales are separate from the structure theorem.
