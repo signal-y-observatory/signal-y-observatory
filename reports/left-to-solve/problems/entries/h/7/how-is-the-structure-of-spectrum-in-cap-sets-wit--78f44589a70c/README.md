@@ -117,8 +117,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [OriginalNormalizedUpper.lean](OriginalNormalizedUpper.lean) puts the original-data coefficient and span estimates on the same normalized payoff. Write γ=(h+1)τ+b and ζ=(h+d)τ+b. When retained densities are between ρ/2 and hi≤1/2, the averaged single-frequency weight is at most 4ργ² and the self-pair payoff of a supported draw is at most 4hiζ. Discarded fibers contribute zero but remain in the denominator. The explicit margins 4ργ²≤t⁻¹⁷ and 4hiζ≤M/t²⁰ give the two required upper scales, keeping the diagonal term divided by the family size M. The margins are not assumed to follow from the checked geometry alone.
 
+[SamePoolContradiction.lean](SamePoolContradiction.lean) chooses one surviving offset pool and uses it for both the supported Fourier witnesses and the upper comparison. It matches the retained ambient coefficients to the charted fibers and applies the same normalization and ordered-pair payoff on both sides, including the diagonal. The finite comparison is a contradiction under the stated inputs. The remaining original-data inputs are the source pieces and sparsity, the density window and deleted mass, the codimension budget and original increment bound, and the finite margins for pool size, lower energy and the two upper scales. This does not formalize Theorem 7.1 or verify that its asymptotic parameters meet every finite margin.
+
 ## Next checkpoint
 
-Put the lower and upper estimates into one finite contradiction on the surviving draw pool, and list the source margins still needed.
+Use the original affine increment ceiling to derive the retained density window and deletion budget for one explicit cutoff, so they do not need separate assumptions.
 
 Nothing submitted to Left to Solve.

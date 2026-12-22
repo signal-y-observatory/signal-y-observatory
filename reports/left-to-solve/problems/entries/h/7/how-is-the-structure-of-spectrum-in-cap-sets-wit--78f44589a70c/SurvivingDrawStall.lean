@@ -30,6 +30,9 @@ theorem stall_after_deletion (H : Submodule K E) (A : Finset G)
     ∃ J ⊆ I,
       let Q := QuotientOffsetPool.pool H.mkQ J
       d < Q.card ∧
+      (((d + d + finrank K H) * L : ℕ) : ℝ) / ((Q.card - d : ℕ) : ℝ) ≤ 1 / t ^ 7 ∧
+      (∀ W : Submodule K (E ⧸ H), finrank K W ≤ d + d →
+        (Q.filter (· ∈ W)).card ≤ (d + d + finrank K H) * L) ∧
       (∀ st : State K (E ⧸ H), st.used ⊆ Q → st.used.card ≤ d →
         finrank K st.accumulated ≤ d + d →
         ∑ x ∈ SpanRankStep.stalled st.accumulated Q st.used, weight Q st x ≤ 1 / t ^ 7) ∧
@@ -42,7 +45,7 @@ theorem stall_after_deletion (H : Submodule K E) (A : Finset G)
       ht hL hs hmpos hmass hdis hsize hlarge hsparse hroom
   let Q := QuotientOffsetPool.pool H.mkQ J
   let C := (d + d + finrank K H) * L
-  refine ⟨J, hJ, hd, ?_, hwitness⟩
+  refine ⟨J, hJ, hd, hratio, hcap, ?_, hwitness⟩
   intro st hu hused hrank
   have hd' : d < Q.card := hd
   have hpos : (0 : ℝ) < (Q.card - d : ℕ) := by

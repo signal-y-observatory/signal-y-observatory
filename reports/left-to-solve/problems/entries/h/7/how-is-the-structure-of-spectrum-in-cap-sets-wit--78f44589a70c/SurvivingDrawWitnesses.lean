@@ -31,6 +31,9 @@ theorem draws_after_deletion (H : Submodule K E) (A : Finset G)
     ∃ J ⊆ I,
       let Q := QuotientOffsetPool.pool H.mkQ J
       d < Q.card ∧
+      (((d + d + finrank K H) * L : ℕ) : ℝ) / ((Q.card - d : ℕ) : ℝ) ≤ 1 / t ^ 7 ∧
+      (∀ W : Submodule K (E ⧸ H), finrank K W ≤ d + d →
+        (Q.filter (· ∈ W)).card ≤ (d + d + finrank K H) * L) ∧
       (∀ st : State K (E ⧸ H), st.used ⊆ Q → st.used.card ≤ d →
         finrank K st.accumulated ≤ d + d →
         ∑ x ∈ SpanRankStep.stalled st.accumulated Q st.used, weight Q st x ≤ 1 / t ^ 7) ∧
@@ -42,7 +45,7 @@ theorem draws_after_deletion (H : Submodule K E) (A : Finset G)
             s < ‖FourierRemoval.fourier (BadFiberSpectralSurvival.retained A loc R) (χ x)‖ ∧
             H.mkQ x ≠ 0 ∧ H.mkQ x ∈ Submodule.span K (D : Set (E ⧸ H)) ∧
             ∃ q ∈ D, H.mkQ x = q ∧ x ∈ piece (r q) := by
-  obtain ⟨J, hJ, hd, hstall, hwitness⟩ :=
+  obtain ⟨J, hJ, hd, hratio, hcap, hstall, hwitness⟩ :=
     SurvivingDrawStall.stall_after_deletion H A loc R χ I piece m L d
       ht hL hs hmpos hmass hdis hsize hlarge hsparse hroom
   let Q := QuotientOffsetPool.pool H.mkQ J
@@ -58,7 +61,7 @@ theorem draws_after_deletion (H : Submodule K E) (A : Finset G)
       m ≤ (survived (r q)).card ∧ ∀ x ∈ survived (r q),
         s < ‖FourierRemoval.fourier (BadFiberSpectralSurvival.retained A loc R) (χ x)‖ := by
     simpa only [r, dif_pos hq] using (lift q hq).choose_spec
-  refine ⟨J, hJ, hd, hstall, r, fun q hq => ⟨(hr q hq).1, (hr q hq).2.1⟩, ?_⟩
+  refine ⟨J, hJ, hd, hratio, hcap, hstall, r, fun q hq => ⟨(hr q hq).1, (hr q hq).2.1⟩, ?_⟩
   intro D hD
   obtain ⟨hsub, hc⟩ := QuotientDrawWitnesses.support Q D d hD
   have hprojection (q : E ⧸ H) (hq : q ∈ D) (x : E) (hx : x ∈ survived (r q)) :
