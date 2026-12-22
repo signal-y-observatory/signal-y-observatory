@@ -97,6 +97,7 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`SampledSpanFamily.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SampledSpanFamily.lean)
 - [`SampledSpanQuotient.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SampledSpanQuotient.lean)
 - [`ScaleEnvelopeBridge.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/ScaleEnvelopeBridge.lean)
+- [`SmallDifferenceSpan.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SmallDifferenceSpan.lean)
 - [`SmallStallBudget.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SmallStallBudget.lean)
 - [`SmallSubspaceSpectrum.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SmallSubspaceSpectrum.lean)
 - [`SourceExponentContradiction.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SourceExponentContradiction.lean)
