@@ -1,7 +1,5 @@
 # Proof-first architecture for recoverable observation
 
-[Proof area](proofs/README.md): follow the checked work by shape.
-
 A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.
 
 A climbing harness does not select the next hold. If a hold will not bear weight, return to the last secure point and try another route. The destination remains fixed. An unsupported route is not recorded as supported.
@@ -46,6 +44,7 @@ One word suffices when the record already holds the remainder. The original requ
 
 ## Proofs and examples
 
+- **Proof area:** [Browse the proof record by shape](proofs/README.md).
 - **Basic checks:** [common shift](#example), [ternary recovery](tools/proof-view/LAYER-EVIDENCE.md), then [discrete balls](BALL-GRAPH.md).
 - **Cage models:** [C₆₀ and related cages](EXAMPLES.md#cage-models).
 - **Root systems and unfolding:** [E₈, H₄, the 24-cell, and a Hurwitz shell](EXAMPLES.md#root-systems-and-unfolding).
