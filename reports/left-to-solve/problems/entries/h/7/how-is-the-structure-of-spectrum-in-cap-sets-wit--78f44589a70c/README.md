@@ -105,8 +105,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SurvivingDrawWitnesses.lean](SurvivingDrawWitnesses.lean) uses one surviving pool for both sides of the argument. Fix one source piece for each nonzero offset before sampling. Every draw of positive probability returns d distinct offsets and supplies at least dm distinct original frequencies still above s. Each frequency has a nonzero quotient label in the sampled span and retains its exact source piece. This uses the hypothesis that a piece lies in its recorded quotient class; it does not derive the source estimates.
 
+[SurvivingDrawLower.lean](SurvivingDrawLower.lean) transfers the dm surviving witnesses per supported draw into a lower bound on the same ordered-pair payoff as the upper bound. The fine/coarse frequency chart must preserve the coefficients and include their nonzero quotient labels in the payoff set. For normalized threshold q and good-fiber fraction η, the margin dm·s² ≥ q·hi + η(C−q·hi) yields the expected average lower bound (ηq)². The retained density floor, density ceiling hi, empty discarded fibers, and raw energy ceiling C on supported spans are inputs. The upper comparison separately needs the per-frequency and self-pair caps.
+
 ## Next checkpoint
 
-Use the retained Fourier witnesses to derive the lower bound on the same draw law, and identify which original fiber estimates are still required.
+Check the original fiber estimates against the payoff bounds, starting with the raw energy ceiling on supported spans.
 
 Nothing submitted to Left to Solve.
