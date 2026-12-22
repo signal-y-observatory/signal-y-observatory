@@ -71,6 +71,7 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`FrequencyAnnihilator.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/FrequencyAnnihilator.lean)
 - [`LocalLabelSpectrum.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/LocalLabelSpectrum.lean)
 - [`LocalSpectrumPacking.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/LocalSpectrumPacking.lean)
+- [NearDisjointSource.lean](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/NearDisjointSource.lean)
 - [`NestedFiberVariance.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/NestedFiberVariance.lean)
 - [`OffsetPoolBudget.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/OffsetPoolBudget.lean)
 - [`MixedEnergyGraph.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/MixedEnergyGraph.lean)
