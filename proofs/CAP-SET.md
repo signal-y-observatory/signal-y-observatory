@@ -39,7 +39,9 @@ Each supported draw of the surviving offsets carries many distinct large coeffic
 | Rank-local sampling and active relations | [SpectrumRelationSampling](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumRelationSampling.lean) | Original spanning bases give geometric nullity tails; exact inclusion counts yield the global distinct active-relation bound. |
 | Reassemble the full even energy | [FullSpectrumMoment](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/FullSpectrumMoment.lean) | Active and canceled addresses are counted jointly; every original tuple position is recovered and the full moment has an explicit bound. |
 | Recover original Fourier moment | [SpectrumFourierMoment](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumFourierMoment.lean) | Every signed tuple recovers both ordered halves; the full Fourier moment equals the ambient cardinality times the exact collision count. |
+| Interpolate moments | [MomentInterpolation](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/MomentInterpolation.lean) | Exact eighth-moment bound from log convexity and cancellation of ambient cardinality. |
+| Substitute original scales | [NonSmoothingScale](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/NonSmoothingScale.lean) | Conditional E8 bound at exponent 15+30 epsilon, with explicit integer moment order and counting gates. |
 
-**Open.** Interpolate to E8 and derive original source scales and blocks.
+**Open.** Construct the integer sampling parameters and derive original spectrum and block inputs.
 
 [Problem report](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/README.md) · [Scale audit](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SCALE-AUDIT.md)

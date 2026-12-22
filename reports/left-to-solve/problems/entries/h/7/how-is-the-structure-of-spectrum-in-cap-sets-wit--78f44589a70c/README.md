@@ -187,8 +187,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [SpectrumFourierMoment.lean](SpectrumFourierMoment.lean) splits the signed tuple bijectively into its two original ordered halves, with every repeat retained. The zero signed displacement is exactly equality of their sums. Character orthogonality then gives the exact full even Fourier moment: sum over characters of the unnormalized Fourier magnitude to the power 2m equals the ambient group cardinality times the number of ordered m-sum collisions. Lean also checks that the plus/minus scalar weights in the full-tuple filter give exactly these collisions. This connects the counted relation to the original Fourier moment, without sparsity or cap-set assumptions. Interpolation and original source scales remain.
 
+[MomentInterpolation.lean](MomentInterpolation.lean) derives the eighth-moment interpolation by log convexity, using the exact Fourier moment and canceling the same ambient cardinality: for m>=4, E8^(m-1) <= |P|^(m-4) E_(2m)^3. [NonSmoothingScale.lean](NonSmoothingScale.lean) connects the checked full-tuple counting bound to this inequality. With |P| <= CM N^(3+3 epsilon), Q <= q N^(2+4 epsilon), and all sample size, rank-local sparsity and canceled-address gates, the result is E8 <= K N^(15+30 epsilon) for an explicitly fixed moment order m and constant K. The finite exponent margin is 3+6 epsilon <= 3 epsilon (m-4); Lean proves such an order exists for positive epsilon. The original source spectrum bounds and construction of the integer sampling parameters are still required.
+
 ## Next checkpoint
 
-Interpolate the checked full Fourier moments down to E8 and substitute the original spectrum cardinality and rank-local sampling scales.
+Construct the integer sampling size and coefficient envelope from the source spectrum size and rank-local sparsity scales. Verify rounding, the sample-size margin, and the remaining original spectrum and block inputs.
 
 Nothing submitted to Left to Solve.

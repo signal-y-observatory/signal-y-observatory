@@ -45,7 +45,7 @@ One word suffices when the record already holds the remainder. The original requ
 ## Proofs and examples
 
 - **Basic checks:** [common shift](#example), [ternary recovery](tools/proof-view/LAYER-EVIDENCE.md), then [discrete balls](BALL-GRAPH.md).
-- **Cage models:** [C₆₀ and related cages](EXAMPLES.md#cage-models).
+- **Cage models:** [cage families by affine operation](CAGE-FAMILIES.md), from classical fullerenes to generalized, theoretical, and degree/girth cages. [Lean-checked examples](EXAMPLES.md#cage-models) are listed separately from families awaiting verification.
 - **Root systems and unfolding:** [E₈, H₄, the 24-cell, and a Hurwitz shell](EXAMPLES.md#root-systems-and-unfolding).
 - **Broadcast channels:** [from deterministic projection to public feedback](EXAMPLES.md#broadcast-channels).
 
