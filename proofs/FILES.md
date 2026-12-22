@@ -119,6 +119,7 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`SpanOverlapEnergy.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpanOverlapEnergy.lean)
 - [`SpanRankStep.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpanRankStep.lean)
 - [`SparseFiberBound.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SparseFiberBound.lean)
+- [`SparseRelationSupport.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SparseRelationSupport.lean)
 - [`SpectrumCoverBudget.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumCoverBudget.lean)
 - [`SpectrumCutoffHandoff.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumCutoffHandoff.lean)
 - [`SpectrumPieceExtraction.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumPieceExtraction.lean)
