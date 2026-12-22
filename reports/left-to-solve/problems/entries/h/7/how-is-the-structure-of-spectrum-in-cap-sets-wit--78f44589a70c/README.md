@@ -119,8 +119,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SamePoolContradiction.lean](SamePoolContradiction.lean) chooses one surviving offset pool and uses it for both the supported Fourier witnesses and the upper comparison. It matches the retained ambient coefficients to the charted fibers and applies the same normalization and ordered-pair payoff on both sides, including the diagonal. The finite comparison is a contradiction under the stated inputs. The remaining original-data inputs are the source pieces and sparsity, the density window and deleted mass, the codimension budget and original increment bound, and the finite margins for pool size, lower energy and the two upper scales. This does not formalize Theorem 7.1 or verify that its asymptotic parameters meet every finite margin.
 
+[OriginalCutoffBudget.lean](OriginalCutoffBudget.lean) applies the original no-increment bound to the starting affine fibers themselves, of codimension h. Set ε=hτ and retain exactly the fibers of density above ρ(1−b), with 0<b≤1/2. Retained densities are at least ρ/2 and no greater than ρ(1+ε); discarded fibers contribute zero. The discarded fraction is at most ε/(ε+b), and the total ambient density removed is at most [ε/(ε+b)]ρ(1−b). This derives all those inputs from one cutoff, not from separate assumptions on the retained set. The source densities and the condition ρ(1+ε)≤1/2 used for normalization still need the stated numerical bounds.
+
 ## Next checkpoint
 
-Use the original affine increment ceiling to derive the retained density window and deletion budget for one explicit cutoff, so they do not need separate assumptions.
+Feed the checked cutoff directly into the same-pool contradiction, and check which numerical margins still need separate estimates.
 
 Nothing submitted to Left to Solve.
