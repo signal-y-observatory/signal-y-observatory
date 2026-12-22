@@ -109,8 +109,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SupportedSpanCeiling.lean](SupportedSpanCeiling.lean) transfers an absolute affine-subfiber density ceiling M to selected nonzero Fourier energy at most μ(M−μ), using the actual retained fiber density μ. A supported draw spans at most d dimensions. If the original density is ρ, the retained density lies between ρ(1−b) and hi, and the original subfiber ceiling at rank k is ρ(1+(h+k)τ), the uniform raw cap is hi·ρ·((h+d)τ+b). Empty discarded fibers contribute zero. The quotient character chart and the original affine-subfiber density ceiling are explicit inputs, as in the route through [Bateman–Katz Proposition 3.3](https://arxiv.org/pdf/1101.5851#page=10) and [Section 8](https://arxiv.org/pdf/1101.5851#page=35).
 
+[SampledSpanQuotient.lean](SampledSpanQuotient.lean) lifts a sampled span W from the quotient by H, then takes the annihilator of that lift. The resulting slices sit inside the original spatial fibers and have ambient codimension dim H + dim W, at most dim H + d for a supported d-offset draw. Equality of local quotient readings is exactly membership of the ambient displacement in the slice direction. Each selected nonzero character is the pullback of a nontrivial character on this local quotient. This constructs the character chart, not the numerical no-increment bound.
+
 ## Next checkpoint
 
-Construct the quotient for a sampled span from its annihilator and verify the exact ambient codimension of its subfibers.
+Transfer the original no-strong-increment hypothesis to these same affine slices and feed their density ceiling into the supported-span energy bound.
 
 Nothing submitted to Left to Solve.
