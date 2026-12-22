@@ -72,6 +72,7 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`FourierRemoval.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/FourierRemoval.lean)
 - [`FrequencyAnnihilator.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/FrequencyAnnihilator.lean)
 - [`FullSpectrumMoment.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/FullSpectrumMoment.lean)
+- [`SpectrumFourierMoment.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumFourierMoment.lean)
 - [`LocalLabelSpectrum.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/LocalLabelSpectrum.lean)
 - [`LocalSpectrumPacking.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/LocalSpectrumPacking.lean)
 - [NearDisjointSource.lean](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/NearDisjointSource.lean)

@@ -185,8 +185,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [FullSpectrumMoment.lean](FullSpectrumMoment.lean) reassembles all signed tuples, including repetitions and diagonal terms. Compress each original tuple to its distinct active addresses and canceled addresses. The net coefficient pattern on the active addresses is nonzero at each site and obeys the original relation. Canceled addresses consume at least two original positions, so r+2c<=n for r active and c canceled addresses. Retain a position-to-address map; it reconstructs every original coordinate. Over a finite field F, if the original spectrum has M points, the rank-local sampling margin holds, n<=d, and M<=Q(d+1-n) and M<=Q^2 with Q>=1, then Lean counts the active relation using the checked sampling bound and the free canceled addresses separately. A constant depending only on n and |F| times Q^n bounds the complete signed moment: explicitly (n+1)^2 |F|^n activeConstant(n) n^n Q^n. Taking n=2m and the plus/minus weight pattern gives the full even-energy estimate, not only the tuples with distinct entries. Matching the Fourier even moments, interpolating to E8 and giving the source scale envelopes remain.
 
+[SpectrumFourierMoment.lean](SpectrumFourierMoment.lean) splits the signed tuple bijectively into its two original ordered halves, with every repeat retained. The zero signed displacement is exactly equality of their sums. Character orthogonality then gives the exact full even Fourier moment: sum over characters of the unnormalized Fourier magnitude to the power 2m equals the ambient group cardinality times the number of ordered m-sum collisions. Lean also checks that the plus/minus scalar weights in the full-tuple filter give exactly these collisions. This connects the counted relation to the original Fourier moment, without sparsity or cap-set assumptions. Interpolation and original source scales remain.
+
 ## Next checkpoint
 
-Match the full signed even tuple count to the original Fourier moment. Prove the high-moment interpolation down to E8 and substitute the source spectrum cardinality and sampling scales.
+Interpolate the checked full Fourier moments down to E8 and substitute the original spectrum cardinality and rank-local sampling scales.
 
 Nothing submitted to Left to Solve.
