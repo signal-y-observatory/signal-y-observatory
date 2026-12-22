@@ -137,8 +137,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [PaperSpectrumStructure.lean](PaperSpectrumStructure.lean) proves `Conclusion.contradicts_cutoff`: the disjoint pieces and rank-local sparsity suffice for the full cutoff comparison at the stated density and dimension scales. The proof checks the bound only on subspaces containing H of rank at most floor(N/2), and the sampler only uses ranks at most 2d + dim H. The existence of those pieces is still a source hypothesis.
 
+[LocalSpectrumPacking.lean](LocalSpectrumPacking.lean) checks the rank-local label count. In a small subspace W containing H, each label in W contributes its entire translated piece to the spectrum in W. Disjointness lets Lean count each spectrum point once. If each piece has at least m points and the local spectrum count is at most rank(W) times B, there are at most rank(W) times B/m labels. A cutoff multiplier L works whenever B <= Lm. Proposition 3.3's spectrum bound and the existence of the pieces are still inputs.
+
 ## Next checkpoint
 
-Derive the rank-local label bound from a bound on spectrum points inside small subspaces and the disjoint translated-piece counts.
+Prove the small-subspace Fourier energy estimate from the original no-strong-increment ceiling, then turn that energy bound into the spectrum count in Proposition 3.3.
 
 Nothing submitted to Left to Solve.
