@@ -111,8 +111,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SampledSpanQuotient.lean](SampledSpanQuotient.lean) lifts a sampled span W from the quotient by H, then takes the annihilator of that lift. The resulting slices sit inside the original spatial fibers and have ambient codimension dim H + dim W, at most dim H + d for a supported d-offset draw. Equality of local quotient readings is exactly membership of the ambient displacement in the slice direction. Each selected nonzero character is the pullback of a nontrivial character on this local quotient. This constructs the character chart, not the numerical no-increment bound.
 
+[OriginalSliceEnergy.lean](OriginalSliceEnergy.lean) identifies each retained local subfiber with its ambient affine slice, with equal numerators and equal denominators in the density. The original no-strong-increment hypothesis therefore supplies the density ceiling used by the supported-span raw-energy theorem, without assuming a new no-increment property of the deleted set. For original density ρ, retained loss b, density ceiling hi, increment slope τ, and h+d within the codimension budget, the raw energy cap is hi·ρ·((h+d)τ+b). The retained density bounds and the original no-strong-increment hypothesis are still inputs.
+
 ## Next checkpoint
 
-Transfer the original no-strong-increment hypothesis to these same affine slices and feed their density ceiling into the supported-span energy bound.
+Use the original no-strong-increment hypothesis on codimension-one cuts within each retained fiber to obtain the separate pointwise Fourier cap.
 
 Nothing submitted to Left to Solve.
