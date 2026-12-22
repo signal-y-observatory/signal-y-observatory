@@ -1,5 +1,7 @@
 # Why does the large spectrum contradict a dense cap set with no strong increments?
 
+[Proof shape and checked steps](../../../../../../../proofs/CAP-SET.md).
+
 ## Original question
 
 A cap set in F_3^n has no full affine line. Its large spectrum is a set of nonzero Fourier frequencies, not a set of points of the cap. The [MathOverflow question](https://mathoverflow.net/questions/201269) asks for the intuition behind Section 8 of [Bateman and Katz](https://arxiv.org/pdf/1101.5851#page=31): why does the arrangement of large frequencies contradict the hypothesis that a dense cap set has no unusually dense affine slices?

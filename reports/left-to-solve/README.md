@@ -6,6 +6,7 @@ The scope is the full mathematics intake from [Left to Solve](https://lefttosolv
 
 ## Start here
 
+- [Proof area by shape](../../proofs/LEFT-TO-SOLVE.md).
 - [Browse all 49,602 tracking pages](problems/README.md).
 - [Read the problem map by affine structure](PROBLEMS.md) for reviewed questions and their checkpoints.
 - [Read the dated catalogue and proof-review snapshot](intake-2026-12-20/README.md) for coverage and gaps.

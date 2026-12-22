@@ -1,0 +1,25 @@
+# Cap-set spectrum: the proof shape
+
+**Question.** Why does the spectrum structure force a contradiction for a sufficiently dense cap set with no strong increments? [Original question](https://mathoverflow.net/questions/201269) · [Bateman–Katz, Sections 7–8](https://arxiv.org/pdf/1101.5851#page=30)
+
+## What moves
+
+In the frequency space, a piece is a set of offsets in a common subspace H, translated by its label. Each frequency stays tied to its original piece. Different labels can have the same reading in the quotient by H, so the sampler counts distinct nonzero readings, not labels. The original affine density ceiling is on the spatial side; the annihilator connects it to the frequency span.
+
+## Why the estimates conflict
+
+Each supported draw of the surviving offsets carries many distinct large coefficients. This forces a lower bound on one average overlap payoff. The rank-local spectrum bounds make it hard for two draws to accumulate a large common span; the original density ceiling limits the contribution of the modes that do overlap. The upper and lower arguments compare the same payoff on the same surviving pool, including the self-pair contribution.
+
+## What Lean checks
+
+| Step | Proof | Boundary |
+| --- | --- | --- |
+| Small subspace → Fourier count | [SmallSubspaceSpectrum](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SmallSubspaceSpectrum.lean) | Uses the original affine density ceiling, and excludes the zero frequency. |
+| Disjoint pieces → local label count | [LocalSpectrumPacking](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/LocalSpectrumPacking.lean), [LocalLabelSpectrum](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/LocalLabelSpectrum.lean) | Counts only subspaces containing H within the rank budget. The source multiplier has exponent f + 2e. |
+| Delete bad fibers → keep one draw pool | [SurvivingQuotientPool](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SurvivingQuotientPool.lean), [SurvivingDrawWitnesses](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SurvivingDrawWitnesses.lean) | Keeps the exact source piece behind each reading; no whole-space sparsity. |
+| Compare both bounds using that pool | [SamePoolContradiction](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SamePoolContradiction.lean), [SourceExponentContradiction](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SourceExponentContradiction.lean) | The proof tracks the rank, normalization, and rounded numerical budgets. |
+| Feed the original pieces into the cutoff | [SpectrumCutoffHandoff](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumCutoffHandoff.lean) | The disjoint pieces and the density regime are inputs. The widened loss f + 2e must fit 1/576. |
+
+**Open.** Construct the disjoint pieces from the paper's source structure under the intended cap-set hypotheses. Start by checking the extraction from a large spectrum subset covered by small translates. The conditional contradiction does not establish their existence.
+
+[Problem report](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/README.md) · [Scale audit](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SCALE-AUDIT.md)
