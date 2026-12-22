@@ -131,8 +131,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [SourceScaleRounding.lean](SourceScaleRounding.lean) keeps the source constants explicit and shows how to round the size and sparsity parameters without losing the two factors of two. It also converts the spectrum threshold proportional to density squared into the required density-relative threshold. The estimates still start from the paper’s density and spectrum hypotheses; the existence of those spectrum pieces has not been formalized.
 
+[SourceExponentContradiction.lean](SourceExponentContradiction.lean) shows that exponents at most 1/576 give the power bounds used in rounding. It instantiates the cutoff theorem with the actual ambient dimension N, the exact integer codimension limit floor(N/2), and the rounded draw and family sizes. This closes the conditional numerical and sampling argument from the original density and spectrum estimates. Lean still assumes that the input set has the disjoint pieces and sparsity supplied by the source structure theorem.
+
 ## Next checkpoint
 
-Instantiate the cutoff theorem with the rounded parameters and derive the explicit power bounds from the small exponents in the paper.
+State the source structure theorem as one Lean hypothesis that returns the original translated pieces, and identify what remains to prove it from the cap-set assumptions.
 
 Nothing submitted to Left to Solve.
