@@ -15,13 +15,13 @@
     "absent_from_bulk_release": 29
   },
   "audit_state_counts": {
-    "compared_original_statement": 55,
-    "lean_located_shape_not_compared": 35616,
+    "compared_original_statement": 58,
+    "typed_clue_not_compared": 1019,
+    "lean_located_shape_not_compared": 35614,
     "original_text_available_not_compared": 12798,
-    "typed_clue_not_compared": 1020,
     "original_source_link_not_compared": 79,
-    "statement_located_not_reviewed": 5,
-    "statement_source_missing": 29
+    "statement_source_missing": 29,
+    "statement_located_not_reviewed": 5
   },
   "typed_clue_counts_nonexclusive": {
     "linear_subspace_or_map": 947,
@@ -35,7 +35,7 @@
   "input_sha256": "f4cba89481aff46122a9369fed6cc7340261cfe9da97e4ef4d3737cebef7386d",
   "prior_audit_sha256": "785abf3bfba7fb428b774d910bffa3dac92de452237ddf99d4b02c6d9eee3a0a",
   "parquet_sha256": "0860c9216615ed1a46f5b13b1c4be73c0126a3509b5787c24e93d86c2d441907",
-  "output_sha256": "9654f0d593860990de3b8ad7585a4c5dc1cf921b27b5d59cc5dd283f4a4727b6",
+  "output_sha256": "372abf698bfa6e4b51964a355a4f94f4bd6633ebae7e95cf26627860cd0653b1",
   "examples": {
     "linear_subspace_or_map": [
       {
