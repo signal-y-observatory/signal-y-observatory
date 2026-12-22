@@ -147,8 +147,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [SpectrumCutoffHandoff.lean](SpectrumCutoffHandoff.lean) feeds the derived local multiplier into the cutoff. It keeps the original labels, offsets, and witnesses, then widens the cutoff constant to absorb the coefficient 20 Cs^2 Cd^2 Cp. The cutoff uses f+2e, so both e and f+2e must be at most 1/576; e,f at most 1/1728 is sufficient. The contradiction assumes the original disjoint pieces, density bounds, and no strong increments, but no separate label sparsity bound.
 
+[SpectrumPieceExtraction.lean](SpectrumPieceExtraction.lean) checks the finite extraction in the proof of [Theorem 7.1](https://arxiv.org/pdf/1101.5851#page=31). A center is retained only if its translate contains at least m new points. Lean checks that the pieces are disjoint, that subtracting the original center recovers the offsets in H, and that the covered subset splits exactly into the pieces and the remainder. The exact budget is `covered.card ≤ centers.card * (m - 1) + labels.card * K.card`, where K is the common offset set. This uses a supplied cover; it does not derive the source cover or the cutoff-scale label count.
+
 ## Next checkpoint
 
-Prove the finite extraction of disjoint spectrum pieces from the large covered subset and its small translates in Theorem 7.1.
+Check the source bounds for the common small-span cover, including the covered mass and number of centers, and choose a threshold that leaves enough mass for the cutoff.
 
 Nothing submitted to Left to Solve.
