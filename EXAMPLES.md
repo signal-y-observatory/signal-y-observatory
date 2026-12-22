@@ -13,14 +13,16 @@ Start with a shift, then a projection, then a bounded walk. The other examples a
 
 ## Cage models
 
-| Example | Construction or recovery check |
-| --- | --- |
-| [C₆₀ buckyball](BUCKYBALL.md) | Truncate an icosahedron; recover a modeled corner from its oriented edge. The cage's bond graph supplies a separate reachability example. |
-| [C₂₀ dodecahedral cage](C20-FOLD.md) | Project a finite cage; keep the missing direction to distinguish sites with the same reading. |
-| [Gaudiene C₇₂](GAUDIENE-PROJECTION.md) | Subdivide selected edges of a truncated octahedron; check ideal cage connectivity and site recovery. |
-| [Cubene](CUBENE-FOLD.md) and [1,7-quadricyclene](QUADRICYCLENE-FOLD.md) | Use integer labels for carbon skeletons and check projection and recovery in a shared Lean file. The labels are not molecular coordinates. |
+[**Cage families by affine operation**](CAGE-FAMILIES.md) maps the existing examples, classical fullerene isomers, theoretical and generalized cages, and degree/girth graph cages. The operation, original carrier and recovery witness determine placement; the molecular formula does not.
 
-These are mathematical cage or graph models. Their proofs do not establish synthesis, stability, or bond measurements.
+| Affine operation | Existing model and recovery check |
+| --- | --- |
+| Project a fixed ideal carrier | [C20 dodecahedral cage](C20-FOLD.md): keep the missing height side to distinguish projected sites. |
+| Create sites by oriented-edge interpolation | [C60 buckyball](BUCKYBALL.md): truncate the icosahedron, retain the original oriented edge, then check reachability on the new cage graph. |
+| Subdivide selected edges, then project | [Gaudiene C72](GAUDIENE-PROJECTION.md): retain parent junctions, subdivide selected edges, and recover sites with the retained height. |
+| Reflect and project labels on a fixed graph | [Cubene](CUBENE-FOLD.md) and [1,7-quadricyclene](QUADRICYCLENE-FOLD.md): exact label and side recovery in a shared Lean file, not molecular coordinates. |
+
+The family map keeps theoretical models, graph-generation completeness and chemical realization separate from the five existing mathematical certificates.
 
 ## Root systems and unfolding
 
