@@ -143,8 +143,10 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 [LocalLabelSpectrum.lean](LocalLabelSpectrum.lean) combines the two counts without assuming label sparsity. If the magnitude threshold is rho^2/Cs, the density lower bound is 1/(Cd N N^e), and each piece has at least N/(Cp N^f) points, slope 20/N gives a per-rank label multiplier 20 Cs^2 Cd^2 Cp N^(f+2e). This keeps the threshold constant apart from the piece-size and density constants. It does not construct the disjoint pieces.
 
+[SpectrumCutoffHandoff.lean](SpectrumCutoffHandoff.lean) feeds the derived local multiplier into the cutoff. It keeps the original labels, offsets, and witnesses, then widens the cutoff constant to absorb the coefficient 20 Cs^2 Cd^2 Cp. The cutoff uses f+2e, so both e and f+2e must be at most 1/576; e,f at most 1/1728 is sufficient. The contradiction assumes the original disjoint pieces, density bounds, and no strong increments, but no separate label sparsity bound.
+
 ## Next checkpoint
 
-Feed the explicit multiplier into the cutoff at a widened exponent and constant, keeping the original spectrum threshold for the piece witnesses.
+Prove the finite extraction of disjoint spectrum pieces from the large covered subset and its small translates in Theorem 7.1.
 
 Nothing submitted to Left to Solve.
