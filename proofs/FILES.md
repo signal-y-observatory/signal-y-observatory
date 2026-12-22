@@ -61,6 +61,7 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`BadFiberSpectralSurvival.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/BadFiberSpectralSurvival.lean)
 - [`ConcreteFourierGap.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/ConcreteFourierGap.lean)
 - [`CommonBlockHandoff.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/CommonBlockHandoff.lean)
+- [`CommonSpanCutoff.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/CommonSpanCutoff.lean)
 - [`CommonSpectrumCover.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/CommonSpectrumCover.lean)
 - [`CutoffSamePoolGap.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/CutoffSamePoolGap.lean)
 - [`DeletedFiberDensity.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/DeletedFiberDensity.lean)
