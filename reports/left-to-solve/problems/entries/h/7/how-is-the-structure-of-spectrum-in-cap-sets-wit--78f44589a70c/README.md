@@ -113,8 +113,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [OriginalSliceEnergy.lean](OriginalSliceEnergy.lean) identifies each retained local subfiber with its ambient affine slice, with equal numerators and equal denominators in the density. The original no-strong-increment hypothesis therefore supplies the density ceiling used by the supported-span raw-energy theorem, without assuming a new no-increment property of the deleted set. For original density ρ, retained loss b, density ceiling hi, increment slope τ, and h+d within the codimension budget, the raw energy cap is hi·ρ·((h+d)τ+b). The retained density bounds and the original no-strong-increment hypothesis are still inputs.
 
+[OriginalPointwiseFourier.lean](OriginalPointwiseFourier.lean) verifies that a single nonzero quotient frequency cuts each fiber into exactly three parallel slices. Its phases sum to zero, so subtracting the same slice ceiling M leaves the coefficient unchanged and gives magnitude at most M−μ, where μ is the retained density. The original affine density hypothesis gives the explicit bound ρ·((h+1)τ+b), for loss b, increment slope τ, and h+1 within the original codimension budget. This is a bound on the raw coefficient, before squaring or normalizing the payoff.
+
 ## Next checkpoint
 
-Use the original no-strong-increment hypothesis on codimension-one cuts within each retained fiber to obtain the separate pointwise Fourier cap.
+Normalize the pointwise and sampled-span energy caps by the retained-fiber nonzero mass, and verify the resulting upper-bound margins.
 
 Nothing submitted to Left to Solve.
