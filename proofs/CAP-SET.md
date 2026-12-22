@@ -28,9 +28,9 @@ Each supported draw of the surviving offsets carries many distinct large coeffic
 | Extract a small-difference subset | [RestrictedGraphPaths](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/RestrictedGraphPaths.lean) | Exact four-edge recovery, averaging and pruning; polynomial loss when the edge-difference pool is small relative to the vertex set. |
 | Cover a source block with retained offsets | [PopularOffsetCover](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularOffsetCover.lean) | Popularity and disjoint pieces give a distinct cover with explicit center and mass bounds. |
 | Stabilize the asymmetric popularity scale | [PopularityScale](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularityScale.lean) | Popularity forces mixed energy; bounded nested growth supplies a scale for extraction and coverage. |
-
 | Bound the initial popular pool | [PopularPoolRankBound](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/PopularPoolRankBound.lean) | Counts only low-rank translates; checks the original pool bound under explicit growth and rank budgets. |
+| Recover mixed energy and refine the second pool | [MixedPoolRecovery](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/MixedPoolRecovery.lean) | Reflects original endpoint witnesses, bounds projection multiplicity, and counts surviving energy at the second threshold. |
 
-**Open.** Bind the original source block and second-level popularity estimates to the checked initial-pool bound; the non-smoothing and scale hypotheses remain.
+**Open.** Construct the near-disjoint original source subsets and prove their energy survives pruning; bind the remaining non-smoothing and scale inputs.
 
 [Problem report](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/README.md) · [Scale audit](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SCALE-AUDIT.md)
