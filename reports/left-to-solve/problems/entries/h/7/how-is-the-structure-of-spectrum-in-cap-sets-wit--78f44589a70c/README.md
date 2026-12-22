@@ -103,8 +103,10 @@ Lean 4.33.1 checked the declarations at trust level zero with only standard Lean
 
 [SurvivingDrawStall.lean](SurvivingDrawStall.lean) gives the conditional stall bound for the actual two-list draw rule on the surviving pool. Its probability of drawing an offset already in the accumulated span is at most 1/t⁷ whenever the used offsets lie in the pool, at most d choices have been used in the current list, and the span has dimension at most 2d. The same pool retains the source-piece witnesses. The original sampling margin remains an assumption.
 
+[SurvivingDrawWitnesses.lean](SurvivingDrawWitnesses.lean) uses one surviving pool for both sides of the argument. Fix one source piece for each nonzero offset before sampling. Every draw of positive probability returns d distinct offsets and supplies at least dm distinct original frequencies still above s. Each frequency has a nonzero quotient label in the sampled span and retains its exact source piece. This uses the hypothesis that a piece lies in its recorded quotient class; it does not derive the source estimates.
+
 ## Next checkpoint
 
-Use the same surviving pool for the lower bound: verify that supported draws carry the required distinct Fourier witnesses in their sampled span.
+Use the retained Fourier witnesses to derive the lower bound on the same draw law, and identify which original fiber estimates are still required.
 
 Nothing submitted to Left to Solve.
