@@ -90,6 +90,7 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`QuotientOffsetPool.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/QuotientOffsetPool.lean)
 - [`RankBoundedOffsetPool.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/RankBoundedOffsetPool.lean)
 - [`RetainedAmbientThreshold.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/RetainedAmbientThreshold.lean)
+- [`RestrictedGraphPaths.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/RestrictedGraphPaths.lean)
 - [`RetainedFiberInputs.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/RetainedFiberInputs.lean)
 - [`RetainedOverlapCaps.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/RetainedOverlapCaps.lean)
 - [`RetainedOverlapLower.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/RetainedOverlapLower.lean)
