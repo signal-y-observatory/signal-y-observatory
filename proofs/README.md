@@ -45,6 +45,7 @@ The proof area has one route for each construction. Examples may appear in sever
 **Move:** join, intersect, extend or traverse a specified incidence structure. **Fixed:** original points, lines, edges or cell addresses; an affine carrier may supply the geometry, but graph incidence is a separate witness.
 
 - [Finite incidence](../reports/left-to-solve/finite-incidence/README.md), [Erdős 723](../reports/left-to-solve/erdos-723/README.md), [Erdős 724](../reports/left-to-solve/erdos-724/README.md).
+- [Erdős 1159](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md): the original incidence moments rule out cap three at order ≥5 and bound the mass at cap four.
 - [Line pencils, polygon covers, tangent sides and forbidden configurations](LEFT-TO-SOLVE.md).
 - [Cage adjacency and generation](../CAGE-FAMILIES.md): graph enumeration, incidence changes and physical realization have different gates.
 
@@ -54,7 +55,7 @@ The proof area has one route for each construction. Examples may appear in sever
 
 - [Cap-set spectrum proof map](CAP-SET.md): the conditional Fourier contradiction is checked at slope 20/n; the joined source proof is checked at slope 1/n.
 - [Finite affine configurations](../reports/left-to-solve/finite-affine-configurations/README.md): distinguish forbidden-pattern counts, midpoint triangles and extension counts.
-- [Green 50: dense affine fibers in binary sumsets](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): recover the full direction of a dense fiber, preserve quotient codimension, recover complete period fibers, and lift dense local slices with an exact codimension budget.
+- [Green 50: dense affine fibers in binary sumsets](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): recover the full direction of a dense fiber, preserve quotient codimension, recover complete period fibers, lift dense local slices with an exact codimension budget, and identify when no such slice can exist.
 
 ## Additional structure: metric, algebraic and analytic conditions
 
@@ -68,7 +69,7 @@ These are not automatically affine invariants. State the extra structure before 
 
 ## Scope and provenance
 
-[The Lean file index](FILES.md) includes all 675 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
+[The Lean file index](FILES.md) includes all 677 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
 
 [Left to Solve by shape](LEFT-TO-SOLVE.md) covers reviewed proof tracks. The [49,602-entry catalog](../reports/left-to-solve/problems/README.md) is fully indexed, but original-statement affine classification is still in progress. An unresolved, non-affine or mixed-structure question belongs in the register with its own conditions, not in a forced affine class.
 

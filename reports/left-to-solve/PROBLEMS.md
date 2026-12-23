@@ -25,13 +25,17 @@ In the prime-power model, the cells are points in a finite affine plane. Two dif
 - **Can three mutually orthogonal Latin squares exist at order 10?** Two are known. Ruling out nine doesn't rule out three. [Original catalog question and its reductions](https://lefttosolve.com/p/aist-three-mols-order-10).
 - **How many orthogonal Latin squares can always be guaranteed as the order grows?** The target is one square-root lower bound for all large orders. Prime powers already have enough; the unresolved guarantee is on the other orders. A result for order 10 alone would not settle the growing-order question. [Checked reduction](erdos-724/README.md).
 
+## Finite incidence: meeting every line with bounded multiplicity
+
+- [Erdős 1159](problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md): recover the original point-line moments. Lean excludes cap three for plane orders ≥5 and bounds the size at cap four. A uniformly bounded-cap set in every plane is still open.
+
 ## Finite affine configurations: which point patterns are forbidden?
 
 The [configuration map](finite-affine-configurations/README.md) keeps the all-dimension size question, its dimension-eight case, spectrum structure, point-extension multiplicity, and the midpoint-triangle bound separate. They share affine relations but need different witnesses. A lower bound is not an exact maximum, and counting coefficients is not describing their arrangement.
 
 ## Binary sumsets: where is the affine flat?
 
-- [Green 50](problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): more than half of one affine fiber in 5A yields its full direction in 10A. The period kernel of 8A gives complete quotient fibers in 10A; the Hamming example explains why arbitrary quotient selection is insufficient. The quotient preserves the density lower bound, and conditional Kneser growth gives codimension ≤3 for density ≥1/5. A locally dense slice of ambient mass at least 2⁻ᵏ yields codimension ≤k+3 under the same Kneser input. The unrestricted small-density guarantee remains open.
+- [Green 50](problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): more than half of one affine fiber in 5A yields its full direction in 10A. The period kernel of 8A gives complete quotient fibers in 10A; the Hamming example explains why arbitrary quotient selection is insufficient. The quotient preserves the density lower bound, and conditional Kneser growth gives codimension ≤3 for density ≥1/5. A locally dense slice of ambient mass at least 2⁻ᵏ yields codimension ≤k+3 under the same Kneser input. The same Hamming family rules out a universal dense-source-slice route; the unrestricted small-density guarantee remains open.
 
 ## Lattice tilings: can the tile be put into Voronoi form?
 

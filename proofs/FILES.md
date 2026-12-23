@@ -8,6 +8,10 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 
 ## Left to Solve
 
+### [Erdős Problem 1159](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md)
+
+- [`BlockingIncidence.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingIncidence.lean)
+
 ### [Erdős 723: Projective planes of order at most 11](../reports/left-to-solve/erdos-723/README.md)
 
 - [`Order10RowCombinations.lean`](../reports/left-to-solve/erdos-723/Order10RowCombinations.lean)
@@ -62,6 +66,7 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`Green50PeriodKernel.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50PeriodKernel.lean)
 - [`Green50ResidualDensity.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50ResidualDensity.lean)
 - [`Green50LocalSlice.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50LocalSlice.lean)
+- [`Green50SliceObstruction.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50SliceObstruction.lean)
 
 ### [Constructing an n-simplex at the border of an n-ball by orthogonal hyperplanes](../reports/left-to-solve/problems/entries/c/a/constructing-an-n-simplex-at-the-border-of-a-n-b--a199c0f91f0d/README.md)
 

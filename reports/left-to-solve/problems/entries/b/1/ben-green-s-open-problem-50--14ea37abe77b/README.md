@@ -80,8 +80,22 @@ The absolute mass of B also controls the dimension of its carrier. If |B| ≥ 2�
 
 Seven declarations passed Lean 4.33.1 at trust level zero with standard axioms. For example, a locally dense slice retaining a fixed positive fraction of A gives a logarithmic codimension bound up to an additive constant. This is a sufficient branch, not an assertion that every A has such a slice.
 
+## A dense local slice is not necessary
+
+Return to the same Hamming family of radius r=t⁴−t³ in n=2t⁴ dimensions. [Green50SliceObstruction.lean](Green50SliceObstruction.lean) checks that every injectively parametrized m-dimensional affine flat has an information set of exactly m distinct ambient coordinates. Their readings determine all local points even after translating the anchor. Restriction cannot increase Hamming weight, so the number of points of the flat in the original ball is at most the size of the m-dimensional ball of the same radius r.
+
+For a uniformly chosen m-bit vector, its weight Z has mean m/2 and variance m/4, by summing independent Bernoulli coordinates. Thus the exact counting estimate, for 2r<m, is
+
+    |ball_m(r)| (m−2r)² ≤ m · 2ᵐ.
+
+This follows by summing (2Z−m)² over the cube and retaining only points of weight ≤r. The binomial second-moment estimate is supplied here as ordinary mathematics; Lean checks the projection, cardinal comparison, and subsequent inequality.
+
+If t≥4 and the slice loses at most t³ dimensions, write m=2t⁴−c with c≤t³. Then m−2r≥t³ and 5m≤10t⁴<t⁶. Lean checks these comparisons and, with the stated counting estimate, proves that no such slice is one-fifth dense. Since log₂(1/α)=Θ(t²) for this family, any fixed logarithmic codimension allowance eventually lies inside that excluded range.
+
+Six declarations passed Lean 4.33.1 at trust level zero with standard axioms. This rules out a universal dense-source-slice strategy, not Green 50: the earlier checked Hamming calculation gives 4A equal to the whole space for this family, hence 10A is also the whole space.
+
 ## Remaining obstruction
 
-In the general small-density case, establish either a dense slice carrying enough original mass or an alternate sumset-expansion argument producing a large flat directly in 10A. Neither existence claim follows from the checked transport. The unrestricted conjecture remains open.
+The original small-density problem must allow direct sumset expansion even when there is no dense source slice of logarithmic codimension. Exact quotient and local transport witnesses have been checked, but the unrestricted logarithmic bound remains open. The problem is retained at this boundary rather than treating a failed sufficient condition as a counterexample.
 
 [Related affine shapes](../../../../../affine-audit/SHAPE-NOTES.md). Nothing submitted to Left to Solve.
