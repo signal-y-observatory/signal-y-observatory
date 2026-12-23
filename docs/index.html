@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof-first architecture for recoverable observation | Signal Y</title>
+<meta name="description" content="Proof-first architecture for recoverable observation and mathematical reasoning, with the discussion audio and verified proof routes.">
+<style>
+:root{color-scheme:light dark;--bg:#faf9f5;--paper:#fff;--ink:#1c2832;--muted:#51626e;--line:#d9ddd9;--accent:#155e59;--soft:#eaf5f2;--code:#f1f3f1}
+@media(prefers-color-scheme:dark){:root{--bg:#11191e;--paper:#182229;--ink:#e7ecec;--muted:#afbec4;--line:#34444b;--accent:#87ded0;--soft:#1d3638;--code:#1c2b31}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:.19em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+header{border-bottom:1px solid var(--line);background:var(--paper)}.nav{max-width:1060px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-size:.94rem;font-weight:700;letter-spacing:.045em;color:var(--ink);text-decoration:none}.navlinks{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;font-size:.85rem}
+main{width:min(100% - 40px,900px);margin:0 auto;padding:45px 0 32px}h1,h2,h3{line-height:1.2;scroll-margin-top:18px}h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:680;letter-spacing:-.04em;max-width:850px;margin:0 0 25px}h2{font-size:1.6rem;letter-spacing:-.025em;margin:45px 0 15px}h3{font-size:1.2rem}p{margin:0 0 16px}strong{font-weight:650}ul{padding-left:1.4em}li{margin:.45em 0}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:1.07em;white-space:nowrap}.listening{margin:30px 0 35px;padding:22px 24px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.eyebrow{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:var(--muted)}.listening h2{margin:8px 0 9px;font-size:1.48rem}.listening p{font-size:.95rem}.listening audio{display:block;width:100%;margin:16px 0 8px}.listen-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.84rem}.listen-tools a{margin-left:auto}.listen-tools select{font:inherit;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+details{border:1px solid var(--line);padding:13px 17px;border-radius:9px;background:var(--paper);margin:16px 0}summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:12px}details p:last-child{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;background:var(--paper);font-size:.93rem;margin:18px 0}th,td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--soft)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.89em}code{background:var(--code);border-radius:4px;padding:2px 4px}pre{overflow:auto;background:var(--code);padding:16px;border-radius:6px;line-height:1.5}pre code{padding:0}
+footer{max-width:900px;margin:0 auto;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;padding:22px 0 36px;width:calc(100% - 40px)}
+a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:620px){main{padding-top:28px;width:calc(100% - 32px)}.nav{padding:12px 16px;gap:8px}.navlinks{margin-left:0;gap:12px}.listening{padding:17px}th,td{padding:8px;font-size:.87rem}h2{font-size:1.4rem}.listen-tools a{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">SIGNAL Y</a><div class="navlinks"><a href="#listen-heading">Listen</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
+<main><h1 id="proof-first-architecture-for-recoverable-observation">Proof-first architecture for recoverable observation</h1>
+<p>A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
+<p>A climbing harness does not select the next hold. If a hold will not bear weight, return to the last secure point and try another route. The destination remains fixed. An unsupported route is not recorded as supported.</p>
+<p><strong>Pin what stays fixed</strong> and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when three conditions hold: it respects the pinned relation, the evidence establishes that exact step, and the record accounts for every alternative that still fits after projection. When the evidence stops, the checked record stops.</p>
+<section class="listening" aria-labelledby="listen-heading">
+ <div class="listen-intro"><span class="eyebrow">Audio discussion · 43 min</span>
+ <h2 id="listen-heading">How Lean 4 Stops AI Hallucinations</h2>
+ <p>Listen to the discussion alongside the architecture below.</p></div>
+ <audio controls preload="metadata" id="discussion" aria-label="How Lean 4 Stops AI Hallucinations">
+  <source src="assets/How_Lean_4_Stops_AI_Hallucinations_compressed.mp3" type="audio/mpeg">
+  Your browser does not support audio playback.
+ </audio>
+ <div class="listen-tools"><label for="speed">Playback speed</label>
+ <select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+ <a href="assets/How_Lean_4_Stops_AI_Hallucinations_compressed.mp3" download>Download MP3</a></div>
+</section>
+
+<h2 id="example">Example</h2>
+<p>Pin <span class="math">B − A = 2</span> with <span class="math">A = −1</span> and <span class="math">B = 1</span>. Translate both points by <span class="math">−4</span>. The new pair is <span class="math">(−5, −3)</span>. The signed difference remains <span class="math">2</span>. Both points moved. The relation did not.</p>
+<p>A correct proof about a pair whose difference is <span class="math">3</span> is still correct mathematics. It does not answer this question. When two paths produce the same reading, the reading alone does not identify which path was taken.</p>
+<h2 id="how-the-work-moves">How the work moves</h2>
+<p><strong>Orbit toward the eventuality. If a step will not go through, audit why.</strong> Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own pin, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.</p>
+<p>A blocked step becomes a smaller problem without replacing the original. Other routes may remain open. An audit may also show that a route is impossible under the current rules.</p>
+<details>
+<summary>Follow a nested replay</summary>
+<p>The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/tools/proof-view/LAYER-EVIDENCE.md">finite ternary replay</a> keeps two histories distinct: <span class="math">202 → 40 → 13 → 1</span> and <span class="math">202 → 40 → 1</span>. Both terminate at <span class="math">1</span>. When the witness for <span class="math">40 → 13</span> is withheld on the first route, that replay retains <span class="math">202 → 40</span> and stops. Reaching <span class="math">1</span> by the second route does not supply the missing witness.</p>
+<p>In the workflow the smaller problem is to establish the exact step <span class="math">40 → 13</span>. If its evidence satisfies the original gate, the first route continues from <span class="math">40</span>. A statement that merely reaches <span class="math">1</span> does not perform that work.</p>
+<p>The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ProofViewNestedGate.lean">nested-gate Lean proof</a> checks the handoff in this model: the next step consumes the exact point and carrier produced by the preceding step, and the chain retains its origin. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">architecture</a> states what the record must retain: the affine relation, the witness for the exact step, and the alternatives that remain after projection. These are checks of the stated model, not a claim that the viewer executes the full workflow.</p>
+</details>
+<h2 id="working-language">Working language</h2>
+<ul>
+<li><strong>Pin:</strong> Declare what remains fixed while the work moves.</li>
+<li><strong>Eventuality:</strong> Name the result under construction. It is the goal, not a promise.</li>
+<li><strong>Bound the problem:</strong> Fix the constraints, preconditions, and success conditions (CPS): what may change, what must hold to begin, and what counts as done.</li>
+<li><strong>Gate the step:</strong> Examine the evidence for this move. If it is absent or does not fit, the checkpoint does not advance.</li>
+<li><strong>Orbit:</strong> From the current position, follow the next supported moves toward the eventuality.</li>
+<li><strong>Audit:</strong> When progress stops, locate the first unaccounted step and determine why.</li>
+<li><strong>Recover:</strong> Follow retained evidence back to its source. A source that merely fits the result remains a candidate.</li>
+<li><strong>C:</strong> Instruct the person or agent to continue from the last checked checkpoint under the same pin. It does not mean publish.</li>
+</ul>
+<p>One word suffices when the record already holds the remainder. The original request, the attempts, and the verified steps remain in separate lanes. That is the <strong>sterile environment</strong>: a proposal remains a proposal until the evidence fits, and a proof does not migrate from one problem to another without an exhibited connection.</p>
+<details>
+<summary>Controlling an AI conversation through language</summary>
+<p>Use affine movement to test whether the AI preserves the original problem as its assumptions, wording and perspective change. <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">Read the complete working guide</a> for conversational tests, checkpoints, gates, audits and recovery.</p>
+</details>
+<h2 id="proofs-and-examples-by-affine-shape">Proofs and examples by affine shape</h2>
+<p>The mathematics determines the placement, not the subject. A cage, a number sequence and an affine configuration can share a construction without sharing the same conclusion.</p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Movement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md#translation-and-change-of-coordinates">Translation and coordinate change</a></td>
+<td>Move the carrier while preserving or transporting the directed difference.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md#affine-combinations-and-new-sites">Affine combinations and new sites</a></td>
+<td>Form new points from existing points, retaining the parent construction.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md#projection-fibers-and-residues">Projection, fibers and residues</a></td>
+<td>Reduce a reading and retain the witness needed to recover its source.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md#iterated-and-conditional-transport">Iterated and conditional transport</a></td>
+<td>Compose movements and recover the path through its intermediate witnesses.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md#incidence-intersection-and-bounded-configurations">Incidence, intersection and bounded configurations</a></td>
+<td>Join, intersect or extend exact configurations without losing their incidence.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md#additive-relations-and-spectral-counts">Additive relations and spectral counts</a></td>
+<td>Count original sums, differences and translated pieces without losing multiplicity.</td>
+</tr>
+</tbody>
+</table>
+<p>A discrete ball records which anchors are reachable under a specified movement budget. The witness records how an anchor was reached. <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BALL-GRAPH.md">Discrete balls</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/CAGE-FAMILIES.md">Cage families by affine operation</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/EXAMPLES.md">Examples</a></p>
+<p>Where an argument depends on <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md#additional-structure-metric-algebraic-and-analytic-conditions">metric, probabilistic, algebraic or analytic structure</a>, the additional conditions remain explicit. The shared affine shape does not establish a stronger result.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md">Full proof area</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/FILES.md">Lean source index</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/VERIFICATION.md">Verification record</a></p>
+<details>
+<summary>Build the Lean proofs</summary>
+<p>From the repository root:</p>
+<pre><code class="language-sh">lake build
+</code></pre>
+</details>
+<details>
+<summary>Windows viewer (jank)</summary>
+<p>The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/tools/proof-view/DISCRETE-REFERENT-BALLS.md">viewer</a> takes <code>A B r shift</code>. Lean accepts <code>-1 1 2 -4</code> and rejects <code>-1 1 3 -4</code>. The shift is the same. The claim about the difference is not.</p>
+<p>Run from the repository root (requires Rust and the repository’s Lean toolchain):</p>
+<pre><code class="language-powershell">cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referent-balls
+</code></pre>
+</details>
+<h2 id="left-to-solve">Left to Solve</h2>
+<p><a href="https://lefttosolve.com/">Left to Solve</a> lists math problems: some need a proof, some need a faithful Lean statement, and some are known results that still need a checked proof.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">Browse all 49,602 tracking pages</a> or <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PROBLEMS.md">open the map by affine structure</a>. Each problem keeps its original question, checked work, and next step. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/README.md">working record</a> explains how that evidence is tracked.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/LEFT-TO-SOLVE.md">Left to Solve proofs by shape</a> shows what Lean checked and what remains open. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md">full proof area</a> also includes work outside the catalog.</p>
+<p><strong>Eventuality: nothing left to solve.</strong> A checkpoint published here is not a submission to Left to Solve.</p>
+<p><a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
+<a name="start-here-one-relation-five-stops"></a>
+<a name="core-observational-unit"></a>
+<a name="build-a-ball-around-a-locked-relation"></a>
+<a name="one-ball-two-movement-rules"></a>
+<a name="the-same-four-moves-in-two-spaces"></a>
+<a name="how-the-construction-keeps-going"></a>
+<a name="what-stays-stable-and-what-transforms"></a>
+<a name="14-how-the-design-lets-work-loop-across-flats"></a></p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/publications/SignalY.pdf">Manuscript (PDF)</a> | <a href="https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf">Direct download</a><br>
+<a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan - The Shape of Mathematical Thought</a><br>
+<a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README-TECHNICAL.md">Technical notes</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md">SIGNAL-Y</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/LICENSE">License</a></p></main>
+<footer>Front page from the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. Source revision: <code>25c51b5d42a7</code>.</footer>
+<script>const audio=document.getElementById('discussion');document.getElementById('speed').addEventListener('change',e=>{audio.playbackRate=Number(e.target.value)});</script>
+</body></html>
