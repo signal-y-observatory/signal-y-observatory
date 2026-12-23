@@ -190,6 +190,8 @@ theorem source_ranked_column_cover {Delta P : Finset G} {T : ℕ} {n ε C U : �
       bs.length*s≤P.card ∧ n≤524288*Z^29*n^(3*ε)*(2:ℝ)^b ∧ 0<vs.length ∧
       vs.Pairwise (fun B C => Disjoint B C) ∧
       H.card^2≤16*(bucketCount P)^2*P.card*vs.length*s^3 ∧
+      n*((labels H).card:ℝ)≤Z^3*(s:ℝ)^2 ∧
+      (∀ B∈vs,(s:ℝ)^3≤256*Z^2*(bucketCount P:ℝ)^2*(2:ℝ)^b*((localClass P H S R b B).card:ℝ)) ∧
       ∀ B∈vs, ∃ d a : G, ∃ Y : Finset G, ∃ v : G, ∃ T K X D : Finset G,
         let A := graphAnchor B (localGraph H B) d
         let t := MixedEnergyGraph.threshold B L
@@ -213,9 +215,9 @@ theorem source_ranked_column_cover {Delta P : Finset G} {T : ℕ} {n ε C U : �
         X⊆B ∧ D⊆B ∧ D⊆X.biUnion (fun x=>SpectrumPieceExtraction.shift x K) ∧
         s≤4*L*D.card ∧ X.card*K.card≤4*L*s ∧
         ∀ e∈Y,(d,e)∈localClass P H S R b B ∧ a-e∈B ∧ (a,a-e)∈H := by
-  obtain ⟨j,hj,l,hl,k,hk,b,hb,hR,hL,hLmax,hZ,hJZ,hFfloor,hK,hbFloor,hvs,hpair,hcount,hlocal⟩ :=
+  obtain ⟨j,hj,l,hl,k,hk,b,hb,hR,hL,hLmax,hZ,hJZ,hFfloor,hK,hbFloor,hvs,hpair,hcount,hlabelBudget,hlocalFloor,hlocal⟩ :=
     source_column_cover hT hn he hC hU hp hP hPlo hsmall hN hNheight h4 h8 trace
-  refine ⟨j,hj,l,hl,k,hk,b,hb,hR,hL,hLmax,hZ,hJZ,hFfloor,hK,hbFloor,hvs,hpair,hcount,?_⟩
+  refine ⟨j,hj,l,hl,k,hk,b,hb,hR,hL,hLmax,hZ,hJZ,hFfloor,hK,hbFloor,hvs,hpair,hcount,hlabelBudget,hlocalFloor,?_⟩
   intro B hB
   obtain ⟨d,a,Y,v,T',K',X,D,hAB,hBP,hs,ha,hlo,hhi,hy,hE,hden,hgraph,hpop,hpool,
     hv,hTA,hKdef,hKcard,hTed,hKlabel,hKpop,hkeep,hdiffExact,hdiff,hX,hD,hcover,hmass,hcent,hoff⟩ :=

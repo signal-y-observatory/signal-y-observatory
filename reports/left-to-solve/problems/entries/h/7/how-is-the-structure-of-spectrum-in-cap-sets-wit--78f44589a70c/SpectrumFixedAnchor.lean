@@ -454,7 +454,7 @@ theorem source_fixed_anchor {P : Finset G} {T : ℕ} {n ε C U : ℝ}
         total (localClassMass P H S R b) bs≤8*bs.length*R*s^2*Y.card ∧
         (Y.card*2^b)^2≤s*MixedEnergyGraph.energy B (graphAnchor B (localGraph H B) d) ∧
         ∀ e∈Y,(d,e)∈localClass P H S R b B ∧ a-e∈B ∧ (a,a-e)∈H := by
-  obtain ⟨j,hj,l,hl,k,hk,b,hb,hR,hpos,hpair',hcover,hZ,hFfloor,hJZ,hK,_hbFloor,hlocal⟩ :=
+  obtain ⟨j,hj,l,hl,k,hk,b,hb,hR,hpos,hpair',hcover,hZ,hFfloor,hJZ,hK,_hbFloor,_hlabelBudget,_hlocalFloor,hlocal⟩ :=
     source_local_trim hT hn he hC hU hp hP hPlo hsmall hN hNheight h4 h8 trace
   let ws := trimHeightGroup us j
   let W := trimEdgeUnion ws

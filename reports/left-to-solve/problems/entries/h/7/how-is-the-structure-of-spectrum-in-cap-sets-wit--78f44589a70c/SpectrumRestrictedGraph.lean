@@ -197,6 +197,8 @@ theorem source_restricted_graph {P : Finset G} {T : ℕ} {n ε C U : ℝ}
       bs.length*s≤P.card ∧ n≤524288*Z^29*n^(3*ε)*(2:ℝ)^b ∧ 0<vs.length ∧
       vs.Pairwise (fun B C => Disjoint B C) ∧
       H.card^2≤16*(bucketCount P)^2*P.card*vs.length*s^3 ∧
+      n*((labels H).card:ℝ)≤Z^3*(s:ℝ)^2 ∧
+      (∀ B∈vs,(s:ℝ)^3≤256*Z^2*(bucketCount P:ℝ)^2*(2:ℝ)^b*((localClass P H S R b B).card:ℝ)) ∧
       ∀ B∈vs, ∃ d a : G, ∃ Y : Finset G,
         let A := graphAnchor B (localGraph H B) d
         let t := MixedEnergyGraph.threshold B L
@@ -209,7 +211,7 @@ theorem source_restricted_graph {P : Finset G} {T : ℕ} {n ε C U : ℝ}
         (G'.image MixedEnergyGraph.diff)⊆MixedEnergyGraph.popular B t ∧
         (MixedEnergyGraph.popular B t).card≤2*L*s ∧
         ∀ e∈Y,(d,e)∈localClass P H S R b B ∧ a-e∈B ∧ (a,a-e)∈H := by
-  obtain ⟨j,hj,l,hl,k,hk,b,hb,hR,hpos,hpair',hcover,hZ,hFfloor,hJZ,hK,hbFloor,hlocal⟩ :=
+  obtain ⟨j,hj,l,hl,k,hk,b,hb,hR,hpos,hpair',hcover,hZ,hFfloor,hJZ,hK,hbFloor,hlabelBudget,hlocalFloor,hlocal⟩ :=
     source_local_trim hT hn he hC hU hp hP hPlo hsmall hN hNheight h4 h8 trace
   let ws := trimHeightGroup us j
   let W := trimEdgeUnion ws
@@ -250,7 +252,7 @@ theorem source_restricted_graph {P : Finset G} {T : ℕ} {n ε C U : ℝ}
     have hz'' : total (localClassMass P H S R b) vs=0 := by simp [hz',total]
     rw [hz'',mul_zero] at hh
     exact (Nat.not_le_of_gt hpos) hh
-  refine ⟨j,hj,l,hl,k,hk,b,hb,hR,hL,hLupper,hZ,hJZ,hFfloor,hK,hbFloor,hvs,hpair',hcount,?_⟩
+  refine ⟨j,hj,l,hl,k,hk,b,hb,hR,hL,hLupper,hZ,hJZ,hFfloor,hK,hbFloor,hvs,hpair',hcount,hlabelBudget,hlocalFloor,?_⟩
   intro B hB
   obtain ⟨d,a,Y,ha,hy,hE,hY⟩ := hw B hB
   have hB' : B∈bs := (hlocal B hB).1

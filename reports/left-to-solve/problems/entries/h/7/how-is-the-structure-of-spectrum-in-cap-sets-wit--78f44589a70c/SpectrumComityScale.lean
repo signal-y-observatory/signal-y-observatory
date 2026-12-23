@@ -448,7 +448,8 @@ theorem source_height_and_split {P : Finset G} {T : ℕ} {n ε C U : ℝ}
       (∑ p∈overlapClass P H k,count P H p)=
         (bs.map fun B => blockMass P H (overlapClass P H k) B).sum ∧
       H.card^2≤2*P.card*offMass P H ∧
-      1≤Z ∧ (P.card:ℝ)*s≤2*Z*(H.card:ℝ) ∧ (bucketCount P:ℝ)≤Z ∧ n^4≤Z*(2:ℝ)^j*s := by
+      1≤Z ∧ (P.card:ℝ)*s≤2*Z*(H.card:ℝ) ∧ (bucketCount P:ℝ)≤Z ∧ n^4≤Z*(2:ℝ)^j*s ∧
+      ((2:ℝ)^j)^2*((edgeBand W l).card:ℝ)≤Z*n^7 := by
   have hch : 0≤(charge T:ℝ) := by positivity
   have hsmall' : ε*(5*(charge T:ℝ)+66)≤1/2 := by nlinarith
   obtain ⟨j,hj,l,hl,k,hk,hbig,hnonzero,hcover,hfloor,hsize,hUpper,hbudget,
@@ -524,7 +525,7 @@ theorem source_height_and_split {P : Finset G} {T : ℕ} {n ε C U : ℝ}
       _ ≤ Z*(2*(H.card:ℝ)) := mul_le_mul_of_nonneg_left hhalfR (by linarith)
       _ = _ := by ring
   exact ⟨j,hj,l,hl,k,hk,hlarge,hKp,ht,hq.1,hq.2,hm,
-    mass_split P H _ bs hbpair hHbs,hoff,hZ,hFfloor,hJZ,hsZ⟩
+    mass_split P H _ bs hbpair hHbs,hoff,hZ,hFfloor,hJZ,hsZ,hpoolZ⟩
 
 #print axioms vertex_budget
 #print axioms common_split

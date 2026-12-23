@@ -356,13 +356,16 @@ theorem source_local_trim {P : Finset G} {T : ℕ} {n ε C U : ℝ}
       (bucketCount P:ℝ)≤lossZ T n ε C U ∧
       bs.length*targetSize n ε C T j≤P.card ∧
       n≤524288*(lossZ T n ε C U)^29*n^(3*ε)*(2:ℝ)^b ∧
+      n*((labels H).card:ℝ)≤(lossZ T n ε C U)^3*(targetSize n ε C T j:ℝ)^2 ∧
+      (∀ B∈vs,(targetSize n ε C T j:ℝ)^3≤256*(lossZ T n ε C U)^2*
+        (bucketCount P:ℝ)^2*(2:ℝ)^b*((localClass P H S R b B).card:ℝ)) ∧
       ∀ B∈vs, B∈bs ∧ total (localClassMass P H S R b) bs≤
         2*bs.length*localClassMass P H S R b B ∧
         ∀ p∈localClass P H S R b B, p∈S ∧
           2^b≤commonSize P H B p ∧ commonSize P H B p<2^(b+1) ∧
           anchorSize P H B p.1≤R*commonSize P H B p ∧
           anchorSize P H B p.2≤R*commonSize P H B p := by
-  obtain ⟨j,hj,l,hl,k,hk,hlarge,hKp,ht,hq,htq,hm,hsplit,hoff,hZ,hFfloor,hJZ,hsZ⟩ :=
+  obtain ⟨j,hj,l,hl,k,hk,hlarge,hKp,ht,hq,htq,hm,hsplit,hoff,hZ,hFfloor,hJZ,hsZ,hpoolZ⟩ :=
     source_height_and_split hT hn he hC hU hp hP hPlo hsmall hN hNheight h4 h8 trace
   let ws := trimHeightGroup us j
   let W := trimEdgeUnion ws
@@ -484,14 +487,77 @@ theorem source_local_trim {P : Finset G} {T : ℕ} {n ε C U : ℝ}
       _ ≤ 32768*Z^28*Z*(P.card:ℝ)*(2:ℝ)^b := by gcongr
       _ ≤ 32768*Z^28*Z*(16*n^(3+3*ε))*(2:ℝ)^b := by gcongr
       _ = _ := by rw [hpow]; ring
-  refine ⟨j,hj,l,hl,k,hk,b,hb,hRsize,hpos,hpair',?_,hZ,hFfloor,hJZ,hK,hbFloor,hlocal⟩
-  calc
-    _ ≤ 2*P.card*offMass P H := hoff
-    _ ≤ 2*P.card*(2*bucketCount P*classMass P H k) := Nat.mul_le_mul_left _ hclass
-    _ ≤ 2*P.card*(2*bucketCount P*(4*bucketCount P*total (localClassMass P H S R b) vs)) :=
-      Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hglobal)
-    _ = _ := by ring
-
+  have hlabels : labels H⊆edgeBand W l := by
+    intro d hd'
+    obtain ⟨p,hp',heq⟩ := mem_image.mp hd'
+    exact heq ▸ (mem_filter.mp (hHF hp')).2
+  have hlabelsR : ((labels H).card:ℝ)≤(edgeBand W l).card := by exact_mod_cast card_le_card hlabels
+  have hlabelBudget : n*((labels H).card:ℝ)≤Z^3*(s:ℝ)^2 := by
+    apply le_of_mul_le_mul_left _ (by positivity : 0<n^7)
+    calc
+      n^7*(n*((labels H).card:ℝ))=n^8*((labels H).card:ℝ) := by ring
+      _ ≤ (Z*(2:ℝ)^j*s)^2*((labels H).card:ℝ) := by
+        have hx : (n^4)^2≤(Z*(2:ℝ)^j*s)^2 := by gcongr
+        rw [show (n^4)^2=n^8 by ring] at hx
+        gcongr
+      _ = Z^2*(s:ℝ)^2*(((2:ℝ)^j)^2*((labels H).card:ℝ)) := by ring
+      _ ≤ Z^2*(s:ℝ)^2*(Z*n^7) := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        exact (mul_le_mul_of_nonneg_left hlabelsR (by positivity)).trans hpoolZ
+      _ = _ := by ring
+  have hmassall : H.card^2≤16*(bucketCount P)^2*P.card*total (localClassMass P H S R b) vs := by
+    calc
+      _ ≤ 2*P.card*offMass P H := hoff
+      _ ≤ 2*P.card*(2*bucketCount P*classMass P H k) := Nat.mul_le_mul_left _ hclass
+      _ ≤ 2*P.card*(2*bucketCount P*(4*bucketCount P*total (localClassMass P H S R b) vs)) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hglobal)
+      _ = _ := by ring
+  have hmassLe : total (localClassMass P H S R b) vs≤total (localClassMass P H S R b) bs := by
+    unfold total
+    apply List.Sublist.sum_le_sum
+    · apply List.Sublist.map
+      exact List.filter_sublist
+    · intro x hx
+      exact Nat.zero_le x
+  have hlocalFloor : ∀ B∈vs,(s:ℝ)^3≤256*Z^2*(bucketCount P:ℝ)^2*(2:ℝ)^b*((localClass P H S R b B).card:ℝ) := by
+    intro B hB
+    let M := total (localClassMass P H S R b) bs
+    let J := bucketCount P
+    let m := localClassMass P H S R b B
+    have hpR : 0<(P.card:ℝ) := by exact_mod_cast hp
+    have hmR : (M:ℝ)≤2*(bs.length:ℝ)*(m:ℝ) := by exact_mod_cast (hlocal B hB).2.1
+    have hmassR : (H.card:ℝ)^2≤16*(J:ℝ)^2*(P.card:ℝ)*(M:ℝ) := by
+      exact_mod_cast hmassall.trans (Nat.mul_le_mul_left _ hmassLe)
+    have hfloorR : (P.card:ℝ)*s≤2*Z*(H.card:ℝ) := hFfloor
+    have hpow : (P.card:ℝ)^2*(s:ℝ)^2≤64*Z^2*(J:ℝ)^2*(P.card:ℝ)*(M:ℝ) := calc
+      _ = ((P.card:ℝ)*s)^2 := by ring
+      _ ≤ (2*Z*(H.card:ℝ))^2 := by gcongr
+      _ = 4*Z^2*(H.card:ℝ)^2 := by ring
+      _ ≤ 4*Z^2*(16*(J:ℝ)^2*(P.card:ℝ)*(M:ℝ)) := by gcongr
+      _ = _ := by ring
+    have h3 : (s:ℝ)^3≤128*Z^2*(J:ℝ)^2*(m:ℝ) := by
+      apply le_of_mul_le_mul_left _ (by positivity : 0<(P.card:ℝ)^2)
+      calc
+        _ = ((P.card:ℝ)^2*(s:ℝ)^2)*s := by ring
+        _ ≤ (64*Z^2*(J:ℝ)^2*(P.card:ℝ)*(M:ℝ))*s := by gcongr
+        _ ≤ (64*Z^2*(J:ℝ)^2*(P.card:ℝ)*(2*(bs.length:ℝ)*(m:ℝ)))*s := by gcongr
+        _ = 128*Z^2*(J:ℝ)^2*(P.card:ℝ)*((bs.length:ℝ)*s)*(m:ℝ) := by ring
+        _ ≤ 128*Z^2*(J:ℝ)^2*(P.card:ℝ)*(P.card:ℝ)*(m:ℝ) := by gcongr
+        _ = _ := by ring
+    have hcap : m≤(localClass P H S R b B).card*2^(b+1) := by
+      unfold m localClassMass
+      calc
+        _ ≤ ∑ _p∈localClass P H S R b B,2^(b+1) :=
+          sum_le_sum fun p hp=> (local_class_bounds P H S R b B p hp).2.2.1.le
+        _ = _ := by simp [mul_comm]
+    have hcapR : (m:ℝ)≤((localClass P H S R b B).card:ℝ)*2*(2:ℝ)^b := by
+      have hh : (m:ℝ)≤((localClass P H S R b B).card:ℝ)*(2:ℝ)^(b+1) := by exact_mod_cast hcap
+      simpa [pow_succ,mul_assoc,mul_comm,mul_left_comm] using hh
+    calc
+      _ ≤ 128*Z^2*(J:ℝ)^2*m := h3
+      _ ≤ 128*Z^2*(J:ℝ)^2*(((localClass P H S R b B).card:ℝ)*2*(2:ℝ)^b) := by gcongr
+      _ = _ := by ring
+  refine ⟨j,hj,l,hl,k,hk,b,hb,hRsize,hpos,hpair',hmassall,hZ,hFfloor,hJZ,hK,hbFloor,hlabelBudget,hlocalFloor,hlocal⟩
 #print axioms anchor_split
 #print axioms local_le_anchor
 #print axioms total_bad_charge

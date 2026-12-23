@@ -415,6 +415,8 @@ theorem source_closed_rank_cover {Delta P : Finset G} {T : ℕ} {n ε C U : ℝ}
       bs.length*s≤P.card ∧ n≤524288*Z^29*n^(3*ε)*(2:ℝ)^b ∧ 0<vs.length ∧
       vs.Pairwise (fun B C => Disjoint B C) ∧
       H.card^2≤16*(bucketCount P)^2*P.card*vs.length*s^3 ∧
+      n*((labels H).card:ℝ)≤Z^3*(s:ℝ)^2 ∧
+      (∀ B∈vs,(s:ℝ)^3≤256*Z^2*(bucketCount P:ℝ)^2*(2:ℝ)^b*((localClass P H S R b B).card:ℝ)) ∧
       ∀ B∈vs, ∃ d a : G, ∃ Y : Finset G, ∃ v : G, ∃ T K X D : Finset G,
         let A := graphAnchor B (localGraph H B) d
         let t := MixedEnergyGraph.threshold B L
