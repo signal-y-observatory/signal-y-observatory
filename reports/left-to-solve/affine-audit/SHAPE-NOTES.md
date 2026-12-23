@@ -10,6 +10,8 @@ All three questions look for a coset of a large subspace in a sumset. A shift ch
 | [Small additive complement, two summands](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/52.lean#L39) | A plus some set of K translations covers the space; find a coset in 2A whose codimension is bounded only by K. | Keep the stronger logarithmic-in-K form and its known counterexample under this question. Refuting the logarithmic estimate does not refute every bound depending only on K. |
 | [Partition into K parts, two summands](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/53.lean#L40) | The whole space is partitioned into K pieces; find one piece whose doubled sumset contains a coset with codimension bounded only by K. | The same target shape. A partition is not evidence that a part has a small additive complement. |
 
+The [Green 50 checkpoint](../problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md) now checks the dense-fiber recovery in Lean. It does not establish the logarithmic codimension guarantee.
+
 ## Finite incidence: meeting every line
 
 [This question](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1159.lean#L43) starts with a finite projective plane and seeks a subset meeting each line between 1 and C times, for one constant C across all planes. Incidence-preserving changes of coordinates keep the intersection counts. This belongs with incidence, but neither constructs a plane nor determines its order. Keep the goal separate from the [full-plane and Latin-square questions](../finite-incidence/README.md).
@@ -18,4 +20,4 @@ All three questions look for a coset of a large subspace in a sumset. A shift ch
 
 [Minimum circles determined by a point set](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/506.lean#L66) excludes both collinear and cospherical configurations and asks for a circle count. An invertible affine map preserves the first condition but can turn circles into ellipses. Record a mixed shape, not a pure affine equivalence; similarities preserve the entire circle-count question. The small-size branch is nested under the same minimum problem.
 
-No new proof was attempted. These notes record the carrier, move, invariant, and original obligation, and identify where a shared shape does not yet justify reusing a proof.
+The other questions retain their separate gates. These notes record the carrier, move, invariant, and original obligation, and identify where a shared shape does not yet justify reusing a proof.

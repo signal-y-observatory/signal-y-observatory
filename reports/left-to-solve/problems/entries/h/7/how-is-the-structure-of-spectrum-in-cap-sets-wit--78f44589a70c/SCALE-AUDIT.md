@@ -1,5 +1,11 @@
 # Scale audit for the finite comparison
 
+## Current boundary
+
+The original Section 8 comparison is checked from its exact disjoint-piece inputs at slope 20/n. The joined source proof is checked at the stronger slope 1/n; it is not a full proof of Theorem 1.4 at 20/n. In the source proof the exact common-span rank and piece losses fit Cp·n^(98η); the finite Fourier cutoff accepts f+2ε ≤ 1/576. A single dimension threshold dominates all earlier gates. No source structure assumption remains in `eventual_affine_increment` except the stronger affine density ceiling.
+
+The following sections preserve the earlier numerical audits and their then-open gates. The final section records the additional checked handoffs and the remaining coefficient distinction.
+
 [Bateman–Katz, Section 8](https://arxiv.org/pdf/1101.5851#page=35) use draws of order N^(2/3) and families on the scale N^(8/3), with small exponent losses. Their [Theorem 7.1](https://arxiv.org/pdf/1101.5851#page=30) gives disjoint translated frequency pieces and ambient sparsity. Those are source statements, not Lean declarations in this example. The calculation below chooses explicit power envelopes for the finite comparison; it does not assign a numerical value to the paper’s exponent-loss function or its hidden constants.
 
 Write N = u^288 and t = u^48. This is a change of units, not a restriction to perfect-power dimensions. Assume u ≥ 200, and choose d between u^192/2 and u^192, with family size M ≥ u^768. Use slope τ = 20u^−288 from [Definition 1.3](https://arxiv.org/pdf/1101.5851#page=2) and cutoff loss b = u^−280. The following explicit input envelopes are sufficient for this audit:
@@ -130,3 +136,21 @@ The cutoff now uses the same local interface as the quotient pool. Every estimat
 | First-level popular differences | [SpectrumFirstLevelPool](SpectrumFirstLevelPool.lean) | At threshold floor(s/(128L))+1 in the same block B, the entire first-level pool K1 has size bounded by 1088 poolConstant(2M,m)^4 n^(1+24θ). At most half the mixed energy is lost; card(Y)^3 (2^b)^2 ≤ 16 R² s² E(Y,K1). An enlarged fixed dimension threshold absorbs the extra loss. |
 
 For the exact recovered class, let r=2^j, q=2^k, K be the distinct-offset overlap mass and J the number of multiplicity bins. The checked inequality is r^4 K^2 ≤ 4 J^2 q |P|^2 E8. If K>0 and 2 E4 E8 (J·2^(k+1))^2 ≤ r^6 K^2, the recovered positive-multiplicity class has a strictly lower dyadic height. The later source-scale alternative above uses a finite descent horizon and explicit margins, not an assumed mass-based cutoff. Select nearly disjoint rows from the surviving original blocks using the actual selected-graph incidence cap. Recover second-level popular offsets from their combined energy, then connect the actual disjoint pieces to the conditional Section 8 comparison. The complete original question remains open in this formalization.
+
+## Recovered second-level pieces and final source join
+
+| Stage | Proof | Checked boundary |
+| --- | --- | --- |
+| Fixed-row second-level extraction | [SpectrumSecondLevelPool](SpectrumSecondLevelPool.lean) | Exact near-disjoint rows, deletion budget, retained energy and local second-level threshold. This is the earlier, weaker fixed-label branch. |
+| Common second-level threshold | [SpectrumCommonSecondLevel](SpectrumCommonSecondLevel.lean) | Common minimum attained threshold; original block membership and eighth-moment charge retained. |
+| Whole-block anchors | [SpectrumAllAnchors](SpectrumAllAnchors.lean) | Select every sufficiently active anchor before choosing its local row; retain the original endpoint witnesses and incidence cap. |
+| Wide second-level pool | [SpectrumWideSecondLevel](SpectrumWideSecondLevel.lean) | Near-disjoint whole-block rows and original second-level thresholds, with a quantitative lower bound. |
+| Universe scale | [SpectrumUniverseScale](SpectrumUniverseScale.lean) | The common pool is bounded by its actual eighth-moment charge, at scale n^(1+836θ). |
+| Second extraction | [SpectrumSecondDensity](SpectrumSecondDensity.lean) | Extract the actual subset of the second-level pool and cover the same original block; independent finite horizons. |
+| Common assembly | [SpectrumAssembleBlocks](SpectrumAssembleBlocks.lean) | One common span, disjoint translated pieces, and exact partition of the covered original points. |
+| Rank and piece envelopes | [SpectrumAssemblyScale](SpectrumAssemblyScale.lean) | Both losses bounded by one dimension-independent constant times n^(98η). |
+| Section 8 handoff | [SpectrumAssemblyCutoff](SpectrumAssemblyCutoff.lean) | The very same span, labels, offsets and membership enter the Fourier contradiction. |
+| Original spectrum trace | [SpectrumSourceTrace](SpectrumSourceTrace.lean) | Exact threshold correspondence and actual finite trace; obtains ρ ≤ 4/n and transfers the stronger slope 1/n to the cutoff slope 20/n. |
+| Joined source contradiction | [SpectrumSourceContradiction](SpectrumSourceContradiction.lean) | Existential positive ε and uniform dimension threshold; no source counterexample under the stronger slope 1/n. Does not derive the pieces under slope 20/n. |
+
+The paper's coefficient is 20; the original-source proof currently takes 1. No implication from the weaker ceiling to the stronger one has been established. The conditional cutoff, in contrast, takes the paper's original ceiling. The lower bound on density and the disjoint-piece rank/count estimates suffice to compare the same payoff. See the [question and answer](README.md) for the precise distinction.

@@ -54,6 +54,10 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 
 - [`BinaryCube.lean`](../reports/left-to-solve/problems/entries/a/e/a-variant-of-the-capset-problem--ea7142e08ff6/BinaryCube.lean)
 
+### [Ben Green's Open Problem 50](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md)
+
+- [`Green50DenseFlat.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50DenseFlat.lean)
+
 ### [Constructing an n-simplex at the border of an n-ball by orthogonal hyperplanes](../reports/left-to-solve/problems/entries/c/a/constructing-an-n-simplex-at-the-border-of-a-n-b--a199c0f91f0d/README.md)
 
 - [`TangentSimplex.lean`](../reports/left-to-solve/problems/entries/c/a/constructing-an-n-simplex-at-the-border-of-a-n-b--a199c0f91f0d/TangentSimplex.lean)
@@ -117,6 +121,17 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`SpectrumCommonLabels.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumCommonLabels.lean)
 - [`SpectrumCommonMixedEnergy.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumCommonMixedEnergy.lean)
 - [`SpectrumFirstLevelPool.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumFirstLevelPool.lean)
+- [`SpectrumSecondLevelPool.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumSecondLevelPool.lean)
+- [`SpectrumCommonSecondLevel.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumCommonSecondLevel.lean)
+- [`SpectrumAllAnchors.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumAllAnchors.lean)
+- [`SpectrumWideSecondLevel.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumWideSecondLevel.lean)
+- [`SpectrumUniverseScale.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumUniverseScale.lean)
+- [`SpectrumSecondDensity.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumSecondDensity.lean)
+- [`SpectrumAssembleBlocks.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumAssembleBlocks.lean)
+- [`SpectrumAssemblyScale.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumAssemblyScale.lean)
+- [`SpectrumAssemblyCutoff.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumAssemblyCutoff.lean)
+- [`SpectrumSourceTrace.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumSourceTrace.lean)
+- [`SpectrumSourceContradiction.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/SpectrumSourceContradiction.lean)
 - [`LocalLabelSpectrum.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/LocalLabelSpectrum.lean)
 - [`LocalSpectrumPacking.lean`](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/LocalSpectrumPacking.lean)
 - [NearDisjointSource.lean](../reports/left-to-solve/problems/entries/h/7/how-is-the-structure-of-spectrum-in-cap-sets-wit--78f44589a70c/NearDisjointSource.lean)

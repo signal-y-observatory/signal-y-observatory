@@ -29,6 +29,10 @@ In the prime-power model, the cells are points in a finite affine plane. Two dif
 
 The [configuration map](finite-affine-configurations/README.md) keeps the all-dimension size question, its dimension-eight case, spectrum structure, point-extension multiplicity, and the midpoint-triangle bound separate. They share affine relations but need different witnesses. A lower bound is not an exact maximum, and counting coefficients is not describing their arrangement.
 
+## Binary sumsets: where is the affine flat?
+
+- [Green 50](problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): more than half of one affine fiber in 5A yields its full direction in 10A. The original logarithmic codimension guarantee remains open.
+
 ## Lattice tilings: can the tile be put into Voronoi form?
 
 - **Is every parallelohedron affinely equivalent to a lattice Voronoi cell?** The two listings [here](https://lefttosolve.com/p/wp-in-parallelohedron) and [here](https://lefttosolve.com/p/wp-voronoi-diagram) give the same original question. The two Lean encodings still need a verified correspondence. Work from the question once; keep both statements as evidence.
