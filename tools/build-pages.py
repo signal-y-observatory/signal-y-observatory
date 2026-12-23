@@ -5,7 +5,7 @@ import markdown
 
 TITLE = "Proof-first architecture for recoverable observation"
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
-AUDIO = "assets/Stopping_AI_Hallucinations_with_Lean_4.mp3"
+AUDIO = "assets/Fixing_AI_Hallucinations_With_Lean_4.mp3"
 parser=argparse.ArgumentParser()
 parser.add_argument("--audio", type=Path)
 parser.add_argument("--preview", type=Path)
@@ -35,16 +35,16 @@ body=re.sub(r"\$([^$\n]+)\$",math,body)
 
 player = """
 <section class="listening" aria-labelledby="listen-heading">
- <div class="listen-intro"><span class="eyebrow">Audio discussion · 39 min</span>
- <h2 id="listen-heading">Stopping AI Hallucinations with Lean 4</h2>
+ <div class="listen-intro"><span class="eyebrow">Audio discussion · 39:05</span>
+ <h2 id="listen-heading">Fixing AI Hallucinations with Lean 4</h2>
  </div>
- <audio controls preload="metadata" id="discussion" aria-label="Stopping AI Hallucinations with Lean 4">
-  <source src="assets/Stopping_AI_Hallucinations_with_Lean_4.mp3" type="audio/mpeg">
+ <audio controls preload="metadata" id="discussion" aria-label="Fixing AI Hallucinations with Lean 4">
+  <source src="assets/Fixing_AI_Hallucinations_With_Lean_4.mp3" type="audio/mpeg">
   Your browser does not support audio playback.
  </audio>
  <div class="listen-tools"><label for="speed">Playback speed</label>
  <select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
- <a href="assets/Stopping_AI_Hallucinations_with_Lean_4.mp3" download>Download MP3</a></div>
+ <a href="assets/Fixing_AI_Hallucinations_With_Lean_4.mp3" download>Download MP3</a></div>
 </section>
 """
 assert body.count("# "+TITLE+"\n")==1
