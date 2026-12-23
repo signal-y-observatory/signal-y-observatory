@@ -56,8 +56,32 @@ This is an exact reduction, not just membership of a smaller subset. When the fu
 
 Eleven declarations passed Lean 4.33.1 at trust level zero with standard axioms.
 
-## Next checkpoint
+## Density of the aperiodic residual
 
-The period kernel is chosen from actual membership, but its codimension is not yet bounded by O(log(1/α)). Analyze the aperiodic residual or recover a large local flat even when the global period kernel is small. This remains a research question, not a solved result or a contradiction of Green 50.
+Choose W to be the full period space of 10A, let q be its quotient map, and write Q=F₂ⁿ/W and B=q(A). [Green50ResidualDensity.lean](Green50ResidualDensity.lean) checks that the original density α is at most |B|/|Q|. Each fiber injects into W by taking its difference from one original point; the exact cardinal product is |F₂ⁿ|=|W||Q|. The tenfold quotient sumset is aperiodic.
+
+The aperiodic form of [Kneser's addition theorem](https://arxiv.org/abs/1303.3539), iterated through the partial sumsets, gives 10|B| ≤ |Q|+9. The kernel of any earlier partial sumset would also be a period of the final one. Lean checks the consequences of this numerical inequality as an explicit input:
+
+    (10α−1)|Q| ≤ 9.
+
+In particular, α≥1/5 gives |Q|≤9, and therefore dim Q≤3. The checked period space W is contained in the original 10A and has codimension at most three in this density range, conditional on the stated Kneser inequality. Kneser's theorem is cited, not independently formalized. For α≤1/10 this bound gives no upper bound on |Q|; this is precisely the quantitative gap rather than a missing membership witness.
+
+Eight further declarations passed Lean 4.33.1 at trust level zero with standard axioms. The finite induction from the nine one-step growth inequalities, exact quotient density, and lifted subspace are checked.
+
+## Recover a dense local affine slice
+
+[Green50LocalSlice.lean](Green50LocalSlice.lean) fixes an injective linear coordinate map e : F₂ᵐ → F₂ⁿ and an anchor v. Every local source point b in B has its original witness v + e(b) in A. Pairing two witnesses cancels v, so every even sum in B maps into the same even sumset of A; in particular e(10B) is contained in 10A.
+
+When B occupies at least one fifth of its local carrier, the checked conditional Kneser bound gives a local direction U of codimension at most three. Mapping U back into the original ambient space gives
+
+    codim(e(U)) = (n−m) + codim(U) ≤ n−m+3.
+
+The absolute mass of B also controls the dimension of its carrier. If |B| ≥ 2ⁿ/2ᵏ, then |B| ≤ 2ᵐ implies n−m ≤ k. Under the stated local Kneser inequality the actual recovered subspace in 10A consequently has codimension at most k+3.
+
+Seven declarations passed Lean 4.33.1 at trust level zero with standard axioms. For example, a locally dense slice retaining a fixed positive fraction of A gives a logarithmic codimension bound up to an additive constant. This is a sufficient branch, not an assertion that every A has such a slice.
+
+## Remaining obstruction
+
+In the general small-density case, establish either a dense slice carrying enough original mass or an alternate sumset-expansion argument producing a large flat directly in 10A. Neither existence claim follows from the checked transport. The unrestricted conjecture remains open.
 
 [Related affine shapes](../../../../../affine-audit/SHAPE-NOTES.md). Nothing submitted to Left to Solve.

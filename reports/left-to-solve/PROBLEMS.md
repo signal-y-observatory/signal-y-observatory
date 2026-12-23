@@ -31,7 +31,7 @@ The [configuration map](finite-affine-configurations/README.md) keeps the all-di
 
 ## Binary sumsets: where is the affine flat?
 
-- [Green 50](problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): more than half of one affine fiber in 5A yields its full direction in 10A. The period kernel of 8A gives complete quotient fibers in 10A; the Hamming example explains why arbitrary quotient selection is insufficient. The logarithmic codimension guarantee remains open.
+- [Green 50](problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): more than half of one affine fiber in 5A yields its full direction in 10A. The period kernel of 8A gives complete quotient fibers in 10A; the Hamming example explains why arbitrary quotient selection is insufficient. The quotient preserves the density lower bound, and conditional Kneser growth gives codimension ≤3 for density ≥1/5. A locally dense slice of ambient mass at least 2⁻ᵏ yields codimension ≤k+3 under the same Kneser input. The unrestricted small-density guarantee remains open.
 
 ## Lattice tilings: can the tile be put into Voronoi form?
 
