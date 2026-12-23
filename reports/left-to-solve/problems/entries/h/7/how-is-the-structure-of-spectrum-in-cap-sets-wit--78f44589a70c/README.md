@@ -14,9 +14,9 @@ In point space, use the fibers A intersected with v + H-perp, where H-perp is th
 
 ## Current checkpoint
 
-### Latest checked boundary: source spectrum and recovered height
+### Latest checked boundary: original block cover and numerical rank budget
 
-The source spectrum and non-smoothing estimates now feed the exact finite displacement construction from [Section 6](https://arxiv.org/pdf/1101.5851#page=20). The original no-strong-increments and cap-set hypotheses remain fixed. The checked finite comity and size-controlled block construction now preserve actual nonzero edges under explicit source bounds. The mixed-energy and source-specific extraction bridge and the unconditional Section 8 contradiction remain open.
+The source spectrum and non-smoothing estimates now feed the exact finite displacement construction from [Section 6](https://arxiv.org/pdf/1101.5851#page=20). The original no-strong-increments and cap-set hypotheses remain fixed. The checked finite comity and size-controlled block construction preserve actual nonzero edges under explicit source bounds. Mixed energy now yields an actual local graph, a retained displacement set and its original-block cover. Rank-local sparsity controls the relative label count, and the numerical rank budget closes for sufficiently small ε and sufficiently large dimension. The common small-dimensional span and unconditional Section 8 contradiction remain open.
 
 | Step | Lean sources | Checked scope |
 | --- | --- | --- |
@@ -33,8 +33,17 @@ The source spectrum and non-smoothing estimates now feed the exact finite displa
 | Size-controlled deletion orbit | [SpectrumTrimmedOrbit](SpectrumTrimmedOrbit.lean) | One integer block size at each actual dyadic height. An explicit dimension threshold ensures size at least two; rounding costs at most a factor two. Deleting only the trimmed block and its negative yields an exactly recoverable remainder and disjoint blocks covering more than one fifth of the retained spectrum. |
 | Common-height displacement fibers | [SpectrumTrimmedFamily](SpectrumTrimmedFamily.lean) | The disjoint edge union has exact cardinality; selecting a dyadic class retains its full original fibers. Source-scale mass, popularity, and both real and integer fourth-moment budgets use the same original spectrum. |
 | Dense individual nonzero blocks | [SpectrumDenseSelectedBlocks](SpectrumDenseSelectedBlocks.lean) | Retain blocks with a uniform selected-edge floor. Under the explicit dimension threshold, T ≥ 24 and ε(5 charge(T)+66) ≤ 1/2, diagonal edges cost less than half the selected mass; individual retained blocks preserve at least one quarter of that mass, with original endpoints and nonzero displacements. |
+| Direct mixed energy | [SpectrumSelectedMixedEnergy](SpectrumSelectedMixedEnergy.lean) | Exact diagonal separation and mixed energy against the original retained spectrum. The initial global loss is retained; it is not assumed small. |
+| Same-block comity | [SpectrumLocalComity](SpectrumLocalComity.lean) | The actual nonzero graph preserves common-anchor counts and same-block recovered displacements; the recovered image is charged to the eighth moment. |
+| Source height and mass split | [SpectrumComityScale](SpectrumComityScale.lean) | A single source power-loss envelope Z controls the selected height classes and their exact split across original disjoint blocks. |
+| Substantial local overlaps | [SpectrumLocalOverlapTrim](SpectrumLocalOverlapTrim.lean) | Trim thin intersections in both original fibers; retain actual selected blocks with a common local height b. The source lower bound is n ≤ 524288 Z^29 n^(3ε) 2^b. |
+| Fixed-anchor recovery | [SpectrumFixedAnchor](SpectrumFixedAnchor.lean) | Keep one original anchor and its actual offsets inside each selected block, producing the mixed-energy witness without exchanging endpoints. |
+| Actual restricted graph | [SpectrumRestrictedGraph](SpectrumRestrictedGraph.lean) | With explicit positive loss L, the actual local anchor set A has at least card(A)²/(2L) admitted ordered pairs; each displacement is popular in its original block B. |
+| Actual graph column and cover | [SpectrumColumnExtraction](SpectrumColumnExtraction.lean) | Prune one actual graph column, translate by its fixed center, and retain K with original popularity witnesses. Original centers X cover a distinct subset D of B, with card(B) ≤ 4L card(D) and card(X) card(K) ≤ 4L card(B). The path count charges the exact graph-label image. |
+| Rank-local label control | [SpectrumRankLocalCover](SpectrumRankLocalCover.lean) | Use the original spectrum's rank-local sparsity on the stable auxiliary popularity pool; it bounds the initial graph labels without replacing K or its cover. Normalize the small-difference bound under explicit rank and growth gates. |
+| Closed numerical rank budget | [SpectrumRankBudget](SpectrumRankBudget.lean) | For arbitrary 0 < θ ≤ 1/36 choose finite horizons, then sufficiently small ε and a dimension threshold. The rank budget is at most n^(18θ), and at most n/2 under the threshold; the relative label loss is bounded by a fixed constant times n^(56θ). The original selected blocks and witnesses carry through. |
 
-All twenty-five source-spectrum files were independently checked with Lean 4.33.1 at trust level zero. These are checked source extraction, finite descent and block-construction steps with explicit hypotheses, not a solved-problem count or a submission to the catalog.
+All thirty-four source-spectrum files were independently checked with Lean 4.33.1 at trust level zero. These are checked source extraction, finite descent and block-construction steps with explicit hypotheses, not a solved-problem count or a submission to the catalog.
 
 ### Earlier checked steps
 
@@ -217,6 +226,6 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 ## Next checkpoint
 
-Recover mixed energy between each selected nonzero block and the original retained spectrum using the exact displacement fibers. Derive the source bounds required by the existing popular-pool and restricted-graph extraction, then connect those actual blocks to the conditional Section 8 comparison. The complete original question remains open in this formalization.
+Recover the actual small-dimensional span of each retained displacement set K using the checked difference bound. Apply rank-local sparsity to its original translated block cover to bound the size of K, then recover common second-level offsets and connect the actual disjoint pieces to the conditional Section 8 comparison. The complete original question remains open in this formalization.
 
 Nothing submitted to Left to Solve.
