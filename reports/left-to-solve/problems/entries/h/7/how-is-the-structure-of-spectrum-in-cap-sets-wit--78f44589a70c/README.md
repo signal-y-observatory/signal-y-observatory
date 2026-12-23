@@ -14,6 +14,25 @@ In point space, use the fibers A intersected with v + H-perp, where H-perp is th
 
 ## Current checkpoint
 
+### Latest checked boundary: source spectrum and recovered height
+
+The source spectrum and non-smoothing estimates now feed the exact finite displacement construction from [Section 6](https://arxiv.org/pdf/1101.5851#page=20). The original no-strong-increments and cap-set hypotheses remain fixed. The proof has **not** yet established the full comity and block construction or the unconditional Section 8 contradiction.
+
+| Step | Lean sources | Checked scope |
+| --- | --- | --- |
+| Integer sampling and source scale | [IntegerSpectrumSampling](IntegerSpectrumSampling.lean), [SpectrumSamplingBridge](SpectrumSamplingBridge.lean) | Explicit integer sample size and coefficient envelope, rounding, sample margin, and the conditional E8 scale. |
+| Original ternary spectrum bounds | [CapSpectrumBounds](CapSpectrumBounds.lean), [TernarySpectrumQuotient](TernarySpectrumQuotient.lean), [TernarySpectrumSampling](TernarySpectrumSampling.lean) | Original nonzero spectrum mass and size, exact quotient characters and rank-local counts, and E8 ≤ C n^(15+30ε) under the cap-set and no-increment hypotheses for sufficiently large n. |
+| Robust retained spectrum | [RobustSpectrumEnergy](RobustSpectrumEnergy.lean), [SpectrumPopularityTrim](SpectrumPopularityTrim.lean), [RobustNonSmoothingSource](RobustNonSmoothingSource.lean) | Fourth-moment lower bound for large retained subsets, symmetric trim retaining ≥90%, original participation ceiling, and E8 bound on that same pool. |
+| Difference bands and anchors | [SpectrumDifferenceFibers](SpectrumDifferenceFibers.lean), [SpectrumPopularAnchors](SpectrumPopularAnchors.lean) | E4 is exactly the sum of squared directed-difference multiplicities. Dyadic bands and high-anchor extraction have explicit losses and original ordered endpoint witnesses. |
+| Shared anchors and recovered offsets | [SpectrumCommonAnchors](SpectrumCommonAnchors.lean), [SpectrumOverlapBand](SpectrumOverlapBand.lean) | Separate diagonal from distinct offset pairs; recover nonzero differences with original endpoint witnesses. The eight-address lift gives r^4 \|S\|^2 ≤ \|D\| E8 for selected overlap class S, recovered image D and initial height r. |
+| Recovered scale and descent | [SpectrumRecoveredScale](SpectrumRecoveredScale.lean) | Each high-multiplicity tail is charged against E4. A sufficient cutoff retains at least half of D; a dyadic refinement belongs to the original spectrum's next band. If the cutoff does not exceed the initial height, that band is strictly lower. The exact pair-count ceiling and mass-based descent test are checked. |
+
+All thirteen new files were independently checked with Lean 4.33.1 at trust level zero. This is a checked source extraction and a conditional descent gate, not a solved-problem count or a submission to the catalog.
+
+### Earlier checked steps
+
+The following retains the earlier receipts in order; their statements of remaining work describe those checkpoints, not the current boundary above.
+
 The [catalog theorem](https://lefttosolve.com/p/mo-201269) and its [Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/288816/files) give global Plancherel and a cardinality upper bound for frequencies above the threshold, including zero if it qualifies. They apply to any nonempty set and positive threshold parameter. They do not use line-freeness or the no-strong-increments condition, prove existence of the translated pieces, or establish the contradiction. This is a source comparison, not an independent replay.
 
 The intuition from Sections 7 and 8 is that the translated pieces place substantial Fourier energy in many organized frequency directions. In the original space, no strong increments keeps the affine fibers from being unusually dense. After discarding unusually sparse fibers, the paper transfers the frequency information to Fourier energy within the remaining fibers. This forces many spans of selected offsets to share more Fourier mass than is possible under the offsets' low-dimensional sparsity and the per-frequency bound. The contradiction compares these two estimates, not just the number of large coefficients.
@@ -191,6 +210,6 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 ## Next checkpoint
 
-Construct the integer sampling size and coefficient envelope from the source spectrum size and rank-local sparsity scales. Verify rounding, the sample-size margin, and the remaining original spectrum and block inputs.
+Use the original spectrum size, participation, E4 and E8 bounds to derive the comity-or-lower-height alternative of Lemma 6.5 with explicit losses. The checked mass-based cutoff is sufficient, not yet derived at the source scales. Then construct the dense blocks and connect them to the conditional Section 8 comparison. The complete original question remains open in this formalization.
 
 Nothing submitted to Left to Solve.
