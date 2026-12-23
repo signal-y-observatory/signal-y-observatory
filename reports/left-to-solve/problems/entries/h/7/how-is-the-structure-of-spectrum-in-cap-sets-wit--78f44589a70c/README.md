@@ -16,7 +16,7 @@ In point space, use the fibers A intersected with v + H-perp, where H-perp is th
 
 ### Latest checked boundary: source spectrum and recovered height
 
-The source spectrum and non-smoothing estimates now feed the exact finite displacement construction from [Section 6](https://arxiv.org/pdf/1101.5851#page=20). The original no-strong-increments and cap-set hypotheses remain fixed. The proof has **not** yet established the full comity and block construction or the unconditional Section 8 contradiction.
+The source spectrum and non-smoothing estimates now feed the exact finite displacement construction from [Section 6](https://arxiv.org/pdf/1101.5851#page=20). The original no-strong-increments and cap-set hypotheses remain fixed. The checked finite comity and size-controlled block construction now preserve actual nonzero edges under explicit source bounds. The mixed-energy and source-specific extraction bridge and the unconditional Section 8 contradiction remain open.
 
 | Step | Lean sources | Checked scope |
 | --- | --- | --- |
@@ -30,8 +30,11 @@ The source spectrum and non-smoothing estimates now feed the exact finite displa
 | Finite height orbit | [SpectrumHeightOrbit](SpectrumHeightOrbit.lean), [SpectrumOrbitBudget](SpectrumOrbitBudget.lean), [SpectrumTerminalScale](SpectrumTerminalScale.lean) | For sufficiently small positive ε and sufficiently large dimension under explicit bounds, the decreasing integer heights reach substantial overlap before the fixed horizon. The terminal band retains the source energy floor and its own overlap ratio. |
 | Dense blocks and common displacement | [SpectrumDenseBlock](SpectrumDenseBlock.lean), [SpectrumDisjointBlocks](SpectrumDisjointBlocks.lean), [SpectrumCommonDisplacements](SpectrumCommonDisplacements.lean) | Actual original endpoints and differences give disjoint blocks; the robust deletion trace covers more than one fifth of the retained spectrum. Grouping by height and overlap retains mass and gives exact edge-fiber and fourth-moment bounds. |
 | Quantitative block and exact trim | [SpectrumBlockScale](SpectrumBlockScale.lean), [SpectrumQuantitativeTrace](SpectrumQuantitativeTrace.lean) | Source size, density and popularity bounds hold on the same terminal overlap class and survive transport to the original spectrum. An exact-cardinality trim of size at least two preserves normalized edge density, losing at most a factor of two in the square-density bound, and introduces no new displacement witnesses. |
+| Size-controlled deletion orbit | [SpectrumTrimmedOrbit](SpectrumTrimmedOrbit.lean) | One integer block size at each actual dyadic height. An explicit dimension threshold ensures size at least two; rounding costs at most a factor two. Deleting only the trimmed block and its negative yields an exactly recoverable remainder and disjoint blocks covering more than one fifth of the retained spectrum. |
+| Common-height displacement fibers | [SpectrumTrimmedFamily](SpectrumTrimmedFamily.lean) | The disjoint edge union has exact cardinality; selecting a dyadic class retains its full original fibers. Source-scale mass, popularity, and both real and integer fourth-moment budgets use the same original spectrum. |
+| Dense individual nonzero blocks | [SpectrumDenseSelectedBlocks](SpectrumDenseSelectedBlocks.lean) | Retain blocks with a uniform selected-edge floor. Under the explicit dimension threshold, T ≥ 24 and ε(5 charge(T)+66) ≤ 1/2, diagonal edges cost less than half the selected mass; individual retained blocks preserve at least one quarter of that mass, with original endpoints and nonzero displacements. |
 
-All twenty-two source-spectrum files were independently checked with Lean 4.33.1 at trust level zero. These are checked source extraction, finite descent and block-construction steps with explicit hypotheses, not a solved-problem count or a submission to the catalog.
+All twenty-five source-spectrum files were independently checked with Lean 4.33.1 at trust level zero. These are checked source extraction, finite descent and block-construction steps with explicit hypotheses, not a solved-problem count or a submission to the catalog.
 
 ### Earlier checked steps
 
@@ -214,6 +217,6 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 ## Next checkpoint
 
-Construct the robust orbit deleting only the size-controlled trimmed blocks (and their negatives), rather than their larger parent blocks. Derive a uniform integer block size at each common height from the source-scale lower bound, then aggregate edge and displacement mass for the Section 7 construction and connect to Section 8. The complete original question remains open in this formalization.
+Recover mixed energy between each selected nonzero block and the original retained spectrum using the exact displacement fibers. Derive the source bounds required by the existing popular-pool and restricted-graph extraction, then connect those actual blocks to the conditional Section 8 comparison. The complete original question remains open in this formalization.
 
 Nothing submitted to Left to Solve.
