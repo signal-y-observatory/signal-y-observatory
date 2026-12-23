@@ -5,7 +5,7 @@ import markdown
 
 TITLE = "Proof-first architecture for recoverable observation"
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
-AUDIO = "assets/How_Lean_4_Stops_AI_Hallucinations_compressed.mp3"
+AUDIO = "assets/Stopping_AI_Hallucinations_with_Lean_4.mp3"
 parser=argparse.ArgumentParser()
 parser.add_argument("--audio", type=Path)
 parser.add_argument("--preview", type=Path)
@@ -35,16 +35,16 @@ body=re.sub(r"\$([^$\n]+)\$",math,body)
 
 player = """
 <section class="listening" aria-labelledby="listen-heading">
- <div class="listen-intro"><span class="eyebrow">Audio discussion · 43 min</span>
- <h2 id="listen-heading">How Lean 4 Stops AI Hallucinations</h2>
+ <div class="listen-intro"><span class="eyebrow">Audio discussion · 39 min</span>
+ <h2 id="listen-heading">Stopping AI Hallucinations with Lean 4</h2>
  </div>
- <audio controls preload="metadata" id="discussion" aria-label="How Lean 4 Stops AI Hallucinations">
-  <source src="assets/How_Lean_4_Stops_AI_Hallucinations_compressed.mp3" type="audio/mpeg">
+ <audio controls preload="metadata" id="discussion" aria-label="Stopping AI Hallucinations with Lean 4">
+  <source src="assets/Stopping_AI_Hallucinations_with_Lean_4.mp3" type="audio/mpeg">
   Your browser does not support audio playback.
  </audio>
  <div class="listen-tools"><label for="speed">Playback speed</label>
  <select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
- <a href="assets/How_Lean_4_Stops_AI_Hallucinations_compressed.mp3" download>Download MP3</a></div>
+ <a href="assets/Stopping_AI_Hallucinations_with_Lean_4.mp3" download>Download MP3</a></div>
 </section>
 """
 assert body.count("# "+TITLE+"\n")==1
@@ -73,14 +73,14 @@ a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var
 :root{--bg:#121315;--paper:#191a1c;--ink:#c7c8c9;--muted:#95979a;--line:#323438;--accent:#f3f2ef;--soft:#222427;--code:#18191c;--mono:"Cascadia Code","JetBrains Mono","IBM Plex Mono",Consolas,"Liberation Mono",monospace}
 html{scroll-behavior:auto}
 body{font-size:15px;line-height:1.8;letter-spacing:-.025em;background:var(--bg)}
-header{position:relative;border-bottom:1px solid var(--line)}.nav{max-width:1110px;border:0;padding:24px 30px;gap:24px}.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase}.brand:before{content:"⊕ ";color:var(--accent);font-size:17px}.navlinks{font-size:12px;gap:22px}
-main{max-width:1110px;padding:64px 30px 90px;border:0;background:none;counter-reset:section}
-h1{font-size:clamp(2.5rem,5.4vw,5.1rem);line-height:1.07;font-weight:600;letter-spacing:-.08em;max-width:1050px;margin:0 0 38px;color:var(--accent);text-wrap:balance}
-main>p,main>ul{max-width:850px}main>p{margin-bottom:21px}
+header{position:relative;border-bottom:1px solid var(--line)}.nav{max-width:960px;border:0;padding:24px 30px;gap:24px}.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase}.brand:before{content:"⊕ ";color:var(--accent);font-size:17px}.navlinks{font-size:12px;gap:22px}
+main{max-width:960px;padding:64px 30px 90px;border:0;background:none;counter-reset:section}
+h1{font-size:clamp(2.4rem,5vw,4.25rem);line-height:1.07;font-weight:600;letter-spacing:-.08em;max-width:100%;margin:0 auto 38px;text-align:center;color:var(--accent);text-wrap:balance}
+main>p,main>ul{max-width:none}main>p{margin-bottom:21px}
 .listening{display:grid;grid-template-columns:1fr minmax(300px,1.1fr);gap:12px 32px;align-items:center;margin:0 0 38px;padding:24px 0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}.listening h2{font-size:1.25rem;line-height:1.25;margin:8px 0 0;letter-spacing:-.045em}.listening audio{margin:0;max-width:540px;min-width:0}.listen-tools{grid-column:2;justify-content:space-between;font-size:11px;color:var(--muted)}.listen-tools select{border-radius:0;background:none}.eyebrow{font-size:10px;letter-spacing:.14em}
 main>h2{counter-increment:section;margin:56px 0 25px;padding:21px 0 0;border:0;border-top:1px solid var(--line);background:none;font-size:1.85rem;letter-spacing:-.055em;display:flex;align-items:baseline;gap:15px;scroll-margin-top:20px}main>h2:before{content:"0" counter(section);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--muted)}
-details{max-width:850px;border:1px solid var(--line);border-radius:0;padding:18px;margin:22px 0;background:transparent}summary{font-size:14px}table{max-width:950px;background:transparent;font-size:14px;border:0}th,td{border:0;border-bottom:1px solid var(--line);padding:17px 12px}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:none}th:first-child{width:42%}td:first-child a{text-decoration:none;color:var(--accent)}td:first-child a:after{content:" ↗";font-size:11px;color:var(--muted)}
-pre{max-width:850px;border-radius:0;border:1px solid var(--line)}footer{max-width:1110px;border-inline:0;border-top:1px solid var(--line);padding:28px 30px;margin:auto}
+details{max-width:none;border:1px solid var(--line);border-radius:0;padding:18px;margin:22px 0;background:transparent}summary{font-size:14px}table{max-width:none;background:transparent;font-size:14px;border:0}th,td{border:0;border-bottom:1px solid var(--line);padding:17px 12px}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:none}th:first-child{width:42%}td:first-child a{text-decoration:none;color:var(--accent)}td:first-child a:after{content:" ↗";font-size:11px;color:var(--muted)}
+pre{max-width:none;border-radius:0;border:1px solid var(--line)}footer{max-width:960px;border-inline:0;border-top:1px solid var(--line);padding:28px 30px;margin:auto}
 @media(max-width:700px){.nav{padding:16px 19px;gap:8px}.navlinks{width:100%;margin-left:0;gap:8px 16px}.brand{font-size:11px}main{padding:39px 19px 56px}h1{font-size:clamp(2rem,8vw,3.25rem);margin-bottom:26px;letter-spacing:-.07em;text-wrap:wrap}.listening{grid-template-columns:1fr;padding:18px 0;margin-bottom:30px;gap:14px}.listen-tools{grid-column:1}.listening audio{max-width:none}.listen-tools a{margin-left:auto}main>h2{font-size:1.42rem;margin:40px 0 18px;padding:16px 0 0}table{font-size:12px}th,td{padding:12px 7px}footer{padding:20px 19px}}
 """
 page="""<!doctype html>
