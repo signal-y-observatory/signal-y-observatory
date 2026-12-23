@@ -10,7 +10,7 @@ All three questions look for a coset of a large subspace in a sumset. A shift ch
 | [Small additive complement, two summands](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/52.lean#L39) | A plus some set of K translations covers the space; find a coset in 2A whose codimension is bounded only by K. | Keep the stronger logarithmic-in-K form and its known counterexample under this question. Refuting the logarithmic estimate does not refute every bound depending only on K. |
 | [Partition into K parts, two summands](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/53.lean#L40) | The whole space is partitioned into K pieces; find one piece whose doubled sumset contains a coset with codimension bounded only by K. | The same target shape. A partition is not evidence that a part has a small additive complement. |
 
-The [Green 50 checkpoint](../problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md) now checks the dense-fiber recovery in Lean. It does not establish the logarithmic codimension guarantee.
+The [Green 50 checkpoint](../problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md) now checks dense-fiber recovery, quotient codimension, doubled Hamming-ball obstruction, and the exact period-space quotient. It does not establish the logarithmic codimension guarantee.
 
 ## Finite incidence: meeting every line
 

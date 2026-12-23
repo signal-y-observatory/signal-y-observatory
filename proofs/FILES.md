@@ -57,6 +57,9 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 ### [Ben Green's Open Problem 50](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md)
 
 - [`Green50DenseFlat.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50DenseFlat.lean)
+- [`Green50QuotientLift.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50QuotientLift.lean)
+- [`Green50HammingObstruction.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50HammingObstruction.lean)
+- [`Green50PeriodKernel.lean`](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/Green50PeriodKernel.lean)
 
 ### [Constructing an n-simplex at the border of an n-ball by orthogonal hyperplanes](../reports/left-to-solve/problems/entries/c/a/constructing-an-n-simplex-at-the-border-of-a-n-b--a199c0f91f0d/README.md)
 

@@ -18,8 +18,46 @@ A flat is v + W, where W is its direction subspace. The anchor v may move; codim
 
 Six declarations passed Lean 4.33.1 at trust level zero with only standard axioms. These are sufficient conditions, not a proof of the unrestricted logarithmic codimension bound.
 
+## Quotient recovery and codimension
+
+A December 2, 2026 [preprint by Hosseini, Kelley and Lovett](https://arxiv.org/abs/2612.03344) reports a subspace in 8A of codimension O(log²(2/α)). It also gives a barrier to obtaining linear logarithmic codimension through its formulation of almost periodicity with a fixed number of convolutions. These are cited results, not independently formalized here.
+
+[Green50QuotientLift.lean](Green50QuotientLift.lean) uses the remaining two summands directly. If W ⊆ 8A and q is the quotient by W, any witnessed point q(x) in 2q(A) recovers x in 10A: choose b,c in A with q(b+c)=q(x), then x−(b+c) lies in W. A flat in 2q(A) lifts with exactly its quotient codimension. If q(A) occupies more than half of a quotient fiber, the dense-fiber calculation recovers the entire lifted direction. If it occupies more than half of the whole quotient, 10A is the whole space.
+
+Six additional declarations checked at trust level zero with standard axioms. The squared-logarithmic input and checked lift do not on their own force a flat of logarithmic codimension.
+
+## Obstruction to an arbitrary quotient choice
+
+[Green50HammingObstruction.lean](Green50HammingObstruction.lean) checks that the doubled binary Hamming ball of radius r is exactly the ball of radius 2r. Every affine flat in it has codimension at least n−2r: choose a point of maximal support in the flat. Restricting a direction to that support is injective, since a nonzero direction invisible there would enlarge the support.
+
+For n=2m⁴, r=m⁴−m³ (m≥2), let t=m⁴, s=m³, and β be the density of the ball. Its density follows from binomial counting and the ratio
+
+    binom(2t,t−s) / binom(2t,t) = ∏(j=0,…,s−1) (t−j)/(t+j+1).
+
+The ratio is at least ((t−s)/(t+s))^s and at most exp(−s²/(t+s)), by bounding each factor with exp(−(2j+1)/(t+s)). The central coefficient is at least 2ⁿ/(n+1) and the tail has at most t+1 terms, each at most its last. Thus log(1/β)=Θ(m²), n=Θ(log²(1/β)), and doubled-ball flats have codimension ≥2m³. These binomial scale comparisons are ordinary mathematical estimates; Lean checks the support, exact doubling and dimension statements.
+
+For exact binomial counts:
+
+| m | n | r | log₂(1/β), approx. | Minimum codimension in 2B |
+|---:|---:|---:|---:|---:|
+| 2 | 32 | 8 | 8.16 | 16 |
+| 4 | 512 | 192 | 26.82 | 128 |
+| 8 | 8192 | 3584 | 97.23 | 1024 |
+
+This is not a counterexample to Green 50. Lean also checks that 4B fills the whole space when 4r≥n. The example shows that an arbitrary quotient and its density alone do not establish a logarithmic-codimension doubled flat.
+
+## Select the actual period kernel
+
+[Green50PeriodKernel.lean](Green50PeriodKernel.lean) selects the full translation-invariance subspace of a set S, the directions w for which x belongs to S exactly when x+w does. These kernels nest under further addition. For W the period space of 8A, W is contained in 8A, every quotient fiber meeting 10A is complete, and
+
+    x ∈ 10A  iff  q(x) ∈ 10q(A),   q : F₂ⁿ → F₂ⁿ/W.
+
+This is an exact reduction, not just membership of a smaller subset. When the full period space of a sumset is quotiented out, its residual image has no nonzero period. In the Hamming example where 8A already fills the ambient space, this selection gives the whole space as kernel and leaves no spurious residual obstruction.
+
+Eleven declarations passed Lean 4.33.1 at trust level zero with standard axioms.
+
 ## Next checkpoint
 
-Find a flat of logarithmically bounded codimension with more than half of its points in 5A, or another construction that recovers a flat in 10A directly. Keep that codimension target tied to the original density α; a larger sumset or a weaker dimension bound does not settle the conjecture.
+The period kernel is chosen from actual membership, but its codimension is not yet bounded by O(log(1/α)). Analyze the aperiodic residual or recover a large local flat even when the global period kernel is small. This remains a research question, not a solved result or a contradiction of Green 50.
 
 [Related affine shapes](../../../../../affine-audit/SHAPE-NOTES.md). Nothing submitted to Left to Solve.

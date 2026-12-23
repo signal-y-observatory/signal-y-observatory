@@ -54,7 +54,7 @@ The proof area has one route for each construction. Examples may appear in sever
 
 - [Cap-set spectrum proof map](CAP-SET.md): the conditional Fourier contradiction is checked at slope 20/n; the joined source proof is checked at slope 1/n.
 - [Finite affine configurations](../reports/left-to-solve/finite-affine-configurations/README.md): distinguish forbidden-pattern counts, midpoint triangles and extension counts.
-- [Green 50: dense affine fibers in binary sumsets](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): recover the full direction of a more-than-half-full fiber in the fivefold sumset.
+- [Green 50: dense affine fibers in binary sumsets](../reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): recover the full direction of a dense fiber, preserve quotient codimension, and recover complete period fibers in the actual sumset.
 
 ## Additional structure: metric, algebraic and analytic conditions
 
@@ -68,7 +68,7 @@ These are not automatically affine invariants. State the extra structure before 
 
 ## Scope and provenance
 
-[The Lean file index](FILES.md) includes all 670 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
+[The Lean file index](FILES.md) includes all 673 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
 
 [Left to Solve by shape](LEFT-TO-SOLVE.md) covers reviewed proof tracks. The [49,602-entry catalog](../reports/left-to-solve/problems/README.md) is fully indexed, but original-statement affine classification is still in progress. An unresolved, non-affine or mixed-structure question belongs in the register with its own conditions, not in a forced affine class.
 

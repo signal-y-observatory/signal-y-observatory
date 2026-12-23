@@ -1,6 +1,6 @@
 # Proof-first architecture for recoverable observation
 
-[GitHub Pages](https://signal-y-observatory.github.io/signal-y-observatory/)
+[Enter.](https://signal-y-observatory.github.io/signal-y-observatory/)
 
 A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.
 
