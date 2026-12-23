@@ -26,8 +26,12 @@ The source spectrum and non-smoothing estimates now feed the exact finite displa
 | Difference bands and anchors | [SpectrumDifferenceFibers](SpectrumDifferenceFibers.lean), [SpectrumPopularAnchors](SpectrumPopularAnchors.lean) | E4 is exactly the sum of squared directed-difference multiplicities. Dyadic bands and high-anchor extraction have explicit losses and original ordered endpoint witnesses. |
 | Shared anchors and recovered offsets | [SpectrumCommonAnchors](SpectrumCommonAnchors.lean), [SpectrumOverlapBand](SpectrumOverlapBand.lean) | Separate diagonal from distinct offset pairs; recover nonzero differences with original endpoint witnesses. The eight-address lift gives r^4 \|S\|^2 ≤ \|D\| E8 for selected overlap class S, recovered image D and initial height r. |
 | Recovered scale and descent | [SpectrumRecoveredScale](SpectrumRecoveredScale.lean) | Each high-multiplicity tail is charged against E4. A sufficient cutoff retains at least half of D; a dyadic refinement belongs to the original spectrum's next band. If the cutoff does not exceed the initial height, that band is strictly lower. The exact pair-count ceiling and mass-based descent test are checked. |
+| Comity alternative | [SpectrumComity](SpectrumComity.lean) | Using the original source bounds, the recovered band either has substantial common-anchor overlap or descends with a fourth-power energy charge. |
+| Finite height orbit | [SpectrumHeightOrbit](SpectrumHeightOrbit.lean), [SpectrumOrbitBudget](SpectrumOrbitBudget.lean), [SpectrumTerminalScale](SpectrumTerminalScale.lean) | For sufficiently small positive ε and sufficiently large dimension under explicit bounds, the decreasing integer heights reach substantial overlap before the fixed horizon. The terminal band retains the source energy floor and its own overlap ratio. |
+| Dense blocks and common displacement | [SpectrumDenseBlock](SpectrumDenseBlock.lean), [SpectrumDisjointBlocks](SpectrumDisjointBlocks.lean), [SpectrumCommonDisplacements](SpectrumCommonDisplacements.lean) | Actual original endpoints and differences give disjoint blocks; the robust deletion trace covers more than one fifth of the retained spectrum. Grouping by height and overlap retains mass and gives exact edge-fiber and fourth-moment bounds. |
+| Quantitative block and exact trim | [SpectrumBlockScale](SpectrumBlockScale.lean), [SpectrumQuantitativeTrace](SpectrumQuantitativeTrace.lean) | Source size, density and popularity bounds hold on the same terminal overlap class and survive transport to the original spectrum. An exact-cardinality trim of size at least two preserves normalized edge density, losing at most a factor of two in the square-density bound, and introduces no new displacement witnesses. |
 
-All thirteen new files were independently checked with Lean 4.33.1 at trust level zero. This is a checked source extraction and a conditional descent gate, not a solved-problem count or a submission to the catalog.
+All twenty-two source-spectrum files were independently checked with Lean 4.33.1 at trust level zero. These are checked source extraction, finite descent and block-construction steps with explicit hypotheses, not a solved-problem count or a submission to the catalog.
 
 ### Earlier checked steps
 
@@ -210,6 +214,6 @@ The [scale audit](SCALE-AUDIT.md) compares the paper’s draw and family scales 
 
 ## Next checkpoint
 
-Use the original spectrum size, participation, E4 and E8 bounds to derive the comity-or-lower-height alternative of Lemma 6.5 with explicit losses. The checked mass-based cutoff is sufficient, not yet derived at the source scales. Then construct the dense blocks and connect them to the conditional Section 8 comparison. The complete original question remains open in this formalization.
+Construct the robust orbit deleting only the size-controlled trimmed blocks (and their negatives), rather than their larger parent blocks. Derive a uniform integer block size at each common height from the source-scale lower bound, then aggregate edge and displacement mass for the Section 7 construction and connect to Section 8. The complete original question remains open in this formalization.
 
 Nothing submitted to Left to Solve.
