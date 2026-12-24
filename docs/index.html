@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model anything through affine relationships | Signal Y</title>
-<meta name="description" content="Model what moves and what stays fixed. Establish affine relationships, verify exact movements, and recover the original referent.">
+<title>How to be faster than everyone | Signal Y</title>
+<meta name="description" content="Map the entire space first. Reuse affine relationships across problems, verify exact movements, and recover each original referent.">
 <style>
 :root{color-scheme:dark;--bg:#121315;--paper:#191a1c;--ink:#c9c9c7;--muted:#a3a3a3;--line:#383a3d;--accent:#f2f1ed;--soft:#222427;--mono:"Cascadia Code","JetBrains Mono","IBM Plex Mono",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
@@ -48,13 +48,13 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 @media(max-width:720px){body{font-size:14px;line-height:1.7}.nav{padding:16px 18px;gap:8px}.navlinks{width:100%;gap:6px 15px}.brand{font-size:11px}main,footer{padding-inline:18px}main{padding-top:36px;padding-bottom:48px}.hero{margin-bottom:26px}.hero .eyebrow{font-size:10px}h1{font-size:clamp(2rem,8vw,3.15rem);letter-spacing:-.065em}.listening{grid-template-columns:1fr;padding:18px 0;gap:12px}.listen-tools{grid-column:1}main>h2{margin:34px 0 16px;padding-top:16px;gap:10px}.readings{grid-template-columns:1fr}.readings article,.readings article:first-child,.readings article:last-child{padding:16px 0;border:0;border-bottom:1px solid var(--line)}.readings article:last-child{border:0}.field-map div,.transfer-table div{grid-template-columns:1fr;gap:4px}.transfer-map{grid-template-columns:1fr}.transfer-map article,.transfer-map article:nth-child(odd),.transfer-map article:nth-child(even),.transfer-map article:nth-last-child(-n+2){padding:15px 0;border:0;border-bottom:1px solid var(--line)}.transfer-map article:last-child{border-bottom:0}th,td{font-size:12px;padding:10px 7px}.method li{grid-template-columns:25px minmax(0,1fr);gap:7px}.math{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style></head><body>
-<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#model">Model</a><a href="#transfer">Fields</a><a href="#listen-heading">Listen</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
-<main><span id="proof-first-architecture-for-recoverable-observation"></span>
+<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#why-affine-work-is-faster">Why affine</a><a href="#model">Model</a><a href="#transfer">Fields</a><a href="#listen-heading">Listen</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
+<main>
 <section class="hero" aria-labelledby="page-title">
   <p class="eyebrow">Proof-first architecture · Recoverable observation</p>
-  <h1 id="page-title">Model anything through affine relationships</h1>
-  <p class="lead">Start with what moves and what stays fixed.</p>
-  <p class="hero-description">Before changing a representation, establish what it refers to and which relationship must survive the change.</p>
+  <h1 id="page-title">How to be faster than everyone</h1>
+  <p class="lead">Map the entire space first.</p>
+  <p class="hero-description">Model anything through affine relationships. For a translation-invariant question, 6,561 ordered pairs in four ternary dimensions reduce to 81 relative cases.</p>
 </section>
 
 <section class="listening" aria-labelledby="listen-heading">
@@ -69,7 +69,11 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
  <select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
  <a href="assets/Fixing_AI_Hallucinations_With_Lean_4.mp3" download>Download MP3</a></div>
 </section>
-<h2 id="example">What moves and what stays fixed</h2><p>On a shared affine carrier, write <span class="math">B − A = r</span>. The displacement r describes the relationship independently of the coordinate origin.</p>
+
+<p>Start with what moves and what stays fixed. If ten problems differ only in the presentation of the same affine relationship, they do not require ten independent derivations. Map the shared relationship, prove it once, then recover each original problem through its own conditions and witnesses. Work on what differs.</p>
+<p>The same mathematics can move between fields. A change of coordinates in geometry, a change of reference frame in mechanics, and a change of representation in computation can use the same affine operation. A shared construction is not a shared conclusion; carry the conditions of each problem with it.</p>
+<p>This is a proof-first architecture for recoverable observation. A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
+<p><strong>Pin what stays fixed</strong> and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the pinned affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.</p><h2 id="example">What moves and what stays fixed</h2><p>On a shared affine carrier, write <span class="math">B − A = r</span>. The displacement r describes the relationship independently of the coordinate origin.</p>
 <p>Pin <span class="math">B − A = 2</span> with <span class="math">A = −1</span> and <span class="math">B = 1</span>. Translate both points by <span class="math">−4</span>. The new pair is <span class="math">(−5, −3)</span>. The signed difference remains <span class="math">2</span>. Both points moved. The relation did not.</p>
 <p>For any common translation <span class="math">t</span>, the same proof applies: <span class="math">(B+t)−(A+t)=B−A</span>. There is no need to prove an identical relationship for every pair of coordinates. <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineTranslationMovement.lean">Verify the shared operation once</a> and check that each new instance satisfies its hypotheses.</p>
 <p>A correct proof about a pair whose difference is <span class="math">3</span> is still correct mathematics. It does not answer this question. When two paths produce the same reading, the reading alone does not identify which path was taken.</p>
@@ -274,13 +278,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <summary>Controlling an AI conversation through language</summary>
 <p>Use affine movement to test whether the AI preserves the original problem as its assumptions, wording and perspective change. <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">Read the complete working guide</a> for conversational tests, checkpoints, gates, audits and recovery.</p>
 </details>
-<details class="harness"><summary>About the proof-first harness</summary>
-<p><strong>Map the entire space first.</strong></p>
-<p>Start with what moves and what stays fixed. If ten problems differ only in the presentation of the same affine relationship, they do not require ten independent derivations. Map the shared relationship, prove it once, then recover each original problem through its own conditions and witnesses. Work on what differs.</p>
-<p>The same mathematics can move between fields. A change of coordinates in geometry, a change of reference frame in mechanics, and a change of representation in computation can use the same affine operation. A shared construction is not a shared conclusion; carry the conditions of each problem with it.</p>
-<p>This is a proof-first architecture for recoverable observation. A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
-<p><strong>Pin what stays fixed</strong> and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the pinned affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.</p>
-</details><h2 id="proofs-and-examples-by-affine-shape">Proofs and examples by affine shape</h2>
+<h2 id="proofs-and-examples-by-affine-shape">Proofs and examples by affine shape</h2>
 <p>The mathematics determines the placement, not the subject. A cage, a number sequence and an affine configuration can share a construction without sharing the same conclusion.</p>
 <table>
 <thead>

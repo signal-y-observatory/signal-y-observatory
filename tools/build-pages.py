@@ -4,7 +4,7 @@ from urllib.parse import quote, urlsplit
 import markdown
 
 TITLE = "How to be faster than everyone"
-PAGE_TITLE = "Model anything through affine relationships"
+PAGE_TITLE = TITLE
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
 AUDIO = "assets/Fixing_AI_Hallucinations_With_Lean_4.mp3"
 parser=argparse.ArgumentParser()
@@ -52,7 +52,7 @@ player = """
 """
 rendered=markdown.markdown(body, extensions=["tables","fenced_code","toc","md_in_html"], output_format="html5")
 # Keep repository-authored examples, working language and proof links live.
-# The page has an independent teaching sequence; do not overwrite it with the README heading.
+# The public page uses the README heading and opening; retain its teaching examples.
 original_heading='<h1 id="how-to-be-faster-than-everyone">'+TITLE+'</h1>'
 example_heading='<h2 id="example">Example</h2>'
 workflow_heading='<h2 id="how-the-work-moves">How the work moves</h2>'
@@ -60,12 +60,12 @@ assert rendered.startswith(original_heading), "Review changed opening"
 assert rendered.count(example_heading)==rendered.count(workflow_heading)==1
 intro, remainder=rendered[len(original_heading):].split(example_heading,1)
 example, remainder=remainder.split(workflow_heading,1)
-hero = """
+hero = f"""
 <section class="hero" aria-labelledby="page-title">
   <p class="eyebrow">Proof-first architecture · Recoverable observation</p>
-  <h1 id="page-title">Model anything through affine relationships</h1>
-  <p class="lead">Start with what moves and what stays fixed.</p>
-  <p class="hero-description">Before changing a representation, establish what it refers to and which relationship must survive the change.</p>
+  <h1 id="page-title">{html.escape(PAGE_TITLE)}</h1>
+  <p class="lead">Map the entire space first.</p>
+  <p class="hero-description">Model anything through affine relationships. For a translation-invariant question, 6,561 ordered pairs in four ternary dimensions reduce to 81 relative cases.</p>
 </section>
 """
 model = """
@@ -125,13 +125,13 @@ model = """
 <p>Keep the mathematics with its witnesses as it moves between fields. A proof in one field only establishes a claim in another after the correspondence and its hypotheses have been exhibited.</p>
 """
 # Preserve the original example anchor as well as the former page-title anchor.
-opening='<span id="proof-first-architecture-for-recoverable-observation"></span>'+hero+player
+opening=hero+player
+# Display the README introduction in the open, without repeating the hero lead.
+lead_intro="<p><strong>Map the entire space first.</strong></p>"
+assert intro.strip().startswith(lead_intro)
+opening+=intro.strip()[len(lead_intro):]
 opening+='<h2 id="example">What moves and what stays fixed</h2><p>On a shared affine carrier, write <span class="math">B − A = r</span>. The displacement r describes the relationship independently of the coordinate origin.</p>'+example
 opening+=model+workflow_heading+remainder
-# Nest the original README introduction rather than discarding its explanation of the harness.
-hook='<h2 id="proofs-and-examples-by-affine-shape">'
-assert opening.count(hook)==1
-opening=opening.replace(hook,'<details class="harness"><summary>About the proof-first harness</summary>'+intro+'</details>'+hook,1)
 rendered=opening
 assert rendered.count("<audio controls")==1 and "Controlling an AI conversation through language" in rendered
 style="""
@@ -182,10 +182,10 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 """
 page="""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model anything through affine relationships | Signal Y</title>
-<meta name="description" content="Model what moves and what stays fixed. Establish affine relationships, verify exact movements, and recover the original referent.">
+<title>"""+html.escape(PAGE_TITLE)+""" | Signal Y</title>
+<meta name="description" content="Map the entire space first. Reuse affine relationships across problems, verify exact movements, and recover each original referent.">
 <style>"""+style+"""</style></head><body>
-<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#model">Model</a><a href="#transfer">Fields</a><a href="#listen-heading">Listen</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
+<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#why-affine-work-is-faster">Why affine</a><a href="#model">Model</a><a href="#transfer">Fields</a><a href="#listen-heading">Listen</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
 <main>"""+rendered+"""</main>
 <footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>"""+readme_blob[:12]+"""</code>.</footer>
 <script>const audio=document.getElementById('discussion');document.getElementById('speed').addEventListener('change',e=>{audio.playbackRate=Number(e.target.value)});
