@@ -7,6 +7,8 @@ TITLE = "How to be faster than everyone"
 PAGE_TITLE = TITLE
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
 AUDIO = "assets/Fixing_AI_Hallucinations_With_Lean_4.mp3"
+# Audio is intentionally absent from the published page until a replacement is ready.
+SHOW_AUDIO = False
 parser=argparse.ArgumentParser()
 parser.add_argument("--audio", type=Path)
 parser.add_argument("--preview", type=Path)
@@ -125,7 +127,7 @@ model = """
 <p>Keep the mathematics with its witnesses as it moves between fields. A proof in one field only establishes a claim in another after the correspondence and its hypotheses have been exhibited.</p>
 """
 # Preserve the original example anchor as well as the former page-title anchor.
-opening=hero+player
+opening=hero+(player if SHOW_AUDIO else "")
 # Display the README introduction in the open, without repeating the hero lead.
 lead_intro="<p><strong>Map the entire space first.</strong></p>"
 assert intro.strip().startswith(lead_intro)
@@ -133,7 +135,7 @@ opening+=intro.strip()[len(lead_intro):]
 opening+='<h2 id="example">What moves and what stays fixed</h2><p>On a shared affine carrier, write <span class="math">B − A = r</span>. The displacement r describes the relationship independently of the coordinate origin.</p>'+example
 opening+=model+workflow_heading+remainder
 rendered=opening
-assert rendered.count("<audio controls")==1 and "Controlling an AI conversation through language" in rendered
+assert rendered.count("<audio controls")==int(SHOW_AUDIO) and "Controlling an AI conversation through language" in rendered
 style="""
 :root{color-scheme:dark;--bg:#121315;--paper:#191a1c;--ink:#c9c9c7;--muted:#a3a3a3;--line:#383a3d;--accent:#f2f1ed;--soft:#222427;--mono:"Cascadia Code","JetBrains Mono","IBM Plex Mono",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
@@ -185,11 +187,10 @@ page="""<!doctype html>
 <title>"""+html.escape(PAGE_TITLE)+""" | Signal Y</title>
 <meta name="description" content="Map the entire space first. Reuse affine relationships across problems, verify exact movements, and recover each original referent.">
 <style>"""+style+"""</style></head><body>
-<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#why-affine-work-is-faster">Why affine</a><a href="#model">Model</a><a href="#transfer">Fields</a><a href="#listen-heading">Listen</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
+<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#why-affine-work-is-faster">Why affine</a><a href="#model">Model</a><a href="#transfer">Fields</a>"""+('<a href="#listen-heading">Listen</a>' if SHOW_AUDIO else "")+"""<a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
 <main>"""+rendered+"""</main>
 <footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>"""+readme_blob[:12]+"""</code>.</footer>
-<script>const audio=document.getElementById('discussion');document.getElementById('speed').addEventListener('change',e=>{audio.playbackRate=Number(e.target.value)});
-</script>
+"""+("<script>const audio=document.getElementById('discussion');document.getElementById('speed').addEventListener('change',e=>{audio.playbackRate=Number(e.target.value)});</script>" if SHOW_AUDIO else "")+"""
 </body></html>"""
 from html.parser import HTMLParser
 class Check(HTMLParser):
@@ -202,7 +203,7 @@ class Check(HTMLParser):
         if tag=="source" and a.get("src")==AUDIO:self.audio+=1
 check=Check();check.feed(page)
 assert all(f in check.ids for f in check.fragments), set(check.fragments)-check.ids
-assert check.audio==1
+assert check.audio==int(SHOW_AUDIO)
 assert "<h1 id=\"page-title\">"+PAGE_TITLE+"</h1>" in page
 assert page.count("<h1")==1
 assert '<figure class="affine">' not in page
@@ -215,6 +216,7 @@ if args.audio:
     dest.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(args.audio,dest)
     assert hashlib.sha256(dest.read_bytes()).digest()==hashlib.sha256(args.audio.read_bytes()).digest()
-assert (out/AUDIO).is_file()
+if SHOW_AUDIO:
+    assert (out/AUDIO).is_file()
 print("PAGE VERIFIED:",out/"index.html")
-print("AUDIO:",(out/AUDIO).stat().st_size,"bytes; all local nav anchors resolve")
+print("AUDIO:", (out/AUDIO).stat().st_size if SHOW_AUDIO else "not displayed", "; all local nav anchors resolve")

@@ -8,6 +8,10 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 
 ## Left to Solve
 
+### [Simultaneous approximation on affine subspaces](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/README.md)
+
+- [`AffineApproximationChart.lean`](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/AffineApproximationChart.lean)
+
 ### [Half-partition affine flats](../reports/left-to-solve/problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/README.md)
 
 - [`AffinePartitionMerge.lean`](../reports/left-to-solve/problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/AffinePartitionMerge.lean)

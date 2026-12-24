@@ -60,4 +60,8 @@ The [Green 50 checkpoint](../problems/entries/b/1/ben-green-s-open-problem-50--1
 
 [Disjoint union of affine subspaces](../problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/README.md): the original carrier is partitioned into equal-rank disjoint flats; selecting half restricts actual membership. A shared direction and anchor displacement recover the second cell, which joins the first to a flat of one higher dimension in characteristic two. Conversely, closed union and disjointness force each original displacement to remain inside the second cell; reversing the roles recovers equality of the two direction subspaces. The exact two-cell merge equivalence is checked. Variable directions invalidate the unrestricted claim; the full catalog refutation with multiplexer and field-slope fibers independently replayed under the exact original statement.
 
+## Simultaneous affine approximation
+
+[Khintchine divergence](../problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/README.md): graph chart preserves original parameter addresses and splits ambient errors as M(qu−a)+(Ma+qb−c). The exact witness gate keeps both integer numerator blocks and the same denominator. Row-sum metric distortion is explicit, and integral translations preserve all denominator hits. A nonintegral shift can change a fixed-denominator hit; the measure-theoretic divergence obligation remains open.
+
 The other questions retain their separate gates. These notes record the carrier, move, invariant, and original obligation, and identify where a shared shape does not yet justify reusing a proof.
