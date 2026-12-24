@@ -8,9 +8,45 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 
 ## Left to Solve
 
+### [Minimum-area lattice parallelogram](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md)
+
+- [`LatticeParallelogramAffine.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramAffine.lean)
+- [`LatticeParallelogramUpper.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramUpper.lean)
+- [`LatticeParallelogramFinite.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramFinite.lean)
+- [`LatticeParallelogramSmall.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramSmall.lean)
+- [`LatticeParallelogramSearch.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramSearch.lean)
+- [`LatticeParallelogramSupport.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramSupport.lean)
+
+### [Lattice paths in polytopes](../reports/left-to-solve/problems/entries/l/e/lattice-paths-in-polytopes--eaf13208f384/README.md)
+
+- [`PolytopeGraphBall.lean`](../reports/left-to-solve/problems/entries/l/e/lattice-paths-in-polytopes--eaf13208f384/PolytopeGraphBall.lean)
+- [`PolytopeCoordinatePaths.lean`](../reports/left-to-solve/problems/entries/l/e/lattice-paths-in-polytopes--eaf13208f384/PolytopeCoordinatePaths.lean)
+- [`PolytopeAffineChart.lean`](../reports/left-to-solve/problems/entries/l/e/lattice-paths-in-polytopes--eaf13208f384/PolytopeAffineChart.lean)
+
+### [Voronoi conjecture on parallelohedra](../reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/README.md)
+
+- [`VoronoiTilingCorrespondence.lean`](../reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/VoronoiTilingCorrespondence.lean)
+- [`VoronoiMetricPullback.lean`](../reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/VoronoiMetricPullback.lean)
+- [`VoronoiFacetCycles.lean`](../reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/VoronoiFacetCycles.lean)
+- [`VoronoiSymmetricForm.lean`](../reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/VoronoiSymmetricForm.lean)
+- [`VoronoiFacetMoment.lean`](../reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/VoronoiFacetMoment.lean)
+- [`VoronoiTileRecovery.lean`](../reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/VoronoiTileRecovery.lean)
+
+### [Erdős Problem 506](../reports/left-to-solve/problems/entries/e/3/erdos-problem-506--3d1c620b110a/README.md)
+
+- [`CircleInversion.lean`](../reports/left-to-solve/problems/entries/e/3/erdos-problem-506--3d1c620b110a/CircleInversion.lean)
+- [`CircleMinimumComparison.lean`](../reports/left-to-solve/problems/entries/e/3/erdos-problem-506--3d1c620b110a/CircleMinimumComparison.lean)
+
 ### [Erdős Problem 1159](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md)
 
 - [`BlockingIncidence.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingIncidence.lean)
+- [`BlockingAffineChart.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingAffineChart.lean)
+- [`BlockingParabolaFibers.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingParabolaFibers.lean)
+- [`BlockingTranslateBudget.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingTranslateBudget.lean)
+- [`BlockingThreeParabolas.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingThreeParabolas.lean)
+- [`BlockingOddParabolas.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingOddParabolas.lean)
+- [`BlockingUnrestrictedTriples.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingUnrestrictedTriples.lean)
+- [`BlockingOddStructural.lean`](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/BlockingOddStructural.lean)
 
 ### [Erdős 723: Projective planes of order at most 11](../reports/left-to-solve/erdos-723/README.md)
 

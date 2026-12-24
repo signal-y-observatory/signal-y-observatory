@@ -10,6 +10,7 @@ The hull and midpoint constructions use affine combinations. Angle, norm, and vo
 
 - [Triangle in the unit disk](problems/entries/a/6/a-question-on-triangles-in-the-disk--6fdb89b6e044/README.md) (MathOverflow). Lean proves the angle bound for every point in the triangle except the anchor, where its denominator is zero.
 - [Intersection of two ℓ¹ balls](problems/entries/l/f/lower-bound-on-the-intersection-of-l1-n-balls--f6d6121b0608/README.md) (MathOverflow). Lean checks a volume lower bound using a cube centered at the midpoint. The bound is not claimed to be sharp.
+- [Erdős 506](problems/entries/e/3/erdos-problem-506--3d1c620b110a/README.md): metric inversion at a selected point yields a reversible affine line incidence; external classification and catalog sampling expression agree by least-value uniqueness on the same attainable-count set. Closed at original mathematical scope; full external proof not replayed locally.
 
 ## Line and facet incidence
 
@@ -27,7 +28,7 @@ In the prime-power model, the cells are points in a finite affine plane. Two dif
 
 ## Finite incidence: meeting every line with bounded multiplicity
 
-- [Erdős 1159](problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md): recover the original point-line moments. Lean excludes cap three for plane orders ≥5 and bounds the size at cap four. A uniformly bounded-cap set in every plane is still open.
+- [Erdős 1159](problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md): recover the original point-line moments. Lean excludes cap three for plane orders ≥5 and bounds the size at cap four. The affine chart recovers every original line count and the shared mass in each parallel class. In characteristic two, translated parabolas have exact two-point fibers at nonzero slopes; their missed directions force a field-size ceiling under a fixed cap. Three different leading coefficients instead give cap six in all finite characteristic-two field charts. An unrestricted triple gives cap six at F₁₃, but every such triple misses eighteen directions at F₁₉. The checked character-sum reduction excludes any fixed pure-quadratic family in growing odd fields under the classical Weil estimate. A uniformly bounded-cap set in every plane is still open.
 
 ## Finite affine configurations: which point patterns are forbidden?
 
@@ -37,9 +38,17 @@ The [configuration map](finite-affine-configurations/README.md) keeps the all-di
 
 - [Green 50](problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md): more than half of one affine fiber in 5A yields its full direction in 10A. The period kernel of 8A gives complete quotient fibers in 10A; the Hamming example explains why arbitrary quotient selection is insufficient. The quotient preserves the density lower bound, and conditional Kneser growth gives codimension ≤3 for density ≥1/5. A locally dense slice of ambient mass at least 2⁻ᵏ yields codimension ≤k+3 under the same Kneser input. The same Hamming family rules out a universal dense-source-slice route; the unrestricted small-density guarantee remains open.
 
+## Lattice polygon containment: what is the sharp area ratio?
+
+- [Minimum-area lattice parallelogram](problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md): universal upper 4 verified, ratio 2 optimal for triangles and sufficient under cyclic quadrilateral turn conditions; finite integer search bound checked and 2,031 larger hulls tested without a counterexample. Primitive-direction chart checked; a hexagon shows an edge-aligned integer-corner obstruction by exact finite enumeration and Lean rejection of the surviving origins. General sharp ratio remains unresolved.
+
+## Guarded lattice paths: do feasible sites form one component?
+
+- [Lattice paths in polytopes](problems/entries/l/e/lattice-paths-in-polytopes--eaf13208f384/README.md): rational cutoff proof replayed; the actual finite-site graph and full guarded ball agree at radius m−1. The coordinate-jump convention is now checked: longer jumps refine into exact feasible unit walks with identical connectivity. Fixed affine lattice-chart transport now preserves every site, signed move and path budget. Closed at bounded rational relative input scope.
+
 ## Lattice tilings: can the tile be put into Voronoi form?
 
-- **Is every parallelohedron affinely equivalent to a lattice Voronoi cell?** The two listings [here](https://lefttosolve.com/p/wp-in-parallelohedron) and [here](https://lefttosolve.com/p/wp-voronoi-diagram) give the same original question. The two Lean encodings still need a verified correspondence. Work from the question once; keep both statements as evidence.
+- [Voronoi conjecture](problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/README.md): both catalog encodings are compared using exact source witnesses; one direction is unconditional and the reverse uses the Venkov–McMullen retiling theorem. The exact pullback metric and lattice-image membership reduce the candidate geometry to compatible facet scalings. The exact closed-walk criterion recovers positive scalars on each connected component precisely when zero pairings, signs and products agree. Reciprocity and spanning then give a unique symmetric bilinear form; positive definiteness follows from the checked weighted boundary-moment identity under explicit geometric inputs. The full lattice cell is recovered from oriented crossing witnesses, including the boundary via contraction. The shared dimension ≥6 goal remains open at the compatibility of facet scalings and the geometric witnesses.
 
 ## Affine images: which sets stay similar?
 

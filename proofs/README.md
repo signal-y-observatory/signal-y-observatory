@@ -45,7 +45,7 @@ The proof area has one route for each construction. Examples may appear in sever
 **Move:** join, intersect, extend or traverse a specified incidence structure. **Fixed:** original points, lines, edges or cell addresses; an affine carrier may supply the geometry, but graph incidence is a separate witness.
 
 - [Finite incidence](../reports/left-to-solve/finite-incidence/README.md), [Erdős 723](../reports/left-to-solve/erdos-723/README.md), [Erdős 724](../reports/left-to-solve/erdos-724/README.md).
-- [Erdős 1159](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md): the original incidence moments rule out cap three at order ≥5 and bound the mass at cap four.
+- [Erdős 1159](../reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md): the original incidence moments rule out cap three at order ≥5 and bound the mass at cap four; the affine chart preserves exact line coverage, and characteristic-two graph fibers give a precise translate-coverage test and field-size ceiling for vertical translates; three different coefficients give cap six in the characteristic-two projective field chart; unrestricted triples give cap six at F₁₃ but fail at F₁₉; a structural odd-field bound excludes any fixed pure-quadratic family.
 - [Line pencils, polygon covers, tangent sides and forbidden configurations](LEFT-TO-SOLVE.md).
 - [Cage adjacency and generation](../CAGE-FAMILIES.md): graph enumeration, incidence changes and physical realization have different gates.
 
@@ -61,6 +61,11 @@ The proof area has one route for each construction. Examples may appear in sever
 
 These are not automatically affine invariants. State the extra structure before reusing an affine result.
 
+- [Minimum-area lattice parallelogram](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md): universal ratio 4, optimal ratio 2 for triangles and sufficient ratio 2 for cyclic convex quadrilaterals checked; exact finite integer candidate bound and membership verified. 2,031 larger hull witnesses tested computationally; general sharpness remains.
+- [Lattice paths in polytopes](../reports/left-to-solve/problems/entries/l/e/lattice-paths-in-polytopes--eaf13208f384/README.md): the original rational cutoff proof is independently replayed; bounded guarded balls recover full graph connectivity at radius m−1 on m actual feasible sites. Every permitted coordinate jump has an exact unit-step refinement of length equal to its coordinate displacement; connectivity is unchanged. With its step alphabet carried through a matching affine lattice chart, exact site recovery and all ball budgets are unchanged.
+- [Voronoi conjecture](../reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/README.md): the lattice and general tiling encodings preserve the same tile under the Venkov–McMullen retiling bridge; the metric pullback and exact lattice membership are reversible; unit products on closed facet-normal walks characterize positive reciprocal scalings; these define one symmetric form when the original displacements span. A checked positive facet-moment witness makes that form positive definite; oriented crossing paths recover the entire metric cell, including boundaries. Obtaining the compatible scales and geometric certificates remains separate. The high-dimensional affine-Voronoi target remains open.
+
+- [Erdős 506: circle-to-line inversion](../reports/left-to-solve/problems/entries/e/3/erdos-problem-506--3d1c620b110a/README.md): a centered metric inversion preserves exact selected-point membership and exposes affine line incidence; the least-value comparison joins the two external endpoints without sampling.
 - [Hurwitz radial inversion](../RADIAL-INVERSION.md): a fixed-shell scale; inversion across shells is nonlinear.
 - [Triangle and norm-ball metric conditions](LEFT-TO-SOLVE.md); [Niemeier Gram and inverse receipts](../SignalY/NiemeierIdentity.lean) in the specified carrier.
 - [Ramanujan formula studies](../RAMANUJAN.md): integer/algebraic correspondences do not alone prove infinite-series or analytic identities.
@@ -69,7 +74,7 @@ These are not automatically affine invariants. State the extra structure before 
 
 ## Scope and provenance
 
-[The Lean file index](FILES.md) includes all 677 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
+[The Lean file index](FILES.md) includes all 701 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
 
 [Left to Solve by shape](LEFT-TO-SOLVE.md) covers reviewed proof tracks. The [49,602-entry catalog](../reports/left-to-solve/problems/README.md) is fully indexed, but original-statement affine classification is still in progress. An unresolved, non-affine or mixed-structure question belongs in the register with its own conditions, not in a forced affine class.
 
