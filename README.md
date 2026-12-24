@@ -59,6 +59,25 @@ Add a second reading $w=x-2y$. The original coordinates are recovered by $x=(2s+
 
 The same construction applies to sensor fusion, imaging, signal processing, composition measurements and data recovery wherever the readings have that linear model. Instead of searching each possible source again, determine the fiber of the reading once, keep the missing witness, and invert the same map whenever its conditions hold.
 
+<details>
+<summary>One relationship carried through multiple fields</summary>
+
+The original sites A=(2,1) and B=(1,2) have displacement r=(−1,1). Their total reading s=3 is identical, but their contrast readings w=0 and w=−3 distinguish them. The same inverse and residue condition recover the original sites in each of these applications when the data obey that model.
+
+| Application | What the two readings recover |
+| --- | --- |
+| Geometry and linear algebra | Two coordinates and their directed displacement. |
+| Physics and engineering | Two calibrated linear sensor readings distinguish sources with equal totals. |
+| Chemistry and materials | A total and calibrated contrast distinguish two component amounts. |
+| Information theory and imaging | A second observation resolves ambiguity left by the first projection. |
+| Statistics and databases | A total and a contrast distinguish records with the same aggregate. |
+| Software and verification | The residue gate and inverse recover the original input, not merely its sum. |
+| Language and AI | Different explanations may fit one answer; retain the original source, assumptions and evidence. This is an analogy, not a numerical coordinate model of words. |
+
+[Projection boundary](SignalY/ProjectionBoundary.lean) · [Broadcast projection](BROADCAST-PROJECTION.md) · [Cage families](CAGE-FAMILIES.md) · [Working with AI through language](guides/AI-WITH-LANGUAGE.md) · [Agent instruction](SIGNAL-Y.md#agent-instruction)
+
+</details>
+
 [Linear reconstruction](SignalY/AffineLinearReconstruction.lean) · [Exact residue lift](SignalY/ExactResidueLift.lean)
 
 ## One operation, many problems
@@ -82,15 +101,60 @@ Change of variables, symmetry reduction and quotienting are familiar mathematica
 
 Proving a shared result once and applying it to many instances avoids repeated derivation whenever the hypotheses match. Mapping and recovery also have a cost. Nothing here establishes that affine methods outperform every other algorithm or that all problems are affine. The speed comes from identifying the work that is actually the same.
 
+<a name="apply"></a>
+
+## Fields of application
+
+Start with the whole space. Separate the problems by the relationships they contain rather than the names of their disciplines.
+
+| Field | Areas |
+| --- | --- |
+| Mathematics | Affine and Euclidean geometry, linear algebra, convex geometry, number theory, combinatorics, graph theory, topology, analysis, probability, statistics, optimization |
+| Physical sciences | Classical mechanics, electromagnetism, optics, acoustics, thermodynamics, quantum information, astronomy, geophysics |
+| Matter and life | Chemistry, crystallography, molecular geometry, materials science, biophysics, bioinformatics, ecology, systems biology |
+| Engineering and space | Robotics, control systems, signal processing, communications, imaging, computer vision, computer graphics, CAD, architecture, surveying, geographic information systems |
+| Computation and information | Algorithms, data structures, databases, coding theory, information theory, formal verification, software engineering, machine learning, AI agents, natural language processing |
+| Human and social systems | Linguistics, education, philosophy, history, psychology, social networks, economics, econometrics, finance, logistics, decision science |
+| Creative work | Visual art, design, photography, music analysis, movement analysis, animation, game design |
+
+These are potential applications. Identify the carrier, operation and preserved relationship in each problem. Additional assumptions stay with the original field.
+
+<a name="transfer"></a>
+
+### How the fields connect
+
+- **Translation and coordinate change:** geometry → physics → robotics → graphics → surveying.
+- **Affine combinations and new sites:** convex geometry → optimization → statistical mixtures → molecular geometry → materials and CAD.
+- **Projection, fibers and residues:** geometry → optics and sensing → communications → imaging → data and AI.
+- **Iterated and conditional transport:** dynamical systems → control → algorithms → software tests → agent workflows.
+- **Incidence and intersection:** combinatorics → graph theory → cage models → network analysis → spatial planning.
+- **Additive relations and spectral counts:** number theory → combinatorics → Fourier analysis → coding theory → statistics.
+
+The common operation is the part that transfers; the original hypotheses, incidence, intermediate addresses and recovery witnesses must transfer with it. Not every object in these fields is itself affine.
+
+<a name="model"></a>
+
 ## How the work moves
 
-1. **Map.** Open the whole problem space. Identify common affine structures and the differences between their conditions.
+1. **Map.** Open the whole problem space. Identify the original referent, shared carrier, starting state and the relationship under construction. Organize common affine structures and the differences between their conditions.
 2. **Bound.** Set an eventuality for each problem, with its constraints, preconditions and success conditions (CPS).
 3. **Reuse.** Compare against the work already checked. Transfer a proof only when its hypotheses and conclusion match the new problem through an explicit connection.
 4. **Orbit.** Work from the last checked position toward the eventuality. A blocked step becomes a smaller bounded problem; return its evidence to the original gate.
 5. **Recover.** Keep the verified movement and its source together. Independent problems can proceed in separate lanes without changing one another.
 
 The next problem begins with what the previous one established, not with an empty record. Speed comes from reducing duplicated work, not from relaxing the proof.
+
+<a name="three-readings"></a>
+
+### Three readings of the same movement
+
+| Lattice | Gate |
+| --- | --- |
+| Affine | What stays fixed? Preserve or explicitly transport the pinned relationship through changes in representation. |
+| Exact subset | What connects the step? Establish actual membership with the witness for that specific movement, not merely a matching endpoint. |
+| Residue cylinder | What remains unresolved? Check residue compatibility and retain alternatives after projection until the original source is distinguished. |
+
+All three refer to the same construction. See the [formal architecture](ARCHITECTURE.md#3-three-lattices).
 
 **Orbit toward the eventuality. If a step will not go through, audit why.** Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own pin, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.
 
@@ -180,6 +244,7 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 
 **Eventuality: nothing left to solve.** A checkpoint published here is not a submission to Left to Solve.
 
+<a name="page-title"></a>
 <a name="proof-first-architecture-for-recoverable-observation"></a>
 <a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
 <a name="start-here-one-relation-five-stops"></a>

@@ -20,47 +20,24 @@ h1{font-size:clamp(2rem,5vw,3.85rem);letter-spacing:-.075em;font-weight:600;text
 .hero-description{max-width:710px;margin:auto;color:var(--muted);text-wrap:pretty}
 main>h2{counter-increment:section;margin:44px 0 19px;padding:22px 0 0;border-top:1px solid var(--line);font-size:clamp(1.4rem,3vw,1.86rem);letter-spacing:-.05em;display:flex;align-items:baseline;gap:15px;scroll-margin-top:20px}
 main>h2:before{content:counter(section,decimal-leading-zero);font-size:11px;letter-spacing:.07em;color:var(--muted);font-weight:400}
-h3{font-size:1.04rem;margin:0 0 10px;letter-spacing:-.035em}p{margin:0 0 17px}strong{font-weight:650;color:var(--accent)}
+h3{font-size:1.04rem;margin:25px 0 10px;letter-spacing:-.035em}p{margin:0 0 17px}strong{font-weight:650;color:var(--accent)}
 ul{padding-left:1.5em}li{margin:.45em 0}li::marker{color:var(--muted)}.math{font:600 1em var(--mono);color:var(--accent);white-space:nowrap}
-.listening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 28px;align-items:center;margin:0 0 18px;padding:20px 0;border-block:1px solid var(--line)}
-.listening h2{font-size:1.11rem;margin:7px 0 0;letter-spacing:-.04em}
-.listening audio{display:block;width:100%;min-width:0;color-scheme:dark}
-.listen-tools{grid-column:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.listen-tools a{margin-left:auto}
-.listen-tools select{font:inherit;color:var(--accent);background:var(--paper);border:1px solid var(--line);padding:5px 9px;border-radius:0}
-.method{list-style:none;counter-reset:method;padding:0;margin:14px 0 20px}
-.method li{counter-increment:method;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:15px 0;margin:0}.method li:before{content:counter(method,decimal-leading-zero);font-size:11px;color:var(--muted);padding-top:3px}.method li p{margin:4px 0 0}
-.note{border-left:2px solid var(--muted);padding:10px 0 10px 15px;color:var(--muted);font-size:13px}
-.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin:18px 0}
-.readings article{padding:20px 16px;border-right:1px solid var(--line)}.readings article:first-child{padding-left:0}.readings article:last-child{border-right:0;padding-right:0}
-.readings h3{margin-top:12px}.readings p{font-size:13px;margin:0}
-.field-map,.transfer-map,.transfer-table{margin:18px 0 24px}
-.field-map div,.transfer-table div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:16px;border-bottom:1px solid var(--line);padding:13px 0}
-.field-map dt,.transfer-table strong{color:var(--accent);font-weight:650;font-size:13px}.field-map dd,.transfer-table span{margin:0;font-size:13px}
-.transfer-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line)}
-.transfer-map article{padding:17px 18px;border-bottom:1px solid var(--line)}.transfer-map article:nth-child(odd){border-right:1px solid var(--line);padding-left:0}.transfer-map article:nth-child(even){padding-right:0}.transfer-map article:nth-last-child(-n+2){border-bottom:0}
-.transfer-map article p{font-size:13px;margin:0 0 9px;color:var(--accent)}.transfer-map article .transfer-invariant{color:var(--muted);margin:0}
-.transfer-title{margin:34px 0 12px;font-size:1.16rem}.transfer-equation{display:flex;gap:18px 36px;flex-wrap:wrap;border-block:1px solid var(--line);padding:13px 0;margin:13px 0 17px}.transfer-equation .math{font-size:14px}
 
 details{border:1px solid var(--line);padding:17px;margin:18px 0;background:none}summary{cursor:pointer;font-weight:650;color:var(--accent)}details[open] summary{margin-bottom:13px}details p:last-child{margin-bottom:0}
 table{width:100%;border-collapse:collapse;table-layout:fixed;margin:16px 0;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:14px 11px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}th:first-child{width:42%}td:first-child a{text-decoration:none}td:first-child a:after{content:" ↗";font-size:11px;color:var(--muted)}
 pre{overflow:auto;background:var(--paper);border:1px solid var(--line);padding:16px;line-height:1.5}code,pre{font-family:var(--mono);font-size:.92em;color:var(--accent)}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
 footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-@media(max-width:720px){body{font-size:14px;line-height:1.7}.nav{padding:16px 18px;gap:8px}.navlinks{width:100%;gap:6px 15px}.brand{font-size:11px}main,footer{padding-inline:18px}main{padding-top:36px;padding-bottom:48px}.hero{margin-bottom:26px}.hero .eyebrow{font-size:10px}h1{font-size:clamp(2rem,8vw,3.15rem);letter-spacing:-.065em}.listening{grid-template-columns:1fr;padding:18px 0;gap:12px}.listen-tools{grid-column:1}main>h2{margin:34px 0 16px;padding-top:16px;gap:10px}.readings{grid-template-columns:1fr}.readings article,.readings article:first-child,.readings article:last-child{padding:16px 0;border:0;border-bottom:1px solid var(--line)}.readings article:last-child{border:0}.field-map div,.transfer-table div{grid-template-columns:1fr;gap:4px}.transfer-map{grid-template-columns:1fr}.transfer-map article,.transfer-map article:nth-child(odd),.transfer-map article:nth-child(even),.transfer-map article:nth-last-child(-n+2){padding:15px 0;border:0;border-bottom:1px solid var(--line)}.transfer-map article:last-child{border-bottom:0}th,td{font-size:12px;padding:10px 7px}.method li{grid-template-columns:25px minmax(0,1fr);gap:7px}.math{white-space:normal}}
+@media(max-width:720px){body{font-size:14px;line-height:1.7}.nav{padding:16px 18px;gap:8px}.navlinks{width:100%;gap:6px 15px}.brand{font-size:11px}main,footer{padding-inline:18px}main{padding-top:36px;padding-bottom:48px}.hero{margin-bottom:26px}h1{font-size:clamp(2rem,8vw,3.15rem);letter-spacing:-.065em}main>h2{margin:34px 0 16px;padding-top:16px;gap:10px}th,td{font-size:12px;padding:10px 7px}.math{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style></head><body>
-<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#why-affine-work-is-faster">Why affine</a><a href="#model">Model</a><a href="#transfer">Fields</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
-<main>
-<section class="hero" aria-labelledby="page-title">
-  <p class="eyebrow">Proof-first architecture · Recoverable observation</p>
-  <h1 id="page-title">How to be faster than everyone</h1>
-  <p class="lead">Map the entire space first.</p>
-  <p class="hero-description">Model anything through affine relationships. For a translation-invariant question, 6,561 ordered pairs in four ternary dimensions reduce to 81 relative cases.</p>
-</section>
-
+<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#example">Example</a><a href="#why-affine-work-is-faster">Why affine</a><a href="#one-operation-many-problems">Examples</a><a href="#fields-of-application">Fields</a><a href="#how-the-work-moves">Workflow</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
+<main><section class="hero" aria-labelledby="how-to-be-faster-than-everyone"><h1 id="how-to-be-faster-than-everyone">How to be faster than everyone</h1>
+<p class="lead"><strong>Map the entire space first.</strong></p></section>
 <p>Start with what moves and what stays fixed. If ten problems differ only in the presentation of the same affine relationship, they do not require ten independent derivations. Map the shared relationship, prove it once, then recover each original problem through its own conditions and witnesses. Work on what differs.</p>
 <p>The same mathematics can move between fields. A change of coordinates in geometry, a change of reference frame in mechanics, and a change of representation in computation can use the same affine operation. A shared construction is not a shared conclusion; carry the conditions of each problem with it.</p>
 <p>This is a proof-first architecture for recoverable observation. A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
-<p><strong>Pin what stays fixed</strong> and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the pinned affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.</p><h2 id="example">What moves and what stays fixed</h2><p>On a shared affine carrier, write <span class="math">B − A = r</span>. The displacement r describes the relationship independently of the coordinate origin.</p>
+<p><strong>Pin what stays fixed</strong> and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the pinned affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.</p>
+<h2 id="example">Example</h2>
 <p>Pin <span class="math">B − A = 2</span> with <span class="math">A = −1</span> and <span class="math">B = 1</span>. Translate both points by <span class="math">−4</span>. The new pair is <span class="math">(−5, −3)</span>. The signed difference remains <span class="math">2</span>. Both points moved. The relation did not.</p>
 <p>For any common translation <span class="math">t</span>, the same proof applies: <span class="math">(B+t)−(A+t)=B−A</span>. There is no need to prove an identical relationship for every pair of coordinates. <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineTranslationMovement.lean">Verify the shared operation once</a> and check that each new instance satisfies its hypotheses.</p>
 <p>A correct proof about a pair whose difference is <span class="math">3</span> is still correct mathematics. It does not answer this question. When two paths produce the same reading, the reading alone does not identify which path was taken.</p>
@@ -111,6 +88,49 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p>Suppose an observation gives the total <span class="math">s=x+y</span>. The pairs (2,1) and (1,2) both give 3. Listing more matching pairs does not identify the original pair. All the ambiguity is in one direction: one component can increase as the other decreases.</p>
 <p>Add a second reading <span class="math">w=x−2y</span>. The original coordinates are recovered by <span class="math">x=(2s+w)/3</span> and <span class="math">y=(s−w)/3</span>. For integer coordinates, the exact residue condition is <span class="math">s</span> congruent to <span class="math">w</span> modulo 3. The two readings distinguish (2,1) from (1,2).</p>
 <p>The same construction applies to sensor fusion, imaging, signal processing, composition measurements and data recovery wherever the readings have that linear model. Instead of searching each possible source again, determine the fiber of the reading once, keep the missing witness, and invert the same map whenever its conditions hold.</p>
+<details>
+<summary>One relationship carried through multiple fields</summary>
+<p>The original sites A=(2,1) and B=(1,2) have displacement r=(−1,1). Their total reading s=3 is identical, but their contrast readings w=0 and w=−3 distinguish them. The same inverse and residue condition recover the original sites in each of these applications when the data obey that model.</p>
+<table>
+<thead>
+<tr>
+<th>Application</th>
+<th>What the two readings recover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geometry and linear algebra</td>
+<td>Two coordinates and their directed displacement.</td>
+</tr>
+<tr>
+<td>Physics and engineering</td>
+<td>Two calibrated linear sensor readings distinguish sources with equal totals.</td>
+</tr>
+<tr>
+<td>Chemistry and materials</td>
+<td>A total and calibrated contrast distinguish two component amounts.</td>
+</tr>
+<tr>
+<td>Information theory and imaging</td>
+<td>A second observation resolves ambiguity left by the first projection.</td>
+</tr>
+<tr>
+<td>Statistics and databases</td>
+<td>A total and a contrast distinguish records with the same aggregate.</td>
+</tr>
+<tr>
+<td>Software and verification</td>
+<td>The residue gate and inverse recover the original input, not merely its sum.</td>
+</tr>
+<tr>
+<td>Language and AI</td>
+<td>Different explanations may fit one answer; retain the original source, assumptions and evidence. This is an analogy, not a numerical coordinate model of words.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ProjectionBoundary.lean">Projection boundary</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BROADCAST-PROJECTION.md">Broadcast projection</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/CAGE-FAMILIES.md">Cage families</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">Working with AI through language</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md#agent-instruction">Agent instruction</a></p>
+</details>
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineLinearReconstruction.lean">Linear reconstruction</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ExactResidueLift.lean">Exact residue lift</a></p>
 <h2 id="one-operation-many-problems">One operation, many problems</h2>
 <p>The operation is placed first because it identifies the work that can be shared. Each example below names the repeated work, the affine connection and what remains to be checked.</p>
@@ -177,70 +197,94 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 </table>
 <p>Change of variables, symmetry reduction and quotienting are familiar mathematical techniques. The difference here is where the work begins: with the shared structure across the entire intake, rather than discovering a similar argument separately for each problem.</p>
 <p>Proving a shared result once and applying it to many instances avoids repeated derivation whenever the hypotheses match. Mapping and recovery also have a cost. Nothing here establishes that affine methods outperform every other algorithm or that all problems are affine. The speed comes from identifying the work that is actually the same.</p>
-
-<h2 id="model">Model the relationship</h2>
-<ol class="method">
-  <li><div><strong>Establish the referent.</strong><p>State the original problem. Identify the starting state A, the observed or intended state B, and the relationship R connecting them. Name the carrier in which the comparison takes place.</p></div></li>
-  <li><div><strong>Decide what is fixed.</strong><p>Name the eventuality. State what can change, what must already hold, and what counts as done. A change of wording, coordinates or approach must not silently change the problem.</p></div></li>
-  <li><div><strong>Define the movement.</strong><p>Translate, combine, project, compose, intersect or count according to the actual structure. An affine map <span class="math">f(x) = Mx + t</span> carries the displacement to <span class="math">Mr</span>. A common translation preserves r.</p></div></li>
-  <li><div><strong>Test and recover.</strong><p>Retain the exact evidence for the move. If a reduced observation has several possible sources, keep those possibilities distinct until the evidence identifies the original. Then continue from the last checked result.</p></div></li>
-</ol>
-<p class="note"><strong>Scope:</strong> Not everything is itself an affine space. Subtract points only in a shared affine carrier. For other objects, establish the relation and its representation first; state any extra metric, logical, probabilistic or empirical conditions explicitly.</p>
-<h2 id="three-readings">Three readings of the same movement</h2>
-<div class="readings">
-  <article><span class="eyebrow">01 / Affine</span><h3>What stays fixed?</h3><p>Preserve or explicitly transport the relationship as the representation changes.</p></article>
-  <article><span class="eyebrow">02 / Exact subset</span><h3>What connects the step?</h3><p>Establish exact membership and retain the witness for the particular movement, not merely a plausible endpoint.</p></article>
-  <article><span class="eyebrow">03 / Residue cylinder</span><h3>What is left unresolved?</h3><p>Check residue compatibility after projection. Distinguish the original source from other sources that fit a reading.</p></article>
-</div>
-<p>All three must refer to the same construction. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md#3-three-lattices">formal architecture</a> defines these lattices and their connections on the specified carriers.</p>
-<h2 id="apply">Fields of application</h2>
-<p>Start with the whole space. Then separate the problems by the relationships they actually contain, rather than by the names of the disciplines.</p>
-<dl class="field-map">
-  <div><dt>Mathematics</dt><dd>Affine and Euclidean geometry · Linear algebra · Convex geometry · Number theory · Combinatorics · Graph theory · Topology · Analysis · Probability · Statistics · Optimization</dd></div>
-  <div><dt>Physical sciences</dt><dd>Classical mechanics · Electromagnetism · Optics · Acoustics · Thermodynamics · Quantum information · Astronomy · Geophysics</dd></div>
-  <div><dt>Matter and life</dt><dd>Chemistry · Crystallography · Molecular geometry · Materials science · Biophysics · Bioinformatics · Ecology · Systems biology</dd></div>
-  <div><dt>Engineering and space</dt><dd>Robotics · Control systems · Signal processing · Communications · Imaging · Computer vision · Computer graphics · CAD · Architecture · Surveying · Geographic information systems</dd></div>
-  <div><dt>Computation and information</dt><dd>Algorithms · Data structures · Databases · Coding theory · Information theory · Formal verification · Software engineering · Machine learning · AI agents · Natural language processing</dd></div>
-  <div><dt>Human and social systems</dt><dd>Linguistics · Education · Philosophy · History · Psychology · Social networks · Economics · Econometrics · Finance · Logistics · Decision science</dd></div>
-  <div><dt>Creative work</dt><dd>Visual art · Design · Photography · Music analysis · Movement analysis · Animation · Game design</dd></div>
-</dl>
-<p class="note">This is an intake of possible applications, not a claim that every object in every field is affine. Identify the carrier, operation and preserved relationship in each problem. A shared mathematical shape permits transfer; additional assumptions stay with their original field.</p>
-<h2 id="transfer">How the fields connect</h2>
-<p>The following operations are the shared mathematics. The domain supplies the objects and evidence; the operation determines what can be transferred.</p>
-<div class="transfer-map">
-  <article><h3>Translation and coordinate change</h3><p>Geometry → physics → robotics → graphics → surveying</p><p class="transfer-invariant">Common coordinate changes carry the same directed displacement.</p></article>
-  <article><h3>Affine combinations and new sites</h3><p>Convex geometry → optimization → statistical mixtures → molecular geometry → materials and CAD</p><p class="transfer-invariant">Coefficients summing to one determine the new point. Track new sites and their incidence separately.</p></article>
-  <article><h3>Projection, fibers and residues</h3><p>Geometry → optics and sensing → communications → imaging → data and AI</p><p class="transfer-invariant">A reduced reading retains an image, not necessarily its original source. Recovery requires the missing witness.</p></article>
-  <article><h3>Iterated and conditional transport</h3><p>Dynamical systems → control → algorithms → software tests → agent workflows</p><p class="transfer-invariant">Composition retains its intermediate states; a matching endpoint alone does not recover the path.</p></article>
-  <article><h3>Incidence and intersection</h3><p>Combinatorics → graph theory → cage models → network analysis → spatial planning</p><p class="transfer-invariant">Preserve the connection or intersection witness when changing labels or coordinates.</p></article>
-  <article><h3>Additive relations and spectral counts</h3><p>Number theory → combinatorics → Fourier analysis → coding theory → statistics</p><p class="transfer-invariant">Retain the original sums, differences, multiplicities and the conditions under which a count or spectral estimate transfers.</p></article>
-</div>
-<h3 class="transfer-title">One relationship carried through multiple fields</h3>
-<p>Use the integer plane as a shared model. Two different sites A = (2, 1) and B = (1, 2) have displacement <span class="math">r = (−1, 1)</span>. A reading <span class="math">s = x + y</span> sends both sites to 3. The displacement has disappeared from that reading, but the original sites have not become the same.</p>
-<p>Retain a second reading <span class="math">w = x − 2y</span>. It gives 0 at A and −3 at B. Together the readings recover the original coordinates:</p>
-<div class="transfer-equation"><span class="math">x = (2s + w)/3</span><span class="math">y = (s − w)/3</span></div>
-<p>In the integer carrier, the residue condition <span class="math">s ≡ w (mod 3)</span> is exactly what permits both recovered coordinates to be integers. The two actual records are (3, 0) and (3, −3); both satisfy it, and they recover different sources.</p>
-<div class="transfer-table">
-  <div><strong>Geometry &amp; linear algebra</strong><span>Two sites, two linear readings and an inverse coordinate map.</span></div>
-  <div><strong>Physics &amp; engineering</strong><span>In an ideal linear sensor model, the first measurement is the sum; the second distinguishes the readings.</span></div>
-  <div><strong>Chemistry &amp; materials</strong><span>If x and y are two nonnegative component amounts, a total alone loses composition; a calibrated second measurement recovers it under the same linear model.</span></div>
-  <div><strong>Information theory &amp; imaging</strong><span>One channel gives the shared image. The second observation supplies the information required for exact recovery on this carrier.</span></div>
-  <div><strong>Statistics &amp; databases</strong><span>A total merges different records. The preserved contrast and residue determine which original record is consistent.</span></div>
-  <div><strong>Software &amp; verification</strong><span>Encode the readings, require the residue check, recover x and y, and test the original input rather than merely matching its sum.</span></div>
-  <div><strong>Language &amp; AI</strong><span>The analogous observation is that two explanations can fit one answer. Retain the source, assumptions and evidence needed to distinguish them; do not assign numerical coordinates to words without a specified model.</span></div>
-</div>
-<p>The exact calculation is shared by the first six applications whenever their data really obey the stated integer linear model. Language uses the distinction as a reasoning test, not as an assertion that a word is an integer point. Other fields may adopt the same model or need a different carrier.</p>
-<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ProjectionBoundary.lean">Projection boundary ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BROADCAST-PROJECTION.md">Broadcast projection ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/CAGE-FAMILIES.md">Cage families ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">Working with AI through language ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md#agent-instruction">Agent instruction ↗</a></p>
-<p>Keep the mathematics with its witnesses as it moves between fields. A proof in one field only establishes a claim in another after the correspondence and its hypotheses have been exhibited.</p>
+<p><a name="apply"></a></p>
+<h2 id="fields-of-application">Fields of application</h2>
+<p>Start with the whole space. Separate the problems by the relationships they contain rather than the names of their disciplines.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Areas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mathematics</td>
+<td>Affine and Euclidean geometry, linear algebra, convex geometry, number theory, combinatorics, graph theory, topology, analysis, probability, statistics, optimization</td>
+</tr>
+<tr>
+<td>Physical sciences</td>
+<td>Classical mechanics, electromagnetism, optics, acoustics, thermodynamics, quantum information, astronomy, geophysics</td>
+</tr>
+<tr>
+<td>Matter and life</td>
+<td>Chemistry, crystallography, molecular geometry, materials science, biophysics, bioinformatics, ecology, systems biology</td>
+</tr>
+<tr>
+<td>Engineering and space</td>
+<td>Robotics, control systems, signal processing, communications, imaging, computer vision, computer graphics, CAD, architecture, surveying, geographic information systems</td>
+</tr>
+<tr>
+<td>Computation and information</td>
+<td>Algorithms, data structures, databases, coding theory, information theory, formal verification, software engineering, machine learning, AI agents, natural language processing</td>
+</tr>
+<tr>
+<td>Human and social systems</td>
+<td>Linguistics, education, philosophy, history, psychology, social networks, economics, econometrics, finance, logistics, decision science</td>
+</tr>
+<tr>
+<td>Creative work</td>
+<td>Visual art, design, photography, music analysis, movement analysis, animation, game design</td>
+</tr>
+</tbody>
+</table>
+<p>These are potential applications. Identify the carrier, operation and preserved relationship in each problem. Additional assumptions stay with the original field.</p>
+<p><a name="transfer"></a></p>
+<h3 id="how-the-fields-connect">How the fields connect</h3>
+<ul>
+<li><strong>Translation and coordinate change:</strong> geometry → physics → robotics → graphics → surveying.</li>
+<li><strong>Affine combinations and new sites:</strong> convex geometry → optimization → statistical mixtures → molecular geometry → materials and CAD.</li>
+<li><strong>Projection, fibers and residues:</strong> geometry → optics and sensing → communications → imaging → data and AI.</li>
+<li><strong>Iterated and conditional transport:</strong> dynamical systems → control → algorithms → software tests → agent workflows.</li>
+<li><strong>Incidence and intersection:</strong> combinatorics → graph theory → cage models → network analysis → spatial planning.</li>
+<li><strong>Additive relations and spectral counts:</strong> number theory → combinatorics → Fourier analysis → coding theory → statistics.</li>
+</ul>
+<p>The common operation is the part that transfers; the original hypotheses, incidence, intermediate addresses and recovery witnesses must transfer with it. Not every object in these fields is itself affine.</p>
+<p><a name="model"></a></p>
 <h2 id="how-the-work-moves">How the work moves</h2>
 <ol>
-<li><strong>Map.</strong> Open the whole problem space. Identify common affine structures and the differences between their conditions.</li>
+<li><strong>Map.</strong> Open the whole problem space. Identify the original referent, shared carrier, starting state and the relationship under construction. Organize common affine structures and the differences between their conditions.</li>
 <li><strong>Bound.</strong> Set an eventuality for each problem, with its constraints, preconditions and success conditions (CPS).</li>
 <li><strong>Reuse.</strong> Compare against the work already checked. Transfer a proof only when its hypotheses and conclusion match the new problem through an explicit connection.</li>
 <li><strong>Orbit.</strong> Work from the last checked position toward the eventuality. A blocked step becomes a smaller bounded problem; return its evidence to the original gate.</li>
 <li><strong>Recover.</strong> Keep the verified movement and its source together. Independent problems can proceed in separate lanes without changing one another.</li>
 </ol>
 <p>The next problem begins with what the previous one established, not with an empty record. Speed comes from reducing duplicated work, not from relaxing the proof.</p>
+<p><a name="three-readings"></a></p>
+<h3 id="three-readings-of-the-same-movement">Three readings of the same movement</h3>
+<table>
+<thead>
+<tr>
+<th>Lattice</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Affine</td>
+<td>What stays fixed? Preserve or explicitly transport the pinned relationship through changes in representation.</td>
+</tr>
+<tr>
+<td>Exact subset</td>
+<td>What connects the step? Establish actual membership with the witness for that specific movement, not merely a matching endpoint.</td>
+</tr>
+<tr>
+<td>Residue cylinder</td>
+<td>What remains unresolved? Check residue compatibility and retain alternatives after projection until the original source is distinguished.</td>
+</tr>
+</tbody>
+</table>
+<p>All three refer to the same construction. See the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md#3-three-lattices">formal architecture</a>.</p>
 <p><strong>Orbit toward the eventuality. If a step will not go through, audit why.</strong> Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own pin, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.</p>
 <p>A blocked step becomes a smaller problem without replacing the original. Other routes may remain open. An audit may also show that a route is impossible under the current rules.</p>
 <details>
@@ -322,7 +366,8 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">Browse all 49,602 tracking pages</a> or <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PROBLEMS.md">open the map by affine structure</a>. Each problem keeps its original question, checked work, and next step. The aim is to reuse the mathematics across the entire intake without confusing two different questions or counting a tracking page as a proof. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/README.md">working record</a> explains how that evidence is tracked.</p>
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/LEFT-TO-SOLVE.md">Left to Solve proofs by shape</a> shows what Lean checked and what remains open. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md">full proof area</a> also includes work outside the catalog.</p>
 <p><strong>Eventuality: nothing left to solve.</strong> A checkpoint published here is not a submission to Left to Solve.</p>
-<p><a name="proof-first-architecture-for-recoverable-observation"></a>
+<p><a name="page-title"></a>
+<a name="proof-first-architecture-for-recoverable-observation"></a>
 <a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
 <a name="start-here-one-relation-five-stops"></a>
 <a name="core-observational-unit"></a>
@@ -335,6 +380,5 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/publications/SignalY.pdf">Manuscript (PDF)</a> | <a href="https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf">Direct download</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan - The Shape of Mathematical Thought</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README-TECHNICAL.md">Technical notes</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md">SIGNAL-Y</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/LICENSE">License</a></p></main>
-<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>428b08f6a15e</code>.</footer>
-
+<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>a246de252fac</code>.</footer>
 </body></html>
