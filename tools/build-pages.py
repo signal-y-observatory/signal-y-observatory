@@ -4,6 +4,7 @@ from urllib.parse import quote, urlsplit
 import markdown
 
 TITLE = "Proof-first architecture for recoverable observation"
+PAGE_TITLE = "Model anything through affine relationships"
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
 AUDIO = "assets/Fixing_AI_Hallucinations_With_Lean_4.mp3"
 parser=argparse.ArgumentParser()
@@ -14,7 +15,7 @@ root=Path(__file__).resolve().parents[1] if Path(__file__).resolve().parent.name
 source=root/"README.md"
 readme=source.read_text(encoding="utf-8")
 assert readme.startswith("# "+TITLE+"\n"), "Review changed opening before generating"
-head=subprocess.check_output(["git","log","-1","--format=%H","--","README.md"],cwd=root,text=True).strip()
+readme_blob=subprocess.check_output(["git","hash-object",str(source)],cwd=root,text=True).strip()
 paths=set(subprocess.check_output(["git","ls-tree","-r","--name-only","HEAD"],cwd=root,text=True,encoding="utf-8").splitlines())
 # Repo-local documentation remains hosted by GitHub. Preserve any fragment.
 def rewrite_link(m):
@@ -28,6 +29,8 @@ def rewrite_link(m):
     return "["+label+"]("+dest+")"
 body=re.sub(r"\[([^\]\n]+)\]\(([^)\s]+)\)",rewrite_link,readme)
 body=body.replace("<details>","<details markdown=\"1\">")
+# The repository entry link points to this very page, so omit it here.
+body=re.sub(r"(?m)^\[Enter\.\]\(https://signal-y-observatory\.github\.io/signal-y-observatory/\)\s*\n", "", body)
 def math(m):
     raw=m.group(1).replace("\\to","→").replace("-","−")
     return '<span class="math">'+html.escape(raw)+'</span>'
@@ -47,50 +50,144 @@ player = """
  <a href="assets/Fixing_AI_Hallucinations_With_Lean_4.mp3" download>Download MP3</a></div>
 </section>
 """
-assert body.count("# "+TITLE+"\n")==1
-body=body.replace("# "+TITLE+"\n","# "+TITLE+"\n\n"+player+"\n",1)
 rendered=markdown.markdown(body, extensions=["tables","fenced_code","toc","md_in_html"], output_format="html5")
+# Keep repository-authored examples, working language and proof links live.
+# The page has an independent teaching sequence; do not overwrite it with the README heading.
+original_heading='<h1 id="proof-first-architecture-for-recoverable-observation">'+TITLE+'</h1>'
 example_heading='<h2 id="example">Example</h2>'
-assert rendered.count(example_heading)==1
-assert "<audio controls" in rendered and "Controlling an AI conversation through language" in rendered
-assert "http" in rendered
+workflow_heading='<h2 id="how-the-work-moves">How the work moves</h2>'
+assert rendered.startswith(original_heading), "Review changed opening"
+assert rendered.count(example_heading)==rendered.count(workflow_heading)==1
+intro, remainder=rendered[len(original_heading):].split(example_heading,1)
+example, remainder=remainder.split(workflow_heading,1)
+hero = """
+<section class="hero" aria-labelledby="page-title">
+  <p class="eyebrow">Proof-first architecture · Recoverable observation</p>
+  <h1 id="page-title">Model anything through affine relationships</h1>
+  <p class="lead">Start with what moves and what stays fixed.</p>
+  <p class="hero-description">Before changing a representation, establish what it refers to and which relationship must survive the change.</p>
+</section>
+"""
+model = """
+<h2 id="model">Model the relationship</h2>
+<ol class="method">
+  <li><div><strong>Establish the referent.</strong><p>State the original problem. Identify the starting state A, the observed or intended state B, and the relationship R connecting them. Name the carrier in which the comparison takes place.</p></div></li>
+  <li><div><strong>Decide what is fixed.</strong><p>Name the eventuality. State what can change, what must already hold, and what counts as done. A change of wording, coordinates or approach must not silently change the problem.</p></div></li>
+  <li><div><strong>Define the movement.</strong><p>Translate, combine, project, compose, intersect or count according to the actual structure. An affine map <span class="math">f(x) = Mx + t</span> carries the displacement to <span class="math">Mr</span>. A common translation preserves r.</p></div></li>
+  <li><div><strong>Test and recover.</strong><p>Retain the exact evidence for the move. If a reduced observation has several possible sources, keep those possibilities distinct until the evidence identifies the original. Then continue from the last checked result.</p></div></li>
+</ol>
+<p class="note"><strong>Scope:</strong> Not everything is itself an affine space. Subtract points only in a shared affine carrier. For other objects, establish the relation and its representation first; state any extra metric, logical, probabilistic or empirical conditions explicitly.</p>
+<h2 id="three-readings">Three readings of the same movement</h2>
+<div class="readings">
+  <article><span class="eyebrow">01 / Affine</span><h3>What stays fixed?</h3><p>Preserve or explicitly transport the relationship as the representation changes.</p></article>
+  <article><span class="eyebrow">02 / Exact subset</span><h3>What connects the step?</h3><p>Establish exact membership and retain the witness for the particular movement, not merely a plausible endpoint.</p></article>
+  <article><span class="eyebrow">03 / Residue cylinder</span><h3>What is left unresolved?</h3><p>Check residue compatibility after projection. Distinguish the original source from other sources that fit a reading.</p></article>
+</div>
+<p>All three must refer to the same construction. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md#3-three-lattices">formal architecture</a> defines these lattices and their connections on the specified carriers.</p>
+<h2 id="apply">Fields of application</h2>
+<p>Start with the whole space. Then separate the problems by the relationships they actually contain, rather than by the names of the disciplines.</p>
+<dl class="field-map">
+  <div><dt>Mathematics</dt><dd>Affine and Euclidean geometry · Linear algebra · Convex geometry · Number theory · Combinatorics · Graph theory · Topology · Analysis · Probability · Statistics · Optimization</dd></div>
+  <div><dt>Physical sciences</dt><dd>Classical mechanics · Electromagnetism · Optics · Acoustics · Thermodynamics · Quantum information · Astronomy · Geophysics</dd></div>
+  <div><dt>Matter and life</dt><dd>Chemistry · Crystallography · Molecular geometry · Materials science · Biophysics · Bioinformatics · Ecology · Systems biology</dd></div>
+  <div><dt>Engineering and space</dt><dd>Robotics · Control systems · Signal processing · Communications · Imaging · Computer vision · Computer graphics · CAD · Architecture · Surveying · Geographic information systems</dd></div>
+  <div><dt>Computation and information</dt><dd>Algorithms · Data structures · Databases · Coding theory · Information theory · Formal verification · Software engineering · Machine learning · AI agents · Natural language processing</dd></div>
+  <div><dt>Human and social systems</dt><dd>Linguistics · Education · Philosophy · History · Psychology · Social networks · Economics · Econometrics · Finance · Logistics · Decision science</dd></div>
+  <div><dt>Creative work</dt><dd>Visual art · Design · Photography · Music analysis · Movement analysis · Animation · Game design</dd></div>
+</dl>
+<p class="note">This is an intake of possible applications, not a claim that every object in every field is affine. Identify the carrier, operation and preserved relationship in each problem. A shared mathematical shape permits transfer; additional assumptions stay with their original field.</p>
+<h2 id="transfer">How the fields connect</h2>
+<p>The following operations are the shared mathematics. The domain supplies the objects and evidence; the operation determines what can be transferred.</p>
+<div class="transfer-map">
+  <article><h3>Translation and coordinate change</h3><p>Geometry → physics → robotics → graphics → surveying</p><p class="transfer-invariant">Common coordinate changes carry the same directed displacement.</p></article>
+  <article><h3>Affine combinations and new sites</h3><p>Convex geometry → optimization → statistical mixtures → molecular geometry → materials and CAD</p><p class="transfer-invariant">Coefficients summing to one determine the new point. Track new sites and their incidence separately.</p></article>
+  <article><h3>Projection, fibers and residues</h3><p>Geometry → optics and sensing → communications → imaging → data and AI</p><p class="transfer-invariant">A reduced reading retains an image, not necessarily its original source. Recovery requires the missing witness.</p></article>
+  <article><h3>Iterated and conditional transport</h3><p>Dynamical systems → control → algorithms → software tests → agent workflows</p><p class="transfer-invariant">Composition retains its intermediate states; a matching endpoint alone does not recover the path.</p></article>
+  <article><h3>Incidence and intersection</h3><p>Combinatorics → graph theory → cage models → network analysis → spatial planning</p><p class="transfer-invariant">Preserve the connection or intersection witness when changing labels or coordinates.</p></article>
+  <article><h3>Additive relations and spectral counts</h3><p>Number theory → combinatorics → Fourier analysis → coding theory → statistics</p><p class="transfer-invariant">Retain the original sums, differences, multiplicities and the conditions under which a count or spectral estimate transfers.</p></article>
+</div>
+<h3 class="transfer-title">One relationship carried through multiple fields</h3>
+<p>Use the integer plane as a shared model. Two different sites A = (2, 1) and B = (1, 2) have displacement <span class="math">r = (−1, 1)</span>. A reading <span class="math">s = x + y</span> sends both sites to 3. The displacement has disappeared from that reading, but the original sites have not become the same.</p>
+<p>Retain a second reading <span class="math">w = x − 2y</span>. It gives 0 at A and −3 at B. Together the readings recover the original coordinates:</p>
+<div class="transfer-equation"><span class="math">x = (2s + w)/3</span><span class="math">y = (s − w)/3</span></div>
+<p>In the integer carrier, the residue condition <span class="math">s ≡ w (mod 3)</span> is exactly what permits both recovered coordinates to be integers. The two actual records are (3, 0) and (3, −3); both satisfy it, and they recover different sources.</p>
+<div class="transfer-table">
+  <div><strong>Geometry &amp; linear algebra</strong><span>Two sites, two linear readings and an inverse coordinate map.</span></div>
+  <div><strong>Physics &amp; engineering</strong><span>In an ideal linear sensor model, the first measurement is the sum; the second distinguishes the readings.</span></div>
+  <div><strong>Chemistry &amp; materials</strong><span>If x and y are two nonnegative component amounts, a total alone loses composition; a calibrated second measurement recovers it under the same linear model.</span></div>
+  <div><strong>Information theory &amp; imaging</strong><span>One channel gives the shared image. The second observation supplies the information required for exact recovery on this carrier.</span></div>
+  <div><strong>Statistics &amp; databases</strong><span>A total merges different records. The preserved contrast and residue determine which original record is consistent.</span></div>
+  <div><strong>Software &amp; verification</strong><span>Encode the readings, require the residue check, recover x and y, and test the original input rather than merely matching its sum.</span></div>
+  <div><strong>Language &amp; AI</strong><span>The analogous observation is that two explanations can fit one answer. Retain the source, assumptions and evidence needed to distinguish them; do not assign numerical coordinates to words without a specified model.</span></div>
+</div>
+<p>The exact calculation is shared by the first six applications whenever their data really obey the stated integer linear model. Language uses the distinction as a reasoning test, not as an assertion that a word is an integer point. Other fields may adopt the same model or need a different carrier.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ProjectionBoundary.lean">Projection boundary ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BROADCAST-PROJECTION.md">Broadcast projection ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/CAGE-FAMILIES.md">Cage families ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">Working with AI through language ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md#agent-instruction">Agent instruction ↗</a></p>
+<p>Keep the mathematics with its witnesses as it moves between fields. A proof in one field only establishes a claim in another after the correspondence and its hypotheses have been exhibited.</p>
+"""
+# Preserve the original example anchor as well as the former page-title anchor.
+opening='<span id="proof-first-architecture-for-recoverable-observation"></span>'+hero+player
+opening+='<h2 id="example">What moves and what stays fixed</h2><p>On a shared affine carrier, write <span class="math">B − A = r</span>. The displacement r describes the relationship independently of the coordinate origin.</p>'+example
+opening+=model+workflow_heading+remainder
+# Nest the original README introduction rather than discarding its explanation of the harness.
+hook='<h2 id="proofs-and-examples-by-affine-shape">'
+assert opening.count(hook)==1
+opening=opening.replace(hook,'<details class="harness"><summary>About the proof-first harness</summary>'+intro+'</details>'+hook,1)
+rendered=opening
+assert rendered.count("<audio controls")==1 and "Controlling an AI conversation through language" in rendered
 style="""
-:root{color-scheme:dark;--bg:#101010;--paper:#181818;--ink:#d3d3d3;--muted:#a6a6a6;--line:#3d3d3d;--accent:#ededeb;--soft:#202020;--code:#191919;--mono:"Cascadia Code","JetBrains Mono","IBM Plex Mono",Consolas,"Liberation Mono",monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:15px/1.78 var(--mono);background:var(--bg)}
+:root{color-scheme:dark;--bg:#121315;--paper:#191a1c;--ink:#c9c9c7;--muted:#a3a3a3;--line:#383a3d;--accent:#f2f1ed;--soft:#222427;--mono:"Cascadia Code","JetBrains Mono","IBM Plex Mono",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 var(--mono);letter-spacing:-.018em}
 a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:#fff}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px dotted var(--line)}.nav{max-width:900px;margin:auto;padding:15px 25px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-inline:1px dotted var(--line)}.brand{font-size:.9rem;font-weight:700;letter-spacing:.09em;color:var(--accent);text-decoration:none}.brand:before{content:"> ";color:var(--muted)}.navlinks{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;font-size:.79rem}.navlinks a{text-decoration:none;color:var(--muted)}.navlinks a:hover{color:var(--accent)}
-main{max-width:900px;margin:0 auto;padding:42px 26px;border-inline:1px dotted var(--line);background:var(--bg)}h1,h2,h3{line-height:1.26;scroll-margin-top:100px}h1{font-size:clamp(1.85rem,4.8vw,3.05rem);font-weight:650;letter-spacing:-.06em;color:#f0f0ed;margin:0 0 24px;max-width:835px}main>h2{font-size:1.42rem;letter-spacing:-.025em;color:var(--accent);margin:42px -26px 20px;padding:18px 26px;border-block:1px dotted var(--line);background:var(--paper)}main>h2:before{content:"// ";color:var(--muted)}h3{color:var(--accent);font-size:1.12rem}p{margin:0 0 16px}strong{font-weight:700;color:#ededeb}ul{padding-left:1.5em}li{margin:.45em 0}li::marker{color:var(--muted)}
-.math{font:600 1em var(--mono);white-space:nowrap;color:var(--accent)}
-.listening{margin:0 0 30px;padding:17px 22px;background:var(--paper);border:1px solid var(--line);border-radius:4px}.eyebrow{display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--muted)}.listening h2{margin:7px 0 8px;font-size:1.26rem;color:var(--accent)}.listening audio{display:block;width:100%;margin:13px 0 8px;color-scheme:dark}.listen-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.8rem}.listen-tools a{margin-left:auto}.listen-tools select{background:var(--soft);border:1px solid var(--line);border-radius:3px;color:var(--accent);font:inherit;padding:5px 10px;cursor:pointer}
-details{border:1px dotted #555;padding:14px 16px;border-radius:3px;background:var(--paper);margin:16px 0}summary{cursor:pointer;font-weight:650;color:var(--accent)}summary::marker{color:var(--muted)}details[open] summary{margin-bottom:12px}details p:last-child{margin-bottom:4px}
-table{border-collapse:collapse;width:100%;background:var(--paper);font-size:.89rem;margin:18px 0;table-layout:fixed}th,td{padding:12px 14px;border:1px dotted #555;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{color:var(--accent);background:var(--soft)}th:first-child{width:43%}
-code,pre{font-family:var(--mono);font-size:.9em}code{background:var(--code);border-radius:3px;padding:2px 4px;color:var(--accent)}pre{overflow:auto;background:var(--code);padding:16px;border-radius:3px;line-height:1.5;border:1px solid #373737}pre code{padding:0;color:var(--accent)}
-footer{max-width:900px;margin:0 auto;border-top:1px dotted var(--line);border-inline:1px dotted var(--line);color:var(--muted);font-size:.76rem;padding:22px 26px 36px;background:var(--bg)}
-a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:620px){body{font-size:14px}main{padding:27px 16px;border:none}.nav{padding:12px 16px;gap:8px;border:none}.navlinks{margin-left:0;gap:9px 13px;font-size:.74rem}.listening{padding:15px}th,td{padding:8px;font-size:.82rem}main>h2{font-size:1.24rem;margin-inline:-16px;padding-inline:16px;scroll-margin-top:110px}.listen-tools a{margin-left:0}footer{border-inline:none;padding:18px 16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header{border-bottom:1px solid var(--line)}.nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 28px}
+.brand{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none}.brand:before{content:"⊕ ";font-size:17px}
+.navlinks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--accent)}
+main,footer{max-width:1000px;margin:auto;padding-inline:28px}main{padding-top:56px;padding-bottom:72px;counter-reset:section}
+.hero{text-align:center;margin:0 auto 36px;max-width:850px}
+.eyebrow{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.hero .eyebrow{margin:0 0 17px}h1,h2,h3{color:var(--accent);line-height:1.22}
+h1{font-size:clamp(2rem,5vw,3.85rem);letter-spacing:-.075em;font-weight:600;text-wrap:balance;line-height:1.12;margin:0 0 25px}
+.hero .lead{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--accent);margin-bottom:7px;text-wrap:balance}
+.hero-description{max-width:710px;margin:auto;color:var(--muted);text-wrap:pretty}
+main>h2{counter-increment:section;margin:44px 0 19px;padding:22px 0 0;border-top:1px solid var(--line);font-size:clamp(1.4rem,3vw,1.86rem);letter-spacing:-.05em;display:flex;align-items:baseline;gap:15px;scroll-margin-top:20px}
+main>h2:before{content:counter(section,decimal-leading-zero);font-size:11px;letter-spacing:.07em;color:var(--muted);font-weight:400}
+h3{font-size:1.04rem;margin:0 0 10px;letter-spacing:-.035em}p{margin:0 0 17px}strong{font-weight:650;color:var(--accent)}
+ul{padding-left:1.5em}li{margin:.45em 0}li::marker{color:var(--muted)}.math{font:600 1em var(--mono);color:var(--accent);white-space:nowrap}
+.listening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 28px;align-items:center;margin:0 0 18px;padding:20px 0;border-block:1px solid var(--line)}
+.listening h2{font-size:1.11rem;margin:7px 0 0;letter-spacing:-.04em}
+.listening audio{display:block;width:100%;min-width:0;color-scheme:dark}
+.listen-tools{grid-column:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.listen-tools a{margin-left:auto}
+.listen-tools select{font:inherit;color:var(--accent);background:var(--paper);border:1px solid var(--line);padding:5px 9px;border-radius:0}
+.method{list-style:none;counter-reset:method;padding:0;margin:14px 0 20px}
+.method li{counter-increment:method;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:15px 0;margin:0}.method li:before{content:counter(method,decimal-leading-zero);font-size:11px;color:var(--muted);padding-top:3px}.method li p{margin:4px 0 0}
+.note{border-left:2px solid var(--muted);padding:10px 0 10px 15px;color:var(--muted);font-size:13px}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin:18px 0}
+.readings article{padding:20px 16px;border-right:1px solid var(--line)}.readings article:first-child{padding-left:0}.readings article:last-child{border-right:0;padding-right:0}
+.readings h3{margin-top:12px}.readings p{font-size:13px;margin:0}
+.field-map,.transfer-map,.transfer-table{margin:18px 0 24px}
+.field-map div,.transfer-table div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:16px;border-bottom:1px solid var(--line);padding:13px 0}
+.field-map dt,.transfer-table strong{color:var(--accent);font-weight:650;font-size:13px}.field-map dd,.transfer-table span{margin:0;font-size:13px}
+.transfer-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line)}
+.transfer-map article{padding:17px 18px;border-bottom:1px solid var(--line)}.transfer-map article:nth-child(odd){border-right:1px solid var(--line);padding-left:0}.transfer-map article:nth-child(even){padding-right:0}.transfer-map article:nth-last-child(-n+2){border-bottom:0}
+.transfer-map article p{font-size:13px;margin:0 0 9px;color:var(--accent)}.transfer-map article .transfer-invariant{color:var(--muted);margin:0}
+.transfer-title{margin:34px 0 12px;font-size:1.16rem}.transfer-equation{display:flex;gap:18px 36px;flex-wrap:wrap;border-block:1px solid var(--line);padding:13px 0;margin:13px 0 17px}.transfer-equation .math{font-size:14px}
 
-:root{--bg:#121315;--paper:#191a1c;--ink:#c7c8c9;--muted:#95979a;--line:#323438;--accent:#f3f2ef;--soft:#222427;--code:#18191c;--mono:"Cascadia Code","JetBrains Mono","IBM Plex Mono",Consolas,"Liberation Mono",monospace}
-html{scroll-behavior:auto}
-body{font-size:15px;line-height:1.8;letter-spacing:-.025em;background:var(--bg)}
-header{position:relative;border-bottom:1px solid var(--line)}.nav{max-width:960px;border:0;padding:24px 30px;gap:24px}.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase}.brand:before{content:"⊕ ";color:var(--accent);font-size:17px}.navlinks{font-size:12px;gap:22px}
-main{max-width:960px;padding:64px 30px 90px;border:0;background:none;counter-reset:section}
-h1{font-size:clamp(2.4rem,5vw,4.25rem);line-height:1.07;font-weight:600;letter-spacing:-.08em;max-width:100%;margin:0 auto 38px;text-align:center;color:var(--accent);text-wrap:balance}
-main>p,main>ul{max-width:none}main>p{margin-bottom:21px}
-.listening{display:grid;grid-template-columns:1fr minmax(300px,1.1fr);gap:12px 32px;align-items:center;margin:0 0 38px;padding:24px 0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}.listening h2{font-size:1.25rem;line-height:1.25;margin:8px 0 0;letter-spacing:-.045em}.listening audio{margin:0;max-width:540px;min-width:0}.listen-tools{grid-column:2;justify-content:space-between;font-size:11px;color:var(--muted)}.listen-tools select{border-radius:0;background:none}.eyebrow{font-size:10px;letter-spacing:.14em}
-main>h2{counter-increment:section;margin:56px 0 25px;padding:21px 0 0;border:0;border-top:1px solid var(--line);background:none;font-size:1.85rem;letter-spacing:-.055em;display:flex;align-items:baseline;gap:15px;scroll-margin-top:20px}main>h2:before{content:"0" counter(section);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--muted)}
-details{max-width:none;border:1px solid var(--line);border-radius:0;padding:18px;margin:22px 0;background:transparent}summary{font-size:14px}table{max-width:none;background:transparent;font-size:14px;border:0}th,td{border:0;border-bottom:1px solid var(--line);padding:17px 12px}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:none}th:first-child{width:42%}td:first-child a{text-decoration:none;color:var(--accent)}td:first-child a:after{content:" ↗";font-size:11px;color:var(--muted)}
-pre{max-width:none;border-radius:0;border:1px solid var(--line)}footer{max-width:960px;border-inline:0;border-top:1px solid var(--line);padding:28px 30px;margin:auto}
-@media(max-width:700px){.nav{padding:16px 19px;gap:8px}.navlinks{width:100%;margin-left:0;gap:8px 16px}.brand{font-size:11px}main{padding:39px 19px 56px}h1{font-size:clamp(2rem,8vw,3.25rem);margin-bottom:26px;letter-spacing:-.07em;text-wrap:wrap}.listening{grid-template-columns:1fr;padding:18px 0;margin-bottom:30px;gap:14px}.listen-tools{grid-column:1}.listening audio{max-width:none}.listen-tools a{margin-left:auto}main>h2{font-size:1.42rem;margin:40px 0 18px;padding:16px 0 0}table{font-size:12px}th,td{padding:12px 7px}footer{padding:20px 19px}}
+details{border:1px solid var(--line);padding:17px;margin:18px 0;background:none}summary{cursor:pointer;font-weight:650;color:var(--accent)}details[open] summary{margin-bottom:13px}details p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:16px 0;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:14px 11px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}th:first-child{width:42%}td:first-child a{text-decoration:none}td:first-child a:after{content:" ↗";font-size:11px;color:var(--muted)}
+pre{overflow:auto;background:var(--paper);border:1px solid var(--line);padding:16px;line-height:1.5}code,pre{font-family:var(--mono);font-size:.92em;color:var(--accent)}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:720px){body{font-size:14px;line-height:1.7}.nav{padding:16px 18px;gap:8px}.navlinks{width:100%;gap:6px 15px}.brand{font-size:11px}main,footer{padding-inline:18px}main{padding-top:36px;padding-bottom:48px}.hero{margin-bottom:26px}.hero .eyebrow{font-size:10px}h1{font-size:clamp(2rem,8vw,3.15rem);letter-spacing:-.065em}.listening{grid-template-columns:1fr;padding:18px 0;gap:12px}.listen-tools{grid-column:1}main>h2{margin:34px 0 16px;padding-top:16px;gap:10px}.readings{grid-template-columns:1fr}.readings article,.readings article:first-child,.readings article:last-child{padding:16px 0;border:0;border-bottom:1px solid var(--line)}.readings article:last-child{border:0}.field-map div,.transfer-table div{grid-template-columns:1fr;gap:4px}.transfer-map{grid-template-columns:1fr}.transfer-map article,.transfer-map article:nth-child(odd),.transfer-map article:nth-child(even),.transfer-map article:nth-last-child(-n+2){padding:15px 0;border:0;border-bottom:1px solid var(--line)}.transfer-map article:last-child{border-bottom:0}th,td{font-size:12px;padding:10px 7px}.method li{grid-template-columns:25px minmax(0,1fr);gap:7px}.math{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 """
 page="""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proof-first architecture for recoverable observation | Signal Y</title>
-<meta name="description" content="Proof-first architecture for recoverable observation and mathematical reasoning, with the discussion audio and verified proof routes.">
+<title>Model anything through affine relationships | Signal Y</title>
+<meta name="description" content="Model what moves and what stays fixed. Establish affine relationships, verify exact movements, and recover the original referent.">
 <style>"""+style+"""</style></head><body>
-<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#listen-heading">Listen</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
+<header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#model">Model</a><a href="#transfer">Fields</a><a href="#listen-heading">Listen</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
 <main>"""+rendered+"""</main>
-<footer>Front page from the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. Source revision: <code>"""+head[:12]+"""</code>.</footer>
+<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>"""+readme_blob[:12]+"""</code>.</footer>
 <script>const audio=document.getElementById('discussion');document.getElementById('speed').addEventListener('change',e=>{audio.playbackRate=Number(e.target.value)});
 </script>
 </body></html>"""
@@ -106,6 +203,8 @@ class Check(HTMLParser):
 check=Check();check.feed(page)
 assert all(f in check.ids for f in check.fragments), set(check.fragments)-check.ids
 assert check.audio==1
+assert "<h1 id=\"page-title\">"+PAGE_TITLE+"</h1>" in page
+assert page.count("<h1")==1
 assert '<figure class="affine">' not in page
 out=args.preview or root/"docs"
 out.mkdir(parents=True,exist_ok=True)

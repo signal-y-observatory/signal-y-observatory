@@ -1,0 +1,79 @@
+
+namespace Mo394854Proof
+open MeasureTheory Filter Finset Matrix
+open OMA.S_mo_394854 OMA.S_mo_394854.CharacterCode
+open scoped Topology BigOperators
+open SignalY.VolumeUniformBound
+
+theorem uniform_geometry_count {d v : ℕ} (hd : 1 ≤ d) (hv : 1 ≤ v) :
+    (classes d v).Finite ∧
+    (classes d v).ncard ≤ upper lawCount d v := by
+  have hs := simplexLayer_finite_and_ncard hd (by omega : 0 < v)
+  have hr := nonSimplex_finite_and_bound hd hv
+  have hunion : classes d v = simplexLayer d v ∪ (classes d v \ simplexLayer d v) :=
+    (Set.union_diff_cancel fun _ hc => hc.1).symm
+  constructor
+  · rw [hunion]; exact hs.1.union hr.1
+  refine upper_from_split (classes d v).ncard lawCount (fun q => codeCount q (d+1)) d v ?_ ?_ hv
+  · conv_lhs => rw [hunion]
+    rw [Set.ncard_union_eq disjoint_sdiff_self_right hs.1 hr.1, hs.2]
+    exact Nat.add_le_add_left hr.2 _
+  · intro q hq
+    simpa [Nat.add_assoc] using codeCount_le hq (d+1)
+
+theorem uniform_geometry_explicit {d v : ℕ} (hd : 1 ≤ d) (hv : 1 ≤ v) :
+    (classes d v).ncard ≤
+      coefficient (fun q => q^(q*q)) v * (d+2)^(v-1) := by
+  refine (uniform_geometry_count hd hv).2.trans ?_
+  refine (upper_monotone_law lawCount (fun q => q^(q*q)) d v ?_).trans
+    (upper_le_coefficient _ d v)
+  intro q
+  exact law_table_count q abelianLaw
+
+theorem barycentric_anchor_budget {d v : ℕ} (x : Fin (d+1) → Lattice d)
+    (hdet : (homogMat x).det ≠ 0) (P : Points d)
+    (hxP : ∀ i, x i ∈ P) (hvol : normVolume P ≤ v)
+    (y : Lattice d) (hyP : y ∈ P) :
+    ∃ c : Fin (d+1) → ℤ,
+      (∀ i, (c i : ℝ) = ((homogMat x).det.natAbs : ℝ) *
+        (bary_functional x hdet).choose i (zVecR y)) ∧
+      (∑ i, c i = ((homogMat x).det.natAbs : ℤ)) ∧
+      (homogMat x).det.natAbs +
+        (∑ i ∈ univ.filter (fun i => c i < 0), (-c i).toNat) ≤ v ∧
+      (∑ i, (c i).natAbs) ≤ 2*v := by
+  let hcint := (bary_functional x hdet).choose_spec.choose_spec.choose_spec.2.2.2.2
+  let c : Fin (d+1) → ℤ := fun i => (hcint y i).choose
+  have hc : ∀ i, (c i : ℝ) = ((homogMat x).det.natAbs : ℝ) *
+        (bary_functional x hdet).choose i (zVecR y) :=
+    fun i => (hcint y i).choose_spec
+  have hb := beyond_facet_bound x hdet P hxP y hyP c hc
+  have hf : Nat.floor (normVolume P) ≤ v := Nat.floor_le_of_le hvol
+  exact ⟨c, hc, hb.1, hb.2.1.trans hf, hb.2.2.1.trans (Nat.mul_le_mul_left 2 hf)⟩
+
+/-- Ordinary-volume count on the very same quotient, with no uniform
+asymptotic assumption. A positive integer ceiling is a safe upper gate. -/
+def ordinaryClasses (d : ℕ) (B : ℝ) : Set (Quotient (latticeEquiv d)) :=
+  {c | ∃ P : Points d, Quotient.mk (latticeEquiv d) P = c ∧
+    (∀ x : Lattice d, x ∈ P ↔ (fun i => (x i : ℝ)) ∈ hull P) ∧
+    0 < normVolume P ∧ normVolume P ≤ (d.factorial : ℝ)*B}
+
+theorem ordinary_geometry_upper {d : ℕ} (hd : 1 ≤ d) (B : ℝ) :
+    let v := ⌈(d.factorial : ℝ)*B⌉₊ + 1
+    (ordinaryClasses d B).Finite ∧
+    (ordinaryClasses d B).ncard ≤
+      coefficient (fun q => q^(q*q)) v * (d+2)^(v-1) := by
+  let v := ⌈(d.factorial : ℝ)*B⌉₊ + 1
+  have hv : 1 ≤ v := by dsimp [v]; omega
+  have hsub : ordinaryClasses d B ⊆ classes d v := by
+    rintro c ⟨P, hP, hs, hp, hb⟩
+    refine ⟨P, hP, hs, hp, hb.trans ?_⟩
+    exact (Nat.le_ceil _).trans (by dsimp [v]; push_cast; linarith)
+  have hf := (uniform_geometry_count hd hv).1
+  exact ⟨hf.subset hsub, (Set.ncard_le_ncard hsub hf).trans (uniform_geometry_explicit hd hv)⟩
+
+#print axioms uniform_geometry_count
+#print axioms uniform_geometry_explicit
+#print axioms barycentric_anchor_budget
+#print axioms ordinary_geometry_upper
+
+end Mo394854Proof

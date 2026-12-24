@@ -90,6 +90,102 @@ The [support-direction test](support_direction_search.py) examines the convex he
 
 An enclosure with origin (6,−6), sides (0,8) and (−11,3) has area 88, and Lean checks its exact convex-hull containment and area. Neither side is parallel to an original edge. Thus the integer-corner condition obstructs the proposed restriction to support directions, not the general factor-two claim.
 
-## Next checkpoint
+### Unrestricted primitive-direction reduction
 
-Allow directions independent of the polygon's edges. Use the exact integer strip/chart and residue constraints to test whether a primitive lattice direction can always be selected with a determinant budget of twice the polygon's area. The general bound remains 2≤α≤4.
+[LatticeParallelogramDirection.lean](LatticeParallelogramDirection.lean) checks fourteen declarations. Every nondegenerate integer enclosure can be oriented with positive determinant and written in a unimodular chart determined by a primitive direction d and its Bézout complement w. Lean proves the existence of this chart for every nonzero integer first side, exact membership in both directions, and preservation of determinant. The original side bound from the independent triangle also bounds each coordinate of d, since the first side is a positive integer multiple of d. No edge-alignment hypothesis remains.
+
+Fix a chart, a lower row b, positive height H and integer shear k. Write L and U for the attained minimum and maximum of H p_x − k(p_y−b) over the original chart vertices. The horizontal integer origin and minimum positive width are determined exactly:
+
+    a = floor(L/H),
+    m = max(1, ceil(U/H) − floor(L/H)).
+
+Lean checks that an integer enclosure with a fixed positive width exists exactly when this minimum is no larger than that width. Its least area budget is mH. A pair p,q with q_y>p_y bounds the remaining shear by |k|(q_y−p_y) ≤ K+H|q_x−p_x|. The vertical bounds are q_y−p_y ≤ H ≤ K, q_y−H ≤ b ≤ p_y. These preserve integer corners rather than round an enclosing real parallelogram.
+
+The [bounded primitive-strip test](primitive_strip_search.py) uses the original triangle coordinate bounds for both d and the second side, runs all candidate lower rows, and applies the exact floor/ceiling formula. At the doubled-area budgets 90 and 150 the hexagon and previous pentagon admit 20 and 6 undirected primitive directions, respectively. The computational minima are 81 and 146. The improved hexagon enclosure is o=(−5,5), u=(3,−9), v=(9,0); Lean independently verifies its containment and area 81. The enumeration and optimality of these numerical minima are computational evidence, not Lean theorems.
+
+### Original chord area and exact residue cost
+
+[LatticeParallelogramSection.lean](LatticeParallelogramSection.lean) checks fourteen declarations. Choose original lattice vertices A=(a,b) and B=(a+k,b+H) on the lowest and highest rows of the chart. With residual r(p)=H p_x−k(p_y−b), let L and U be its attained extremes. The triangles formed by A,B and the two extremal vertices lie on opposite sides of the original chord. Their intersection has measure zero. Hence Lean verifies
+
+    U−L ≤ 2 area(F).
+
+The exact excess of the least integer enclosure over this determinant width is two residues:
+
+    mH = U−L + (L mod H) + ((−U) mod H),
+
+where H>0 and L<U. Each residue lies in [0,H−1]. The resulting integer parallelogram has area at most 2 area(F)+2(H−1), and the factor-two bound for this particular strip is equivalent to the original geometric slack 2 area(F)−(U−L) covering the residue sum. If both residual extremes are divisible by H, the factor-two inequality holds automatically. The height-one case follows directly. These are verified sufficient conditions and an exact fixed-strip criterion, not a proof that a suitable direction exists for every polygon.
+
+The [tight-height original-chord test](chord_section_search.py) repeats the 2,031 previously examined hulls. All 2,031 admit a qualifying primitive chart with their original extreme-row chord as shear. Restricting the first side to a direction parallel to a difference between two original extreme vertices instead succeeds on 2,026 hulls and fails on five, including the earlier pentagon. The unrestricted chord construction succeeds for those five; for example, that pentagon uses primitive direction (1,−1), height 30, width 5 and residue cost 4. These counts and polygon areas are computational evidence; the Lean theorems certify the general chord-area and residue identities without establishing this sample's search completeness inside Lean.
+
+### Determinant-one basis reduction and the five missing directions
+
+[LatticeParallelogramBasis.lean](LatticeParallelogramBasis.lean) checks 25 declarations. For a primitive vertex-pair direction d and a Bézout complement w with det(d,w)=1, every complement with that determinant is uniquely recovered as w+t d for an integer t. The original determinant readings become A+tB, where A=det(w,p−q) and B=det(d,p−q). Every feasible height at budget K necessarily satisfies |A+tB|≤K for every original displacement. For B>0 its exact parameter interval is
+
+    ceil((-K−A)/B) ≤ t ≤ floor((K−A)/B).
+
+For B<0 the sign reverses, and B=0 is an independent gate. Lean checks the interval equivalences and the fact that every intermediate integer between two accepted height-gate parameters passes. It also checks discrete convexity of the maximum absolute displacement reading (lattice width), so a width minimum along each complement family can be located by discrete-convex bisection. The width minimum alone is not sufficient for the residue gate.
+
+The [basis-direction test](basis_direction_search.py) uses only determinant-one complement families of original vertex-pair directions. Intersect the exact height intervals, bisect to their first width minimum and test the neighborhood t−2 through t+2 with the original chord residue test. All five previous failures now pass, with offsets from a width minimizer 2,0,0,0,1. Lean independently verifies the full convex-hull containment and exact areas of the five recovered parallelograms:
+
+| Original doubled area (computed) | Enclosure area (Lean) | Offset magnitude (computed) |
+| ---: | ---: | ---: |
+| 150 | 150 | 2 |
+| 386 | 342 | 0 |
+| 237 | 208 | 0 |
+| 234 | 221 | 0 |
+| 138 | 130 | 1 |
+
+For the first pentagon, the family d=(1,0), w=(0,1) has smallest possible height 11 at t=1; Lean proves no height ≤10 in that family. Its exact chart and failed tight-chord budget 150 are checked: the minimum integer strip area at that chord is 165. At t=0 the observed chord area is 154; at t=−1 the recovered enclosure has area 150. This identifies the distinction between width reduction and the residue gate rather than treating the narrower chart as a successful enclosure.
+
+The interval and convexity proofs are general. The ±2 neighborhood is a tested selection rule, not a universal completeness theorem. The five original polygons were recovered without traversing the unrestricted two-dimensional direction box.
+
+### Counterexample to original-extreme-chord selection
+
+[LatticeParallelogramCounterexample.lean](LatticeParallelogramCounterexample.lean) separates the original question from a stronger restriction introduced during the search. The [deterministic stress test](tight_chord_counterexample.py) found a new convex hexagon at the 2,961st nondegenerate trial (19 vertex-pair failures):
+
+    (−5,−1), (−2,−2), (3,−3), (0,2), (−2,5), (−4,2).
+
+The shoelace computation gives doubled area 60. Neither the two-step basis selection nor the unrestricted primitive-direction search using an actual extreme-row chord for shear succeeds.
+
+The exclusion is also independent of the computational direction search. Lean expresses the original-chord requirement via the original determinant readings. For the endpoints A,B and a candidate primitive direction d, the height is H=det(d,B−A), and the chord residual relative to A is −det(B−A,p−A), independent of the choice of Bézout complement. The original row constraints force every vertex reading to lie between zero and H, and the residual extrema imply a minimum integer width. Lean checks all fifteen unordered vertex pairs (reversal is proved separately); same-site chords have zero height. Nine pairs cannot span opposite extreme rows with positive height, and for the six remaining pairs an explicit lower bound on H plus the exact integer-width inequalities rules out every budget Hm≤60. There is no primitive-direction enumeration inside this exclusion proof.
+
+Lean also bounds the actual polygon area above by 30 using a cover by four original fan triangles. Therefore no tight-height chart whose shear is the actual extreme-row chord reaches twice the original polygon area. This is a counterexample to the chord-restricted construction itself, not merely to the two-step rule.
+
+The original question is not refuted. Lean independently verifies the unrestricted enclosure with origin (−8,5), sides (4,−8) and (7,0), area 56, and proves 56≤2 area(F) from two original opposite-side triangles. The bounded unrestricted integer search also gives numerical minimum 56 (computational evidence). In the unimodular chart d=(1,−2), w=(0,1), the extreme original chord runs from (−5,−11) to (3,3), giving height 14 and shear 8. The verified enclosure has chart origin (−8,−11), sides (4,0) and (7,14): the height is unchanged and the shear is 7, one integer step away from the original chord. The actual original points remain inside; only the chosen enclosing strip changes.
+
+### Free shear at fixed height
+
+[LatticeParallelogramShear.lean](LatticeParallelogramShear.lean) checks eighteen declarations. Fix positive integer height H and width m, with lower row b and lower horizontal origin a. For a vertex p=(x,y) above the lower row, set z=y−b>0. Its exact shear interval is
+
+    ceil(H(x−a−m)/z) ≤ k ≤ floor(H(x−a)/z).
+
+On the lower row the independent gate is a≤x≤a+m. With lower-row extrema l,u, every admissible integer origin is in [u−m,l]. For each such origin, the shear range is the intersection of all positive-row intervals; Lean verifies both directions, including attainment of the interval endpoints and the absence of holes within the fixed-origin shear range. At fixed height and integer area budget K≥H, it suffices to test width floor(K/H), since increasing width cannot lose any original vertex.
+
+Equivalently let c=a+k be the upper horizontal origin. The exact condition is
+
+    H(x−m) ≤ (H−z)a+zc ≤ Hx.
+
+This is an integer linear feasibility gate on the two original row origins. If A,B are actual extreme-row points, every successful shear satisfies |k−(B_x−A_x)|≤floor(K/H). The original chord remains a reference for the adjustment, rather than a constraint. Changing the determinant-one complement merely changes coordinates by an integer shear; Lean checks that strip membership transports with its adjusted origin and shear.
+
+For the previous counterexample hexagon's chart d=(1,−2), w=(0,1), H=14, b=−11, m=4 and origin a=−8, Lean proves the exact shear interval is the singleton {7}. The extreme original chord's shear 8 therefore fails, while the released shear succeeds.
+
+The [free-shear interval test](free_shear_search.py) succeeds for all 2,031 earlier hulls using only directions from original vertex differences, and fixes the previous chord counterexample. A separate deterministic 10,000-trial stress test found 26 failures of the vertex-pair direction restriction; every one had an admissible unrestricted tight-height chart. The first failure (trial 1,243) is the pentagon (−3,0), (4,1), (5,3), (5,5), (3,4), with computed doubled area 31. Lean checks that all ten listed original-pair charts fail the tight-height budget 31 even with free shear; the list of directions is computationally generated. The unrestricted direction d=(6,5), complement w=(1,1), has tight height 29, with enclosure origin (4,1), sides (6,5) and (−7,−1). Lean independently checks original convex-hull containment, tight height and the factor-two area inequality, using two original triangles to lower-bound doubled area by 29. Thus the new failure concerns the vertex-pair direction restriction, not tight height itself.
+
+### Exact unrestricted endpoint reduction
+
+[LatticeParallelogramEndpoint.lean](LatticeParallelogramEndpoint.lean) gives the final equivalence. Choose a primitive integer direction d and its canonical Bézout complement w(d), with determinant one. For a real area budget R set K=⌊R⌋, since the area of any nondegenerate lattice parallelogram is a positive integer. Every full-dimensional original hull has an enclosing lattice parallelogram at budget R if and only if there exist integers a,c,b,H with 0<H≤K and a primitive direction d such that every original vertex, read as (x,y)=chart_d(p), satisfies
+
+    b ≤ y ≤ b+H,
+    H(x−⌊K/H⌋) ≤ (H−(y−b))a+(y−b)c ≤ Hx.
+
+The lower and upper row origins a,c are independent integers. The recovered original enclosure is the inverse canonical lattice chart of origin (a,b), sides (⌊K/H⌋,0) and (c−a,H). Lean proves both implications, including orientation normalization, determinant budget, exact original containment, canonical complement recovery, and recovery of a bounded direction from three original noncollinear anchors. The entire set of directions satisfying the endpoint gate is finite under these anchor hypotheses. Neither a vertex-pair direction, original chord, nor a minimum possible chart height is required by this equivalence.
+
+## Status at the original scope
+
+- The catalog's lower bound 2 and the original author's upper bound 4 are verified.
+- Exact ratio 2 for triangles and a sufficient factor-two construction for every cyclic convex quadrilateral are verified.
+- The unrestricted integer-direction and endpoint reductions preserve the original lattice and area budget in both directions.
+- The edge-aligned, original-chord, and vertex-pair shortcuts are not complete. The unrestricted tight-height construction survived the reported 10,000 computational trials; this is not a universal theorem.
+- The general sufficient direction-selection theorem is still missing. At K=⌊2 area(F)⌋ the verified endpoint gate is equivalent to, not a proof of, the universal factor-two claim.
+
+The exact optimum remains open in the interval 2≤α≤4. Park this lane at the verified boundary; no claim of a new solution or external submission.

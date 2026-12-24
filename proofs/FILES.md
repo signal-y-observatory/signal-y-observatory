@@ -8,6 +8,19 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 
 ## Left to Solve
 
+### [Counting lattice polytopes by volume](../reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md)
+
+- [`VolumeAffineOrbit.lean`](../reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/VolumeAffineOrbit.lean)
+- [`VolumeTriangulation.lean`](../reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/VolumeTriangulation.lean)
+- [`VolumeDiagonalFamily.lean`](../reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/VolumeDiagonalFamily.lean)
+- [`VolumeUniformBound.lean`](../reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/VolumeUniformBound.lean)
+
+### [Lattice subpolytope enumeration](../reports/left-to-solve/problems/entries/n/a/number-of-lattice-polytopes-contained-in-a-given--ae728973d917/README.md)
+
+- [`SubpolytopeEnumeration.lean`](../reports/left-to-solve/problems/entries/n/a/number-of-lattice-polytopes-contained-in-a-given--ae728973d917/SubpolytopeEnumeration.lean)
+- [`SubpolytopeExposedCount.lean`](../reports/left-to-solve/problems/entries/n/a/number-of-lattice-polytopes-contained-in-a-given--ae728973d917/SubpolytopeExposedCount.lean)
+- [`SubpolytopeSearchBudget.lean`](../reports/left-to-solve/problems/entries/n/a/number-of-lattice-polytopes-contained-in-a-given--ae728973d917/SubpolytopeSearchBudget.lean)
+
 ### [Minimum-area lattice parallelogram](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md)
 
 - [`LatticeParallelogramAffine.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramAffine.lean)
@@ -16,6 +29,13 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 - [`LatticeParallelogramSmall.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramSmall.lean)
 - [`LatticeParallelogramSearch.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramSearch.lean)
 - [`LatticeParallelogramSupport.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramSupport.lean)
+- [`LatticeParallelogramDirection.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramDirection.lean)
+- [`LatticeParallelogramSection.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramSection.lean)
+- [`LatticeParallelogramBasis.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramBasis.lean)
+- [`LatticeParallelogramCounterexample.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramCounterexample.lean)
+- [`LatticeParallelogramShear.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramShear.lean)
+- [`LatticeParallelogramEndpoint.lean`](../reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/LatticeParallelogramEndpoint.lean)
+- [`Cell24LatticeChart.lean`](../reports/left-to-solve/problems/entries/p/4/points-of-a-centrally-symmetric-lattice-polytope--4685db3401a3/Cell24LatticeChart.lean)
 
 ### [Lattice paths in polytopes](../reports/left-to-solve/problems/entries/l/e/lattice-paths-in-polytopes--eaf13208f384/README.md)
 

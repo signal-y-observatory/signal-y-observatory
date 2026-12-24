@@ -40,7 +40,16 @@ The [configuration map](finite-affine-configurations/README.md) keeps the all-di
 
 ## Lattice polygon containment: what is the sharp area ratio?
 
-- [Minimum-area lattice parallelogram](problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md): universal upper 4 verified, ratio 2 optimal for triangles and sufficient under cyclic quadrilateral turn conditions; finite integer search bound checked and 2,031 larger hulls tested without a counterexample. Primitive-direction chart checked; a hexagon shows an edge-aligned integer-corner obstruction by exact finite enumeration and Lean rejection of the surviving origins. General sharp ratio remains unresolved.
+- [Minimum-area lattice parallelogram](problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md): universal upper 4 verified, ratio 2 optimal for triangles and sufficient under cyclic quadrilateral turn conditions; finite integer search bound checked and 2,031 larger hulls tested without a counterexample. Every positive determinant enclosure reduces to a primitive chart; exact minimum integer strip width and original chord-area residue criterion checked. The hexagon improves to area 81, with computational minimum 81; determinant-one basis moves recover the five vertex-pair selection failures, with all five enclosures checked. A new hexagon formally excludes the tight-height original-chord construction, with a checked unrestricted enclosure of area 56 at doubled area 60. Exact fixed-height free-shear and lower-origin intervals checked. All 26 vertex-pair misses in 10,000 computational stress trials admit unrestricted tight-height charts. Unrestricted canonical endpoint feasibility is equivalent to the original area-budget question; admissible directions form a finite set. Parked: general sharp ratio remains unresolved.
+- [Centrally symmetric lattice polytope](problems/entries/p/4/points-of-a-centrally-symmetric-lattice-polytope--4685db3401a3/README.md): closed original yes/no scope by independent Lean replay of the four-dimensional counterexample; actual 24-cell parity lattice correspondence checked.
+
+## Counting lattice polytopes by volume
+
+- [Counting lattice polytopes by volume](problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md): count affine-unimodular classes, not presentations. The exact invariant and orbit admission gate are Lean checked. Entire catalog fixed-normalized-volume asymptotic replayed; finite lattice triangulation gives exact sum of integer simplex determinants, count ≤ mass with equality iff unimodular. At ordinary volume cap B at least floor(d!B) distinct diagonal simplex orbits, retaining exact lattice saturation. Bounded integer barycentric profiles give a checked uniform upper K(v)(d+2)^(v−1) at normalized cap v and v=ceil(d!B)+1 at ordinary cap B. Sharp joint growth remains separate.
+
+## Lattice subpolytope enumeration
+
+- [Lattice subpolytope enumeration](problems/entries/n/a/number-of-lattice-polytopes-contained-in-a-given--ae728973d917/README.md): compare full-span closed subsets, hulls and one-point deletion tree. Every admitted subset occurs at its exact depth, with unique parent. Actual extreme-vertex lower bound 2^max(0,v−d−1) and upper bound 2^m checked; computational grid replay recovers 168 outputs. Deterministic parent and per-output admission charge m(m+1) checked, with exact coordinate LP and rank tests. Closed at listed-carrier scope.
 
 ## Guarded lattice paths: do feasible sites form one component?
 
