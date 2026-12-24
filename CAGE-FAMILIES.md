@@ -76,7 +76,7 @@ twelve pentagons. On a closed orientable surface of genus $g$, the sum is $12(1-
 The full classical combinatorial family has an unbounded sequence of finite
 orders: even n at least 20, except n=22. See
 [Grünbaum and Motzkin](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/number-of-hexagons-and-the-simplicity-of-geodesics-on-certain-polyhedra/F000206761E310E4813F76CF9011DB63).
-A practical intake is to pin one order, generate all nonisomorphic graphs at
+A practical intake is to choose one order, generate all nonisomorphic graphs at
 that order, then attach certificates to their actual affine shapes. Do not
 identify a formula (C_n) with one graph.
 
@@ -139,7 +139,7 @@ classical fullerene isomers:
 
 ## 6. The proof gate for each intake
 
-1. Pin the exact graph identity, vertex/edge/face addresses, and original
+1. Record the exact graph identity, vertex/edge/face addresses, and original
    geometry or explicit labels. Distinguish an embedding from the graph.
 2. State the affine map or local affine construction. For a connectivity
    change, retain an explicit parent/successor incidence witness.
@@ -147,7 +147,7 @@ classical fullerene isomers:
    information; measure information lost rather than assume invertibility.
 4. Check graph connectivity and discrete-ball reachability at the stated
    budgets; a residue collision is not an exact membership witness.
-5. For an enumerated family, pin the order and generation method. A verified
+5. For an enumerated family, record the order and generation method. A verified
    example is one certificate; family completeness and nonisomorphism are
    separate propositions.
 6. Record the Lean replay outcome and outstanding gates. Keep physical

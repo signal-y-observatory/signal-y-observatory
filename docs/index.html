@@ -36,9 +36,9 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p>Start with what moves and what stays fixed. If ten problems differ only in the presentation of the same affine relationship, they do not require ten independent derivations. Map the shared relationship, prove it once, then recover each original problem through its own conditions and witnesses. Work on what differs.</p>
 <p>The same mathematics can move between fields. A change of coordinates in geometry, a change of reference frame in mechanics, and a change of representation in computation can use the same affine operation. A shared construction is not a shared conclusion; carry the conditions of each problem with it.</p>
 <p>This is a proof-first architecture for recoverable observation. A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
-<p><strong>Pin what stays fixed</strong> and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the pinned affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.</p>
+<p>Name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the original affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.</p>
 <h2 id="example">Example</h2>
-<p>Pin <span class="math">B − A = 2</span> with <span class="math">A = −1</span> and <span class="math">B = 1</span>. Translate both points by <span class="math">−4</span>. The new pair is <span class="math">(−5, −3)</span>. The signed difference remains <span class="math">2</span>. Both points moved. The relation did not.</p>
+<p>Let <span class="math">B − A = 2</span> with <span class="math">A = −1</span> and <span class="math">B = 1</span>. Translate both points by <span class="math">−4</span>. The new pair is <span class="math">(−5, −3)</span>. The signed difference remains <span class="math">2</span>. Both points moved. The relation did not.</p>
 <p>For any common translation <span class="math">t</span>, the same proof applies: <span class="math">(B+t)−(A+t)=B−A</span>. There is no need to prove an identical relationship for every pair of coordinates. <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineTranslationMovement.lean">Verify the shared operation once</a> and check that each new instance satisfies its hypotheses.</p>
 <p>A correct proof about a pair whose difference is <span class="math">3</span> is still correct mathematics. It does not answer this question. When two paths produce the same reading, the reading alone does not identify which path was taken.</p>
 <h2 id="why-affine-work-is-faster">Why affine work is faster</h2>
@@ -272,7 +272,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <tbody>
 <tr>
 <td>Affine</td>
-<td>What stays fixed? Preserve or explicitly transport the pinned relationship through changes in representation.</td>
+<td>What stays fixed? Preserve or explicitly transport the original relationship through changes in representation.</td>
 </tr>
 <tr>
 <td>Exact subset</td>
@@ -285,7 +285,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 </tbody>
 </table>
 <p>All three refer to the same construction. See the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md#3-three-lattices">formal architecture</a>.</p>
-<p><strong>Orbit toward the eventuality. If a step will not go through, audit why.</strong> Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own pin, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.</p>
+<p><strong>Orbit toward the eventuality. If a step will not go through, audit why.</strong> Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own question, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.</p>
 <p>A blocked step becomes a smaller problem without replacing the original. Other routes may remain open. An audit may also show that a route is impossible under the current rules.</p>
 <details>
 <summary>Follow a nested replay</summary>
@@ -295,14 +295,13 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 </details>
 <h2 id="working-language">Working language</h2>
 <ul>
-<li><strong>Pin:</strong> Declare what remains fixed while the work moves.</li>
 <li><strong>Eventuality:</strong> Name the result under construction. It is the goal, not a promise.</li>
 <li><strong>Bound the problem:</strong> Fix the constraints, preconditions, and success conditions (CPS): what may change, what must hold to begin, and what counts as done.</li>
 <li><strong>Gate the step:</strong> Examine the evidence for this move. If it is absent or does not fit, the checkpoint does not advance.</li>
 <li><strong>Orbit:</strong> From the current position, follow the next supported moves toward the eventuality.</li>
 <li><strong>Audit:</strong> When progress stops, locate the first unaccounted step and determine why.</li>
 <li><strong>Recover:</strong> Follow retained evidence back to its source. A source that merely fits the result remains a candidate.</li>
-<li><strong>C:</strong> Instruct the person or agent to continue from the last checked checkpoint under the same pin. It does not mean publish.</li>
+<li><strong>C:</strong> Instruct the person or agent to continue from the last checked checkpoint without changing the original problem. It does not mean publish.</li>
 </ul>
 <p>One word suffices when the record already holds the remainder. The original request, the attempts, and the verified steps remain in separate lanes. That is the <strong>sterile environment</strong>: a proposal remains a proposal until the evidence fits, and a proof does not migrate from one problem to another without an exhibited connection.</p>
 <details>
@@ -380,5 +379,5 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/publications/SignalY.pdf">Manuscript (PDF)</a> | <a href="https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf">Direct download</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan - The Shape of Mathematical Thought</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README-TECHNICAL.md">Technical notes</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md">SIGNAL-Y</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/LICENSE">License</a></p></main>
-<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>a246de252fac</code>.</footer>
+<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>92f0cffc6ef1</code>.</footer>
 </body></html>

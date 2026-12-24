@@ -19,7 +19,7 @@ The map includes questions from Erdős, MathOverflow, and other sources. It grou
 - **Preconditions.** Record the problem ID and statement revision. Check the source, accepted and pending work, and existing reductions. Name what is missing: a faithful statement, a proof or refutation, a Lean proof of a known result, or a link from a checked piece back to the original claim.
 - **Success conditions.** Close a problem only when the record can lead back to its original question and show what resolves it. Formalization alone is not a solution. A true claim about one piece does not settle the whole. A blocked or pending item remains open. The intake is complete only when every entry is accounted for and none has an unresolved obligation.
 
-Work at each checkpoint: pin the whole problem, check the parts, then check what follows when they rejoin. A reduction is a route into a problem, not another solved problem. Keep the reason a route stopped so the next pass can start there.
+Work at each checkpoint: state the whole problem, check the parts, then check what follows when they rejoin. A reduction is a route into a problem, not another solved problem. Keep the reason a route stopped so the next pass can start there.
 
 ## Evidence and coverage
 

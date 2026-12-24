@@ -261,7 +261,6 @@ When a conversation is properly bounded, short instructions carry the structure 
 
 | Say | What the AI should do |
 | --- | --- |
-| **Pin it.** | Fix the referent and the relationship that must survive. |
 | **Eventuality.** | State the actual result under construction and how completion will be recognized. |
 | **Bound it.** | Establish the constraints, preconditions and success conditions. |
 | **Map it.** | Open the whole structure; identify the shapes, shared parts and missing connections. |

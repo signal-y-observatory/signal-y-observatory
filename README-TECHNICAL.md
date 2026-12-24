@@ -1,12 +1,12 @@
 # Signal Y: Discrete Balls and Recoverable Traversal
 
-Signal Y is built to stop drift in any traversal, whether the steps are taken by a human or a machine. Pin the original relationship. Keep the evidence that ties each checked step back to that pin. A later construction may use a checked result; it may not replace the record that established it. If the connection cannot be shown, retain the work already checked and leave the proposed step open.
+Signal Y is built to stop drift in any traversal, whether the steps are taken by a human or a machine. Identify what stays fixed. Keep the evidence that ties each checked step back to the original relationship. A later construction may use a checked result; it may not replace the record that established it. If the connection cannot be shown, retain the work already checked and leave the proposed step open.
 
 <a name="start-here-one-relation-five-stops"></a>
 
 ## Start here: build without losing the original relation
 
-Start with two points `A` and `B` and pin their directed difference:
+Start with two points `A` and `B` and fix their directed difference:
 
 `B - A = r`
 
@@ -16,7 +16,7 @@ Fix a starting anchor `a₀`, a set `S` of permitted displacements, and a step b
 
 **The ball tells you what is reachable. The evidence tells you which move or source has actually been established.** Two walks can end at the same anchor, or become indistinguishable after projection, without being the same walk. In the [checked ternary example](tools/proof-view/route_chain_drill.lean), two routes build from `202 → 40` and both end at `1`. Only one passes through `13`. If the witness for `40 → 13` is withheld, the checked record still contains `202 → 40`; the other route cannot supply the missing witness.
 
-The [three-pane viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) is intended to keep these distinctions visible while building: reachable anchors, checked steps, and results that can be reused without losing their connection to the original pin. The public viewer checks one common shift of a pair before and after the move. The [witnessed ternary replay](tools/proof-view/LAYER-EVIDENCE.md) is separate; the integer shift check does not establish exact membership or residue compatibility.
+The [three-pane viewer](tools/proof-view/DISCRETE-REFERENT-BALLS.md) is intended to keep these distinctions visible while building: reachable anchors, checked steps, and results that can be reused without losing their connection to the original relationship. The public viewer checks one common shift of a pair before and after the move. The [witnessed ternary replay](tools/proof-view/LAYER-EVIDENCE.md) is separate; the integer shift check does not establish exact membership or residue compatibility.
 
 - **Math and models:** [discrete-ball guide](BALL-GRAPH.md) for the expansion diagram and standalone Lean commands; [Buckyball fold](BUCKYBALL.md) for the ideal C60 cage as a new carrier in which an oriented edge identifies a corner and the bond graph supplies the allowed steps.
 - **Manuscript:** [publication guide](publications/README.md) for the 59-page R82 reading edition and 519-page R130 proof draft. In R130, [physical page 2](publications/SignalY.pdf#page=2) is the reader guide and [physical page 79](publications/SignalY.pdf#page=79) defines the discrete-ball construction.
@@ -117,7 +117,7 @@ The three lattices must agree under the same locked relation before a step throu
 
 **Flat and fiber.** A **flat** is an affine subspace, written $p+V$ in coordinates, where $V$ is a linear space of directions. A **fiber** is the set of inputs that give one specified output. For an affine map $P(x)=Mx+u$, a nonempty fiber through $p$ is the flat $p+\ker M$: $P(x)=P(p)$ exactly when $M(x-p)=0$. An empty fiber supplies no candidate. The [affine-fiber formalization](SignalY/GlobalAffineFiber.lean) expresses the corresponding recovery through a common-kernel correction for a bundle of additive observations.
 
-In $\mathbb{F}_3^2$, fix $A=(0,0)$ and let $P(x,y)=x$. The observed first coordinate $1$ has fiber `{(1,0), (1,1), (1,2)}`. This is also the flat `x = 1`: start at `(1,0)` and add any scalar multiple of `(0,1)`. As residue, it is the set of candidate displacements still compatible with the observation. Exact membership requires a witness for the actual move: if the witness establishes $(1,2)$, the other two still fit the projection but cannot take its place. The ledger binds the locked move and its witnesses to the flat and its compatibility conditions. The flat and fiber can be the same point set without identifying the witnessed move. The [public replay](tools/proof-view/LAYER-EVIDENCE.md) exercises this distinction in a separate, pinned ternary-word case: source 4 is admitted and same-parent source 13 is refused.
+In $\mathbb{F}_3^2$, fix $A=(0,0)$ and let $P(x,y)=x$. The observed first coordinate $1$ has fiber `{(1,0), (1,1), (1,2)}`. This is also the flat `x = 1`: start at `(1,0)` and add any scalar multiple of `(0,1)`. As residue, it is the set of candidate displacements still compatible with the observation. Exact membership requires a witness for the actual move: if the witness establishes $(1,2)$, the other two still fit the projection but cannot take its place. The ledger binds the locked move and its witnesses to the flat and its compatibility conditions. The flat and fiber can be the same point set without identifying the witnessed move. The [public replay](tools/proof-view/LAYER-EVIDENCE.md) exercises this distinction in a separate, specified ternary-word case: source 4 is admitted and same-parent source 13 is refused.
 
 ### From one displacement to every finite dimension
 
@@ -296,7 +296,7 @@ The collision closes only when each account supports the same locked step. A com
 
 ## Traversal operations
 
-A human and a machine have the same obligation when taking a step: retain what the move depends on and show how it connects to the pin. These operations describe how the record stays recoverable as a traversal branches, changes representation, or resumes:
+A human and a machine have the same obligation when taking a step: retain what the move depends on and show how it connects to the original relationship. These operations describe how the record stays recoverable as a traversal branches, changes representation, or resumes:
 
 - **Recording evidence.** Keep the original input, its representation, and the evidence connecting them. A record can be retained even when it does not establish a flat.
 - **Nesting and bundling.** Contain or group structures while retaining their internal identity and distinctions. Compression changes what the outer flat carries directly; it does not delete what is needed to recover the nested structure.
@@ -411,9 +411,9 @@ When the collision closes, the orbit records the admitted step through the bound
 
 *The referent stays fixed in both diagrams. A missing witness leaves one connection gated.*
 
-If a required connection is missing, the step stays gated, the orbit does not close, and no new subspace is created. The offered pins and the missing obligation remain available.
+If a required connection is missing, the step stays gated, the orbit does not close, and no new subspace is created. The proposed relations and the missing obligation remain available.
 
-If the referent changes, record it as a change. An intentional change is allowed; carrying on as if the old pin now identifies the new referent is drift.
+If the referent changes, record it as a change. An intentional change is allowed; carrying on as if the original relationship now identifies the new referent is drift.
 
 A closed orbit can be carried as one addressable object in a containing flat, with its own witnesses still available. Using that object in a new comparison does not close the outer collision on its own.
 

@@ -1,6 +1,6 @@
 # Signal Y Discrete Balls
 
-A discrete ball is the bounded set of anchors reachable from a pinned affine lock. Fix `B - A = r`. At anchor `a`, the locked pair is `(a, a + r)`. A step `s` adds `s` to both entries, leaving the difference `r`. Choose a start `a₀`, a finite set of permitted steps `S`, and a budget `t`. The ball `Ball_t(a₀)` contains exactly the anchors reachable by at most `t` permitted steps, including the empty walk. Require `S = −S` for an undirected movement graph.
+A discrete ball is the bounded set of anchors reachable from a starting anchor under a fixed affine relation. Fix `B - A = r`. At anchor `a`, the locked pair is `(a, a + r)`. A step `s` adds `s` to both entries, leaving the difference `r`. Choose a start `a₀`, a finite set of permitted steps `S`, and a budget `t`. The ball `Ball_t(a₀)` contains exactly the anchors reachable by at most `t` permitted steps, including the empty walk. Require `S = −S` for an undirected movement graph.
 
 ## Watch it expand
 

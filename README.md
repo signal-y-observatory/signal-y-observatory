@@ -10,11 +10,11 @@ The same mathematics can move between fields. A change of coordinates in geometr
 
 This is a proof-first architecture for recoverable observation. A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.
 
-**Pin what stays fixed** and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the pinned affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.
+Name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the original affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.
 
 ## Example
 
-Pin $B - A = 2$ with $A = -1$ and $B = 1$. Translate both points by $-4$. The new pair is $(-5, -3)$. The signed difference remains $2$. Both points moved. The relation did not.
+Let $B - A = 2$ with $A = -1$ and $B = 1$. Translate both points by $-4$. The new pair is $(-5, -3)$. The signed difference remains $2$. Both points moved. The relation did not.
 
 For any common translation $t$, the same proof applies: $(B+t)-(A+t)=B-A$. There is no need to prove an identical relationship for every pair of coordinates. [Verify the shared operation once](SignalY/AffineTranslationMovement.lean) and check that each new instance satisfies its hypotheses.
 
@@ -150,13 +150,13 @@ The next problem begins with what the previous one established, not with an empt
 
 | Lattice | Gate |
 | --- | --- |
-| Affine | What stays fixed? Preserve or explicitly transport the pinned relationship through changes in representation. |
+| Affine | What stays fixed? Preserve or explicitly transport the original relationship through changes in representation. |
 | Exact subset | What connects the step? Establish actual membership with the witness for that specific movement, not merely a matching endpoint. |
 | Residue cylinder | What remains unresolved? Check residue compatibility and retain alternatives after projection until the original source is distinguished. |
 
 All three refer to the same construction. See the [formal architecture](ARCHITECTURE.md#3-three-lattices).
 
-**Orbit toward the eventuality. If a step will not go through, audit why.** Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own pin, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.
+**Orbit toward the eventuality. If a step will not go through, audit why.** Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own question, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.
 
 A blocked step becomes a smaller problem without replacing the original. Other routes may remain open. An audit may also show that a route is impossible under the current rules.
 
@@ -173,14 +173,13 @@ The [nested-gate Lean proof](SignalY/ProofViewNestedGate.lean) checks the handof
 
 ## Working language
 
-- **Pin:** Declare what remains fixed while the work moves.
 - **Eventuality:** Name the result under construction. It is the goal, not a promise.
 - **Bound the problem:** Fix the constraints, preconditions, and success conditions (CPS): what may change, what must hold to begin, and what counts as done.
 - **Gate the step:** Examine the evidence for this move. If it is absent or does not fit, the checkpoint does not advance.
 - **Orbit:** From the current position, follow the next supported moves toward the eventuality.
 - **Audit:** When progress stops, locate the first unaccounted step and determine why.
 - **Recover:** Follow retained evidence back to its source. A source that merely fits the result remains a candidate.
-- **C:** Instruct the person or agent to continue from the last checked checkpoint under the same pin. It does not mean publish.
+- **C:** Instruct the person or agent to continue from the last checked checkpoint without changing the original problem. It does not mean publish.
 
 One word suffices when the record already holds the remainder. The original request, the attempts, and the verified steps remain in separate lanes. That is the **sterile environment**: a proposal remains a proposal until the evidence fits, and a proof does not migrate from one problem to another without an exhibited connection.
 

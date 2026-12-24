@@ -12,7 +12,9 @@ Find the private-message capacity region of a memoryless two-receiver channel wi
 
 One use takes four binary inputs `(a,b,c,d)`. Receiver 1 observes `(a,a XOR c)`; receiver 2 observes `(b,b XOR c)`. Neither sees `d`. Each decoder can undo its own XOR and obtain `(a,c)` or `(b,c)`. The two readings together recover `(a,b,c)`, not the original value of `d`.
 
-## Pin the difference before projecting
+<a name="pin-the-difference-before-projecting"></a>
+
+## Displacement under projection
 
 Take two inputs `A` and `B` and hold their directed difference `r = B − A` fixed. Over the binary field, coordinate subtraction is XOR. The joint reading is a linear map `J`. If the readings are written relative to a different origin `t`, the observed difference is still `(J(B)+t) − (J(A)+t) = J(r)`. Lean checks the displacement law and cancellation of any common output offset.
 

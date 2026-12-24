@@ -23,6 +23,6 @@ The file checks the facet vertex sets against the 24-cell, the distinct facet ta
 
 The proof also checks a separate valid chain that matches the first, second and last published vertex sets but not the fifth-center condition. That chain has four facet tags at the same reading, not two. Three of those tags refer to the same original vertex. So the three published vertex sets alone are insufficient to determine the list of tagged sources.
 
-This is a recovery proof for one pinned reading in one reconstructed chain, with an explicit comparison chain. It is not a proof about every point or every unfolding, and the fact that the 24-cell has overlapping unfoldings is prior work.
+This is a recovery proof for one specified reading in one reconstructed chain, with an explicit comparison chain. It is not a proof about every point or every unfolding, and the fact that the 24-cell has overlapping unfoldings is prior work.
 
 Run: `lean --trust=0 verification/mathlib/Cell24ChainRecovery.lean` (Lean 4.36.0).
