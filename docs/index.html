@@ -71,7 +71,121 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 </section>
 <h2 id="example">What moves and what stays fixed</h2><p>On a shared affine carrier, write <span class="math">B − A = r</span>. The displacement r describes the relationship independently of the coordinate origin.</p>
 <p>Pin <span class="math">B − A = 2</span> with <span class="math">A = −1</span> and <span class="math">B = 1</span>. Translate both points by <span class="math">−4</span>. The new pair is <span class="math">(−5, −3)</span>. The signed difference remains <span class="math">2</span>. Both points moved. The relation did not.</p>
+<p>For any common translation <span class="math">t</span>, the same proof applies: <span class="math">(B+t)−(A+t)=B−A</span>. There is no need to prove an identical relationship for every pair of coordinates. <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineTranslationMovement.lean">Verify the shared operation once</a> and check that each new instance satisfies its hypotheses.</p>
 <p>A correct proof about a pair whose difference is <span class="math">3</span> is still correct mathematics. It does not answer this question. When two paths produce the same reading, the reading alone does not identify which path was taken.</p>
+<h2 id="why-affine-work-is-faster">Why affine work is faster</h2>
+<p>The advantage is not that the computer can subtract faster. It is that fewer different problems need to be solved.</p>
+<p>An affine map has the form <span class="math">f(x)=Mx+t</span>. Its linear part carries the displacement <span class="math">r=B−A</span> to <span class="math">Mr</span>; the common offset disappears. It also carries every affine combination of points, with coefficients summing to one, to the same combination of their images. These two facts let us recognize repeated work under different coordinates, labels, origins and representations.</p>
+<p>Three examples make the difference explicit.</p>
+<h3 id="1-remove-the-origin-from-the-search">1. Remove the origin from the search</h3>
+<p>Take all ordered pairs of points in the nine-point ternary plane. There are 81 pairs. If the question is unchanged by translating both points together, translate the first point to zero. The second is now exactly <span class="math">B−A</span>. There are only nine distinct displacements to consider, each representing nine original pairs.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Ternary dimension</th>
+<th style="text-align: right;">Ordered pairs</th>
+<th style="text-align: right;">Relative displacements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">729</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6,561</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr>
+<td style="text-align: right;">n</td>
+<td style="text-align: right;">3^(2n)</td>
+<td style="text-align: right;">3^n</td>
+</tr>
+</tbody>
+</table>
+<p>For a translation-invariant question, solve the nine relative cases instead of 81 absolute cases in dimension two; then recover the original pair from its anchor and displacement. The saving grows with dimension. This is an exact reduction in the number of cases, not a measured runtime comparison. If the question also fixes an absolute boundary, that boundary must travel with the translation.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineTranslationMovement.lean">Locked affine transport</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BALL-GRAPH.md">Ternary carriers and discrete balls</a></p>
+<h3 id="2-solve-in-one-frame-recover-every-other-frame">2. Solve in one frame, recover every other frame</h3>
+<p>A triangle with three noncollinear points can be moved by an invertible affine map to the reference triangle with corners (0,0), (1,0), (0,1). If the problem is about a midpoint, convex membership, collinearity or an area <em>ratio</em>, work on this single reference triangle. Carry the resulting witnesses back through the inverse map.</p>
+<p>This is why the same calculation is useful in geometry, computer graphics, mesh construction, CAD, surveying and engineering. A midpoint is formed with two coefficients of one-half regardless of where the endpoints sit. A change of basis multiplies both areas in a ratio by the same absolute determinant. You do not need new midpoint or area-ratio mathematics each time the triangle changes. Angles and lengths may change, so a metric problem still needs its metric conditions.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md#affine-combinations-and-new-sites">Affine combinations and lattice area ratios</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md">Lattice volume and barycentric recovery</a></p>
+<h3 id="3-separate-what-can-be-observed-from-what-cannot">3. Separate what can be observed from what cannot</h3>
+<p>Suppose an observation gives the total <span class="math">s=x+y</span>. The pairs (2,1) and (1,2) both give 3. Listing more matching pairs does not identify the original pair. All the ambiguity is in one direction: one component can increase as the other decreases.</p>
+<p>Add a second reading <span class="math">w=x−2y</span>. The original coordinates are recovered by <span class="math">x=(2s+w)/3</span> and <span class="math">y=(s−w)/3</span>. For integer coordinates, the exact residue condition is <span class="math">s</span> congruent to <span class="math">w</span> modulo 3. The two readings distinguish (2,1) from (1,2).</p>
+<p>The same construction applies to sensor fusion, imaging, signal processing, composition measurements and data recovery wherever the readings have that linear model. Instead of searching each possible source again, determine the fiber of the reading once, keep the missing witness, and invert the same map whenever its conditions hold.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineLinearReconstruction.lean">Linear reconstruction</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ExactResidueLift.lean">Exact residue lift</a></p>
+<h2 id="one-operation-many-problems">One operation, many problems</h2>
+<p>The operation is placed first because it identifies the work that can be shared. Each example below names the repeated work, the affine connection and what remains to be checked.</p>
+<table>
+<thead>
+<tr>
+<th>Fields and examples</th>
+<th>What a case-by-case approach repeats</th>
+<th>What can be reused</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geometry, mechanics, robotics, graphics, surveying</td>
+<td>Recalculate relative positions for each choice of origin or coordinate frame.</td>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineTranslationMovement.lean">Displacement transport</a>: a common translation cancels; a change of basis carries the difference through its linear part.</td>
+</tr>
+<tr>
+<td>CAD, molecular geometry, mesh subdivision: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BUCKYBALL.md">C60</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/GAUDIENE-PROJECTION.md">Gaudiene C72</a></td>
+<td>Build new edge sites from scratch for every different polyhedral model.</td>
+<td>The same interpolation of parent edges at thirds. Recover the parent edge and fraction; verify each resulting graph's distinctness and incidence separately.</td>
+</tr>
+<tr>
+<td>Chemistry, crystallography and root systems: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/C20-FOLD.md">C20</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/CUBENE-FOLD.md">Cubene</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/QUADRICYCLENE-FOLD.md">1,7-quadricyclene</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/E8-FOLD.md">E8</a></td>
+<td>Rediscover which points became indistinguishable after every projection.</td>
+<td>Retain the projection fiber and side/address witness. C20 has 20 sites and 12 planar readings; Cubene 8 and 4; E8 has 240 roots and 183 folded representatives. The recovery operation transfers; the counts are specific to each original carrier.</td>
+</tr>
+<tr>
+<td>Communications and sensing: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BROADCAST-PROJECTION.md">deterministic broadcast channel</a></td>
+<td>Consider all 16 four-bit input symbols even though both receivers together distinguish only eight states.</td>
+<td>Factor through the three observed bits. Project and lift arbitrary-length codes with identical receiver readings and errors. The particular channel's sum capacity is three bits per use; this does not solve all broadcast channels.</td>
+</tr>
+<tr>
+<td>Navigation, planning, graph traversal: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BALL-GRAPH.md">discrete balls</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/l/e/lattice-paths-in-polytopes--eaf13208f384/README.md">lattice paths in polytopes</a></td>
+<td>Rebuild the reachability problem at every translated starting position or equivalent lattice chart.</td>
+<td>Carry the same allowed displacements, original membership and budget. For m feasible sites in a finite graph, a radius m−1 ball recovers its connected component. Lattice changes must carry the step alphabet too.</td>
+</tr>
+<tr>
+<td>Combinatorics: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/finite-incidence/README.md">finite incidence</a></td>
+<td>Formalize row/column injectivity, orthogonal Latin squares and affine-plane direction intersections independently.</td>
+<td>Regard each as readings of the same cell; two independent readings recover it. The recovery condition transfers, while existence at particular orders and uniform growth remain different problems.</td>
+</tr>
+<tr>
+<td>Binary geometry: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/README.md">exact covers</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/README.md">half-partitions</a></td>
+<td>Develop separate tests for every finite subset that looks like a flat.</td>
+<td>In the binary field, exact cardinality and closure under <span class="math">a−b+c</span> recover an actual flat. Reuse that same gate in covering and merging; two disjoint d-flats merge to a (d+1)-flat exactly when their directions agree.</td>
+</tr>
+<tr>
+<td>Number theory and lattice geometry: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md">polytope counting</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md">minimum-area lattice parallelograms</a></td>
+<td>Search or count different coordinate presentations of the same integer shape.</td>
+<td>Under an integral unimodular affine change, exact lattice membership and normalized volume survive. Count equivalence classes rather than presentations; bounds specific to each question still need their own proof.</td>
+</tr>
+<tr>
+<td>Root systems and integer polytopes: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/24-CELL-RECOVERY.md">24-cell</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/p/4/points-of-a-centrally-symmetric-lattice-polytope--4685db3401a3/README.md">centrally symmetric lattice polytope</a></td>
+<td>Treat an unfamiliar 32-generator counterexample as an entirely new geometry.</td>
+<td>An exact chart identifies 24 existing root sites plus eight midpoint witnesses. Recover the common-parity lattice and reuse the known shell, without pretending the chart is unimodular on the full ambient lattice.</td>
+</tr>
+<tr>
+<td>Number sequences, algorithms and language-directed agents: <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/affine/iterated-transport/collatz/README.md">Collatz finite receipts</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">AI conversations</a></td>
+<td>Restart a calculation or conversation when its representation changes or an intermediate step fails.</td>
+<td>Compose the actual movements, retain the prior checkpoint, and recover the original referent. This transfers the workflow, not a proof of Collatz convergence or of the AI's understanding.</td>
+</tr>
+</tbody>
+</table>
+<p>Change of variables, symmetry reduction and quotienting are familiar mathematical techniques. The difference here is where the work begins: with the shared structure across the entire intake, rather than discovering a similar argument separately for each problem.</p>
+<p>Proving a shared result once and applying it to many instances avoids repeated derivation whenever the hypotheses match. Mapping and recovery also have a cost. Nothing here establishes that affine methods outperform every other algorithm or that all problems are affine. The speed comes from identifying the work that is actually the same.</p>
 
 <h2 id="model">Model the relationship</h2>
 <ol class="method">
@@ -128,6 +242,14 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ProjectionBoundary.lean">Projection boundary ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BROADCAST-PROJECTION.md">Broadcast projection ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/CAGE-FAMILIES.md">Cage families ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">Working with AI through language ↗</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md#agent-instruction">Agent instruction ↗</a></p>
 <p>Keep the mathematics with its witnesses as it moves between fields. A proof in one field only establishes a claim in another after the correspondence and its hypotheses have been exhibited.</p>
 <h2 id="how-the-work-moves">How the work moves</h2>
+<ol>
+<li><strong>Map.</strong> Open the whole problem space. Identify common affine structures and the differences between their conditions.</li>
+<li><strong>Bound.</strong> Set an eventuality for each problem, with its constraints, preconditions and success conditions (CPS).</li>
+<li><strong>Reuse.</strong> Compare against the work already checked. Transfer a proof only when its hypotheses and conclusion match the new problem through an explicit connection.</li>
+<li><strong>Orbit.</strong> Work from the last checked position toward the eventuality. A blocked step becomes a smaller bounded problem; return its evidence to the original gate.</li>
+<li><strong>Recover.</strong> Keep the verified movement and its source together. Independent problems can proceed in separate lanes without changing one another.</li>
+</ol>
+<p>The next problem begins with what the previous one established, not with an empty record. Speed comes from reducing duplicated work, not from relaxing the proof.</p>
 <p><strong>Orbit toward the eventuality. If a step will not go through, audit why.</strong> Begin at the last checked result and locate the first unaccounted step. If the missing evidence requires its own work, give that smaller problem its own pin, scope, and gate. Apply the same process there. Return its evidence to the same gate in the original problem. The goal is unchanged. The smaller proof counts only when it establishes precisely what that gate required.</p>
 <p>A blocked step becomes a smaller problem without replacing the original. Other routes may remain open. An audit may also show that a route is impossible under the current rules.</p>
 <details>
@@ -153,9 +275,11 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p>Use affine movement to test whether the AI preserves the original problem as its assumptions, wording and perspective change. <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">Read the complete working guide</a> for conversational tests, checkpoints, gates, audits and recovery.</p>
 </details>
 <details class="harness"><summary>About the proof-first harness</summary>
-<p>A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
-<p>A climbing harness does not select the next hold. If a hold will not bear weight, return to the last secure point and try another route. The destination remains fixed. An unsupported route is not recorded as supported.</p>
-<p><strong>Pin what stays fixed</strong> and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when three conditions hold: it respects the pinned relation, the evidence establishes that exact step, and the record accounts for every alternative that still fits after projection. When the evidence stops, the checked record stops.</p>
+<p><strong>Map the entire space first.</strong></p>
+<p>Start with what moves and what stays fixed. If ten problems differ only in the presentation of the same affine relationship, they do not require ten independent derivations. Map the shared relationship, prove it once, then recover each original problem through its own conditions and witnesses. Work on what differs.</p>
+<p>The same mathematics can move between fields. A change of coordinates in geometry, a change of reference frame in mechanics, and a change of representation in computation can use the same affine operation. A shared construction is not a shared conclusion; carry the conditions of each problem with it.</p>
+<p>This is a proof-first architecture for recoverable observation. A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
+<p><strong>Pin what stays fixed</strong> and name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the pinned affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.</p>
 </details><h2 id="proofs-and-examples-by-affine-shape">Proofs and examples by affine shape</h2>
 <p>The mathematics determines the placement, not the subject. A cage, a number sequence and an affine configuration can share a construction without sharing the same conclusion.</p>
 <table>
@@ -210,10 +334,11 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 </details>
 <h2 id="left-to-solve">Left to Solve</h2>
 <p><a href="https://lefttosolve.com/">Left to Solve</a> lists math problems: some need a proof, some need a faithful Lean statement, and some are known results that still need a checked proof.</p>
-<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">Browse all 49,602 tracking pages</a> or <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PROBLEMS.md">open the map by affine structure</a>. Each problem keeps its original question, checked work, and next step. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/README.md">working record</a> explains how that evidence is tracked.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">Browse all 49,602 tracking pages</a> or <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PROBLEMS.md">open the map by affine structure</a>. Each problem keeps its original question, checked work, and next step. The aim is to reuse the mathematics across the entire intake without confusing two different questions or counting a tracking page as a proof. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/README.md">working record</a> explains how that evidence is tracked.</p>
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/LEFT-TO-SOLVE.md">Left to Solve proofs by shape</a> shows what Lean checked and what remains open. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md">full proof area</a> also includes work outside the catalog.</p>
 <p><strong>Eventuality: nothing left to solve.</strong> A checkpoint published here is not a submission to Left to Solve.</p>
-<p><a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
+<p><a name="proof-first-architecture-for-recoverable-observation"></a>
+<a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
 <a name="start-here-one-relation-five-stops"></a>
 <a name="core-observational-unit"></a>
 <a name="build-a-ball-around-a-locked-relation"></a>
@@ -225,7 +350,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/publications/SignalY.pdf">Manuscript (PDF)</a> | <a href="https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf">Direct download</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan - The Shape of Mathematical Thought</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README-TECHNICAL.md">Technical notes</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md">SIGNAL-Y</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/LICENSE">License</a></p></main>
-<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>2855d06b6d94</code>.</footer>
+<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>428b08f6a15e</code>.</footer>
 <script>const audio=document.getElementById('discussion');document.getElementById('speed').addEventListener('change',e=>{audio.playbackRate=Number(e.target.value)});
 </script>
 </body></html>

@@ -8,6 +8,24 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 
 ## Left to Solve
 
+### [Half-partition affine flats](../reports/left-to-solve/problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/README.md)
+
+- [`AffinePartitionMerge.lean`](../reports/left-to-solve/problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/AffinePartitionMerge.lean)
+- [`AffinePartitionParallel.lean`](../reports/left-to-solve/problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/AffinePartitionParallel.lean)
+
+### [Covering all but k points with affine subspaces](../reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/README.md)
+
+- [`AffineCover.lean`](../reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/AffineCover.lean)
+- [`AffineCoverLines.lean`](../reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/AffineCoverLines.lean)
+- [`AffineCoverRankZero.lean`](../reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/AffineCoverRankZero.lean)
+- [`AffineCoverRankTwo.lean`](../reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/AffineCoverRankTwo.lean)
+- [`AffineCoverHyperplanes.lean`](../reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/AffineCoverHyperplanes.lean)
+
+### [When do compatible affine maps glue?](../reports/left-to-solve/problems/entries/n/0/necessary-and-sufficient-conditions-for-affine-m--01bc0c483e78/README.md)
+
+- [`AffineGluing.lean`](../reports/left-to-solve/problems/entries/n/0/necessary-and-sufficient-conditions-for-affine-m--01bc0c483e78/AffineGluing.lean)
+- [`AffineGluingRank.lean`](../reports/left-to-solve/problems/entries/n/0/necessary-and-sufficient-conditions-for-affine-m--01bc0c483e78/AffineGluingRank.lean)
+
 ### [Counting lattice polytopes by volume](../reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md)
 
 - [`VolumeAffineOrbit.lean`](../reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/VolumeAffineOrbit.lean)

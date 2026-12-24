@@ -30,6 +30,7 @@ The proof area has one route for each construction. Examples may appear in sever
 - [C20](../C20-FOLD.md), [E8 reflection](../E8-FOLD.md), [H4 shell separation](../H4-FOLD.md), [Cubene](../CUBENE-FOLD.md), [quadricyclene](../QUADRICYCLENE-FOLD.md).
 - [Deterministic broadcast projection](../BROADCAST-PROJECTION.md): recover the receiver readings, not the unobserved input.
 - [Ramanujan residue classes](../RAMANUJAN.md#2-selecting-a-repeating-class).
+- [Gluing compatible affine maps](../reports/left-to-solve/problems/entries/n/0/necessary-and-sufficient-conditions-for-affine-m--01bc0c483e78/README.md): retain original domain labels, identify exact overlap witnesses, and factor through the coordinate-sum kernel precisely when the overlap span equals the lost relation space. Original necessary-and-sufficient condition checked. For finite domains, exact marked and overlap spanning columns yield rank(O)+rank(TP)=rank(P); connected overlap by itself fails on two convex intervals.
 
 ## Iterated and conditional transport
 
@@ -41,6 +42,9 @@ The proof area has one route for each construction. Examples may appear in sever
 - [Finite broadcast repair](../BROADCAST-FINITE-REPAIR.md), [round and resume](../BROADCAST-FINITE-ROUND.md): retained packet histories, not a global affine channel.
 
 ## Incidence, intersection and bounded configurations
+
+- [Binary affine cover with exact omissions](../reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/README.md): maximal family of actual flats avoiding B determines attainability, feasible family sizes form an interval, and affine automorphisms preserve the exact omitted set and size gate. Catalog inclusion-exclusion count independently replayed. Rank-one binary flats are exactly pairs; p=2ⁿ−k is attainable iff p≠1, with minimum ⌈p/2⌉. Rank zero has a unique singleton cover for every k; higher-rank capacity and one-flat shape gates checked. All binary flats recovered exactly by cardinality and displacement closure; equal-size plane and affine basis differ in admission. Hyperplane covers have exact minimum codimension of the nonempty omitted flat (two when it is empty).
+- [Half-partition affine flats](../reports/left-to-solve/problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/README.md): two disjoint binary cells merge into a flat of one higher dimension exactly when their direction subspaces agree; the general superlogarithmic guarantee is refuted by the independently replayed original proof.
 
 **Move:** join, intersect, extend or traverse a specified incidence structure. **Fixed:** original points, lines, edges or cell addresses; an affine carrier may supply the geometry, but graph incidence is a separate witness.
 
@@ -77,7 +81,7 @@ These are not automatically affine invariants. State the extra structure before 
 
 ## Scope and provenance
 
-[The Lean file index](FILES.md) includes all 715 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
+[The Lean file index](FILES.md) includes all 724 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
 
 [Left to Solve by shape](LEFT-TO-SOLVE.md) covers reviewed proof tracks. The [49,602-entry catalog](../reports/left-to-solve/problems/README.md) is fully indexed, but original-statement affine classification is still in progress. An unresolved, non-affine or mixed-structure question belongs in the register with its own conditions, not in a forced affine class.
 

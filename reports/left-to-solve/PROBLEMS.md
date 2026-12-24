@@ -63,6 +63,15 @@ The [configuration map](finite-affine-configurations/README.md) keeps the all-di
 
 - [Which plane sets are similar to all their affine images?](problems/entries/w/4/which-subsets-of-the-plane-are-similar-to-all-th--4c475729dd5e/README.md) (MathOverflow). Lean checks the bounded classification and the listed parabola, parallel-line, and boundary families. The general unbounded classification remains open here. The catalog proof checks the separate parabola stabilizer question.
 
+## Affine compatibility: can the local maps be glued?
+
+- [When do compatible affine maps glue?](problems/entries/n/0/necessary-and-sufficient-conditions-for-affine-m--01bc0c483e78/README.md): the exact overlap-relation span equals the lost-relation kernel on the marked point span precisely when all overlap-compatible local affine maps admit a global extension. Original criterion replayed and independent quotient-recovery proof checked; no convexity required. Exact finite spanning witnesses and matrix rank gate rank(O)+rank(TP)=rank(P) checked; a connected pair of convex intervals is insufficient. Closed at original criterion and finite-rank refinement scope.
+
+## Binary affine covers: which omission can be retained?
+
+- [Covering all but k points](problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/README.md): for a fixed omitted set B, the entire avoiding family determines attainability pointwise; feasible cover sizes form a consecutive interval. Exact catalog inclusion-exclusion count replayed, same-size gates transport under affine automorphisms. Rank-one binary case: every k except 2ⁿ−1 is attainable, minimum ⌈(2ⁿ−k)/2⌉. Rank zero has a unique singleton cover for every k. General capacity and exact one-flat shape gate checked; binary flat membership exactly cardinality plus displacement closure. Four-point plane and basis differ at identical omitted count; hyperplanes give minimum codimension of nonempty omitted flat, and two if omission is empty. Exact finite general criterion checked; higher-rank formulas remain separate.
+- [Half-partition affine flats](problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/README.md): original superlogarithmic guarantee refuted; two disjoint binary d-flats merge into a (d+1)-flat exactly when their direction subspaces agree.
+
 ## The rest of the intake
 
 [Initial affine-shape audit](affine-audit/README.md) records evidence and gaps for the frozen inventory. [The new statement notes](affine-audit/SHAPE-NOTES.md) group binary sumsets and distinguish pure incidence from metric circle counting.

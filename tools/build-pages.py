@@ -3,7 +3,7 @@ import argparse, hashlib, html, re, shutil, subprocess, sys
 from urllib.parse import quote, urlsplit
 import markdown
 
-TITLE = "Proof-first architecture for recoverable observation"
+TITLE = "How to be faster than everyone"
 PAGE_TITLE = "Model anything through affine relationships"
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
 AUDIO = "assets/Fixing_AI_Hallucinations_With_Lean_4.mp3"
@@ -53,7 +53,7 @@ player = """
 rendered=markdown.markdown(body, extensions=["tables","fenced_code","toc","md_in_html"], output_format="html5")
 # Keep repository-authored examples, working language and proof links live.
 # The page has an independent teaching sequence; do not overwrite it with the README heading.
-original_heading='<h1 id="proof-first-architecture-for-recoverable-observation">'+TITLE+'</h1>'
+original_heading='<h1 id="how-to-be-faster-than-everyone">'+TITLE+'</h1>'
 example_heading='<h2 id="example">Example</h2>'
 workflow_heading='<h2 id="how-the-work-moves">How the work moves</h2>'
 assert rendered.startswith(original_heading), "Review changed opening"
