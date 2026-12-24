@@ -63,7 +63,7 @@ The proof area has one route for each construction. Examples may appear in sever
 
 ## Additional structure: metric, algebraic and analytic conditions
 
-- [Simultaneous approximation on affine subspaces](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/README.md): exact graph-chart residual and numerator recovery; row norm pays for metric distortion, integer translations retain denominator sets, arbitrary real shifts need extra evidence. Unrestricted measure divergence remains open.
+- [Simultaneous approximation on affine subspaces](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/README.md): exact graph-chart residual and numerator recovery; row norm pays for metric distortion, integer translations retain denominator sets. Rational charts admit a common denominator K; exact lifted errors (Ke,Te) and distinct positive denominators are preserved. Monotone sampling, capped scaling and intrinsic-exponent divergence are checked with exact nonsummability. Intrinsic dimension and Lipschitz null-set transport checked, yielding the rational graph branch conditional on classical Khintchine. Unrestricted divergence is open.
 
 These are not automatically affine invariants. State the extra structure before reusing an affine result.
 
@@ -83,7 +83,7 @@ These are not automatically affine invariants. State the extra structure before 
 
 ## Scope and provenance
 
-[The Lean file index](FILES.md) includes all 725 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
+[The Lean file index](FILES.md) includes all 728 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
 
 [Left to Solve by shape](LEFT-TO-SOLVE.md) covers reviewed proof tracks. The [49,602-entry catalog](../reports/left-to-solve/problems/README.md) is fully indexed, but original-statement affine classification is still in progress. An unresolved, non-affine or mixed-structure question belongs in the register with its own conditions, not in a forced affine class.
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to be faster than everyone | Signal Y</title>
-<meta name="description" content="Map the entire space first. Reuse affine relationships across problems, verify exact movements, and recover each original referent.">
+<meta name="description" content="An affine map has the form f(x)=Mx+t. Its linear part carries the displacement r=B-A to Mr; the common offset disappears. It also carries every affine combination of points, with coefficients summing to one, to the same combination of their images. These two facts let us recognize repeated work under different coordinates, labels, origins and representations.">
 <style>
 :root{color-scheme:dark;--bg:#121315;--paper:#191a1c;--ink:#c9c9c7;--muted:#a3a3a3;--line:#383a3d;--accent:#f2f1ed;--soft:#222427;--mono:"Cascadia Code","JetBrains Mono","IBM Plex Mono",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
@@ -16,6 +16,7 @@ main,footer{max-width:1000px;margin:auto;padding-inline:28px}main{padding-top:56
 .eyebrow{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--muted)}
 .hero .eyebrow{margin:0 0 17px}h1,h2,h3{color:var(--accent);line-height:1.22}
 h1{font-size:clamp(2rem,5vw,3.85rem);letter-spacing:-.075em;font-weight:600;text-wrap:balance;line-height:1.12;margin:0 0 25px}
+.hero-audio{display:block;width:min(100%,540px);height:54px;margin:0 auto 25px;color-scheme:dark}
 .hero .lead{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--accent);margin-bottom:7px;text-wrap:balance}
 .hero-description{max-width:710px;margin:auto;color:var(--muted);text-wrap:pretty}
 main>h2{counter-increment:section;margin:44px 0 19px;padding:22px 0 0;border-top:1px solid var(--line);font-size:clamp(1.4rem,3vw,1.86rem);letter-spacing:-.05em;display:flex;align-items:baseline;gap:15px;scroll-margin-top:20px}
@@ -32,10 +33,11 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 </style></head><body>
 <header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#example">Example</a><a href="#why-affine-work-is-faster">Why affine</a><a href="#one-operation-many-problems">Examples</a><a href="#fields-of-application">Fields</a><a href="#how-the-work-moves">Workflow</a><a href="#working-language">Working language</a><a href="#proofs-and-examples-by-affine-shape">Proofs</a><a href="#left-to-solve">Left to Solve</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
 <main><section class="hero" aria-labelledby="how-to-be-faster-than-everyone"><h1 id="how-to-be-faster-than-everyone">How to be faster than everyone</h1>
+<audio class="hero-audio" controls preload="metadata" src="assets/How_Affine_Maps_Eliminate_Redundant_Work.mp3" aria-label="How affine maps eliminate redundant work"></audio>
 <p class="lead"><strong>Map the entire space first.</strong></p></section>
 <p>Start with what moves and what stays fixed. If ten problems differ only in the presentation of the same affine relationship, they do not require ten independent derivations. Map the shared relationship, prove it once, then recover each original problem through its own conditions and witnesses. Work on what differs.</p>
 <p>The same mathematics can move between fields. A change of coordinates in geometry, a change of reference frame in mechanics, and a change of representation in computation can use the same affine operation. A shared construction is not a shared conclusion; carry the conditions of each problem with it.</p>
-<p>This is a proof-first architecture for recoverable observation. A person or an agent uses language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
+<p>Use language to state a problem, propose a move, or ask what evidence is missing. The harness does not choose the move. It determines what can enter the verified record.</p>
 <p>Name the result under construction. Lean checks each proposed move against the rules written for that problem. A move enters the verified record only when it preserves or explicitly transports the original affine relation, the exact step has a witness, and the residue is compatible with the original construction. Retain the alternatives that still fit after projection. When the evidence stops, the checked record stops.</p>
 <h2 id="example">Example</h2>
 <p>Let <span class="math">B − A = 2</span> with <span class="math">A = −1</span> and <span class="math">B = 1</span>. Translate both points by <span class="math">−4</span>. The new pair is <span class="math">(−5, −3)</span>. The signed difference remains <span class="math">2</span>. Both points moved. The relation did not.</p>
@@ -379,5 +381,5 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/publications/SignalY.pdf">Manuscript (PDF)</a> | <a href="https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf">Direct download</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan - The Shape of Mathematical Thought</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README-TECHNICAL.md">Technical notes</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md">SIGNAL-Y</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/LICENSE">License</a></p></main>
-<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>92f0cffc6ef1</code>.</footer>
+<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>92773a2e4be8</code>.</footer>
 </body></html>

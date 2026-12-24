@@ -5,8 +5,9 @@ import argparse, html, re, subprocess
 import markdown
 
 # All prose and mathematical examples come from README.md.
-# The generator supplies styling, navigation, and resolvable links only.
+# The generator supplies styling, navigation, resolvable links, and the Pages audio player.
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
+AUDIO_SRC = "assets/How_Affine_Maps_Eliminate_Redundant_Work.mp3"
 parser = argparse.ArgumentParser()
 parser.add_argument("--preview", type=Path)
 parser.add_argument("--check", action="store_true", help="Fail if the generated page differs from the committed HTML")
@@ -17,6 +18,9 @@ readme = source.read_text(encoding="utf-8")
 title_match = re.match(r"^# ([^\n]+)", readme)
 assert title_match, "README must begin with a title"
 title = title_match.group(1)
+# Use the affine explanation from the README for the search/link description.
+description = next((p.replace("$", "") for p in readme.split("\n\n")
+                    if p.startswith("An affine map has the form ")), title)
 readme_blob = subprocess.check_output(["git", "hash-object", str(source)], cwd=root, text=True).strip()
 paths = set(subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=root, text=True, encoding="utf-8").splitlines())
 
@@ -45,8 +49,11 @@ hero = re.match(r"(<h1[^>]*>.*?</h1>)\s*(<p>.*?</p>)", canonical, re.S)
 assert hero, "README header must include an introductory paragraph"
 heading, lead = hero.groups()
 heading_id = re.search(r'id="([^"]+)"', heading).group(1)
+audio_player = ('<audio class="hero-audio" controls preload="metadata" src="' + AUDIO_SRC
+                + '" aria-label="How affine maps eliminate redundant work"></audio>')
 rendered = ('<section class="hero" aria-labelledby="' + heading_id + '">' + heading + "\n"
-            + lead.replace("<p>", '<p class="lead">', 1) + "</section>" + canonical[hero.end():])
+            + audio_player + "\n" + lead.replace("<p>", '<p class="lead">', 1)
+            + "</section>" + canonical[hero.end():])
 
 class Check(HTMLParser):
     def __init__(self):
@@ -57,6 +64,7 @@ class Check(HTMLParser):
         self.structure = []
         self.h1 = 0
         self.audio = 0
+        self.audio_sources = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         # Ordered content-bearing elements and links must match too.
@@ -73,10 +81,12 @@ class Check(HTMLParser):
             self.h1 += 1
         if tag == "audio":
             self.audio += 1
+            assert "controls" in a and a.get("preload") == "metadata", "Invalid audio controls"
+            self.audio_sources.append(a.get("src"))
     def handle_data(self, data):
         self.text.append(data)
 
-# A presentation wrapper may change whitespace, never the sequence of text.
+# A presentation wrapper and the media control may change layout, never the article text or ordered elements.
 source_check = Check()
 source_check.feed(canonical)
 rendered_check = Check()
@@ -114,6 +124,7 @@ main,footer{max-width:1000px;margin:auto;padding-inline:28px}main{padding-top:56
 .eyebrow{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--muted)}
 .hero .eyebrow{margin:0 0 17px}h1,h2,h3{color:var(--accent);line-height:1.22}
 h1{font-size:clamp(2rem,5vw,3.85rem);letter-spacing:-.075em;font-weight:600;text-wrap:balance;line-height:1.12;margin:0 0 25px}
+.hero-audio{display:block;width:min(100%,540px);height:54px;margin:0 auto 25px;color-scheme:dark}
 .hero .lead{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--accent);margin-bottom:7px;text-wrap:balance}
 .hero-description{max-width:710px;margin:auto;color:var(--muted);text-wrap:pretty}
 main>h2{counter-increment:section;margin:44px 0 19px;padding:22px 0 0;border-top:1px solid var(--line);font-size:clamp(1.4rem,3vw,1.86rem);letter-spacing:-.05em;display:flex;align-items:baseline;gap:15px;scroll-margin-top:20px}
@@ -131,7 +142,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;fon
 page = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>""" + html.escape(title) + """ | Signal Y</title>
-<meta name="description" content="Map the entire space first. Reuse affine relationships across problems, verify exact movements, and recover each original referent.">
+<meta name="description" content=""" + '"' + html.escape(description, quote=True) + '"' + """>
 <style>""" + style + """</style></head><body>
 <header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks">""" + nav_links + """<a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
 <main>""" + rendered + """</main>
@@ -141,7 +152,7 @@ check = Check()
 check.feed(page)
 assert all(f in check.ids for f in check.fragments), set(check.fragments) - check.ids
 assert check.h1 == 1
-assert check.audio == 0
+assert check.audio == 1 and check.audio_sources == [AUDIO_SRC], "Expected the one designated audio player"
 out = args.preview or root / "docs"
 if args.check:
     assert (out / "index.html").read_bytes() == page.encode("utf-8"), "Pages is stale: regenerate from README.md"
