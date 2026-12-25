@@ -8,13 +8,12 @@
 
 ## Affine shape
 
-Lean source located; a shape has not been established.
-No reviewed move or invariant recorded yet.
+Additive relations and spectral counts: the residue chart a -> 6a+r preserves the residue and advances by one candidate. The original question asks for actual prime membership at both endpoints of every even displacement.
 
 ## Current checkpoint
 
-Original research question; no accepted resolution recorded.
+[Finite residue-class mass step](../../../../../grand-challenges/submission-ready/README.md): exact bounds for all 20 <= m <= 320 in both residue classes; accepted by the published checker locally. [PR #369054](https://github.com/lefttosolve2/open-math-agents/pull/369054) submitted under James's GitHub account; upstream verdict pending. The original conjecture remains open.
 
 ## Next checkpoint
 
-Compare the original statement. Record what moves, what stays fixed, and the exact result being asked for.
+Unbounded mass for m > 320 and the nonzero-frequency cancellation bound are still open.

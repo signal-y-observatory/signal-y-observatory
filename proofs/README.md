@@ -87,8 +87,8 @@ These are not automatically affine invariants. State the extra structure before 
 
 ## Scope and provenance
 
-[The Lean file index](FILES.md) includes all 792 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
+[The Lean file index](FILES.md) includes all 793 tracked sources, including the Collatz receipt and the forty-nine source-spectrum, recovered-scale, dense-block and rank-budget additions. The file index is the exact source inventory, not a total of solved problems or a claim that each declaration is affine. The [verification record](../VERIFICATION.md) records published and historical checks; the [manuscript evidence index](../publications/READING-EDITION-EVIDENCE.md) maps proof receipts to the original sections.
 
-[Left to Solve by shape](LEFT-TO-SOLVE.md) covers reviewed proof tracks. The [49,602-entry catalog](../reports/left-to-solve/problems/README.md) is fully indexed, but original-statement affine classification is still in progress. An unresolved, non-affine or mixed-structure question belongs in the register with its own conditions, not in a forced affine class.
+[Left to Solve by shape](LEFT-TO-SOLVE.md) covers reviewed proof tracks, including the [Goldbach finite submission](../reports/left-to-solve/grand-challenges/submission-ready/README.md). The [49,602-entry catalog](../reports/left-to-solve/problems/README.md) is fully indexed, but original-statement affine classification is still in progress. An unresolved, non-affine or mixed-structure question belongs in the register with its own conditions, not in a forced affine class.
 
 [Example routes](../EXAMPLES.md) · [Problem map](../reports/left-to-solve/PROBLEMS.md) · [Repository overview](../README.md)

@@ -1,0 +1,16 @@
+{
+  "id": "GoldbachConjecture.goldbach.R6.H1.R1.H1",
+  "proof_sha256": "9e46026433d3f19f5e71930e368568964e3177d662d837e8bbd709ab333f8e54",
+  "verdict_sha256": "f13197f1268493ae54b39e571f394dda02ca39b1f1abae75b6a0dedaff198b89",
+  "checker_sha256": "abdf1a2f5d7f981c146e1ac3b7576aaccc53c746022b068c4ee096ae6cb8e7b1",
+  "lint_sha256": "6bf0eefe1b61aaff666b0c24d4ce57fe5ca7c61966083ad88cc43e7d8f043eda",
+  "guard_sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
+  "upstream_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "reduction_sha256": "58d23a9d4b9c24e563e237d48b1256507d8adce3f1770488682f1e1e83a53ae2",
+  "parent_reduction_sha256": "808405e7032b212fd97ae3c3d505b3b02a9c2d8463a09281afe1355981f9a325",
+  "official_checker": "accepted locally",
+  "external_submission": false,
+  "original_grand_challenge_solved": false
+}

@@ -8,6 +8,10 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 
 ## Left to Solve
 
+### [Goldbach finite residue mass submission](../reports/left-to-solve/grand-challenges/submission-ready/README.md)
+
+- [GoldbachConjecture.goldbach.R6.H1.R1.H1.lean](../reports/left-to-solve/grand-challenges/submission-ready/proofs/GoldbachConjecture.goldbach.R6.H1.R1.H1.lean)
+
 ### [Reflected convex hulls and ellipsoid characterization](../reports/left-to-solve/problems/entries/a/d/an-affine-characterization-of-ellipsoids--dd2c9cf9f18d/README.md)
 
 - [`EllipsoidHexagonReplay.lean`](../reports/left-to-solve/problems/entries/a/d/an-affine-characterization-of-ellipsoids--dd2c9cf9f18d/EllipsoidHexagonReplay.lean)
