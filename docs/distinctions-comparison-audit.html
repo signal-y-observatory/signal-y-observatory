@@ -1,0 +1,1457 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Signal Y × Distinctions — Comparison Audit</title><style>*{box-sizing:border-box} html{scroll-behavior:smooth} body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;color:#202a34;background:#f7f9fb;margin:0} .shell{max-width:1120px;margin:32px auto;padding:0 24px} .notice{background:#edf4ff;border:1px solid #b8cbe7;border-radius:10px;padding:14px 19px;margin-bottom:18px;color:#263e59;font-size:14px}.notice strong{color:#182e49}article{padding:40px 54px;background:#fff;border:1px solid #dce2e9;border-radius:12px;overflow:hidden} h1,h2,h3{line-height:1.25;letter-spacing:-.025em;color:#172a40}h1{font-size:2.3rem;margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid #dce2e9}h2{font-size:1.55rem;margin:40px 0 16px;padding-bottom:10px;border-bottom:1px solid #e0e5ec}h3{font-size:1.2rem;margin:28px 0 12px} a{color:#245d9e;text-decoration:none}a:hover{text-decoration:underline} .local-file{text-decoration:underline dashed;text-underline-offset:3px} p{margin:13px 0} table{width:100%;border-collapse:collapse;font-size:.94rem;margin:20px 0;overflow-wrap:anywhere} td,th{border:1px solid #dfe5ed;padding:10px 12px;vertical-align:top;text-align:left} th{background:#eaf0f6;color:#20354a}tr:nth-child(even){background:#f7f9fb} code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:#f0f3f7;border-radius:4px;padding:.15em .32em;overflow-wrap:anywhere} pre{background:#f3f5f8;border:1px solid #e1e5eb;padding:16px;border-radius:8px;overflow:auto;line-height:1.55}pre code{padding:0;background:none;overflow-wrap:normal} .diagram{margin:24px 0;padding:16px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;overflow:auto} .diagram svg{display:block;max-width:100%;height:auto;margin:auto} details{margin-top:16px;color:#526578;font-size:.9em} summary{cursor:pointer;font-weight:600} math[display="block"]{margin:18px 0;font-size:1.25rem}footer{font-size:.85rem;color:#526578;padding:15px 0} @media(max-width:700px){.shell{margin:0 auto;padding:10px}article{padding:23px 17px}h1{font-size:1.75rem} table{display:block;overflow-x:auto}th,td{min-width:90px;font-size:.86rem}} @media print{.shell{max-width:none;padding:0;margin:0}article{border:0;padding:0} .notice{border:1px solid #ccc}h2,h3{break-after:avoid}figure,table{break-inside:avoid}}</style></head><body><main class="shell"><aside class="notice"><strong>Comparison Audit · Signal Y × Distinctions</strong><br>Independent mathematical comparison and Lean verification audit. Based on <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/DISTINCTIONS.md"><code>DISTINCTIONS.md</code></a> at pinned intake commit <code>bb5a638b</code>. Proofs and audit receipts link to their exact committed revision.</aside><article><h1
+id="distinctions--what-is-preserved-when-a-distinction-moves">Distinctions
+— what is preserved when a distinction moves</h1>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/1e981580c38ea6cfcf0953b09256ed5212b195bb/README.md" title="Existing file at pinned base revision">Return to Signal Y</a> · <a
+href="https://github.com/sibarum/cott-lean/tree/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions">Distinctions
+source</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/reports/distinctions/DECLARATIONS.md" title="Evidence at pinned intake revision">Complete
+declaration register</a></p>
+<h2 id="mathematical-correspondence">Mathematical correspondence</h2>
+<p>Start with the pair and the relationship, not the name of the
+subject.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>−</mo><mi>A</mi><mo>=</mo><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">B-A=r.</annotation></semantics></math></p>
+<p>Signal Y asks what remains invariant while a referent moves, and what
+witness is needed to recover its original source. Distinctions starts
+from binary openings, two ways of closing, and the exact information
+retained or lost in a reading. Its source distinguishes graphs,
+value-labelled perspectives, operation choices and retained algebraic
+cancellation. Those are not interchangeable.</p>
+<p>This is an independent comparison rather than a claim that one theory
+subsumes the other.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Pinned source</th>
+<th>Revision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signal Y</td>
+<td><a
+href="https://github.com/signal-y-observatory/signal-y-observatory/tree/1e981580c38ea6cfcf0953b09256ed5212b195bb">1e981580c38ea6cfcf0953b09256ed5212b195bb</a></td>
+</tr>
+<tr class="even">
+<td>Cott-Lean / Distinctions</td>
+<td><a
+href="https://github.com/sibarum/cott-lean/tree/51dad552dcc7aac188e2be00ad54a2771b06c104">51dad552dcc7aac188e2be00ad54a2771b06c104</a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Account</th>
+<th>Scope / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source intake</td>
+<td>All 39 modules imported by upstream Distinctions.lean; 586 explicit
+theorem/lemma headers, linked in <a
+href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/reports/distinctions/DECLARATIONS.md" title="Evidence at pinned intake revision">the register</a>.</td>
+</tr>
+<tr class="even">
+<td>Signal Y bridge</td>
+<td>46 declarations checked with Lean 4.36.0 and <code>--trust=0</code>;
+<a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/DistinctionsIntake.lean" title="Evidence at pinned intake revision">proofs</a>, <a
+href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/reports/distinctions/SIGNALY-CHECK.log" title="Evidence at pinned intake revision">axiom log</a>. Standard
+axioms only; no sorryAx or generated native-computation axioms
+reported.</td>
+</tr>
+<tr class="odd">
+<td>Direct upstream replay</td>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/CottDistinctionsReplay.lean" title="Evidence at pinned intake revision">Source</a>; separate upstream
+Lean 4.33.0 / Mathlib v4.33.0. Full upstream build succeeded: 3,295
+jobs; <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/reports/distinctions/UPSTREAM-BUILD.log" title="Evidence at pinned intake revision">build log</a>.
+30 bridge and replay declarations checked with <code>--trust=0</code>;
+<a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/reports/distinctions/COTT-REPLAY.log" title="Evidence at pinned intake revision">replay log</a>.</td>
+</tr>
+<tr class="even">
+<td>Environment axiom audit</td>
+<td>1,656 imported theorem constants (including generated theorems)
+audited in Lean: 0 nonstandard axiom dependencies and 0
+<code>sorryAx</code>; <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/CottDistinctionsAxiomAudit.lean" title="Evidence at pinned intake revision">audit
+source</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/reports/distinctions/COTT-AXIOM-AUDIT.log" title="Evidence at pinned intake revision">complete
+audit</a>.</td>
+</tr>
+<tr class="odd">
+<td>Integrated Signal Y build / Rust</td>
+<td>Not re-run; there is no claim of integrated Lean/Rust refinement or
+benchmark speed.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-lock-the-difference-and-recover-what-cancelled">1. Lock the
+difference and recover what cancelled</h2>
+<p>Over the integers use the pair <code>(A, B)</code>, with signed
+displacement <code>r = B-A</code>. The coordinate map
+<code>(A,B) ↦ (A,r)</code> has inverse <code>(a,r) ↦ (a,a+r)</code>. All
+integer pairs with the same difference belong to one common-translation
+orbit.</p>
+<p>Distinctions' <a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Residue.lean">Residue.lean</a>
+uses a different recovery coordinate, <code>m = min(A,B)</code> for
+natural-number endpoints. Its <code>Diff.kept</code> takes the
+difference in the opposite sign convention; reversing that sign
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><mo>=</mo><mi>m</mi><mo>+</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>r</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>B</mi><mo>=</mo><mi>m</mi><mo>+</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> (A,B) \longmapsto (r,m),\qquad A=m+\max(-r,0),\quad B=m+\max(r,0). </annotation></semantics></math></p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">r = B−A</th>
+<th style="text-align: right;">m = min(A,B)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−3</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Common shifts by a nonnegative amount move <code>m</code> by that
+amount while leaving <code>r</code> fixed. The two coordinates recover
+the original <strong>ordered</strong> pair. This is not modular
+reduction, and does not recover the path that produced the pair.</p>
+<figure class="diagram"><svg width="592pt" height="123pt"
+ viewBox="0.00 0.00 591.80 122.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 108.4)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M117,-65C117,-65 12,-65 12,-65 6,-65 0,-59 0,-53 0,-53 0,-41 0,-41 0,-35 6,-29 12,-29 12,-29 117,-29 117,-29 123,-29 129,-35 129,-41 129,-41 129,-53 129,-53 129,-59 123,-65 117,-65"/>
+<text text-anchor="middle" x="64.5" y="-43.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">Ordered pair (A,B)</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M231.5,-94C231.5,-94 186.5,-94 186.5,-94 180.5,-94 174.5,-88 174.5,-82 174.5,-82 174.5,-70 174.5,-70 174.5,-64 180.5,-58 186.5,-58 186.5,-58 231.5,-58 231.5,-58 237.5,-58 243.5,-64 243.5,-70 243.5,-70 243.5,-82 243.5,-82 243.5,-88 237.5,-94 231.5,-94"/>
+<text text-anchor="middle" x="209" y="-72.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">r = B−A</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" d="M129.25,-59.97C142.01,-62.57 155.1,-65.24 166.86,-67.63"/>
+<polygon fill="#64748b" stroke="#64748b" points="166.49,-70.23 174.37,-69.16 167.54,-65.09 166.49,-70.23"/>
+</g>
+<!-- M -->
+<g id="node3" class="node">
+<title>M</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M248,-36C248,-36 170,-36 170,-36 164,-36 158,-30 158,-24 158,-24 158,-12 158,-12 158,-6 164,0 170,0 170,0 248,0 248,0 254,0 260,-6 260,-12 260,-12 260,-24 260,-24 260,-30 254,-36 248,-36"/>
+<text text-anchor="middle" x="209" y="-14.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">m = min(A,B)</text>
+</g>
+<!-- A&#45;&gt;M -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;M</title>
+<path fill="none" stroke="#64748b" d="M129.25,-34.03C136.32,-32.59 143.5,-31.13 150.49,-29.7"/>
+<polygon fill="#64748b" stroke="#64748b" points="151.16,-32.25 157.99,-28.18 150.12,-27.1 151.16,-32.25"/>
+</g>
+<!-- R -->
+<g id="node4" class="node">
+<title>R</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M378,-65C378,-65 301,-65 301,-65 295,-65 289,-59 289,-53 289,-53 289,-41 289,-41 289,-35 295,-29 301,-29 301,-29 378,-29 378,-29 384,-29 390,-35 390,-41 390,-41 390,-53 390,-53 390,-59 384,-65 378,-65"/>
+<text text-anchor="middle" x="339.5" y="-43.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">Exact inverse</text>
+</g>
+<!-- B&#45;&gt;R -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;R</title>
+<path fill="none" stroke="#64748b" d="M243.76,-68.38C255.2,-65.8 268.31,-62.84 281.07,-59.96"/>
+<polygon fill="#64748b" stroke="#64748b" points="281.78,-62.49 288.52,-58.28 280.63,-57.37 281.78,-62.49"/>
+</g>
+<!-- M&#45;&gt;R -->
+<g id="edge4" class="edge">
+<title>M&#45;&gt;R</title>
+<path fill="none" stroke="#64748b" d="M260.05,-29.3C266.98,-30.86 274.15,-32.48 281.2,-34.07"/>
+<polygon fill="#64748b" stroke="#64748b" points="280.9,-36.69 288.8,-35.78 282.06,-31.57 280.9,-36.69"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M551,-65C551,-65 431,-65 431,-65 425,-65 419,-59 419,-53 419,-53 419,-41 419,-41 419,-35 425,-29 431,-29 431,-29 551,-29 551,-29 557,-29 563,-35 563,-41 563,-41 563,-53 563,-53 563,-59 557,-65 551,-65"/>
+<text text-anchor="middle" x="491" y="-43.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">Original ordered pair</text>
+</g>
+<!-- R&#45;&gt;E -->
+<g id="edge5" class="edge">
+<title>R&#45;&gt;E</title>
+<path fill="none" stroke="#64748b" d="M390.28,-47C397.02,-47 404.06,-47 411.15,-47"/>
+<polygon fill="#64748b" stroke="#64748b" points="411.36,-49.63 418.86,-47 411.36,-44.38 411.36,-49.63"/>
+</g>
+</g>
+</svg>
+<details><summary>Mermaid source</summary><pre class="mermaid"><code>flowchart LR
+  A[&quot;Ordered pair (A,B)&quot;] --&gt; B[&quot;r = B−A&quot;]
+  A --&gt; M[&quot;m = min(A,B)&quot;]
+  B --&gt; R[&quot;Exact inverse&quot;]
+  M --&gt; R
+  R --&gt; E[&quot;Original ordered pair&quot;]</code></pre></details></figure>
+<p>Checked: <code>gap_shift</code>, <code>anchor_roundtrip</code>,
+<code>read_roundtrip</code>, <code>same_gap_iff_shift</code>,
+<code>cancellation_roundtrip</code>, <code>cancellation_inverse</code>,
+<code>cancellation_injective</code>,
+<code>cancellation_compatible</code>.</p>
+<p>Directly checked against the upstream definitions:
+<code>direct_difference_recovery</code>,
+<code>direct_difference_shift</code>,
+<code>direct_quotient_recovery</code>,
+<code>direct_sameClosing_translation</code>,
+<code>direct_sameClosing_rate</code>. In particular,
+<code>SameClosing</code> for integer addition is equivalent to
+common-translation equivalence; for rational multiplication with nonzero
+denominators it is equivalent to equality of rates.</p>
+<p>Upstream analogues: <code>Diff.kept</code>, <code>Quot.kept</code>,
+<code>Quot.ext</code>. Quotient residues retain the scalar cancelled
+from numerator/denominator; division requires nonzero denominator and is
+not the same additive orbit.</p>
+<h2 id="2-open-an-unordered-pair-distinguish-its-orientation">2. Open an
+unordered pair; distinguish its orientation</h2>
+<p>Distinctions' <a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Core.lean">Core.lean</a>
+uses the relation</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>s</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mi>b</mi><mo>=</mo><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">a+b=s,\qquad ab=p.</annotation></semantics></math></p>
+<p>Over a field, the two closings determine an unordered pair when a
+solution exists. Exchanging the two entries leaves both closings fixed.
+The original ordered source is therefore not generally recoverable from
+these readings.</p>
+<p>Signal Y instead supplements the sum with the signed contrast
+<code>r=b-a</code>. Over the integers:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mi>s</mi><mo>−</mo><mi>r</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>2</mn><mi>b</mi><mo>=</mo><mi>s</mi><mo>+</mo><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">2a=s-r,\quad 2b=s+r.</annotation></semantics></math></p>
+<p>There is an integer pair precisely when <code>s ≡ r (mod 2)</code>.
+This is an exact lattice admission condition, not a choice of one of two
+arbitrary roots.</p>
+<p>Checked: <code>closing_swap</code>,
+<code>closing_not_injective</code>, <code>oriented_injective</code>,
+<code>orientation_recovers</code>, <code>oriented_lattice_exact</code>.
+The direct replay also proves field-specific ordered recovery over the
+rationals using <code>opening_settled</code> and the signed contrast
+(<code>direct_opening_with_orientation</code>), with the discriminant
+identity <code>(b−a)² = s²−4p</code>
+(<code>direct_closing_discriminant</code>).</p>
+<h2 id="3-a-perspective-collapses-a-fiber-not-the-referent">3. A
+perspective collapses a fiber, not the referent</h2>
+<p>In <a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Meaningful.lean">Meaningful.lean</a>,
+every distinct pair of nodes must be separated by some perspective. In
+<a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Standing.lean">Standing.lean</a>,
+observational indistinguishability means a graph automorphism fixes the
+observer and moves one node to the other. These are different models of
+perspective.</p>
+<p>For a family of readings <code>P_i : X → V</code>, pairwise
+separation is equivalent to injectivity of their joint map.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>y</mi><mo>⇒</mo><mo>∃</mo><mi>i</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>P</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mi>P</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">x\ne y\Rightarrow\exists i,\ P_i(x)\ne P_i(y).</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">F(x)=(P_i(x))_i.</annotation></semantics></math></p>
+<figure class="diagram"><svg width="610pt" height="123pt"
+ viewBox="0.00 0.00 609.80 122.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 108.4)">
+<title>G</title>
+<!-- X -->
+<g id="node1" class="node">
+<title>X</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M104,-65C104,-65 12,-65 12,-65 6,-65 0,-59 0,-53 0,-53 0,-41 0,-41 0,-35 6,-29 12,-29 12,-29 104,-29 104,-29 110,-29 116,-35 116,-41 116,-41 116,-53 116,-53 116,-59 110,-65 104,-65"/>
+<text text-anchor="middle" x="58" y="-43.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">Exact referent x</text>
+</g>
+<!-- P -->
+<g id="node2" class="node">
+<title>P</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M235,-94C235,-94 158,-94 158,-94 152,-94 146,-88 146,-82 146,-82 146,-70 146,-70 146,-64 152,-58 158,-58 158,-58 235,-58 235,-58 241,-58 247,-64 247,-70 247,-70 247,-82 247,-82 247,-88 241,-94 235,-94"/>
+<text text-anchor="middle" x="196.5" y="-72.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">Perspective P</text>
+</g>
+<!-- X&#45;&gt;P -->
+<g id="edge1" class="edge">
+<title>X&#45;&gt;P</title>
+<path fill="none" stroke="#64748b" d="M116.1,-59.13C123.29,-60.66 130.65,-62.22 137.84,-63.75"/>
+<polygon fill="#64748b" stroke="#64748b" points="137.69,-66.4 145.57,-65.39 138.78,-61.27 137.69,-66.4"/>
+</g>
+<!-- Q -->
+<g id="node3" class="node">
+<title>Q</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M236,-36C236,-36 157,-36 157,-36 151,-36 145,-30 145,-24 145,-24 145,-12 145,-12 145,-6 151,0 157,0 157,0 236,0 236,0 242,0 248,-6 248,-12 248,-12 248,-24 248,-24 248,-30 242,-36 236,-36"/>
+<text text-anchor="middle" x="196.5" y="-14.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">Perspective Q</text>
+</g>
+<!-- X&#45;&gt;Q -->
+<g id="edge2" class="edge">
+<title>X&#45;&gt;Q</title>
+<path fill="none" stroke="#64748b" d="M116.1,-34.87C123.07,-33.39 130.21,-31.87 137.2,-30.39"/>
+<polygon fill="#64748b" stroke="#64748b" points="137.92,-32.92 144.71,-28.79 136.83,-27.78 137.92,-32.92"/>
+</g>
+<!-- F -->
+<g id="node4" class="node">
+<title>F</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M367,-65C367,-65 289,-65 289,-65 283,-65 277,-59 277,-53 277,-53 277,-41 277,-41 277,-35 283,-29 289,-29 289,-29 367,-29 367,-29 373,-29 379,-35 379,-41 379,-41 379,-53 379,-53 379,-59 373,-65 367,-65"/>
+<text text-anchor="middle" x="328" y="-43.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">Joint readings</text>
+</g>
+<!-- P&#45;&gt;F -->
+<g id="edge3" class="edge">
+<title>P&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" d="M247.2,-64.87C254.47,-63.24 262.02,-61.55 269.43,-59.89"/>
+<polygon fill="#64748b" stroke="#64748b" points="270.05,-62.44 276.79,-58.24 268.9,-57.32 270.05,-62.44"/>
+</g>
+<!-- Q&#45;&gt;F -->
+<g id="edge4" class="edge">
+<title>Q&#45;&gt;F</title>
+<path fill="none" stroke="#64748b" d="M248.31,-29.38C255.18,-30.92 262.27,-32.5 269.25,-34.07"/>
+<polygon fill="#64748b" stroke="#64748b" points="268.87,-36.67 276.76,-35.75 270.02,-31.55 268.87,-36.67"/>
+</g>
+<!-- W -->
+<g id="node5" class="node">
+<title>W</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M569,-65C569,-65 420,-65 420,-65 414,-65 408,-59 408,-53 408,-53 408,-41 408,-41 408,-35 414,-29 420,-29 420,-29 569,-29 569,-29 575,-29 581,-35 581,-41 581,-41 581,-53 581,-53 581,-59 575,-65 569,-65"/>
+<text text-anchor="middle" x="494.5" y="-43.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">Recover x only if injective</text>
+</g>
+<!-- F&#45;&gt;W -->
+<g id="edge5" class="edge">
+<title>F&#45;&gt;W</title>
+<path fill="none" stroke="#64748b" d="M379.25,-47C385.91,-47 392.9,-47 400.01,-47"/>
+<polygon fill="#64748b" stroke="#64748b" points="400.26,-49.63 407.76,-47 400.26,-44.38 400.26,-49.63"/>
+</g>
+</g>
+</svg>
+<details><summary>Mermaid source</summary><pre class="mermaid"><code>flowchart LR
+  X[&quot;Exact referent x&quot;] --&gt; P[&quot;Perspective P&quot;]
+  X --&gt; Q[&quot;Perspective Q&quot;]
+  P --&gt; F[&quot;Joint readings&quot;]
+  Q --&gt; F
+  F --&gt; W[&quot;Recover x only if injective&quot;]</code></pre></details></figure>
+<p>A fact is observable precisely when it is constant on every fiber of
+the reading. The bank example is a useful application: the sum-zero
+ledger determines the total on the other accounts, but cannot identify
+an individual payer. The exchange example pairs the amount of a positive
+trade with its rate; their joint map recovers both quantities, whereas
+each alone omits something.</p>
+<p>Checked: <code>knows_identity_iff</code>, <code>knows_factor</code>,
+<code>knows_collision</code>, <code>knows_all_of_injective</code>,
+<code>separates_iff_joint_injective</code>,
+<code>joint_two_observations</code>, <code>fan_joint</code>,
+<code>fan_single_collides</code>.</p>
+<h2 id="4-relational-composition-keep-the-same-intermediate-witness">4.
+Relational composition: keep the same intermediate witness</h2>
+<p>In <a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Wires.lean">Wires.lean</a>,
+a sequential wiring is defined by an existential intermediate value. <a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Pairs.lean">Pairs.lean</a>
+extends this to relational nodes and diagram transport under compatible
+maps. Signal Y's own <a
+href="https://github.com/signal-y-observatory/signal-y-observatory/blob/1e981580c38ea6cfcf0953b09256ed5212b195bb/SignalY/RelationalTransport.lean" title="Existing file at pinned base revision">RelationalTransport.lean</a>
+defines the image of a relation under endpoint maps. Its <a
+href="https://github.com/signal-y-observatory/signal-y-observatory/blob/1e981580c38ea6cfcf0953b09256ed5212b195bb/Audit.lean" title="Existing file at pinned base revision">Audit.lean</a> addresses the injectivity boundary for
+relational composition.</p>
+<p>If distinct intermediate sources become equal under projection, two
+locally valid arrows can appear to join even when no shared exact
+intermediate exists.</p>
+<figure class="diagram"><svg width="495pt" height="123pt"
+ viewBox="0.00 0.00 494.80 122.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 108.4)">
+<title>G</title>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M42,-94C42,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-70 0,-70 0,-64 6,-58 12,-58 12,-58 42,-58 42,-58 48,-58 54,-64 54,-70 54,-70 54,-82 54,-82 54,-88 48,-94 42,-94"/>
+<text text-anchor="middle" x="27" y="-72.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">a</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M127,-94C127,-94 97,-94 97,-94 91,-94 85,-88 85,-82 85,-82 85,-70 85,-70 85,-64 91,-58 97,-58 97,-58 127,-58 127,-58 133,-58 139,-64 139,-70 139,-70 139,-82 139,-82 139,-88 133,-94 127,-94"/>
+<text text-anchor="middle" x="112" y="-72.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">b₁</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#64748b" d="M54.26,-76C61.6,-76 69.68,-76 77.38,-76"/>
+<polygon fill="#64748b" stroke="#64748b" points="77.41,-78.63 84.91,-76 77.41,-73.38 77.41,-78.63"/>
+</g>
+<!-- X -->
+<g id="node5" class="node">
+<title>X</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M282,-94C282,-94 182,-94 182,-94 176,-94 170,-88 170,-82 170,-82 170,-70 170,-70 170,-64 176,-58 182,-58 182,-58 282,-58 282,-58 288,-58 294,-64 294,-70 294,-70 294,-82 294,-82 294,-88 288,-94 282,-94"/>
+<text text-anchor="middle" x="232" y="-72.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">same projected x</text>
+</g>
+<!-- B&#45;&gt;X -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;X</title>
+<path fill="none" stroke="#64748b" d="M139.19,-76C146.15,-76 154.01,-76 162.13,-76"/>
+<polygon fill="#64748b" stroke="#64748b" points="162.14,-78.63 169.64,-76 162.14,-73.38 162.14,-78.63"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M127,-36C127,-36 97,-36 97,-36 91,-36 85,-30 85,-24 85,-24 85,-12 85,-12 85,-6 91,0 97,0 97,0 127,0 127,0 133,0 139,-6 139,-12 139,-12 139,-24 139,-24 139,-30 133,-36 127,-36"/>
+<text text-anchor="middle" x="112" y="-14.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">b₂</text>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M247,-36C247,-36 217,-36 217,-36 211,-36 205,-30 205,-24 205,-24 205,-12 205,-12 205,-6 211,0 217,0 217,0 247,0 247,0 253,0 259,-6 259,-12 259,-12 259,-24 259,-24 259,-30 253,-36 247,-36"/>
+<text text-anchor="middle" x="232" y="-14.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">c</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge2" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#64748b" d="M139.19,-18C156.3,-18 178.81,-18 197.26,-18"/>
+<polygon fill="#64748b" stroke="#64748b" points="197.39,-20.63 204.89,-18 197.39,-15.38 197.39,-20.63"/>
+</g>
+<!-- C&#45;&gt;X -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;X</title>
+<path fill="none" stroke="#64748b" d="M139.03,-31.43C148.73,-36.38 159.84,-42 170,-47 174.99,-49.46 180.23,-52 185.45,-54.51"/>
+<polygon fill="#64748b" stroke="#64748b" points="184.63,-57.03 192.53,-57.9 186.9,-52.29 184.63,-57.03"/>
+</g>
+<!-- Q -->
+<g id="node6" class="node">
+<title>Q</title>
+<path fill="#f2f5fa" stroke="#94a3b8" d="M454,-94C454,-94 418,-94 418,-94 412,-94 406,-88 406,-82 406,-82 406,-70 406,-70 406,-64 412,-58 418,-58 418,-58 454,-58 454,-58 460,-58 466,-64 466,-70 466,-70 466,-82 466,-82 466,-88 460,-94 454,-94"/>
+<text text-anchor="middle" x="436" y="-72.9" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#172b40">a to c?</text>
+</g>
+<!-- X&#45;&gt;Q -->
+<g id="edge5" class="edge">
+<title>X&#45;&gt;Q</title>
+<path fill="none" stroke="#64748b" stroke-dasharray="5,2" d="M294.15,-76C328.01,-76 368.99,-76 397.99,-76"/>
+<polygon fill="#64748b" stroke="#64748b" points="398.34,-78.63 405.84,-76 398.34,-73.38 398.34,-78.63"/>
+<text text-anchor="middle" x="350" y="-79" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#344454">not an exact join</text>
+</g>
+</g>
+</svg>
+<details><summary>Mermaid source</summary><pre class="mermaid"><code>flowchart LR
+  A[&quot;a&quot;] --&gt; B[&quot;b₁&quot;]
+  C[&quot;b₂&quot;] --&gt; D[&quot;c&quot;]
+  B --&gt; X[&quot;same projected x&quot;]
+  C --&gt; X
+  X -. &quot;not an exact join&quot; .-&gt; Q[&quot;a to c?&quot;]</code></pre></details></figure>
+<p>Checked: <code>transport_joint_recovery</code>,
+<code>transport_middle_recovery</code>,
+<code>collapsed_middle_false_join</code>. The proof imports Signal Y's
+actual relation-lift definition rather than duplicating it. In the
+upstream replay, <code>direct_wiring_composition</code>,
+<code>direct_wiring_reverse</code>, <code>direct_path_handoff</code>,
+<code>direct_carries_diagram</code> and <code>direct_push_diagram</code>
+retain exact intermediate values. A bijective carrying map gives an
+equivalence of runs; a carrying map alone supports only the stated
+forward transport.</p>
+<h2 id="5-reachability-is-not-admission">5. Reachability is not
+admission</h2>
+<p>Distinctions' <code>Reach</code> constructs values from the allowed
+operations; a completion requires a unique solution, while an opening
+can provide either member of the determined unordered pair. Signal Y's
+<a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/1e981580c38ea6cfcf0953b09256ed5212b195bb/BALL-GRAPH.md" title="Existing file at pinned base revision">discrete balls</a> bound a set of exact anchors
+by allowed steps and budget.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Starting anchor</th>
+<th>Exact word</th>
+<th style="text-align: right;">Endpoint</th>
+<th style="text-align: right;">mod 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>+1,+1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td>−1</td>
+<td style="text-align: right;">−1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>+1,−1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td>empty</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The two residue-2 endpoints are not the same point; the two zero
+endpoints do not come from the same path. A witnessed admission binds
+the original word, budget, permitted steps, locked difference and
+reading.</p>
+<p>Checked: <code>admission_exact</code>,
+<code>reachable_translation</code>, <code>displacement_append</code>,
+<code>witnessed_append</code>, <code>path_alias</code>,
+<code>residue_alias</code>, <code>both_possible_not_same</code>.</p>
+<p>In <a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Loops.lean">Loops.lean</a>,
+the composite rational map has a cleared fixed-point equation with a
+solution that cannot follow the original loop because the first step
+divides by zero. This is a strong example of why a reduced endpoint
+condition does not prove an admissible path.</p>
+<p>Checked bounded analogue: <code>cleared_root_not_admitted</code>.
+Direct replay: <code>direct_blocked_root</code> checks
+<code>Way.blocked</code> with the actual rational path;
+<code>direct_spiral_alias</code> separates projected direction from the
+exact turn count, and <code>direct_chain_translation</code> checks the
+six-step periodicity for integer addition chains.</p>
+<h2 id="6-when-a-law-fails-retain-its-missing-witness">6. When a law
+fails, retain its missing witness</h2>
+<p><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Undrawn.lean">Undrawn.lean</a>
+and <a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Laws.lean">Laws.lean</a>
+retain a discrepancy between a proposed value and the value established
+by the operations. The correction target is not a proof that the
+original closing was valid.</p>
+<p>For addition, the unique correction from <code>got</code> to
+<code>target</code> is <code>target−got</code>. Multiplicative
+completion at zero need not be unique.</p>
+<p>Two differently grouped subtraction routes end at a gap of
+<code>2c</code>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>2</mn><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">[a-(b-c)]-[(a-b)-c]=2c.</annotation></semantics></math></p>
+<p>Checked: <code>missing_completion</code>,
+<code>mismatch_zero_iff</code>, <code>subtraction_grouping_gap</code>,
+<code>subtraction_order_gap</code>, <code>addition_completion</code>,
+<code>zero_product_unsettled</code>.</p>
+<h2 id="7-memory-and-erasure-are-additional-structure">7. Memory and
+erasure are additional structure</h2>
+<p><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Erasing.lean">Erasing.lean</a>,
+<a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/ZeroPower.lean">ZeroPower.lean</a>
+and <a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Memory.lean">Memory.lean</a>
+use formal graded carriers to retain information erased by ordinary
+evaluation. In the Laurent-series memory model, special closing can
+retain a cancelled coefficient, and grouping changes what is remembered.
+It is a different operation from ordinary addition.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Reading</th>
+<th>What it observes</th>
+<th>What must still be retained</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ordinary value</td>
+<td>A numerical result</td>
+<td>Syntax, cancellation history, source identity</td>
+</tr>
+<tr class="even">
+<td>Cancellation residue</td>
+<td>Cancelled factor / common amount</td>
+<td>Operation and carrier; maybe further ancestry</td>
+</tr>
+<tr class="odd">
+<td>Graded memory</td>
+<td>Retained cancellation levels</td>
+<td>Full expression or traversal identity if needed</td>
+</tr>
+<tr class="even">
+<td>Modular residue</td>
+<td>A congruence class</td>
+<td>Exact source or a distinguishing extra reading</td>
+</tr>
+</tbody>
+</table>
+<p>A retained zero in one of these formal carriers is not a proof that
+ordinary division by zero is defined. Nor does a reversible operation
+given one side provide a universal inverse without that side.</p>
+<p>Directly checked: <code>direct_counted_zero_injective</code>,
+<code>direct_bare_zero_loses_source</code>,
+<code>direct_memory_value</code>, <code>direct_memory_given_side</code>,
+<code>direct_memory_grouping</code>,
+<code>direct_memory_grouping_distinct</code>. In particular, two
+groupings of (1, −1, 2) have ordinary value 2, but only the first
+retains a level-1 coefficient of 1. The actual memory states are
+unequal.</p>
+<p>Open Signal Y gate: integrate graded memory as an explicitly typed
+witness carrier, with proof of preservation under the chosen operations;
+do not replace the existing residue cylinder.</p>
+<h2 id="8-full-source-intake-by-affine-shape">8. Full source intake by
+affine shape</h2>
+<p>The following routes cover every module in the pinned aggregate. They
+are proposed families of reuse, not claims that every theorem has
+already been transported. The exact theorem occurrences are retained
+individually in the <a
+href="https://github.com/signal-y-observatory/signal-y-observatory/blob/bb5a638b544d24ab06e0a41eac768186771b1cf8/reports/distinctions/DECLARATIONS.md" title="Evidence at pinned intake revision">declaration register</a>.
+Modules requiring algebraic or analytic structures remain in their
+original carriers.</p>
+<h3 id="observation-and-symmetry">Observation and symmetry</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th style="text-align: right;">Proof headers</th>
+<th>Original mathematical structure</th>
+<th>Signal Y route and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Graph.lean">Graph.lean</a></td>
+<td style="text-align: right;">8</td>
+<td>A bare binary partition has two operations with minimal laws;
+swapping operation names or side order preserves consistency.</td>
+<td>Keep operation-tag and node identity separate; map labelled readings
+to a joint observation, not to a universal affine carrier.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Foundation.lean">Foundation.lean</a></td>
+<td style="text-align: right;">12</td>
+<td>Side-dependent labels close to two neutral elements; a value pair is
+a stronger special case.</td>
+<td>Two cancellation relations are separate from a signed displacement.
+Check nondegeneracy and operation meaning.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Models.lean">Models.lean</a></td>
+<td style="text-align: right;">12</td>
+<td>A four-value clock refutes the square law; ring assumptions yield
+it; Gaussian integers give a model.</td>
+<td>Countermodels must survive the intake. Do not substitute the ring
+model for the general Reading.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Shared.lean">Shared.lean</a></td>
+<td style="text-align: right;">11</td>
+<td>Shared unordered openings constrain their reading; three shared
+nodes force a collision.</td>
+<td>Treat each perspective as a map from exact nodes to values; keep all
+fibers and distinguish operation selection.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Meaningful.lean">Meaningful.lean</a></td>
+<td style="text-align: right;">3</td>
+<td>All perspectives jointly separate nodes although no single view of a
+fan is injective.</td>
+<td>Joint injectivity is equivalent to pairwise separation; exact
+transport follows only from the combined map.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Standing.lean">Standing.lean</a></td>
+<td style="text-align: right;">10</td>
+<td>Graph automorphism fixing the observer defines
+indistinguishability.</td>
+<td>Stabilizer orbits give a precise quotient. A fixed observer is
+distinguished; arbitrary graph automorphisms need not be affine.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Bank.lean">Bank.lean</a></td>
+<td style="text-align: right;">6</td>
+<td>A sum-zero transaction gives a local reading that determines the
+rest in aggregate but not the payer.</td>
+<td>A conserved linear relation with a noninjective observation.
+Fiber-constant facts are knowable; transaction identity is not.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Exchange.lean">Exchange.lean</a></td>
+<td style="text-align: right;">10</td>
+<td>Amount and rate jointly determine a positive rational trade; either
+alone loses information.</td>
+<td>Two channels give a left inverse with nonzero denominator. Scaling
+affects amount and leaves rate fixed.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Sides.lean">Sides.lean</a></td>
+<td style="text-align: right;">5</td>
+<td>Different labels per operation allow integer foundations without a
+common value pair.</td>
+<td>Retain the side and the reading label; do not treat matching labels
+as matching nodes.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="constructive-arithmetic">Constructive arithmetic</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th style="text-align: right;">Proof headers</th>
+<th>Original mathematical structure</th>
+<th>Signal Y route and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Naturals.lean">Naturals.lean</a></td>
+<td style="text-align: right;">30</td>
+<td>Finite round graphs model Peano counting; grafting and copying give
+addition/multiplication.</td>
+<td>Generate a counted carrier and separate graph encoding from
+arithmetic; copying is an additional rule, not forced by graph
+alone.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/TwoSided.lean">TwoSided.lean</a></td>
+<td style="text-align: right;">20</td>
+<td>Crossed equality yields the difference quotient and the ratio
+quotient.</td>
+<td>The additive quotient is common-translation equivalence after
+integer embedding; multiplicative equivalence needs nonzero factors and
+a distinct scale witness.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Rationals.lean">Rationals.lean</a></td>
+<td style="text-align: right;">5</td>
+<td>A constructed rational field matches ordinary rationals; pooled
+trades retain sizes.</td>
+<td>Field equivalence is stronger than a value match. Size is an extra
+recovery coordinate, not recoverable from rate alone.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Core.lean">Core.lean</a></td>
+<td style="text-align: right;">24</td>
+<td>Closing, unique completing and opening define generated sets; field
+models reach naturals, integers, rationals and roots.</td>
+<td>Distinguish existential reachability from unique completion, and
+unordered recovery from ordered source. Field and characteristic
+hypotheses travel.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="relational-execution">Relational execution</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th style="text-align: right;">Proof headers</th>
+<th>Original mathematical structure</th>
+<th>Signal Y route and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Wires.lean">Wires.lean</a></td>
+<td style="text-align: right;">22</td>
+<td>A wiring is a typed relation; sequential wiring existentially joins
+through one actual intermediate value.</td>
+<td>Direct relation composition and reversal. Projected intermediate
+equality is insufficient without injectivity or an exact shared
+witness.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Steps.lean">Steps.lean</a></td>
+<td style="text-align: right;">5</td>
+<td>Induction holds along reversible generated group actions; linking on
+integers can be reduced to one step.</td>
+<td>Separate orbit closure from the bounded discrete ball and the exact
+word. Reuse local invariant proofs only along admissible moves.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Pairs.lean">Pairs.lean</a></td>
+<td style="text-align: right;">44</td>
+<td>Bijective maps that carry node relations carry entire diagrams;
+pushing forward is weaker.</td>
+<td>Closest direct analogue of relational transport. Check direction,
+surjectivity and each node rule. Nonbijective images need fiber
+witnesses.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Undrawn.lean">Undrawn.lean</a></td>
+<td style="text-align: right;">15</td>
+<td>Split a failed closing into a proposed value and missing correction;
+additive completion works, multiplication can fail.</td>
+<td>A mismatch is an exact bounded subproblem, not a proof of original
+goal. Retain target and observed value independently.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Loops.lean">Loops.lean</a></td>
+<td style="text-align: right;">32</td>
+<td>Sequential rational moves compose into a fractional linear map; a
+cleared equation can admit a root blocked by division by zero.</td>
+<td>A compressed endpoint equation is necessary, not a route. Retain
+original guard and intermediate path receipts.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Laws.lean">Laws.lean</a></td>
+<td style="text-align: right;">7</td>
+<td>Expressions form a route graph; an extra law asserts equal endpoint
+values; subtraction exposes mismatch.</td>
+<td>Equal evaluation does not identify routes. Check correction zero;
+retain both expression histories.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recovery-and-memory">Recovery and memory</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th style="text-align: right;">Proof headers</th>
+<th>Original mathematical structure</th>
+<th>Signal Y route and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Residue.lean">Residue.lean</a></td>
+<td style="text-align: right;">22</td>
+<td>Unreduced differences and fractions admit bijective
+value-and-cancellation encodings.</td>
+<td>For nonnegative ordered pairs, signed gap plus minimum is a complete
+coordinate. Compare with anchor+gap; distinguish modular residue.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/ZeroPower.lean">ZeroPower.lean</a></td>
+<td style="text-align: right;">20</td>
+<td>Bare zero powers forget; graded formal counts plus residue recover
+the written pair.</td>
+<td>Treat counted zero as a new formal carrier. Never use it to infer
+ordinary division by zero.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Erasing.lean">Erasing.lean</a></td>
+<td style="text-align: right;">30</td>
+<td>A polynomial over written differences stores erasures at levels;
+zero has value zero but is not invertible.</td>
+<td>Separate value projection from the graded source and record
+cancellation; original evaluation remains ordinary integer
+arithmetic.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Memory.lean">Memory.lean</a></td>
+<td style="text-align: right;">23</td>
+<td>A Laurent-series model of cancellation has side-conditioned undo;
+grouping can change memory, not the value.</td>
+<td>Preserve order and grouping; ordinary value equality does not prove
+history equality. No universal cancellation or expression-tree
+recovery.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recurrences-and-finite-geometry">Recurrences and finite
+geometry</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th style="text-align: right;">Proof headers</th>
+<th>Original mathematical structure</th>
+<th>Signal Y route and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Grids.lean">Grids.lean</a></td>
+<td style="text-align: right;">8</td>
+<td>Uniform neighbor relations have periodic chains and constraints on
+crossed grids.</td>
+<td>Transport recurrence with explicit starting state, lattice axes and
+operation choices; affine finite orbits are only a subcase.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Flip.lean">Flip.lean</a></td>
+<td style="text-align: right;">3</td>
+<td>Exchanging the two operations works for some structures but fails in
+nontrivial rings.</td>
+<td>Check conjugacy/equivalence before reuse. A swapped operation label
+is not automatically the same relation.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Choices.lean">Choices.lean</a></td>
+<td style="text-align: right;">8</td>
+<td>A uniform operation assignment differs from position-wise choices;
+loose grids have nontrivial strips.</td>
+<td>Operation choice is part of exact membership; changing choices
+changes the problem. Do not generalize script counts.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Spiral.lean">Spiral.lean</a></td>
+<td style="text-align: right;">28</td>
+<td>Unreduced complex pairs encode turns; direction repeats but the
+power retains its turn count.</td>
+<td>A quotient by positive scaling and a turn-count witness. Compare
+with residue and path aliasing; not all directions are on the
+orbit.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="additional-algebra-and-geometry">Additional algebra and
+geometry</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th style="text-align: right;">Proof headers</th>
+<th>Original mathematical structure</th>
+<th>Signal Y route and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Openings.lean">Openings.lean</a></td>
+<td style="text-align: right;">10</td>
+<td>Quadratic opening recipes use sum and product; finite lists classify
+candidate recipes.</td>
+<td>Use sum/product and signed contrast subject to the carrier;
+quadratic extension and classification hypotheses are additional.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Couplings.lean">Couplings.lean</a></td>
+<td style="text-align: right;">11</td>
+<td>Coupled generators need not commute; finite recipes give quaternion,
+matrix and degenerate cases.</td>
+<td>Retain generator order and commutator; noncommutative product is not
+a general affine translation.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/NullPair.lean">NullPair.lean</a></td>
+<td style="text-align: right;">7</td>
+<td>A pair with nilpotence and anticommutator one realizes integer
+sum/product recipes.</td>
+<td>Witness a concrete noncommutative algebra embedding; do not infer
+all openings from a two-point affine lock.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Squares.lean">Squares.lean</a></td>
+<td style="text-align: right;">7</td>
+<td>Commuting squares close; coupled half turns can return only up to
+sign.</td>
+<td>Separate projected orientation from exact group element; keep loop
+class and order.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/MagicSquare.lean">MagicSquare.lean</a></td>
+<td style="text-align: right;">4</td>
+<td>Rows and columns commute locally, yet no simultaneous scalar values
+satisfy their product constraints.</td>
+<td>Global compatibility is an additional gate; local readout success
+does not certify a joint global assignment.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Minkowski.lean">Minkowski.lean</a></td>
+<td style="text-align: right;">23</td>
+<td>Biquaternion event subspace, mirror and scaled quadratic form are
+checked in a specified algebra.</td>
+<td>Carry quadratic form and mirror conditions; affine transport alone
+does not establish Lorentz physics.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="additional-analytic-structure">Additional analytic
+structure</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th style="text-align: right;">Proof headers</th>
+<th>Original mathematical structure</th>
+<th>Signal Y route and boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Logs.lean">Logs.lean</a></td>
+<td style="text-align: right;">21</td>
+<td>A single wiring run additively or multiplicatively gives logarithmic
+rows with gaps and density.</td>
+<td>Retain base, graph and domain; exact row existence differs from
+dense approximation.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Trunk.lean">Trunk.lean</a></td>
+<td style="text-align: right;">8</td>
+<td>Positive integer bases share a branch when powers of one base;
+first-base classification.</td>
+<td>Primitive-base normalization plus exponent is a source-recovery
+problem. Requires number-theoretic and positivity assumptions.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Order.lean">Order.lean</a></td>
+<td style="text-align: right;">5</td>
+<td>Exact comparison of positive powers through integer counting; real
+and complex completion differ.</td>
+<td>Track order/positivity hypotheses and original powers. No generic
+affine order preservation.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Mirror.lean">Mirror.lean</a></td>
+<td style="text-align: right;">25</td>
+<td>Sum and specially chosen mirror construct multiplication; scaling
+restrictions and unit matter.</td>
+<td>Relation transfer requires the mirror map and its domain. No
+universal derivation of multiplication from arbitrary affine sums.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Powers.lean">Powers.lean</a></td>
+<td style="text-align: right;">23</td>
+<td>Actions by numbers on values unify structures; powers are ordered
+and base identification has constraints.</td>
+<td>Nonlinear action transport demands a specified base, law and domain;
+cannot commute or reassociate without a proof.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/PowerNode.lean">PowerNode.lean</a></td>
+<td style="text-align: right;">19</td>
+<td>Power relation has two different completion directions with
+positivity/nondegeneracy guards.</td>
+<td>Use distinct typed inverse relations; distinguish missing, multiple
+and unique solutions. Not a universal equation solver.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-verification-gates-and-next-work">9. Verification gates and
+next work</h2>
+<ul>
+<li>The verified Signal Y kernel establishes the stated bridge theorems,
+not every theorem of Distinctions. All direct upstream imports and
+replay results are separate evidence, at their pinned revision.</li>
+<li>The source register is comprehensive for explicit theorem/lemma
+headers in the 39 aggregate modules. Hidden generated theorems,
+instances and definitions are not counted as explicit proof headers. The
+imported environment audit separately counts 1,656 theorem constants,
+including generated ones; this is not a second count of handwritten
+lemmas.</li>
+<li>The 39 module-level routes must not be mistaken for 586 proved
+mathematical correspondences.</li>
+<li>For each remaining module, retain the actual source theorem's
+hypotheses, introduce a typed representation map, establish forward and
+backward transport or give a counterexample, then record the admissible
+result and any unresolved fiber.</li>
+<li>Prioritize a cross-carrier refinement of
+<code>Wiring.runs_carry</code>, <code>Way.goes_trip</code>, the
+remaining <code>Residue</code> embeddings, the exact side-dependent
+memory operation, and finite orbit/winding witnesses. Noncommutative and
+analytic operations have their own gates.</li>
+</ul>
+<h3 id="direct-upstream-replay-index-30">Direct upstream replay index
+(30)</h3>
+<p>The following declarations use upstream definitions and lemmas
+directly, rather than recreating their types. Some are exact replay of
+upstream statements and some establish new comparisons. They do not
+count as 30 independent new upstream discoveries.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Mathematical family</th>
+<th>Checked declarations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recovery and quotient</td>
+<td><code>direct_difference_recovery</code>,
+<code>direct_difference_shift</code>,
+<code>direct_quotient_recovery</code>,
+<code>direct_sameClosing_translation</code>,
+<code>direct_sameClosing_rate</code></td>
+</tr>
+<tr class="even">
+<td>Observation and global compatibility</td>
+<td><code>direct_perspectives</code>, <code>direct_fan_joint</code>,
+<code>direct_fan_single</code>, <code>direct_standpoint</code>,
+<code>direct_account_fiber</code>, <code>direct_trade_joint</code>,
+<code>direct_no_global_reading</code></td>
+</tr>
+<tr class="odd">
+<td>Oriented opening</td>
+<td><code>direct_opening_with_orientation</code>,
+<code>direct_closing_discriminant</code></td>
+</tr>
+<tr class="even">
+<td>Wiring transport</td>
+<td><code>direct_wiring_composition</code>,
+<code>direct_wiring_reverse</code>, <code>direct_path_handoff</code>,
+<code>direct_carries_diagram</code>,
+<code>direct_push_diagram</code></td>
+</tr>
+<tr class="odd">
+<td>Path and recurrence</td>
+<td><code>direct_blocked_root</code>, <code>direct_spiral_alias</code>,
+<code>direct_chain_translation</code></td>
+</tr>
+<tr class="even">
+<td>Erasure and memory</td>
+<td><code>direct_counted_zero_injective</code>,
+<code>direct_bare_zero_loses_source</code>,
+<code>direct_memory_value</code>, <code>direct_memory_given_side</code>,
+<code>direct_memory_grouping</code>,
+<code>direct_memory_grouping_distinct</code></td>
+</tr>
+<tr class="odd">
+<td>Analytic completion</td>
+<td><code>direct_root_unique</code>, <code>direct_log_unique</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="replay">Replay</h2>
+<p>Signal Y: from the repository root, with its pinned Lean toolchain;
+use an isolated build directory.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">$build</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="op">(</span><span class="fu">Get-Location</span><span class="op">)</span> <span class="st">&#39;.lake/distinctions-standalone&#39;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">New-Item</span> <span class="op">-</span>Force <span class="op">-</span>ItemType Directory <span class="st">&quot;</span><span class="va">$build</span><span class="st">/SignalY&quot;</span> <span class="op">|</span> <span class="fu">Out-Null</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">LEAN_PATH</span> <span class="op">=</span> <span class="op">(</span><span class="fu">Resolve-Path</span> <span class="va">$build</span><span class="op">).</span><span class="fu">Path</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>lean <span class="op">--</span>trust<span class="op">=</span><span class="dv">0</span> <span class="op">-</span>o <span class="st">&quot;</span><span class="va">$build</span><span class="st">/SignalY/RelationalTransport.olean&quot;</span> SignalY<span class="op">/</span>RelationalTransport<span class="op">.</span><span class="fu">lean</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&#39;RelationalTransport failed&#39;</span> <span class="op">}</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>lean <span class="op">--</span>trust<span class="op">=</span><span class="dv">0</span> <span class="op">-</span>o <span class="st">&quot;</span><span class="va">$build</span><span class="st">/DistinctionsIntake.olean&quot;</span> DistinctionsIntake<span class="op">.</span><span class="fu">lean</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&#39;DistinctionsIntake failed&#39;</span> <span class="op">}</span></span></code></pre></div>
+<p>Upstream, in an independent Cott-Lean checkout pinned to
+51dad552dcc7aac188e2be00ad54a2771b06c104:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>lake exe cache get</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>lake build Distinctions</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&#39;Distinctions upstream build failed&#39;</span> <span class="op">}</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">Copy-Item</span> <span class="op">/</span>absolute<span class="op">/</span>path<span class="op">/</span>to<span class="op">/</span>signal-y<span class="op">/</span>CottDistinctionsReplay<span class="op">.</span><span class="fu">lean</span> <span class="op">.</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">Copy-Item</span> <span class="op">/</span>absolute<span class="op">/</span>path<span class="op">/</span>to<span class="op">/</span>signal-y<span class="op">/</span>CottDistinctionsAxiomAudit<span class="op">.</span><span class="fu">lean</span> <span class="op">.</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>lake env lean <span class="op">--</span>trust<span class="op">=</span><span class="dv">0</span> CottDistinctionsReplay<span class="op">.</span><span class="fu">lean</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&#39;Direct replay failed&#39;</span> <span class="op">}</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>lake env lean <span class="op">--</span>trust<span class="op">=</span><span class="dv">0</span> CottDistinctionsAxiomAudit<span class="op">.</span><span class="fu">lean</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">&#39;Axiom audit failed&#39;</span> <span class="op">}</span></span></code></pre></div>
+<p><strong>Eventuality:</strong> retain every original distinction
+through its own checked mathematical correspondence, while leaving
+nontransferable or insufficiently witnessed claims explicitly open.</p>
+</article><details><summary>View exact committed Markdown source</summary><pre><code># Distinctions — what is preserved when a distinction moves
+
+[Return to Signal Y](README.md) · [Distinctions source](https://github.com/sibarum/cott-lean/tree/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions) · [Complete declaration register](reports/distinctions/DECLARATIONS.md)
+
+## Mathematical correspondence
+
+Start with the pair and the relationship, not the name of the subject.
+
+$$B-A=r.$$
+
+Signal Y asks what remains invariant while a referent moves, and what witness is needed to recover its original source. Distinctions starts from binary openings, two ways of closing, and the exact information retained or lost in a reading. Its source distinguishes graphs, value-labelled perspectives, operation choices and retained algebraic cancellation. Those are not interchangeable.
+
+This is an independent comparison rather than a claim that one theory subsumes the other.
+
+| Pinned source | Revision |
+| --- | --- |
+| Signal Y | [1e981580c38ea6cfcf0953b09256ed5212b195bb](https://github.com/signal-y-observatory/signal-y-observatory/tree/1e981580c38ea6cfcf0953b09256ed5212b195bb) |
+| Cott-Lean / Distinctions | [51dad552dcc7aac188e2be00ad54a2771b06c104](https://github.com/sibarum/cott-lean/tree/51dad552dcc7aac188e2be00ad54a2771b06c104) |
+
+| Account | Scope / evidence |
+| --- | --- |
+| Source intake | All 39 modules imported by upstream Distinctions.lean; 586 explicit theorem/lemma headers, linked in [the register](reports/distinctions/DECLARATIONS.md). |
+| Signal Y bridge | 46 declarations checked with Lean 4.36.0 and `--trust=0`; [proofs](DistinctionsIntake.lean), [axiom log](reports/distinctions/SIGNALY-CHECK.log). Standard axioms only; no sorryAx or generated native-computation axioms reported. |
+| Direct upstream replay | [Source](CottDistinctionsReplay.lean); separate upstream Lean 4.33.0 / Mathlib v4.33.0. Full upstream build succeeded: 3,295 jobs; [build log](reports/distinctions/UPSTREAM-BUILD.log). 30 bridge and replay declarations checked with `--trust=0`; [replay log](reports/distinctions/COTT-REPLAY.log). |
+| Environment axiom audit | 1,656 imported theorem constants (including generated theorems) audited in Lean: 0 nonstandard axiom dependencies and 0 `sorryAx`; [audit source](CottDistinctionsAxiomAudit.lean), [complete audit](reports/distinctions/COTT-AXIOM-AUDIT.log). |
+| Integrated Signal Y build / Rust | Not re-run; there is no claim of integrated Lean/Rust refinement or benchmark speed. |
+
+## 1. Lock the difference and recover what cancelled
+
+Over the integers use the pair `(A, B)`, with signed displacement `r = B-A`. The coordinate map `(A,B) ↦ (A,r)` has inverse `(a,r) ↦ (a,a+r)`. All integer pairs with the same difference belong to one common-translation orbit.
+
+Distinctions&#x27; [Residue.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Residue.lean) uses a different recovery coordinate, `m = min(A,B)` for natural-number endpoints. Its `Diff.kept` takes the difference in the opposite sign convention; reversing that sign gives
+
+$$ (A,B) \longmapsto (r,m),\qquad A=m+\max(-r,0),\quad B=m+\max(r,0). $$
+
+| A | B | r = B−A | m = min(A,B) |
+| ---: | ---: | ---: | ---: |
+| 1 | 4 | 3 | 1 |
+| 2 | 5 | 3 | 2 |
+| 3 | 6 | 3 | 3 |
+| 4 | 1 | −3 | 1 |
+
+Common shifts by a nonnegative amount move `m` by that amount while leaving `r` fixed. The two coordinates recover the original **ordered** pair. This is not modular reduction, and does not recover the path that produced the pair.
+
+```mermaid
+flowchart LR
+  A[&quot;Ordered pair (A,B)&quot;] --&gt; B[&quot;r = B−A&quot;]
+  A --&gt; M[&quot;m = min(A,B)&quot;]
+  B --&gt; R[&quot;Exact inverse&quot;]
+  M --&gt; R
+  R --&gt; E[&quot;Original ordered pair&quot;]
+```
+
+Checked: `gap_shift`, `anchor_roundtrip`, `read_roundtrip`, `same_gap_iff_shift`, `cancellation_roundtrip`, `cancellation_inverse`, `cancellation_injective`, `cancellation_compatible`.
+
+Directly checked against the upstream definitions: `direct_difference_recovery`, `direct_difference_shift`, `direct_quotient_recovery`, `direct_sameClosing_translation`, `direct_sameClosing_rate`. In particular, `SameClosing` for integer addition is equivalent to common-translation equivalence; for rational multiplication with nonzero denominators it is equivalent to equality of rates.
+
+Upstream analogues: `Diff.kept`, `Quot.kept`, `Quot.ext`. Quotient residues retain the scalar cancelled from numerator/denominator; division requires nonzero denominator and is not the same additive orbit.
+
+## 2. Open an unordered pair; distinguish its orientation
+
+Distinctions&#x27; [Core.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Core.lean) uses the relation
+
+$$a+b=s,\qquad ab=p.$$
+
+Over a field, the two closings determine an unordered pair when a solution exists. Exchanging the two entries leaves both closings fixed. The original ordered source is therefore not generally recoverable from these readings.
+
+Signal Y instead supplements the sum with the signed contrast `r=b-a`. Over the integers:
+
+$$2a=s-r,\quad 2b=s+r.$$
+
+There is an integer pair precisely when `s ≡ r (mod 2)`. This is an exact lattice admission condition, not a choice of one of two arbitrary roots.
+
+Checked: `closing_swap`, `closing_not_injective`, `oriented_injective`, `orientation_recovers`, `oriented_lattice_exact`. The direct replay also proves field-specific ordered recovery over the rationals using `opening_settled` and the signed contrast (`direct_opening_with_orientation`), with the discriminant identity `(b−a)² = s²−4p` (`direct_closing_discriminant`).
+
+## 3. A perspective collapses a fiber, not the referent
+
+In [Meaningful.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Meaningful.lean), every distinct pair of nodes must be separated by some perspective. In [Standing.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Standing.lean), observational indistinguishability means a graph automorphism fixes the observer and moves one node to the other. These are different models of perspective.
+
+For a family of readings `P_i : X → V`, pairwise separation is equivalent to injectivity of their joint map.
+
+$$x\ne y\Rightarrow\exists i,\ P_i(x)\ne P_i(y).$$
+
+$$F(x)=(P_i(x))_i.$$
+
+```mermaid
+flowchart LR
+  X[&quot;Exact referent x&quot;] --&gt; P[&quot;Perspective P&quot;]
+  X --&gt; Q[&quot;Perspective Q&quot;]
+  P --&gt; F[&quot;Joint readings&quot;]
+  Q --&gt; F
+  F --&gt; W[&quot;Recover x only if injective&quot;]
+```
+
+A fact is observable precisely when it is constant on every fiber of the reading. The bank example is a useful application: the sum-zero ledger determines the total on the other accounts, but cannot identify an individual payer. The exchange example pairs the amount of a positive trade with its rate; their joint map recovers both quantities, whereas each alone omits something.
+
+Checked: `knows_identity_iff`, `knows_factor`, `knows_collision`, `knows_all_of_injective`, `separates_iff_joint_injective`, `joint_two_observations`, `fan_joint`, `fan_single_collides`.
+
+## 4. Relational composition: keep the same intermediate witness
+
+In [Wires.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Wires.lean), a sequential wiring is defined by an existential intermediate value. [Pairs.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Pairs.lean) extends this to relational nodes and diagram transport under compatible maps. Signal Y&#x27;s own [RelationalTransport.lean](SignalY/RelationalTransport.lean) defines the image of a relation under endpoint maps. Its [Audit.lean](Audit.lean) addresses the injectivity boundary for relational composition.
+
+If distinct intermediate sources become equal under projection, two locally valid arrows can appear to join even when no shared exact intermediate exists.
+
+```mermaid
+flowchart LR
+  A[&quot;a&quot;] --&gt; B[&quot;b₁&quot;]
+  C[&quot;b₂&quot;] --&gt; D[&quot;c&quot;]
+  B --&gt; X[&quot;same projected x&quot;]
+  C --&gt; X
+  X -. &quot;not an exact join&quot; .-&gt; Q[&quot;a to c?&quot;]
+```
+
+Checked: `transport_joint_recovery`, `transport_middle_recovery`, `collapsed_middle_false_join`. The proof imports Signal Y&#x27;s actual relation-lift definition rather than duplicating it. In the upstream replay, `direct_wiring_composition`, `direct_wiring_reverse`, `direct_path_handoff`, `direct_carries_diagram` and `direct_push_diagram` retain exact intermediate values. A bijective carrying map gives an equivalence of runs; a carrying map alone supports only the stated forward transport.
+
+## 5. Reachability is not admission
+
+Distinctions&#x27; `Reach` constructs values from the allowed operations; a completion requires a unique solution, while an opening can provide either member of the determined unordered pair. Signal Y&#x27;s [discrete balls](BALL-GRAPH.md) bound a set of exact anchors by allowed steps and budget.
+
+| Starting anchor | Exact word | Endpoint | mod 3 |
+| ---: | --- | ---: | ---: |
+| 0 | +1,+1 | 2 | 2 |
+| 0 | −1 | −1 | 2 |
+| 0 | +1,−1 | 0 | 0 |
+| 0 | empty | 0 | 0 |
+
+The two residue-2 endpoints are not the same point; the two zero endpoints do not come from the same path. A witnessed admission binds the original word, budget, permitted steps, locked difference and reading.
+
+Checked: `admission_exact`, `reachable_translation`, `displacement_append`, `witnessed_append`, `path_alias`, `residue_alias`, `both_possible_not_same`.
+
+In [Loops.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Loops.lean), the composite rational map has a cleared fixed-point equation with a solution that cannot follow the original loop because the first step divides by zero. This is a strong example of why a reduced endpoint condition does not prove an admissible path.
+
+Checked bounded analogue: `cleared_root_not_admitted`. Direct replay: `direct_blocked_root` checks `Way.blocked` with the actual rational path; `direct_spiral_alias` separates projected direction from the exact turn count, and `direct_chain_translation` checks the six-step periodicity for integer addition chains.
+
+## 6. When a law fails, retain its missing witness
+
+[Undrawn.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Undrawn.lean) and [Laws.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Laws.lean) retain a discrepancy between a proposed value and the value established by the operations. The correction target is not a proof that the original closing was valid.
+
+For addition, the unique correction from `got` to `target` is `target−got`. Multiplicative completion at zero need not be unique.
+
+Two differently grouped subtraction routes end at a gap of `2c`:
+
+$$[a-(b-c)]-[(a-b)-c]=2c.$$
+
+Checked: `missing_completion`, `mismatch_zero_iff`, `subtraction_grouping_gap`, `subtraction_order_gap`, `addition_completion`, `zero_product_unsettled`.
+
+## 7. Memory and erasure are additional structure
+
+[Erasing.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Erasing.lean), [ZeroPower.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/ZeroPower.lean) and [Memory.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Memory.lean) use formal graded carriers to retain information erased by ordinary evaluation. In the Laurent-series memory model, special closing can retain a cancelled coefficient, and grouping changes what is remembered. It is a different operation from ordinary addition.
+
+| Reading | What it observes | What must still be retained |
+| --- | --- | --- |
+| Ordinary value | A numerical result | Syntax, cancellation history, source identity |
+| Cancellation residue | Cancelled factor / common amount | Operation and carrier; maybe further ancestry |
+| Graded memory | Retained cancellation levels | Full expression or traversal identity if needed |
+| Modular residue | A congruence class | Exact source or a distinguishing extra reading |
+
+A retained zero in one of these formal carriers is not a proof that ordinary division by zero is defined. Nor does a reversible operation given one side provide a universal inverse without that side.
+
+Directly checked: `direct_counted_zero_injective`, `direct_bare_zero_loses_source`, `direct_memory_value`, `direct_memory_given_side`, `direct_memory_grouping`, `direct_memory_grouping_distinct`. In particular, two groupings of (1, −1, 2) have ordinary value 2, but only the first retains a level-1 coefficient of 1. The actual memory states are unequal.
+
+Open Signal Y gate: integrate graded memory as an explicitly typed witness carrier, with proof of preservation under the chosen operations; do not replace the existing residue cylinder.
+
+## 8. Full source intake by affine shape
+
+The following routes cover every module in the pinned aggregate. They are proposed families of reuse, not claims that every theorem has already been transported. The exact theorem occurrences are retained individually in the [declaration register](reports/distinctions/DECLARATIONS.md). Modules requiring algebraic or analytic structures remain in their original carriers.
+
+### Observation and symmetry
+
+| Source | Proof headers | Original mathematical structure | Signal Y route and boundary |
+| --- | ---: | --- | --- |
+| [Graph.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Graph.lean) | 8 | A bare binary partition has two operations with minimal laws; swapping operation names or side order preserves consistency. | Keep operation-tag and node identity separate; map labelled readings to a joint observation, not to a universal affine carrier. |
+| [Foundation.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Foundation.lean) | 12 | Side-dependent labels close to two neutral elements; a value pair is a stronger special case. | Two cancellation relations are separate from a signed displacement. Check nondegeneracy and operation meaning. |
+| [Models.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Models.lean) | 12 | A four-value clock refutes the square law; ring assumptions yield it; Gaussian integers give a model. | Countermodels must survive the intake. Do not substitute the ring model for the general Reading. |
+| [Shared.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Shared.lean) | 11 | Shared unordered openings constrain their reading; three shared nodes force a collision. | Treat each perspective as a map from exact nodes to values; keep all fibers and distinguish operation selection. |
+| [Meaningful.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Meaningful.lean) | 3 | All perspectives jointly separate nodes although no single view of a fan is injective. | Joint injectivity is equivalent to pairwise separation; exact transport follows only from the combined map. |
+| [Standing.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Standing.lean) | 10 | Graph automorphism fixing the observer defines indistinguishability. | Stabilizer orbits give a precise quotient. A fixed observer is distinguished; arbitrary graph automorphisms need not be affine. |
+| [Bank.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Bank.lean) | 6 | A sum-zero transaction gives a local reading that determines the rest in aggregate but not the payer. | A conserved linear relation with a noninjective observation. Fiber-constant facts are knowable; transaction identity is not. |
+| [Exchange.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Exchange.lean) | 10 | Amount and rate jointly determine a positive rational trade; either alone loses information. | Two channels give a left inverse with nonzero denominator. Scaling affects amount and leaves rate fixed. |
+| [Sides.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Sides.lean) | 5 | Different labels per operation allow integer foundations without a common value pair. | Retain the side and the reading label; do not treat matching labels as matching nodes. |
+
+### Constructive arithmetic
+
+| Source | Proof headers | Original mathematical structure | Signal Y route and boundary |
+| --- | ---: | --- | --- |
+| [Naturals.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Naturals.lean) | 30 | Finite round graphs model Peano counting; grafting and copying give addition/multiplication. | Generate a counted carrier and separate graph encoding from arithmetic; copying is an additional rule, not forced by graph alone. |
+| [TwoSided.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/TwoSided.lean) | 20 | Crossed equality yields the difference quotient and the ratio quotient. | The additive quotient is common-translation equivalence after integer embedding; multiplicative equivalence needs nonzero factors and a distinct scale witness. |
+| [Rationals.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Rationals.lean) | 5 | A constructed rational field matches ordinary rationals; pooled trades retain sizes. | Field equivalence is stronger than a value match. Size is an extra recovery coordinate, not recoverable from rate alone. |
+| [Core.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Core.lean) | 24 | Closing, unique completing and opening define generated sets; field models reach naturals, integers, rationals and roots. | Distinguish existential reachability from unique completion, and unordered recovery from ordered source. Field and characteristic hypotheses travel. |
+
+### Relational execution
+
+| Source | Proof headers | Original mathematical structure | Signal Y route and boundary |
+| --- | ---: | --- | --- |
+| [Wires.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Wires.lean) | 22 | A wiring is a typed relation; sequential wiring existentially joins through one actual intermediate value. | Direct relation composition and reversal. Projected intermediate equality is insufficient without injectivity or an exact shared witness. |
+| [Steps.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Steps.lean) | 5 | Induction holds along reversible generated group actions; linking on integers can be reduced to one step. | Separate orbit closure from the bounded discrete ball and the exact word. Reuse local invariant proofs only along admissible moves. |
+| [Pairs.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Pairs.lean) | 44 | Bijective maps that carry node relations carry entire diagrams; pushing forward is weaker. | Closest direct analogue of relational transport. Check direction, surjectivity and each node rule. Nonbijective images need fiber witnesses. |
+| [Undrawn.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Undrawn.lean) | 15 | Split a failed closing into a proposed value and missing correction; additive completion works, multiplication can fail. | A mismatch is an exact bounded subproblem, not a proof of original goal. Retain target and observed value independently. |
+| [Loops.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Loops.lean) | 32 | Sequential rational moves compose into a fractional linear map; a cleared equation can admit a root blocked by division by zero. | A compressed endpoint equation is necessary, not a route. Retain original guard and intermediate path receipts. |
+| [Laws.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Laws.lean) | 7 | Expressions form a route graph; an extra law asserts equal endpoint values; subtraction exposes mismatch. | Equal evaluation does not identify routes. Check correction zero; retain both expression histories. |
+
+### Recovery and memory
+
+| Source | Proof headers | Original mathematical structure | Signal Y route and boundary |
+| --- | ---: | --- | --- |
+| [Residue.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Residue.lean) | 22 | Unreduced differences and fractions admit bijective value-and-cancellation encodings. | For nonnegative ordered pairs, signed gap plus minimum is a complete coordinate. Compare with anchor+gap; distinguish modular residue. |
+| [ZeroPower.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/ZeroPower.lean) | 20 | Bare zero powers forget; graded formal counts plus residue recover the written pair. | Treat counted zero as a new formal carrier. Never use it to infer ordinary division by zero. |
+| [Erasing.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Erasing.lean) | 30 | A polynomial over written differences stores erasures at levels; zero has value zero but is not invertible. | Separate value projection from the graded source and record cancellation; original evaluation remains ordinary integer arithmetic. |
+| [Memory.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Memory.lean) | 23 | A Laurent-series model of cancellation has side-conditioned undo; grouping can change memory, not the value. | Preserve order and grouping; ordinary value equality does not prove history equality. No universal cancellation or expression-tree recovery. |
+
+### Recurrences and finite geometry
+
+| Source | Proof headers | Original mathematical structure | Signal Y route and boundary |
+| --- | ---: | --- | --- |
+| [Grids.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Grids.lean) | 8 | Uniform neighbor relations have periodic chains and constraints on crossed grids. | Transport recurrence with explicit starting state, lattice axes and operation choices; affine finite orbits are only a subcase. |
+| [Flip.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Flip.lean) | 3 | Exchanging the two operations works for some structures but fails in nontrivial rings. | Check conjugacy/equivalence before reuse. A swapped operation label is not automatically the same relation. |
+| [Choices.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Choices.lean) | 8 | A uniform operation assignment differs from position-wise choices; loose grids have nontrivial strips. | Operation choice is part of exact membership; changing choices changes the problem. Do not generalize script counts. |
+| [Spiral.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Spiral.lean) | 28 | Unreduced complex pairs encode turns; direction repeats but the power retains its turn count. | A quotient by positive scaling and a turn-count witness. Compare with residue and path aliasing; not all directions are on the orbit. |
+
+### Additional algebra and geometry
+
+| Source | Proof headers | Original mathematical structure | Signal Y route and boundary |
+| --- | ---: | --- | --- |
+| [Openings.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Openings.lean) | 10 | Quadratic opening recipes use sum and product; finite lists classify candidate recipes. | Use sum/product and signed contrast subject to the carrier; quadratic extension and classification hypotheses are additional. |
+| [Couplings.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Couplings.lean) | 11 | Coupled generators need not commute; finite recipes give quaternion, matrix and degenerate cases. | Retain generator order and commutator; noncommutative product is not a general affine translation. |
+| [NullPair.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/NullPair.lean) | 7 | A pair with nilpotence and anticommutator one realizes integer sum/product recipes. | Witness a concrete noncommutative algebra embedding; do not infer all openings from a two-point affine lock. |
+| [Squares.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Squares.lean) | 7 | Commuting squares close; coupled half turns can return only up to sign. | Separate projected orientation from exact group element; keep loop class and order. |
+| [MagicSquare.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/MagicSquare.lean) | 4 | Rows and columns commute locally, yet no simultaneous scalar values satisfy their product constraints. | Global compatibility is an additional gate; local readout success does not certify a joint global assignment. |
+| [Minkowski.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Minkowski.lean) | 23 | Biquaternion event subspace, mirror and scaled quadratic form are checked in a specified algebra. | Carry quadratic form and mirror conditions; affine transport alone does not establish Lorentz physics. |
+
+### Additional analytic structure
+
+| Source | Proof headers | Original mathematical structure | Signal Y route and boundary |
+| --- | ---: | --- | --- |
+| [Logs.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Logs.lean) | 21 | A single wiring run additively or multiplicatively gives logarithmic rows with gaps and density. | Retain base, graph and domain; exact row existence differs from dense approximation. |
+| [Trunk.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Trunk.lean) | 8 | Positive integer bases share a branch when powers of one base; first-base classification. | Primitive-base normalization plus exponent is a source-recovery problem. Requires number-theoretic and positivity assumptions. |
+| [Order.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Order.lean) | 5 | Exact comparison of positive powers through integer counting; real and complex completion differ. | Track order/positivity hypotheses and original powers. No generic affine order preservation. |
+| [Mirror.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Mirror.lean) | 25 | Sum and specially chosen mirror construct multiplication; scaling restrictions and unit matter. | Relation transfer requires the mirror map and its domain. No universal derivation of multiplication from arbitrary affine sums. |
+| [Powers.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/Powers.lean) | 23 | Actions by numbers on values unify structures; powers are ordered and base identification has constraints. | Nonlinear action transport demands a specified base, law and domain; cannot commute or reassociate without a proof. |
+| [PowerNode.lean](https://github.com/sibarum/cott-lean/blob/51dad552dcc7aac188e2be00ad54a2771b06c104/Distinctions/PowerNode.lean) | 19 | Power relation has two different completion directions with positivity/nondegeneracy guards. | Use distinct typed inverse relations; distinguish missing, multiple and unique solutions. Not a universal equation solver. |
+
+## 9. Verification gates and next work
+
+- The verified Signal Y kernel establishes the stated bridge theorems, not every theorem of Distinctions. All direct upstream imports and replay results are separate evidence, at their pinned revision.
+- The source register is comprehensive for explicit theorem/lemma headers in the 39 aggregate modules. Hidden generated theorems, instances and definitions are not counted as explicit proof headers. The imported environment audit separately counts 1,656 theorem constants, including generated ones; this is not a second count of handwritten lemmas.
+- The 39 module-level routes must not be mistaken for 586 proved mathematical correspondences.
+- For each remaining module, retain the actual source theorem&#x27;s hypotheses, introduce a typed representation map, establish forward and backward transport or give a counterexample, then record the admissible result and any unresolved fiber.
+- Prioritize a cross-carrier refinement of `Wiring.runs_carry`, `Way.goes_trip`, the remaining `Residue` embeddings, the exact side-dependent memory operation, and finite orbit/winding witnesses. Noncommutative and analytic operations have their own gates.
+
+### Direct upstream replay index (30)
+
+The following declarations use upstream definitions and lemmas directly, rather than recreating their types. Some are exact replay of upstream statements and some establish new comparisons. They do not count as 30 independent new upstream discoveries.
+
+| Mathematical family | Checked declarations |
+| --- | --- |
+| Recovery and quotient | `direct_difference_recovery`, `direct_difference_shift`, `direct_quotient_recovery`, `direct_sameClosing_translation`, `direct_sameClosing_rate` |
+| Observation and global compatibility | `direct_perspectives`, `direct_fan_joint`, `direct_fan_single`, `direct_standpoint`, `direct_account_fiber`, `direct_trade_joint`, `direct_no_global_reading` |
+| Oriented opening | `direct_opening_with_orientation`, `direct_closing_discriminant` |
+| Wiring transport | `direct_wiring_composition`, `direct_wiring_reverse`, `direct_path_handoff`, `direct_carries_diagram`, `direct_push_diagram` |
+| Path and recurrence | `direct_blocked_root`, `direct_spiral_alias`, `direct_chain_translation` |
+| Erasure and memory | `direct_counted_zero_injective`, `direct_bare_zero_loses_source`, `direct_memory_value`, `direct_memory_given_side`, `direct_memory_grouping`, `direct_memory_grouping_distinct` |
+| Analytic completion | `direct_root_unique`, `direct_log_unique` |
+
+## Replay
+
+Signal Y: from the repository root, with its pinned Lean toolchain; use an isolated build directory.
+
+```powershell
+$build = Join-Path (Get-Location) &#x27;.lake/distinctions-standalone&#x27;
+New-Item -Force -ItemType Directory &quot;$build/SignalY&quot; | Out-Null
+$env:LEAN_PATH = (Resolve-Path $build).Path
+lean --trust=0 -o &quot;$build/SignalY/RelationalTransport.olean&quot; SignalY/RelationalTransport.lean
+if ($LASTEXITCODE) { throw &#x27;RelationalTransport failed&#x27; }
+lean --trust=0 -o &quot;$build/DistinctionsIntake.olean&quot; DistinctionsIntake.lean
+if ($LASTEXITCODE) { throw &#x27;DistinctionsIntake failed&#x27; }
+```
+
+Upstream, in an independent Cott-Lean checkout pinned to 51dad552dcc7aac188e2be00ad54a2771b06c104:
+
+```powershell
+lake exe cache get
+lake build Distinctions
+if ($LASTEXITCODE) { throw &#x27;Distinctions upstream build failed&#x27; }
+Copy-Item /absolute/path/to/signal-y/CottDistinctionsReplay.lean .
+Copy-Item /absolute/path/to/signal-y/CottDistinctionsAxiomAudit.lean .
+lake env lean --trust=0 CottDistinctionsReplay.lean
+if ($LASTEXITCODE) { throw &#x27;Direct replay failed&#x27; }
+lake env lean --trust=0 CottDistinctionsAxiomAudit.lean
+if ($LASTEXITCODE) { throw &#x27;Axiom audit failed&#x27; }
+```
+
+**Eventuality:** retain every original distinction through its own checked mathematical correspondence, while leaving nontransferable or insufficiently witnessed claims explicitly open.
+</code></pre></details><footer>Pinned intake commit bb5a638b544d24ab06e0a41eac768186771b1cf8 · Markdown blob bf51ccff2c1fa9d78b86d1e7066a90c65731f651</footer></main></body></html>

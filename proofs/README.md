@@ -13,7 +13,6 @@ The proof area has one route for each construction. Examples may appear in sever
 - [Locked movement](../SignalY/AffineTranslationMovement.lean), [linear reconstruction](../SignalY/AffineLinearReconstruction.lean), [discrete balls](../BALL-GRAPH.md).
 - [Plane sets similar to affine images](LEFT-TO-SOLVE.md): similarity requires more than affine equivalence.
 - [Ramanujan: sum and difference coordinates](../RAMANUJAN.md#3-changing-coordinates-without-losing-the-pair).
-- [Distinctions: locked displacement and recoverable cancellation](../DISTINCTIONS.md#1-lock-the-difference-and-recover-what-cancelled): independently checked bridge; full upstream declaration register and separate replay.
 
 ## Affine combinations and new sites
 
