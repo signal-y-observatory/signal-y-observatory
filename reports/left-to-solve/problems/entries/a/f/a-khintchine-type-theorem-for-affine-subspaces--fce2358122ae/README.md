@@ -80,6 +80,33 @@ The final theorem `rational_graph_catalog_null` gives the catalog conclusion for
 
 Rebuilt all three preceding sources, then checked in Lean 4.33.1, Mathlib v4.33.1, trust 0, one thread. No warnings or extra axioms. Source SHA-256 d1c2cdf244903c0ee27bebf3383e698a080edbd089f286173e32febb75c0cd8d; log 9c14ffd7d118f2329cb3aeba73cb5b5ec8ca4e2fb27b1963a836fa872a54406f.
 
-## Remaining boundary
+## Rational tilt with arbitrary real offset
 
-For a graph with genuinely irrational coefficients or offset, the finite common-denominator witness can fail. Existing results under Diophantine exponent conditions cover further cases, but the unrestricted divergence question is not resolved here. The rational-chart reduction is complete conditional on the classical theorem. Compare the remaining chart families against Huang's conditions before opening another proof route; do not report the general problem as solved.
+[AffineApproximationRationalTilt.lean](AffineApproximationRationalTilt.lean) checks seven declarations at trust zero. Rationality of the offset is not necessary to transport a known coordinate-subspace theorem. For a rational M, clear only the tilt by K>0 so T=KM is integer. Begin with the actual coordinate subspace (u,b), keeping b unchanged. If a,c are original integer numerator witnesses at q, define e=qu−a and η=qb−c. The shear (u,b) ↦ (u,Mu+b) gives
+
+    Q = Kq,     p = (Ka, Ta+Kc),
+    Q(u,Mu+b)−p = (Ke, Te+Kη).
+
+The offset error η is not assumed to vanish. With C=K+Σ_jΣ_i |T_ji|, all errors fit ψ(Kq) whenever the coordinate hit fits min(1,ψ(Kq)/(C+1)). The positive monotone series stays nonsummable at the **same ambient exponent**, not the smaller parameter exponent. The preceding affine carrier, dimension, null-set and positive-denominator results transport the exceptional set to the original graph. The final theorem `rational_tilt_catalog_null` uses the divergence theorem on the actual coordinate subspace as an explicit hypothesis.
+
+[Ramírez, Simmons and Süess, Theorem 1 (2016)](https://arxiv.org/pdf/1510.05012) supplies that input for every offset when the free dimension is at least two (the full-space case uses classical Khintchine). Thus the rational-tilt branch in dimensions at least two follows even for irrational offsets. Theorem 2(ii) supplies the one-dimensional input when the dual exponent of the offset is less than the ambient dimension. For the other one-dimensional offsets the transport is conditional, not a general assertion of divergence.
+
+Rebuilt all four preceding sources; Lean 4.33.1, Mathlib v4.33.1, trust 0, one thread, no warnings or extra axioms. Source SHA-256 da2d9a751d5e4b6ca5b2d622abc44d6333667d1e025ae4f5d5e3c8dbed8b116e; log ceca3ef8e10854fb606d719018bd80e257590d32e94f72d3e43f8fdcf2a7a11a.
+
+## Boundary of the known results
+
+In Huang's notation, the augmented matrix is A=(b; Mᵀ), intrinsic dimension is d, codimension m, ambient dimension n=d+m. Our chart uses intrinsic m and ambient D=m+n; avoid confusing the letter conventions. [Huang, Theorem 2.6, s=d](https://arxiv.org/html/2208.04255v2#S2.SS2) gives full intrinsic measure when the ordinary matrix exponent ω(A) is strictly below the ambient dimension. Theorem 2.1 also treats convergence under that condition, but divergence alone is the original question. [Alvey, Theorem 1](https://arxiv.org/html/2002.06221v1#S1) gives the earlier multiplicative tilt criterion.
+
+| Chart family | Status for the original divergence question |
+| --- | --- |
+| Rational tilt and rational offset | Follows from classical simultaneous Khintchine; exact reduction checked above. |
+| Rational tilt, arbitrary offset, intrinsic dimension at least two | Follows from the coordinate-subspace divergence theorem via the checked shear. |
+| Any chart meeting Huang's strict ordinary exponent bound | Established in the cited theorem, not replayed here. |
+| Additional one-dimensional coordinate cases | The cited coordinate theorem supplies low-exponent cases; high exponent alone supplies very well approximable points, not the universal monotone divergence claim. |
+| Remaining charts outside these sufficient families | No general divergence proof or counterexample established in this audit. |
+
+Huang's negative result above the ordinary exponent threshold concerns convergence, and his logarithmic boundary conditions refine convergence, not the unrestricted divergence question. [Jiang (2026), Theorem 1.1](https://arxiv.org/html/2610.09017v1#S1) concerns failure of convergence without the monotonicity hypothesis. Neither is a counterexample to the original monotone divergence statement.
+
+**Status:** park the remaining general conjecture; the checked reductions remain available. No claim of universal resolution or external submission.
+
+**Next distinct affine problem:** [Affine endomaps and isometries of convex bodies](https://mathoverflow.net/questions/102080). Compare the original question with its accepted catalog statement before using a compact group orbit and Haar averaging as a route to an invariant inner product.

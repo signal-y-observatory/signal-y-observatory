@@ -8,12 +8,28 @@ Generated from the tracked proof sources. Files listed here can contain definiti
 
 ## Left to Solve
 
+### [Affine almost-symmetry shells of convex bodies](../reports/left-to-solve/problems/entries/a/a/an-affine-invariant-of-convex-bodies--a3cda68bbb80/README.md)
+
+- [`AlmostSymmetryShell.lean`](../reports/left-to-solve/problems/entries/a/a/an-affine-invariant-of-convex-bodies--a3cda68bbb80/AlmostSymmetryShell.lean)
+- [`PlanarAlmostSymmetryReplay.lean`](../reports/left-to-solve/problems/entries/a/a/an-affine-invariant-of-convex-bodies--a3cda68bbb80/PlanarAlmostSymmetryReplay.lean)
+- [`AlmostSymmetryJoin.lean`](../reports/left-to-solve/problems/entries/a/a/an-affine-invariant-of-convex-bodies--a3cda68bbb80/AlmostSymmetryJoin.lean)
+
+### [Affine group actions on compact convex bodies](../reports/left-to-solve/problems/entries/a/9/affine-endomaps-and-isometries-of-convex-bodies--96b6496f337e/README.md)
+
+- [`ConvexActionUniformity.lean`](../reports/left-to-solve/problems/entries/a/9/affine-endomaps-and-isometries-of-convex-bodies--96b6496f337e/ConvexActionUniformity.lean)
+- [`ConvexActionClosure.lean`](../reports/left-to-solve/problems/entries/a/9/affine-endomaps-and-isometries-of-convex-bodies--96b6496f337e/ConvexActionClosure.lean)
+- [`ConvexActionReplay.lean`](../reports/left-to-solve/problems/entries/a/9/affine-endomaps-and-isometries-of-convex-bodies--96b6496f337e/ConvexActionReplay.lean)
+- [`ConvexActionJoin.lean`](../reports/left-to-solve/problems/entries/a/9/affine-endomaps-and-isometries-of-convex-bodies--96b6496f337e/ConvexActionJoin.lean)
+- [`ConvexActionFiniteCarrier.lean`](../reports/left-to-solve/problems/entries/a/9/affine-endomaps-and-isometries-of-convex-bodies--96b6496f337e/ConvexActionFiniteCarrier.lean)
+- [`ConvexActionHilbertCube.lean`](../reports/left-to-solve/problems/entries/a/9/affine-endomaps-and-isometries-of-convex-bodies--96b6496f337e/ConvexActionHilbertCube.lean)
+
 ### [Simultaneous approximation on affine subspaces](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/README.md)
 
 - [`AffineApproximationChart.lean`](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/AffineApproximationChart.lean)
 - [`AffineApproximationRational.lean`](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/AffineApproximationRational.lean)
 - [`AffineApproximationSeries.lean`](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/AffineApproximationSeries.lean)
 - [`AffineApproximationMeasure.lean`](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/AffineApproximationMeasure.lean)
+- [`AffineApproximationRationalTilt.lean`](../reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/AffineApproximationRationalTilt.lean)
 
 ### [Half-partition affine flats](../reports/left-to-solve/problems/entries/d/7/disjoint-union-of-affine-subspaces-contains-a-la--73b4b9d4d24a/README.md)
 
