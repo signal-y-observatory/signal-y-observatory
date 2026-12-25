@@ -1,0 +1,46 @@
+CottDistinctionsReplay.lean:213:50: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Memory.num, Memory.on, HahnSeries.coeff_add] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'SignalY.CottDistinctionsReplay.direct_difference_recovery' depends on axioms: [propext, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_difference_shift' depends on axioms: [propext, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_quotient_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_perspectives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_fan_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_fan_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_standpoint' depends on axioms: [propext, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_account_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_trade_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_opening_with_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_wiring_composition' does not depend on any axioms
+'SignalY.CottDistinctionsReplay.direct_wiring_reverse' does not depend on any axioms
+'SignalY.CottDistinctionsReplay.direct_path_handoff' depends on axioms: [propext, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_blocked_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_spiral_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_counted_zero_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_bare_zero_loses_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_memory_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_memory_given_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_memory_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_sameClosing_translation' depends on axioms: [propext, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_sameClosing_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_carries_diagram' depends on axioms: [propext, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_push_diagram' does not depend on any axioms
+'SignalY.CottDistinctionsReplay.direct_closing_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_chain_translation' depends on axioms: [propext]
+'SignalY.CottDistinctionsReplay.direct_no_global_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.CottDistinctionsReplay.direct_memory_grouping_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UPSTREAM_REPLAY_EXIT=0

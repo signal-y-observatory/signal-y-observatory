@@ -1,0 +1,47 @@
+Lean 4.36.0; --trust=0; SignalY/RelationalTransport.lean and DistinctionsIntake.lean; BRIDGE_EXIT=0
+'SignalY.DistinctionsIntake.gap_shift' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.lock_gap' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.anchor_roundtrip' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.read_roundtrip' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.anchor_injective' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.same_gap_iff_shift' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.cancellation_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.DistinctionsIntake.cancellation_inverse' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.cancellation_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.DistinctionsIntake.cancelled_shift' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.natGap_shift' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.cancellation_compatible' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.value_alone_collides' does not depend on any axioms
+'SignalY.DistinctionsIntake.residue_not_cancelled' does not depend on any axioms
+'SignalY.DistinctionsIntake.closing_swap' depends on axioms: [propext]
+'SignalY.DistinctionsIntake.closing_not_injective' depends on axioms: [propext]
+'SignalY.DistinctionsIntake.oriented_injective' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.orientation_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.DistinctionsIntake.oriented_lattice_exact' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.knows_observation' does not depend on any axioms
+'SignalY.DistinctionsIntake.knows_factor' does not depend on any axioms
+'SignalY.DistinctionsIntake.knows_collision' does not depend on any axioms
+'SignalY.DistinctionsIntake.knows_identity_iff' does not depend on any axioms
+'SignalY.DistinctionsIntake.knows_all_of_injective' does not depend on any axioms
+'SignalY.DistinctionsIntake.separates_iff_joint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.DistinctionsIntake.joint_two_observations' does not depend on any axioms
+'SignalY.DistinctionsIntake.fan_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.DistinctionsIntake.fan_single_collides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.DistinctionsIntake.transport_joint_recovery' does not depend on any axioms
+'SignalY.DistinctionsIntake.transport_middle_recovery' does not depend on any axioms
+'SignalY.DistinctionsIntake.collapsed_middle_false_join' does not depend on any axioms
+'SignalY.DistinctionsIntake.admission_exact' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.endpoint_shift' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.reachable_translation' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.displacement_append' depends on axioms: [propext]
+'SignalY.DistinctionsIntake.witnessed_append' depends on axioms: [propext]
+'SignalY.DistinctionsIntake.path_alias' does not depend on any axioms
+'SignalY.DistinctionsIntake.residue_alias' does not depend on any axioms
+'SignalY.DistinctionsIntake.both_possible_not_same' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.addition_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.DistinctionsIntake.zero_product_unsettled' does not depend on any axioms
+'SignalY.DistinctionsIntake.missing_completion' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.mismatch_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalY.DistinctionsIntake.subtraction_grouping_gap' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.subtraction_order_gap' depends on axioms: [propext, Quot.sound]
+'SignalY.DistinctionsIntake.cleared_root_not_admitted' depends on axioms: [propext]

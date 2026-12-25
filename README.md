@@ -257,4 +257,7 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 
 [Manuscript (PDF)](publications/SignalY.pdf) | [Direct download](https://raw.githubusercontent.com/signal-y-observatory/signal-y-observatory/main/publications/SignalY.pdf)  
 [Ramanujan - The Shape of Mathematical Thought](RAMANUJAN.md)  
+
+[Distinctions — Recoverable Observation and Cancellation](DISTINCTIONS.md)
+
 [Technical notes](README-TECHNICAL.md) · [Architecture](ARCHITECTURE.md) · [SIGNAL-Y](SIGNAL-Y.md) · [License](LICENSE)
