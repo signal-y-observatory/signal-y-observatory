@@ -7,6 +7,8 @@ import markdown
 # All prose and mathematical examples come from README.md.
 # The generator supplies compact presentation and links; pending obligations have their own Markdown source.
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
+AUDIO_SRC = "assets/How_Affine_Geometry_Eliminates_Redundant_Computation.mp3"
+AUDIO_PLAYER = '<audio controls preload="metadata" src="' + AUDIO_SRC + '" aria-label="How Affine Geometry Eliminates Redundant Computation"></audio>'
 parser = argparse.ArgumentParser()
 parser.add_argument("--preview", type=Path)
 parser.add_argument("--check", action="store_true", help="Fail if the generated page differs from the committed HTML")
@@ -61,7 +63,7 @@ introduction = parts[0]
 intro = re.match(r"\s*<p>.*?</p>", introduction, re.S)
 assert intro, "Missing core introduction"
 assert len(parts) > 2, "Expected original article sections"
-core = ('<section class="hero" aria-labelledby="' + heading_id + '">' + heading + "\n"
+core = ('<section class="hero" aria-labelledby="' + heading_id + '">' + heading + "\n" + AUDIO_PLAYER + "\n"
         + lead.replace("<p>", '<p class="lead">', 1) + "</section>" + introduction[:intro.end()]
         + nest("How the method transfers and verifies", introduction[intro.end():]))
 references = []
@@ -154,6 +156,7 @@ header{padding-top:28px}
 .navlinks a{color:var(--muted);text-decoration:none}
 main{padding-top:60px;padding-bottom:48px}
 .hero{margin-bottom:24px}
+audio{display:block;width:min(100%,520px);max-width:100%;margin:0 auto 22px;color-scheme:dark}
 h1,h2,h3,strong{color:var(--bright)}
 h1{font-size:clamp(2.1rem,5vw,3.25rem);font-weight:650;letter-spacing:-.055em;line-height:1.1;margin:0 0 22px;text-wrap:balance}
 .lead{font-size:1.2rem;margin:0}
@@ -194,7 +197,7 @@ check = Check()
 check.feed(page)
 assert all(f in check.ids for f in check.fragments), set(check.fragments) - check.ids
 assert check.h1 == 1
-assert check.audio == 0, "Audio is temporarily removed"
+assert check.audio == 1 and check.audio_sources == [AUDIO_SRC], "Wrong or duplicate recording"
 out = args.preview or root / "docs"
 if args.check:
     assert (out / "index.html").read_bytes() == page.encode("utf-8"), "Pages is stale: regenerate from README.md"
@@ -204,4 +207,4 @@ else:
     (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (out / ".nojekyll").touch()
 print("PAGE VERIFIED:", out / "index.html")
-print("README content parity verified; research nested; pending ledger rendered; audio removed; all local anchors resolve")
+print("README content parity verified; research nested; pending ledger rendered; audio restored; all local anchors resolve")
