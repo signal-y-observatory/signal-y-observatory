@@ -1,4 +1,4 @@
-# Affine Mapper
+# Affine Mapper.
 
 [Enter.](https://signal-y-observatory.github.io/signal-y-observatory/)
 
@@ -243,7 +243,7 @@ cargo run --manifest-path rust/Cargo.toml --locked --bin proof_view -- --referen
 
 [Left to Solve proofs by shape](proofs/LEFT-TO-SOLVE.md) shows what Lean checked and what remains open. The [full proof area](proofs/README.md) also includes work outside the catalog.
 
-**Eventuality: nothing left to solve.** A checkpoint published here is not a submission to Left to Solve.
+**Eventuality: nothing left to solve.** The immediate commitment is to resolve the entire [Pending proofs register](reports/left-to-solve/PENDING.md), submit every eligible source-faithful Lean proof, and retain its review outcome. A checkpoint published here is not a submission to Left to Solve.
 
 <a name="page-title"></a>
 <a name="proof-first-architecture-for-recoverable-observation"></a>

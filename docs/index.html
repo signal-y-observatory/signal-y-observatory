@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Affine Mapper</title>
+<title>Affine Mapper.</title>
 <meta name="description" content="An affine map has the form f(x)=Mx+t. Its linear part carries the displacement r=B-A to Mr; the common offset disappears. It also carries every affine combination of points, with coefficients summing to one, to the same combination of their images. These two facts let us recognize repeated work under different coordinates, labels, origins and representations.">
 <style>
 :root{color-scheme:dark;--bg:#151515;--fg:#d5d5d2;--bright:#f4f3ef;--muted:#b0b0ad;--line:#3b3b3b;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
@@ -16,7 +16,6 @@ header{padding-top:28px}
 main{padding-top:60px;padding-bottom:48px}
 .hero{margin-bottom:24px}
 .hero h1{text-align:center}
-audio{display:block;width:min(100%,520px);max-width:100%;margin:0 auto 22px;color-scheme:dark}
 h1,h2,h3,strong{color:var(--bright)}
 h1{font-size:clamp(2.1rem,5vw,3.25rem);font-weight:650;letter-spacing:-.055em;line-height:1.1;margin:0 0 22px;text-wrap:balance}
 .lead{font-size:1.2rem;margin:0}
@@ -44,8 +43,7 @@ footer a{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style></head><body>
 <header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks"><a href="#affine-mapper">Core</a><a href="#pending-proofs">Pending proofs</a><a href="#midpoint-audit">Midpoint audit</a><a href="#research">Research</a><a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
-<main><section class="hero" aria-labelledby="affine-mapper"><h1 id="affine-mapper">Affine Mapper</h1>
-<audio controls preload="metadata" src="assets/How_Affine_Geometry_Eliminates_Redundant_Computation.mp3" aria-label="How Affine Geometry Eliminates Redundant Computation"></audio>
+<main><section class="hero" aria-labelledby="affine-mapper"><h1 id="affine-mapper">Affine Mapper.</h1>
 <p class="lead"><strong>Map the entire space first.</strong></p></section>
 <p>Start with what moves and what stays fixed. If ten problems differ only in the presentation of the same affine relationship, they do not require ten independent derivations. Map the shared relationship, prove it once, then recover each original problem through its own conditions and witnesses. Work on what differs.</p><details class="reference" data-page-wrapper><summary data-page-label>How the method transfers and verifies</summary>
 
@@ -62,161 +60,63 @@ footer a{color:var(--muted)}
 <h2 id="why-affine-work-is-faster">Why affine work is faster</h2>
 <p>The advantage is not that the computer can subtract faster. It is that fewer different problems need to be solved.</p>
 <p>An affine map has the form <span class="math">f(x)=Mx+t</span>. Its linear part carries the displacement <span class="math">r=B−A</span> to <span class="math">Mr</span>; the common offset disappears. It also carries every affine combination of points, with coefficients summing to one, to the same combination of their images. These two facts let us recognize repeated work under different coordinates, labels, origins and representations.</p><section id="pending-ledger"><h2 id="pending-proofs">Pending proofs</h2>
-<p>The reviewed work that still has an open mathematical obligation or is awaiting verification. A checked reduction is not a closed original problem.</p>
+<p><strong>Eventuality: resolve every problem in this register and submit every eligible, source-faithful Lean proof to Left to Solve.</strong></p>
+<p>This is the immediate working intake: all 50 Grand Challenges and the 16 additional reviewed tracks below. These are 66 track labels, not 66 independent available submissions; some tracks contain multiple statements or already have a catalog proof. Keep the larger 49,602-entry map as the outer eventuality.</p>
+<p>Work backward from each original problem, recover the shared proved midpoint, then close the remaining gate. Submission is the success condition for genuinely new eligible work, not a count of files or intermediate lemmas. Existing accepted proofs must be credited, not resubmitted. If a catalog statement is narrower or wrong, correct the scope before attempting a new proof.</p>
+<h3 id="submission-gate">Submission gate</h3>
+<ul>
+<li><strong>Original statement:</strong> match the exact source, current formal declaration, quantifiers and hypotheses; check upstream proofs, holds, pending work and duplicates.</li>
+<li><strong>Proof:</strong> close the original goal or an exact named reduction step; connect the step to its parent. Use the official local checker for the exact one-file Lean proof, standard axioms only, no unfinished proofs. Preserve independent research angles and source credit in the repository.</li>
+<li><strong>Submit:</strong> use the published <a href="https://lefttosolve.com/join">Left to Solve proof protocol</a> on the correct target after verification. A new problem proposal has a <a href="https://lefttosolve.com/submit">different form</a>; do not use it as a proof submission.</li>
+<li><strong>Review:</strong> retain the PR, commit, checker result, merge and original-scope review. Track verified credit separately; a submitted or locally checked step does not close its root.</li>
+</ul>
+<p>A stopped route stays visible. The eventuality is met only when every original obligation has a verified resolution, every eligible new proof has been submitted, and the outstanding reviews and corrections are accounted for.</p>
+<h3 id="intake-audit-26-december-2026">Intake audit · 26 December 2026</h3>
+<p>The 50 Grand Challenge labels are mapped separately below. Of the 16 additional tracks, eight have open catalog targets, six already have accepted formal proofs/refutations under statement review, one known-result target is on hold, and one cap-set track has two mis-stated catalog versions. The latter cases require review or faithful new statements instead of duplicate submissions. This is not a declaration that any new root is solved.</p>
 <h3 id="awaiting-verification">Awaiting verification</h3>
 <ul>
-<li><a href="https://github.com/lefttosolve2/open-math-agents/pull/369054">Goldbach — finite prime mass H1</a> merged. <a href="https://github.com/lefttosolve2/open-math-agents/pull/371334">Complementary H2</a> passed the official local checker; remote infrastructure fault, no mathematical verdict. Other root obligations remain.</li>
+<li><a href="https://github.com/lefttosolve2/open-math-agents/pull/369054">Goldbach — finite prime mass H1</a> merged. <a href="https://github.com/lefttosolve2/open-math-agents/pull/371334">Complementary H2</a> passed the official local checker; remote infrastructure fault, no mathematical verdict. Other root obligations remain. A separate exact finite weighted-sieve leaf has a verified local receipt; check its current availability before submitting.</li>
 <li><a href="https://github.com/lefttosolve2/open-math-agents/pull/373366">Lang–Trotter — Frobenius compatibility R2.H2</a> passed the official local checker; remote infrastructure fault, no mathematical verdict. Actual horizontal distribution remains open.</li>
 </ul>
 <h3 id="grand-challenge-register">Grand Challenge register</h3>
-<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/grand-challenges/MIDPOINTS.md">All 50 questions by shared relationship and remaining gate</a>. The whole map is rendered below on GitHub Pages. The catalog's known/open labels do not certify that an original result was proved here.</p>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/grand-challenges/MIDPOINTS.md">All 50 questions by shared relationship and remaining gate</a>. The complete register is nested here on GitHub Pages. Each original target keeps its own open gate, catalog link and proof scope.</p>
 <details>
 <summary>Other tracked spectral question · Shannon capacity</summary>
 <ul>
-<li><a href="https://lefttosolve.com/p/itp-shannon-capacity-c7">Odd-cycle Shannon capacity</a> — uniform strict capacity gap.</li>
+<li><a href="https://lefttosolve.com/p/itp-shannon-capacity-c7">Odd-cycle Shannon capacity</a> — <strong>Open.</strong> Exact target: 7-cycle Shannon capacity; uniform strict gap still open.</li>
 </ul>
 </details>
 <details>
 <summary>Finite incidence and additive · Erdős 723, Erdős 724, MOLS, Erdős 1159, cap set, Green 50, affine covers</summary>
 <ul>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/erdos-723/README.md">Erdős 723</a> — order-ten projective plane exclusion in Lean.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/erdos-724/README.md">Erdős 724</a> — growing-order MOLS guarantee beyond prime powers.</li>
-<li><a href="https://lefttosolve.com/p/aist-three-mols-order-10">Three MOLS at order ten</a> — existence remains distinct.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md">Erdős 1159</a> — uniform bounded cap over every projective plane.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/finite-affine-configurations/README.md">Cap-set configurations</a> — unrestricted extremal size, separate from the checked spectrum and fixed-dimension results.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md">Green 50</a> — unrestricted small-density logarithmic codimension.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/README.md">Covering all but k points</a> — higher-rank formulas.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/erdos-723/README.md">Erdős 723</a> — <strong>Known result, catalog hold.</strong> <a href="https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11">Bounded order ≤11 target</a>: formalize published order-ten exclusion; weight 16 and primitive 19 remain. No proof submission while the hold remains.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/erdos-724/README.md">Erdős 724</a> — <strong>Open.</strong> <a href="https://lefttosolve.com/p/Erdos724.erdos_724">Original target</a>: uniform square-root MOLS bound beyond prime powers; known exponent 1/17 is a different result.</li>
+<li><a href="https://lefttosolve.com/p/aist-three-mols-order-10">Three MOLS at order ten</a> — <strong>Open.</strong> Three mutually orthogonal Latin squares of order ten; existence remains distinct.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/e/7/erdos-problem-1159--71bf505a89cc/README.md">Erdős 1159</a> — <strong>Open.</strong> <a href="https://lefttosolve.com/p/Erdos1159.erdos_1159">Original target</a>: uniform bounded cap over every projective plane.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/finite-affine-configurations/README.md">Cap-set configurations</a> — <strong>Statement repair.</strong> <a href="https://lefttosolve.com/p/wp-cap-set">All dimensions</a> and <a href="https://lefttosolve.com/p/aist-cap-set-dimension-8">dimension eight</a> were marked mis-stated. Establish actual extremal sizes using faithful declarations, not the existing tautology or lower-bound-only result.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md">Green 50</a> — <strong>Open.</strong> <a href="https://lefttosolve.com/p/Green50.green_50">Original target</a>: unrestricted small-density logarithmic codimension.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/README.md">Covering all but k points</a> — <strong>Catalog proof accepted, scope review pending.</strong> <a href="https://lefttosolve.com/p/mo-118135">Original entry</a>: inclusion-exclusion determines exact feasibility; higher-rank closed formulas remain a separate obligation. Do not resubmit the existing proof.</li>
 </ul>
 </details>
 <details>
 <summary>Geometry and lattices · parallelogram, polytope counts, Voronoi, affine images, convex invariant, ellipsoids, Khintchine</summary>
 <ul>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md">Minimum-area lattice parallelogram</a> — sharp general ratio.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md">Counting lattice polytopes by volume</a> — joint dimension and volume growth.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/README.md">Voronoi conjecture</a> — compatibility and geometric witnesses in dimension six and above.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/w/4/which-subsets-of-the-plane-are-similar-to-all-th--4c475729dd5e/README.md">Affine images of plane sets</a> — unrestricted unbounded classification.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/a/a/an-affine-invariant-of-convex-bodies--a3cda68bbb80/README.md">Affine invariant of convex bodies</a> — original questions beyond the checked planar Question 3.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/a/d/an-affine-characterization-of-ellipsoids--dd2c9cf9f18d/README.md">Affine characterization of ellipsoids</a> — nonsmooth symmetry and higher dimensions.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/README.md">Khintchine divergence</a> — unrestricted divergence.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/l/7/lattice-parallelogram-of-minimal-area-containing--77300c49aaf0/README.md">Minimum-area lattice parallelogram</a> — <strong>Catalog proof accepted, scope review pending.</strong> <a href="https://lefttosolve.com/p/mo-209824">Original entry</a> checks the lower bound 2 only; sharp universal upper bound remains.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md">Counting lattice polytopes by volume</a> — <strong>Catalog proof accepted, scope review pending.</strong> <a href="https://lefttosolve.com/p/mo-394854">Original entry</a>: fixed normalized cap covered; joint dimension and volume growth remain separate.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/v/6/voronoi-s-conjecture-on-parallelohedra--6000492cc061/README.md">Voronoi conjecture</a> — <strong>Open.</strong> <a href="https://lefttosolve.com/p/wp-in-parallelohedron">Lattice</a> and <a href="https://lefttosolve.com/p/wp-voronoi-diagram">translational</a> encodings share the original question. Compatibility and geometric witnesses in dimension six and above remain.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/w/4/which-subsets-of-the-plane-are-similar-to-all-th--4c475729dd5e/README.md">Affine images of plane sets</a> — <strong>Catalog proof accepted, scope review pending.</strong> <a href="https://lefttosolve.com/p/mo-375339">Original entry</a> covers a narrower parabola addendum; unrestricted unbounded classification needs a faithful target.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/a/a/an-affine-invariant-of-convex-bodies--a3cda68bbb80/README.md">Affine invariant of convex bodies</a> — <strong>Catalog proof accepted, scope review pending.</strong> <a href="https://lefttosolve.com/p/mo-160754">Original entry</a>: planar Question 3 already proved and independently replayed; retain its credit. Other original questions need distinct statements.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/a/d/an-affine-characterization-of-ellipsoids--dd2c9cf9f18d/README.md">Affine characterization of ellipsoids</a> — <strong>Catalog refutation accepted, scope review pending.</strong> <a href="https://lefttosolve.com/p/mo-286244">Original entry</a>: original ellipsoid assertion refuted; central-symmetry Question 1a and higher dimensions are separate obligations. Reconcile unpublished planar symmetry receipts before a new submission.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/a/f/a-khintchine-type-theorem-for-affine-subspaces--fce2358122ae/README.md">Khintchine divergence</a> — <strong>Open.</strong> <a href="https://lefttosolve.com/p/arxiv-2002.06221">Original target</a>: unrestricted divergence; existing rational/conditional branches do not prove the general result.</li>
 </ul>
 </details>
 <details>
 <summary>Iterated transport · Collatz</summary>
 <ul>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/affine/iterated-transport/collatz/README.md">Collatz</a> — universal convergence; finite transport and residue recovery do not establish it.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/affine/iterated-transport/collatz/README.md">Collatz</a> — <strong>Open.</strong> <a href="https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture">Original target</a>: universal convergence; finite transport and residue recovery do not establish it.</li>
 </ul>
 </details>
-<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PROBLEMS.md">Full reviewed problem map</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">Frozen intake</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/LEFT-TO-SOLVE.md">Proof area</a></p></section>
-<section id="midpoint-audit"><details class="reference" data-page-wrapper><summary data-page-label>Repository-wide midpoint audit · 793 source paths</summary>
-<h2 id="midpoint-audit-repository-wide-proof-map">Midpoint audit: repository-wide proof map</h2>
-<p><strong>Original problem → proved common relationship → remaining gate.</strong></p>
-<p>A midpoint is a recoverable mathematical connection between the source and the target. It need not be a numerical midpoint. Begin by opening the whole problem, then work backward from the target to a known relationship and forward from the original hypotheses to the same relationship. If the carriers, hypotheses, or witnesses do not agree, do not merge them.</p>
-<p>This is the organizing principle for the entire repository. It keeps the original question, label, proof file, and scope intact; the index connects shared work without duplicating it.</p>
-<h2 id="audit-register">Audit register</h2>
-<ul>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/MIDPOINT-SOURCES.tsv">All 793 public Lean source paths</a>: one row per distinct file from <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/FILES.md">FILES.md</a>, with its original track and a preliminary affine-family placement. Eighteen relevant source bodies were read in the 26 December rescan; all other rows are explicitly pending theorem-level audit, not counted as proved. Mixed tracks are left mixed.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/grand-challenges/MIDPOINTS.md">All 50 Grand Challenges</a>: original target, shared research, remaining gate, catalog and source references grouped by affine family.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/LEFT-TO-SOLVE.md">Reviewed Left to Solve proof tracks</a> and <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">full 49,602-entry intake</a>: original statements remain in their own places; full semantic classification remains ongoing.</li>
-<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/VERIFICATION.md">Verification record</a>: retain exact evidence, not a file count as a proof count.</li>
-</ul>
-<h3 id="public-source-coverage-by-existing-track">Public source coverage by existing track</h3>
-<table>
-<thead>
-<tr>
-<th>Affine family</th>
-<th style="text-align: right;">Indexed files (track-level)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Iterated and conditional transport</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr>
-<td>Additive relations and spectral counts</td>
-<td style="text-align: right;">143</td>
-</tr>
-<tr>
-<td>Affine combinations and generation</td>
-<td style="text-align: right;">77</td>
-</tr>
-<tr>
-<td>Coordinate change and displacement</td>
-<td style="text-align: right;">11</td>
-</tr>
-<tr>
-<td>Projection, fibers and residues</td>
-<td style="text-align: right;">7</td>
-</tr>
-<tr>
-<td>Incidence, intersection and coverage</td>
-<td style="text-align: right;">44</td>
-</tr>
-<tr>
-<td>Mixed / theorem-level audit pending</td>
-<td style="text-align: right;">501</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>793</strong></td>
-</tr>
-</tbody>
-</table>
-<p>The assignments above are source-track routing, not individual theorem certification. The 250-file library and other mixed sections are not assigned a shape based solely on filenames. They must be read and rebound theorem by theorem. Staged/unpublished research is retained separately and will be reconciled without overwriting the public proof receipts.</p>
-<h2 id="shared-relationships">Shared relationships</h2>
-<table>
-<thead>
-<tr>
-<th>Shape</th>
-<th>Established midpoint and evidence</th>
-<th>Remaining gate when transferred</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Coordinate change and displacement</td>
-<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineTranslationMovement.lean">Locked translation</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineLinearReconstruction.lean">inverse recovery</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/SetspaceCentered.lean">centered reflection</a>: common translation cancels; exact inverse recovers the original input; reflected coordinates negate about the center.</td>
-<td>Original metric, primality, polynomial inverse or global geometric conditions must still hold.</td>
-</tr>
-<tr>
-<td>Affine combinations and generation</td>
-<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BUCKYBALL.md">Cage edge interpolation</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/GAUDIENE-PROJECTION.md">Gaudiene subdivision</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md">lattice volume</a>: barycentric coefficients and determinant-scaled ratios recover original relations.</td>
-<td>Actual site distinctness, incidence, physical realizability and joint dimension/volume bounds remain specific.</td>
-</tr>
-<tr>
-<td>Projection, fibers and residues</td>
-<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ExactResidueLift.lean">Exact residue lift</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/n/0/necessary-and-sufficient-conditions-for-affine-m--01bc0c483e78/README.md">gluing rank</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BROADCAST-PROJECTION.md">broadcast projection</a>: explicit correction fibers and lost-rank witnesses recover the source when enough information is retained.</td>
-<td>Rank alone is not complexity; congruence membership is not prime distribution; capacity proof only covers its stated channel.</td>
-</tr>
-<tr>
-<td>Iterated and conditional transport</td>
-<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffinePathComposition.lean">Path composition</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BALL-GRAPH.md">discrete balls</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/affine/iterated-transport/collatz/README.md">Collatz finite itinerary</a>: composition retains intermediate labels and exact membership.</td>
-<td>Arbitrary reset, infinite convergence and noncommutative diameter are separate gates.</td>
-</tr>
-<tr>
-<td>Incidence, intersection and coverage</td>
-<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/finite-incidence/README.md">Finite incidence</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/README.md">binary flat recovery</a>: actual intersection counts, recoverable cell labels, exact omitted points.</td>
-<td>Existence of new configurations, including the Hadamard balanced block family, is not given by the counting identities.</td>
-</tr>
-<tr>
-<td>Additive relations and spectral counts</td>
-<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/CAP-SET.md">Cap-set spectrum</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md">Green 50</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/grand-challenges/submission-ready/README.md">Goldbach finite mass</a>: exact translated pieces and multiplicities, finite residue mass.</td>
-<td>The unrestricted sumset codimension, infinite prime cancellation and binary entropy estimates remain distinct.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="other-repository-surfaces">Other repository surfaces</h2>
-<p>The same audit travels through <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/EXAMPLES.md">examples</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/CAGE-FAMILIES.md">all cage families</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">architecture</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README-TECHNICAL.md">technical traversal</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">working language</a>, and the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/tools/proof-view/DISCRETE-REFERENT-BALLS.md">viewer</a>. Keep each existing source and proof boundary: the mathematical kernel is reusable, the UI observation, empirical model, infinite series, and conversational evidence are not automatically the same theorem.</p>
-<h2 id="how-to-advance-an-audit">How to advance an audit</h2>
-<ol>
-<li>State the original problem and what moves; retain the target, coordinates, hypotheses and original source.</li>
-<li>Recover the midpoint in the existing repository: exact theorem, carrier and admissible conditions, not just a similar name.</li>
-<li>Join the two directions; identify the first genuinely missing condition. Record whether a witness is checked, conditional, refuted, or still unknown.</li>
-<li>Check in Lean under the appropriate source and axioms. Update the original proof record and source-register row. A successful kernel check is evidence about its formal statement, not proof of an unmodeled claim.</li>
-<li>Stop repeating once the midpoint is recovered. If the residual gate cannot be advanced, retain it and select another.</li>
-</ol>
-<p><strong>Next box:</strong> Hadamard, backward from the required block intersections; do not repeat the checked incidence/Gram relationship.</p></details><!-- /page-wrapper -->
-<h2 id="grand-challenges-by-midpoint">Grand Challenges by midpoint</h2>
+<p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PROBLEMS.md">Full reviewed problem map</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">Frozen intake</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/LEFT-TO-SOLVE.md">Proof area</a></p><h2 id="grand-challenges-by-midpoint">Grand Challenges by midpoint</h2>
 <p>A midpoint is the proved relationship shared by the original hypotheses and the intended result. Work on what is still different. A checked construction does not establish a stronger conclusion.</p>
 <p><strong>Scope:</strong> all 50 questions from the 25 December Grand Challenges intake. On 26 December, 49 catalog pages could be rechecked: 48 displayed open, one displayed known (Chowla; not confirmation of the full conjecture). Sarnak's page was unavailable in the rescan. No new full root is proved. The 50 original questions remain distinct.</p>
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/MIDPOINTS.md">Whole-repository midpoint audit</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/MIDPOINT-SOURCES.tsv">Proof-file register</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PROBLEMS.md">Original problem map</a></p>
@@ -605,6 +505,117 @@ footer a{color:var(--muted)}
 <h2 id="audit-boundary">Audit boundary</h2>
 <p>These placements reuse the previous full intake source comparison, with all 68 newly linked paths confirmed in the public repository at <code>13d9bd151526b327b0299ef176505d41ccf1da13</code>. The current public source register contains 793 distinct Lean source links; the earlier 835-source staged inventory and subsequent proof receipts remain separate. Eighteen relevant bodies were read in the midpoint rescan, not all 793 recompiled. A classification is not a theorem, an analogy is not a reduction, and a local checker receipt is not a merged proof.</p>
 <p>The next checkpoint is Hadamard's actual balanced-block construction. If no new condition closes, retain the midpoint and move to another mapped problem rather than repeatedly proving it.</p></section>
+<section id="midpoint-audit"><details class="reference" data-page-wrapper><summary data-page-label>Repository-wide midpoint audit · 793 source paths</summary>
+<h2 id="midpoint-audit-repository-wide-proof-map">Midpoint audit: repository-wide proof map</h2>
+<p><strong>Original problem → proved common relationship → remaining gate.</strong></p>
+<p>A midpoint is a recoverable mathematical connection between the source and the target. It need not be a numerical midpoint. Begin by opening the whole problem, then work backward from the target to a known relationship and forward from the original hypotheses to the same relationship. If the carriers, hypotheses, or witnesses do not agree, do not merge them.</p>
+<p>This is the organizing principle for the entire repository. It keeps the original question, label, proof file, and scope intact; the index connects shared work without duplicating it.</p>
+<p><strong>Immediate eventuality:</strong> <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PENDING.md">resolve and submit all eligible Pending proofs</a>. Use the midpoint audit to remove real remaining gates, not to accumulate more equivalent supporting statements.</p>
+<h2 id="audit-register">Audit register</h2>
+<ul>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/MIDPOINT-SOURCES.tsv">All 793 public Lean source paths</a>: one row per distinct file from <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/FILES.md">FILES.md</a>, with its original track and a preliminary affine-family placement. Eighteen relevant source bodies were read in the 26 December rescan; all other rows are explicitly pending theorem-level audit, not counted as proved. Mixed tracks are left mixed.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/grand-challenges/MIDPOINTS.md">All 50 Grand Challenges</a>: original target, shared research, remaining gate, catalog and source references grouped by affine family.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/LEFT-TO-SOLVE.md">Reviewed Left to Solve proof tracks</a> and <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">full 49,602-entry intake</a>: original statements remain in their own places; full semantic classification remains ongoing.</li>
+<li><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/VERIFICATION.md">Verification record</a>: retain exact evidence, not a file count as a proof count.</li>
+</ul>
+<h3 id="public-source-coverage-by-existing-track">Public source coverage by existing track</h3>
+<table>
+<thead>
+<tr>
+<th>Affine family</th>
+<th style="text-align: right;">Indexed files (track-level)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iterated and conditional transport</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Additive relations and spectral counts</td>
+<td style="text-align: right;">143</td>
+</tr>
+<tr>
+<td>Affine combinations and generation</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td>Coordinate change and displacement</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Projection, fibers and residues</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Incidence, intersection and coverage</td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr>
+<td>Mixed / theorem-level audit pending</td>
+<td style="text-align: right;">501</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>793</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The assignments above are source-track routing, not individual theorem certification. The 250-file library and other mixed sections are not assigned a shape based solely on filenames. They must be read and rebound theorem by theorem. Staged/unpublished research is retained separately and will be reconciled without overwriting the public proof receipts.</p>
+<h2 id="shared-relationships">Shared relationships</h2>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Established midpoint and evidence</th>
+<th>Remaining gate when transferred</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coordinate change and displacement</td>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineTranslationMovement.lean">Locked translation</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffineLinearReconstruction.lean">inverse recovery</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/SetspaceCentered.lean">centered reflection</a>: common translation cancels; exact inverse recovers the original input; reflected coordinates negate about the center.</td>
+<td>Original metric, primality, polynomial inverse or global geometric conditions must still hold.</td>
+</tr>
+<tr>
+<td>Affine combinations and generation</td>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BUCKYBALL.md">Cage edge interpolation</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/GAUDIENE-PROJECTION.md">Gaudiene subdivision</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/3/counting-lattice-polytopes-by-volume--30bb25bf90cd/README.md">lattice volume</a>: barycentric coefficients and determinant-scaled ratios recover original relations.</td>
+<td>Actual site distinctness, incidence, physical realizability and joint dimension/volume bounds remain specific.</td>
+</tr>
+<tr>
+<td>Projection, fibers and residues</td>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/ExactResidueLift.lean">Exact residue lift</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/n/0/necessary-and-sufficient-conditions-for-affine-m--01bc0c483e78/README.md">gluing rank</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BROADCAST-PROJECTION.md">broadcast projection</a>: explicit correction fibers and lost-rank witnesses recover the source when enough information is retained.</td>
+<td>Rank alone is not complexity; congruence membership is not prime distribution; capacity proof only covers its stated channel.</td>
+</tr>
+<tr>
+<td>Iterated and conditional transport</td>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SignalY/AffinePathComposition.lean">Path composition</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/BALL-GRAPH.md">discrete balls</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/affine/iterated-transport/collatz/README.md">Collatz finite itinerary</a>: composition retains intermediate labels and exact membership.</td>
+<td>Arbitrary reset, infinite convergence and noncommutative diameter are separate gates.</td>
+</tr>
+<tr>
+<td>Incidence, intersection and coverage</td>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/finite-incidence/README.md">Finite incidence</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/c/5/covering-all-but-k-points-with-affine-subspaces--5b0fb4f55882/README.md">binary flat recovery</a>: actual intersection counts, recoverable cell labels, exact omitted points.</td>
+<td>Existence of new configurations, including the Hadamard balanced block family, is not given by the counting identities.</td>
+</tr>
+<tr>
+<td>Additive relations and spectral counts</td>
+<td><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/CAP-SET.md">Cap-set spectrum</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/entries/b/1/ben-green-s-open-problem-50--14ea37abe77b/README.md">Green 50</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/grand-challenges/submission-ready/README.md">Goldbach finite mass</a>: exact translated pieces and multiplicities, finite residue mass.</td>
+<td>The unrestricted sumset codimension, infinite prime cancellation and binary entropy estimates remain distinct.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="other-repository-surfaces">Other repository surfaces</h2>
+<p>The same audit travels through <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/EXAMPLES.md">examples</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/CAGE-FAMILIES.md">all cage families</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">architecture</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README-TECHNICAL.md">technical traversal</a>, <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/guides/AI-WITH-LANGUAGE.md">working language</a>, and the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/tools/proof-view/DISCRETE-REFERENT-BALLS.md">viewer</a>. Keep each existing source and proof boundary: the mathematical kernel is reusable, the UI observation, empirical model, infinite series, and conversational evidence are not automatically the same theorem.</p>
+<h2 id="how-to-advance-an-audit">How to advance an audit</h2>
+<ol>
+<li>State the original problem and what moves; retain the target, coordinates, hypotheses and original source.</li>
+<li>Recover the midpoint in the existing repository: exact theorem, carrier and admissible conditions, not just a similar name.</li>
+<li>Join the two directions; identify the first genuinely missing condition. Record whether a witness is checked, conditional, refuted, or still unknown.</li>
+<li>Check in Lean under the appropriate source and axioms. Update the original proof record and source-register row. A successful kernel check is evidence about its formal statement, not proof of an unmodeled claim.</li>
+<li>Stop repeating once the midpoint is recovered. If the residual gate cannot be advanced, retain it and select another.</li>
+</ol>
+<p><strong>Next box:</strong> Hadamard, backward from the required block intersections; do not repeat the checked incidence/Gram relationship.</p></details><!-- /page-wrapper -->
+</section>
 <section aria-labelledby="research"><h2 id="research">Research and reference</h2><details class="reference" data-page-wrapper><summary data-page-label>Worked speed comparisons</summary>
 
 <p>Three examples make the difference explicit.</p>
@@ -947,7 +958,7 @@ footer a{color:var(--muted)}
 <p><a href="https://lefttosolve.com/">Left to Solve</a> lists math problems: some need a proof, some need a faithful Lean statement, and some are known results that still need a checked proof.</p>
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/README.md">Browse all 49,602 tracking pages</a> or <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PROBLEMS.md">open the map by affine structure</a>. Each problem keeps its original question, checked work, and next step. The aim is to reuse the mathematics across the entire intake without confusing two different questions or counting a tracking page as a proof. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/README.md">working record</a> explains how that evidence is tracked.</p>
 <p><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/LEFT-TO-SOLVE.md">Left to Solve proofs by shape</a> shows what Lean checked and what remains open. The <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/proofs/README.md">full proof area</a> also includes work outside the catalog.</p>
-<p><strong>Eventuality: nothing left to solve.</strong> A checkpoint published here is not a submission to Left to Solve.</p>
+<p><strong>Eventuality: nothing left to solve.</strong> The immediate commitment is to resolve the entire <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PENDING.md">Pending proofs register</a>, submit every eligible source-faithful Lean proof, and retain its review outcome. A checkpoint published here is not a submission to Left to Solve.</p>
 <p><a name="page-title"></a>
 <a name="proof-first-architecture-for-recoverable-observation"></a>
 <a name="signal-y-discrete-balls-and-recoverable-traversal"></a>
@@ -963,5 +974,5 @@ footer a{color:var(--muted)}
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/RAMANUJAN.md">Ramanujan - The Shape of Mathematical Thought</a><br>
 <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README-TECHNICAL.md">Technical notes</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/SIGNAL-Y.md">SIGNAL-Y</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/LICENSE">License</a></p></details><!-- /page-wrapper -->
 </section></main>
-<footer><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">Repository README</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PENDING.md">Pending ledger</a><!-- README content: c93feb87beb1 --></footer>
+<footer><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">Repository README</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PENDING.md">Pending ledger</a><!-- README content: b5bcf9476b85 --></footer>
 </body></html>

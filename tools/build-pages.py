@@ -7,8 +7,6 @@ import markdown
 # All prose and mathematical examples come from README.md.
 # The generator supplies compact presentation and links; pending obligations have their own Markdown source.
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
-AUDIO_SRC = "assets/How_Affine_Geometry_Eliminates_Redundant_Computation.mp3"
-AUDIO_PLAYER = '<audio controls preload="metadata" src="' + AUDIO_SRC + '" aria-label="How Affine Geometry Eliminates Redundant Computation"></audio>'
 parser = argparse.ArgumentParser()
 parser.add_argument("--preview", type=Path)
 parser.add_argument("--check", action="store_true", help="Fail if the generated page differs from the committed HTML")
@@ -63,7 +61,7 @@ introduction = parts[0]
 intro = re.match(r"\s*<p>.*?</p>", introduction, re.S)
 assert intro, "Missing core introduction"
 assert len(parts) > 2, "Expected original article sections"
-core = ('<section class="hero" aria-labelledby="' + heading_id + '">' + heading + "\n" + AUDIO_PLAYER + "\n"
+core = ('<section class="hero" aria-labelledby="' + heading_id + '">' + heading + "\n"
         + lead.replace("<p>", '<p class="lead">', 1) + "</section>" + introduction[:intro.end()]
         + nest("How the method transfers and verifies", introduction[intro.end():]))
 references = []
@@ -173,7 +171,6 @@ header{padding-top:28px}
 main{padding-top:60px;padding-bottom:48px}
 .hero{margin-bottom:24px}
 .hero h1{text-align:center}
-audio{display:block;width:min(100%,520px);max-width:100%;margin:0 auto 22px;color-scheme:dark}
 h1,h2,h3,strong{color:var(--bright)}
 h1{font-size:clamp(2.1rem,5vw,3.25rem);font-weight:650;letter-spacing:-.055em;line-height:1.1;margin:0 0 22px;text-wrap:balance}
 .lead{font-size:1.2rem;margin:0}
@@ -206,8 +203,8 @@ page = """<!doctype html>
 <meta name="description" content=""" + '"' + html.escape(description, quote=True) + '"' + """>
 <style>""" + style + """</style></head><body>
 <header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks">""" + nav_links + """<a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
-<main>""" + core + """<section id="pending-ledger">""" + pending + """</section>
-<section id="midpoint-audit">""" + nest("Repository-wide midpoint audit · 793 source paths", midpoint_overview) + midpoint_grand + """</section>
+<main>""" + core + """<section id="pending-ledger">""" + pending + midpoint_grand + """</section>
+<section id="midpoint-audit">""" + nest("Repository-wide midpoint audit · 793 source paths", midpoint_overview) + """</section>
 <section aria-labelledby="research"><h2 id="research">Research and reference</h2>""" + reference_html + """</section></main>
 <footer><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">Repository README</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PENDING.md">Pending ledger</a><!-- README content: """ + readme_blob[:12] + """ --></footer>
 </body></html>"""
@@ -216,7 +213,7 @@ check.feed(page)
 assert all(f in check.ids for f in check.fragments), set(check.fragments) - check.ids
 assert check.h1 == 1
 assert "midpoint-audit" in check.ids and "grand-challenges-by-midpoint" in check.ids
-assert check.audio == 1 and check.audio_sources == [AUDIO_SRC], "Wrong or duplicate recording"
+assert check.audio == 0 and not check.audio_sources, "No recording should be displayed"
 out = args.preview or root / "docs"
 if args.check:
     assert (out / "index.html").read_bytes() == page.encode("utf-8"), "Pages is stale: regenerate from README.md"
@@ -226,4 +223,4 @@ else:
     (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (out / ".nojekyll").touch()
 print("PAGE VERIFIED:", out / "index.html")
-print("README content parity verified; research nested; pending ledger and midpoint records rendered; audio retained; all local anchors resolve")
+print("README content parity verified; research nested; pending ledger and midpoint records rendered; audio absent; all local anchors resolve")

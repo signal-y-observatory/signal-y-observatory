@@ -2,7 +2,9 @@
 
 **Eventuality: nothing left to solve.**
 
-The scope is the full mathematics intake from [Left to Solve](https://lefttosolve.com/board), fixed to a dated inventory. New entries belong to the next intake. The eventuality names the goal; it does not promise a route to every result.
+The immediate eventuality is the [Pending proofs register](PENDING.md): resolve the 50 Grand Challenge questions and 16 additional reviewed tracks, submit each eligible new source-faithful result, and account for the existing proofs, scope corrections, and review receipts. Preserve the original questions and do not duplicate prior accepted work.
+
+The outer scope is the full mathematics intake from [Left to Solve](https://lefttosolve.com/board), fixed to a dated inventory. New entries belong to the next intake. The eventuality names the goal; it does not promise a route to every result.
 
 ## Start here
 
@@ -27,4 +29,4 @@ Work at each checkpoint: state the whole problem, check the parts, then check wh
 
 The [affine notes](AFFINE.md) explain what moves and what stays fixed in the reviewed groups. The catalogue is fully indexed; affine classification is only recorded where the original statement supports it.
 
-This directory is our working record. A proof checked here is not a submission to Left to Solve. Track local verification, submission, and acceptance separately. Nothing in this section has been submitted there.
+This directory is our working record. A proof checked here is not a submission to Left to Solve. Track local verification, submission, and acceptance separately. The [Pending proofs register](PENDING.md) records the actual submissions and merged or pending receipts; the original roots stay open until their remaining obligations are resolved.

@@ -6,6 +6,8 @@ A midpoint is a recoverable mathematical connection between the source and the t
 
 This is the organizing principle for the entire repository. It keeps the original question, label, proof file, and scope intact; the index connects shared work without duplicating it.
 
+**Immediate eventuality:** [resolve and submit all eligible Pending proofs](../reports/left-to-solve/PENDING.md). Use the midpoint audit to remove real remaining gates, not to accumulate more equivalent supporting statements.
+
 ## Audit register
 
 - [All 793 public Lean source paths](MIDPOINT-SOURCES.tsv): one row per distinct file from [FILES.md](FILES.md), with its original track and a preliminary affine-family placement. Eighteen relevant source bodies were read in the 26 December rescan; all other rows are explicitly pending theorem-level audit, not counted as proved. Mixed tracks are left mixed.
