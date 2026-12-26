@@ -171,6 +171,7 @@ header{padding-top:28px}
 main{padding-top:60px;padding-bottom:48px}
 .hero{margin-bottom:24px}
 .hero h1{text-align:center}
+.hero-audio{max-width:480px;margin:0 auto 20px;text-align:center}.hero-audio audio{display:block;width:100%;max-width:100%}
 h1,h2,h3,strong{color:var(--bright)}
 h1{font-size:clamp(2.1rem,5vw,3.25rem);font-weight:650;letter-spacing:-.055em;line-height:1.1;margin:0 0 22px;text-wrap:balance}
 .lead{font-size:1.2rem;margin:0}
@@ -197,6 +198,7 @@ footer a{color:var(--muted)}
 @media(max-width:620px){header,main,footer{padding-inline:20px}header{padding-top:18px}main{padding-top:38px}body{font-size:15px}.nav{gap:8px}.navlinks{width:100%;gap:10px 15px}h1{font-size:clamp(2rem,9vw,2.8rem)}h2{margin-top:32px}td,th{font-size:.78rem;padding:8px 5px}details[open] details{margin-left:.4rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 """
+core = core.replace("</h1>\n", "</h1>\n" + '<div class="hero-audio"><audio controls preload="metadata" src="assets/how-the-affine-mapper-unifies-mathematics.mp3" aria-label="How the Affine Mapper Unifies Mathematics"></audio></div>' + "\n", 1)
 page = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>""" + html.escape(title) + """</title>
@@ -213,7 +215,7 @@ check.feed(page)
 assert all(f in check.ids for f in check.fragments), set(check.fragments) - check.ids
 assert check.h1 == 1
 assert "midpoint-audit" in check.ids and "grand-challenges-by-midpoint" in check.ids
-assert check.audio == 0 and not check.audio_sources, "No recording should be displayed"
+assert check.audio == 1 and check.audio_sources == ['assets/how-the-affine-mapper-unifies-mathematics.mp3'], "Expected the new recording"
 out = args.preview or root / "docs"
 if args.check:
     assert (out / "index.html").read_bytes() == page.encode("utf-8"), "Pages is stale: regenerate from README.md"
@@ -223,4 +225,4 @@ else:
     (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (out / ".nojekyll").touch()
 print("PAGE VERIFIED:", out / "index.html")
-print("README content parity verified; research nested; pending ledger and midpoint records rendered; audio absent; all local anchors resolve")
+print("README content parity verified; research nested; pending ledger and midpoint records rendered; audio player verified; all local anchors resolve")
