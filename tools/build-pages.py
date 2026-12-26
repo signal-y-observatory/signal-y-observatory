@@ -1,13 +1,12 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import quote, urlsplit
-import argparse, html, re, subprocess
+import argparse, html, re, subprocess, posixpath
 import markdown
 
 # All prose and mathematical examples come from README.md.
-# The generator supplies styling, navigation, resolvable links, and the Pages audio player.
+# The generator supplies compact presentation and links; pending obligations have their own Markdown source.
 REPO = "https://github.com/signal-y-observatory/signal-y-observatory"
-AUDIO_SRC = "assets/How_Affine_Maps_Eliminate_Redundant_Work.mp3"
 parser = argparse.ArgumentParser()
 parser.add_argument("--preview", type=Path)
 parser.add_argument("--check", action="store_true", help="Fail if the generated page differs from the committed HTML")
@@ -24,12 +23,12 @@ description = next((p.replace("$", "") for p in readme.split("\n\n")
 readme_blob = subprocess.check_output(["git", "hash-object", str(source)], cwd=root, text=True).strip()
 paths = set(subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=root, text=True, encoding="utf-8").splitlines())
 
-def rewrite_link(m):
+def rewrite_link(m, base="."):
     label, target = m.group(1), m.group(2)
     parts = urlsplit(target)
     if parts.scheme or target.startswith("#"):
         return m.group(0)
-    path = parts.path
+    path = posixpath.normpath(posixpath.join(base, parts.path))
     assert path in paths or any(p.startswith(path.rstrip("/") + "/") for p in paths), "Missing repository link: " + path
     dest = REPO + "/blob/main/" + quote(path, safe="/")
     if parts.fragment:
@@ -49,11 +48,52 @@ hero = re.match(r"(<h1[^>]*>.*?</h1>)\s*(<p>.*?</p>)", canonical, re.S)
 assert hero, "README header must include an introductory paragraph"
 heading, lead = hero.groups()
 heading_id = re.search(r'id="([^"]+)"', heading).group(1)
-audio_player = ('<audio class="hero-audio" controls preload="metadata" src="' + AUDIO_SRC
-                + '" aria-label="How affine maps eliminate redundant work"></audio>')
-rendered = ('<section class="hero" aria-labelledby="' + heading_id + '">' + heading + "\n"
-            + audio_player + "\n" + lead.replace("<p>", '<p class="lead">', 1)
-            + "</section>" + canonical[hero.end():])
+# Nest long arguments in native disclosures, preserving their original HTML,
+# headings, exact math and links. The core remains visible without interaction.
+def nest(label, content):
+    return ('<details class="reference" data-page-wrapper><summary data-page-label>'
+            + html.escape(label) + '</summary>\n' + content
+            + '</details><!-- /page-wrapper -->\n')
+
+rest = canonical[hero.end():]
+parts = re.split(r'(?=<h2 id="[^"]+">)', rest)
+introduction = parts[0]
+intro = re.match(r"\s*<p>.*?</p>", introduction, re.S)
+assert intro, "Missing core introduction"
+assert len(parts) > 2, "Expected original article sections"
+core = ('<section class="hero" aria-labelledby="' + heading_id + '">' + heading + "\n"
+        + lead.replace("<p>", '<p class="lead">', 1) + "</section>" + introduction[:intro.end()]
+        + nest("How the method transfers and verifies", introduction[intro.end():]))
+references = []
+for part in parts[1:]:
+    match = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', part, re.S)
+    assert match, "Missing original section heading"
+    anchor, label = match.groups()
+    label = html.unescape(re.sub(r"<[^>]+>", "", label))
+    if anchor == "example":
+        prefix = re.match(r'<h2[^>]*>.*?</h2>\s*<p>.*?</p>\s*<p>.*?</p>', part, re.S)
+        assert prefix, "Missing core example"
+        core += part[:prefix.end()] + nest("Why original scope matters", part[prefix.end():])
+    elif anchor == "why-affine-work-is-faster":
+        # Retain the speed rationale and affine-map identity; nest the longer worked comparisons.
+        prefix = re.match(r'<h2[^>]*>.*?</h2>\s*<p>.*?</p>\s*<p>.*?</p>', part, re.S)
+        assert prefix, "The core affine explanation must remain visible"
+        core += part[:prefix.end()]
+        references.append(nest("Worked speed comparisons", part[prefix.end():]))
+    else:
+        references.append(nest(label, part))
+assert references, "No nested reference material"
+reference_html = "".join(references)
+rendered = core + reference_html
+# Pending proofs are a project ledger rather than README prose. Keep this
+# separate so users can update the exact outstanding obligation independently.
+pending_source = root / "reports" / "left-to-solve" / "PENDING.md"
+pending_markdown = pending_source.read_text(encoding="utf-8")
+pending_markup = re.sub(r"\[([^\]\n]+)\]\(([^)\s]+)\)",
+                        lambda m: rewrite_link(m, "reports/left-to-solve"), pending_markdown)
+pending_markup = pending_markup.replace("<details>", '<details markdown="1">')
+pending = markdown.markdown(pending_markup, extensions=["tables", "toc", "md_in_html"], output_format="html5")
+assert pending.startswith('<h2 id="pending-proofs">'), "Missing pending proofs heading"
 
 class Check(HTMLParser):
     def __init__(self):
@@ -86,57 +126,58 @@ class Check(HTMLParser):
     def handle_data(self, data):
         self.text.append(data)
 
-# A presentation wrapper and the media control may change layout, never the article text or ordered elements.
+# The canonical README must still be present verbatim, once and in its original order.
+# Strip only presentation-only disclosure labels; actual README details are untouched.
+parity_markup = re.sub(r'<details class="reference" data-page-wrapper><summary data-page-label>.*?</summary>\n',
+                       "", rendered, flags=re.S)
+parity_markup = parity_markup.replace('</details><!-- /page-wrapper -->\n', "")
 source_check = Check()
 source_check.feed(canonical)
 rendered_check = Check()
-rendered_check.feed(rendered)
+rendered_check.feed(parity_markup)
 assert " ".join("".join(source_check.text).split()) == " ".join("".join(rendered_check.text).split()), "README/Page content divergence"
 assert source_check.structure == rendered_check.structure, "README/Page ordered headings, tables, or links differ"
-# Navigation is derived from the canonical article, not a separate outline.
-short_labels = {
-    "example": "Example",
-    "why-affine-work-is-faster": "Why affine",
-    "one-operation-many-problems": "Examples",
-    "fields-of-application": "Fields",
-    "how-the-work-moves": "Workflow",
-    "working-language": "Working language",
-    "proofs-and-examples-by-affine-shape": "Proofs",
-    "left-to-solve": "Left to Solve",
-}
-nav_links = "".join(
-    '<a href="#' + html.escape(anchor) + '">' + html.escape(short_labels.get(anchor, html.unescape(re.sub(r"<[^>]+>", "", label)))) + '</a>'
-    for anchor, label in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', canonical, re.S)
-)
-assert nav_links, "No README section navigation"
+nav_links = ('<a href="#' + heading_id + '">Core</a>'
+             '<a href="#pending-proofs">Pending proofs</a>'
+             '<a href="#research">Research</a>')
 
 style="""
-:root{color-scheme:dark;--bg:#121315;--paper:#191a1c;--ink:#c9c9c7;--muted:#a3a3a3;--line:#383a3d;--accent:#f2f1ed;--soft:#222427;--mono:"Cascadia Code","JetBrains Mono","IBM Plex Mono",Consolas,"Liberation Mono",monospace}
+:root{color-scheme:dark;--bg:#151515;--fg:#d5d5d2;--bright:#f4f3ef;--muted:#b0b0ad;--line:#3b3b3b;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 var(--mono);letter-spacing:-.018em}
-a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:#fff}
-a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-header{border-bottom:1px solid var(--line)}.nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 28px}
-.brand{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;text-decoration:none}.brand:before{content:"⊕ ";font-size:17px}
-.navlinks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--accent)}
-main,footer{max-width:1000px;margin:auto;padding-inline:28px}main{padding-top:56px;padding-bottom:72px;counter-reset:section}
-.hero{text-align:center;margin:0 auto 36px;max-width:850px}
-.eyebrow{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.hero .eyebrow{margin:0 0 17px}h1,h2,h3{color:var(--accent);line-height:1.22}
-h1{font-size:clamp(2rem,5vw,3.85rem);letter-spacing:-.075em;font-weight:600;text-wrap:balance;line-height:1.12;margin:0 0 25px}
-.hero-audio{display:block;width:min(100%,540px);height:54px;margin:0 auto 25px;color-scheme:dark}
-.hero .lead{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--accent);margin-bottom:7px;text-wrap:balance}
-.hero-description{max-width:710px;margin:auto;color:var(--muted);text-wrap:pretty}
-main>h2{counter-increment:section;margin:44px 0 19px;padding:22px 0 0;border-top:1px solid var(--line);font-size:clamp(1.4rem,3vw,1.86rem);letter-spacing:-.05em;display:flex;align-items:baseline;gap:15px;scroll-margin-top:20px}
-main>h2:before{content:counter(section,decimal-leading-zero);font-size:11px;letter-spacing:.07em;color:var(--muted);font-weight:400}
-h3{font-size:1.04rem;margin:25px 0 10px;letter-spacing:-.035em}p{margin:0 0 17px}strong{font-weight:650;color:var(--accent)}
-ul{padding-left:1.5em}li{margin:.45em 0}li::marker{color:var(--muted)}.math{font:600 1em var(--mono);color:var(--accent);white-space:nowrap}
-
-details{border:1px solid var(--line);padding:17px;margin:18px 0;background:none}summary{cursor:pointer;font-weight:650;color:var(--accent)}details[open] summary{margin-bottom:13px}details p:last-child{margin-bottom:0}
-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:16px 0;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:14px 11px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}th:first-child{width:42%}td:first-child a{text-decoration:none}td:first-child a:after{content:" ↗";font-size:11px;color:var(--muted)}
-pre{overflow:auto;background:var(--paper);border:1px solid var(--line);padding:16px;line-height:1.5}code,pre{font-family:var(--mono);font-size:.92em;color:var(--accent)}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
-footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-@media(max-width:720px){body{font-size:14px;line-height:1.7}.nav{padding:16px 18px;gap:8px}.navlinks{width:100%;gap:6px 15px}.brand{font-size:11px}main,footer{padding-inline:18px}main{padding-top:36px;padding-bottom:48px}.hero{margin-bottom:26px}h1{font-size:clamp(2rem,8vw,3.15rem);letter-spacing:-.065em}main>h2{margin:34px 0 16px;padding-top:16px;gap:10px}th,td{font-size:12px;padding:10px 7px}.math{white-space:normal}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--bright);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:white}a:focus-visible,summary:focus-visible{outline:2px solid var(--bright);outline-offset:4px}
+header,main,footer{max-width:780px;margin:auto;padding-inline:26px}
+header{padding-top:28px}
+.nav{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap;font:12px/1.6 var(--mono)}
+.brand{font-weight:700;text-decoration:none;color:var(--bright)}
+.navlinks{display:flex;flex-wrap:wrap;gap:8px 16px}
+.navlinks a{color:var(--muted);text-decoration:none}
+main{padding-top:60px;padding-bottom:48px}
+.hero{margin-bottom:24px}
+h1,h2,h3,strong{color:var(--bright)}
+h1{font-size:clamp(2.1rem,5vw,3.25rem);font-weight:650;letter-spacing:-.055em;line-height:1.1;margin:0 0 22px;text-wrap:balance}
+.lead{font-size:1.2rem;margin:0}
+h2{font-size:1.35rem;font-weight:650;letter-spacing:-.025em;margin:40px 0 12px;line-height:1.3;scroll-margin-top:22px}
+h3{font-size:1.02rem;font-weight:650;margin:24px 0 10px}
+p{margin:0 0 16px}
+.math,code,pre{font-family:var(--mono);color:var(--bright)}
+.math{font-weight:550;overflow-wrap:anywhere}
+ul,ol{padding-left:1.25rem}li{margin:.35em 0}
+details{border-bottom:1px solid var(--line);padding:14px 0;margin:0}
+summary{cursor:pointer;color:var(--bright);font-weight:600;line-height:1.5}
+details[open]>summary{margin-bottom:14px}
+details[open] details{margin-left:.9rem}
+.reference h2{font-size:1.18rem;margin:20px 0 10px}
+#pending-ledger summary{font-size:.91rem;font-weight:550}
+#pending-ledger summary .group{font-weight:700;color:var(--bright)}
+#pending-proofs,#research{border-top:1px solid var(--line);padding-top:22px}
+#pending-ledger>p:first-of-type{color:var(--muted)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem;margin:16px 0}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--muted);font-weight:600}pre{overflow:auto;padding:14px;background:#1e1e1e;line-height:1.5}
+footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:30px;color:var(--muted);font:12px/1.6 var(--mono)}
+footer a{color:var(--muted)}
+@media(max-width:620px){header,main,footer{padding-inline:20px}header{padding-top:18px}main{padding-top:38px}body{font-size:15px}.nav{gap:8px}.navlinks{width:100%;gap:10px 15px}h1{font-size:clamp(2rem,9vw,2.8rem)}h2{margin-top:32px}td,th{font-size:.78rem;padding:8px 5px}details[open] details{margin-left:.4rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 """
 page = """<!doctype html>
@@ -145,14 +186,15 @@ page = """<!doctype html>
 <meta name="description" content=""" + '"' + html.escape(description, quote=True) + '"' + """>
 <style>""" + style + """</style></head><body>
 <header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks">""" + nav_links + """<a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
-<main>""" + rendered + """</main>
-<footer>Companion to the <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">repository README</a>. README content: <code>""" + readme_blob[:12] + """</code>.</footer>
+<main>""" + core + """<section id="pending-ledger">""" + pending + """</section>
+<section aria-labelledby="research"><h2 id="research">Research and reference</h2>""" + reference_html + """</section></main>
+<footer><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">Repository README</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PENDING.md">Pending ledger</a><!-- README content: """ + readme_blob[:12] + """ --></footer>
 </body></html>"""
 check = Check()
 check.feed(page)
 assert all(f in check.ids for f in check.fragments), set(check.fragments) - check.ids
 assert check.h1 == 1
-assert check.audio == 1 and check.audio_sources == [AUDIO_SRC], "Expected the one designated audio player"
+assert check.audio == 0, "Audio is temporarily removed"
 out = args.preview or root / "docs"
 if args.check:
     assert (out / "index.html").read_bytes() == page.encode("utf-8"), "Pages is stale: regenerate from README.md"
@@ -162,4 +204,4 @@ else:
     (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (out / ".nojekyll").touch()
 print("PAGE VERIFIED:", out / "index.html")
-print("README content parity verified; all local navigation anchors resolve")
+print("README content parity verified; research nested; pending ledger rendered; audio removed; all local anchors resolve")
