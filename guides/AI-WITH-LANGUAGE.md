@@ -10,6 +10,8 @@ The important question is not how intelligent the AI sounds. It is whether it ca
 
 These are observable tests of reasoning. They do not establish consciousness, reveal an AI's private internal process, or prove that a model reached its answer by the explanation it gives. They establish what the answer and its subsequent movements withstand.
 
+[Midpoint audit](../proofs/MIDPOINTS.md): ask which relationship the reasoning has actually established, then identify the first missing connection rather than counting repetitions.
+
 ## 1. Start with a referent
 
 Before discussing a solution, state the problem.

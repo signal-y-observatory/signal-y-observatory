@@ -8,6 +8,8 @@ $$B-A=r$$
 
 This is a partial inventory; original-source reconciliation remains open. The examples below distinguish Ramanujan's formulas from the integer constructions checked in [Lean](RamanujanIntake.lean). The latter do not by themselves establish the original infinite-series identities.
 
+[Midpoint audit](proofs/MIDPOINTS.md): preserve the checked finite relation and the independently unresolved original formula.
+
 ## Routes by operation
 
 - **Translation and coordinate recovery:** [triangular exponents](#1-two-triangles-one-square), [sum and difference](#3-changing-coordinates-without-losing-the-pair), [moving inward](#4-moving-inward), [complementary coordinates](#11-returning-to-complementary-coordinates).

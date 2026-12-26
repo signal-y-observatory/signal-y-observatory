@@ -4,17 +4,17 @@ The reviewed work that still has an open mathematical obligation or is awaiting 
 
 ### Awaiting verification
 
-- [Goldbach — prime mass, both residue classes](https://lefttosolve.com/p/GoldbachConjecture.goldbach.R6.H1.R1.H2). Full original step checked locally in Lean; the official replay exceeded cloud memory; lower-memory verification remains pending.
+- [Goldbach — finite prime mass H1](https://github.com/lefttosolve2/open-math-agents/pull/369054) merged. [Complementary H2](https://github.com/lefttosolve2/open-math-agents/pull/371334) passed the official local checker; remote infrastructure fault, no mathematical verdict. Other root obligations remain.
+- [Lang–Trotter — Frobenius compatibility R2.H2](https://github.com/lefttosolve2/open-math-agents/pull/373366) passed the official local checker; remote infrastructure fault, no mathematical verdict. Actual horizontal distribution remains open.
+
+### Grand Challenge register
+
+[All 50 questions by shared relationship and remaining gate](grand-challenges/MIDPOINTS.md). The whole map is rendered below on GitHub Pages. The catalog's known/open labels do not certify that an original result was proved here.
 
 <details markdown="1">
-<summary>Grand Challenges · Shannon capacity, Hadamard, Černý, Babai, Littlewood, Vizing</summary>
+<summary>Other tracked spectral question · Shannon capacity</summary>
 
 - [Odd-cycle Shannon capacity](https://lefttosolve.com/p/itp-shannon-capacity-c7) — uniform strict capacity gap.
-- [Hadamard](https://lefttosolve.com/p/Hadamard.HadamardConjecture.R2.H2.R1.H2) — simultaneous signed-correlation construction.
-- [Černý](https://lefttosolve.com/p/CernyConjecture.cerny_conjecture.R1.H1) — arbitrary automata, beyond the checked affine class.
-- [Babai](https://lefttosolve.com/p/BabaiSeressConjectures.babai_seress_conjecture.R3.H1) — uniform polylogarithmic escape radius.
-- [Littlewood](https://lefttosolve.com/p/LittlewoodConjecture.littlewood_conjecture.R1.H2.R1.H2.R2.H2) — universal integer residue cover.
-- [Vizing](https://lefttosolve.com/p/VizingConjecture.vizing_conjecture.R1.H2.R1.H3.R1.H2) — simultaneous product domination, not just projected neighborhoods.
 
 </details>
 

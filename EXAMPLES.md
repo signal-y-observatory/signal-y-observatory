@@ -2,6 +2,8 @@
 
 Start with the operation, then follow it into a concrete carrier. The same operation can reappear in a chemical model, an arithmetic orbit or a communication channel. Each link retains its original question and proof scope.
 
+[Midpoint audit](proofs/MIDPOINTS.md): compare the original example, the shared checked relationship, and the additional condition required by each model.
+
 ## Translation and change of coordinates
 
 | Example | What stays fixed |

@@ -6,6 +6,8 @@ The scope is the full mathematics intake from [Left to Solve](https://lefttosolv
 
 ## Start here
 
+- [Grand Challenges: all 50 by midpoint](grand-challenges/MIDPOINTS.md) and the [repository-wide midpoint audit](../../proofs/MIDPOINTS.md).
+
 - [Proof area by shape](../../proofs/LEFT-TO-SOLVE.md), connected to the [repository-wide affine proof map](../../proofs/README.md).
 - [Browse all 49,602 tracking pages](problems/README.md).
 - [Read the problem map by affine structure](PROBLEMS.md) for reviewed questions and their checkpoints.

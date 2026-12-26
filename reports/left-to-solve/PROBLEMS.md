@@ -4,6 +4,8 @@
 
 [Repository-wide affine proof map](../../proofs/README.md) groups shared operations across all projects; the original problem and its remaining obligation stay here.
 
+[Grand Challenges by midpoint](grand-challenges/MIDPOINTS.md) compares all 50 original goals against shared proofs and the unresolved gate. Use the [repository-wide midpoint audit](../../proofs/MIDPOINTS.md) as the common entry point; this original problem map remains intact.
+
 ## Convex combinations and metric conditions
 
 The hull and midpoint constructions use affine combinations. Angle, norm, and volume need additional Euclidean or metric information. These are separate original questions.

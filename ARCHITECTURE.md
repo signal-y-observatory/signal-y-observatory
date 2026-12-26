@@ -4,6 +4,8 @@
 
 [Overview](README.md) · [Source](SignalY/) · [External library](SignalYExternal/) · [Audit](Audit.lean)
 
+[Midpoint audit](proofs/MIDPOINTS.md): the shared proved relationship joins original hypotheses to the intended result without conflating either endpoint.
+
 ## 1. Structure
 
 Signal Y connects mathematical structures through recoverable relationships. It operates on carriers, relations, closure, projection, composition and representation changes.

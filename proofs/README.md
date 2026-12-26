@@ -4,6 +4,8 @@
 
 Start with the mathematical operation, not the object it happens to act on. For an affine map $f(x)=Mx+t$, the transported displacement is $Mr$ when $B-A=r$. Only a common translation or a map fixing $r$ leaves the displacement unchanged. A projection can lose information; recovery requires its original witness.
 
+[Midpoint audit](MIDPOINTS.md) is the entry point for the whole repository: original target, shared proved relationship, remaining gate. [Source audit register](MIDPOINT-SOURCES.tsv) retains every indexed Lean path without treating a classification as a proof.
+
 The proof area has one route for each construction. Examples may appear in several routes; their original proof files and questions are not duplicated or renamed.
 
 ## Translation and change of coordinates

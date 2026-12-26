@@ -194,14 +194,16 @@ Use affine movement to test whether the AI preserves the original problem as its
 
 The mathematics determines the placement, not the subject. A cage, a number sequence and an affine configuration can share a construction without sharing the same conclusion.
 
-| Shape | Movement |
-| --- | --- |
-| [Translation and coordinate change](proofs/README.md#translation-and-change-of-coordinates) | Move the carrier while preserving or transporting the directed difference. |
-| [Affine combinations and new sites](proofs/README.md#affine-combinations-and-new-sites) | Form new points from existing points, retaining the parent construction. |
-| [Projection, fibers and residues](proofs/README.md#projection-fibers-and-residues) | Reduce a reading and retain the witness needed to recover its source. |
-| [Iterated and conditional transport](proofs/README.md#iterated-and-conditional-transport) | Compose movements and recover the path through its intermediate witnesses. |
-| [Incidence, intersection and bounded configurations](proofs/README.md#incidence-intersection-and-bounded-configurations) | Join, intersect or extend exact configurations without losing their incidence. |
-| [Additive relations and spectral counts](proofs/README.md#additive-relations-and-spectral-counts) | Count original sums, differences and translated pieces without losing multiplicity. |
+**Midpoint audit:** recover the relationship already proved between the original problem and its intended result. Carry the original hypotheses and witnesses with it; work only on the remaining gate. [Repository-wide midpoint audit](proofs/MIDPOINTS.md) · [All 50 Grand Challenges by midpoint](reports/left-to-solve/grand-challenges/MIDPOINTS.md).
+
+| Shape | Shared midpoint | Remaining gate |
+| --- | --- | --- |
+| [Translation and coordinate change](proofs/README.md#translation-and-change-of-coordinates) | Move the carrier while preserving or transporting the directed difference. | Establish the extra conditions of the original problem. |
+| [Affine combinations and new sites](proofs/README.md#affine-combinations-and-new-sites) | Form new points from existing points, retaining the parent construction. | Prove the new sites exist in the required carrier. |
+| [Projection, fibers and residues](proofs/README.md#projection-fibers-and-residues) | Reduce a reading and retain the witness needed to recover its source. | Recover what the projection lost. |
+| [Iterated and conditional transport](proofs/README.md#iterated-and-conditional-transport) | Compose movements and recover the path through its intermediate witnesses. | Prove the requested reach, termination or cost bound. |
+| [Incidence, intersection and bounded configurations](proofs/README.md#incidence-intersection-and-bounded-configurations) | Join, intersect or extend exact configurations without losing their incidence. | Construct a configuration satisfying all required incidences. |
+| [Additive relations and spectral counts](proofs/README.md#additive-relations-and-spectral-counts) | Count original sums, differences and translated pieces without losing multiplicity. | Establish the actual count, uniform bound or limit. |
 
 A discrete ball records which anchors are reachable under a specified movement budget. The witness records how an anchor was reached. [Discrete balls](BALL-GRAPH.md) · [Cage families by affine operation](CAGE-FAMILIES.md) · [Examples](EXAMPLES.md)
 

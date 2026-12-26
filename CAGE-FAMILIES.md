@@ -5,6 +5,8 @@ incidence, identify what moves and what stays fixed, then retain the information
 needed to recover that movement. The same operation can occur in cages with very
 different sizes or chemistry.
 
+[Midpoint audit](proofs/MIDPOINTS.md): carry interpolation, recovery and incidence between cages without treating distinct physical realizations as the same theorem.
+
 ## 1. What is fixed
 
 For two original sites A and B in a common affine carrier, lock

@@ -97,6 +97,21 @@ pending_markup = pending_markup.replace("<details>", '<details markdown="1">')
 pending = markdown.markdown(pending_markup, extensions=["tables", "toc", "md_in_html"], output_format="html5")
 assert pending.startswith('<h2 id="pending-proofs">'), "Missing pending proofs heading"
 
+# The midpoint audit is the single source for both GitHub and Pages.
+# Render both records from their repository Markdown, not copied summaries.
+def midpoint_record(path):
+    raw = (root / path).read_text(encoding="utf-8")
+    directory = posixpath.dirname(path)
+    raw = re.sub(r"^# ", "## ", raw, count=1)
+    raw = re.sub(r"\[([^\]\n]+)\]\(([^)\s]+)\)", lambda m: rewrite_link(m, directory), raw)
+    raw = raw.replace("<details>", '<details markdown="1">')
+    return markdown.markdown(raw, extensions=["tables", "fenced_code", "toc", "md_in_html"], output_format="html5")
+
+midpoint_overview = midpoint_record("proofs/MIDPOINTS.md")
+midpoint_grand = midpoint_record("reports/left-to-solve/grand-challenges/MIDPOINTS.md")
+assert midpoint_grand.count("<details>") + midpoint_grand.count('<details markdown="1">') == 6, "Expected six Grand Challenge groups"
+assert len(re.findall(r'<strong><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/problems/', midpoint_grand)) == 50, "Expected all 50 original problems"
+
 class Check(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -141,6 +156,7 @@ assert " ".join("".join(source_check.text).split()) == " ".join("".join(rendered
 assert source_check.structure == rendered_check.structure, "README/Page ordered headings, tables, or links differ"
 nav_links = ('<a href="#' + heading_id + '">Core</a>'
              '<a href="#pending-proofs">Pending proofs</a>'
+             '<a href="#midpoint-audit">Midpoint audit</a>'
              '<a href="#research">Research</a>')
 
 style="""
@@ -191,6 +207,7 @@ page = """<!doctype html>
 <style>""" + style + """</style></head><body>
 <header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks">""" + nav_links + """<a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>
 <main>""" + core + """<section id="pending-ledger">""" + pending + """</section>
+<section id="midpoint-audit">""" + nest("Repository-wide midpoint audit · 793 source paths", midpoint_overview) + midpoint_grand + """</section>
 <section aria-labelledby="research"><h2 id="research">Research and reference</h2>""" + reference_html + """</section></main>
 <footer><a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/README.md">Repository README</a> · <a href="https://github.com/signal-y-observatory/signal-y-observatory/blob/main/reports/left-to-solve/PENDING.md">Pending ledger</a><!-- README content: """ + readme_blob[:12] + """ --></footer>
 </body></html>"""
@@ -198,6 +215,7 @@ check = Check()
 check.feed(page)
 assert all(f in check.ids for f in check.fragments), set(check.fragments) - check.ids
 assert check.h1 == 1
+assert "midpoint-audit" in check.ids and "grand-challenges-by-midpoint" in check.ids
 assert check.audio == 1 and check.audio_sources == [AUDIO_SRC], "Wrong or duplicate recording"
 out = args.preview or root / "docs"
 if args.check:
@@ -208,4 +226,4 @@ else:
     (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     (out / ".nojekyll").touch()
 print("PAGE VERIFIED:", out / "index.html")
-print("README content parity verified; research nested; pending ledger rendered; audio restored; all local anchors resolve")
+print("README content parity verified; research nested; pending ledger and midpoint records rendered; audio retained; all local anchors resolve")
