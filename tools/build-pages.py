@@ -185,7 +185,7 @@ footer a{color:var(--muted)}
 """
 page = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>""" + html.escape(title) + """ | Signal Y</title>
+<title>""" + html.escape(title) + """</title>
 <meta name="description" content=""" + '"' + html.escape(description, quote=True) + '"' + """>
 <style>""" + style + """</style></head><body>
 <header><nav class="nav" aria-label="Page navigation"><a class="brand" href="./">signal y / observatory</a><div class="navlinks">""" + nav_links + """<a href="https://github.com/signal-y-observatory/signal-y-observatory">Repository ↗</a></div></nav></header>

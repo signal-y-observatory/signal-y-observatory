@@ -1,4 +1,4 @@
-# How to be faster than everyone
+# Affine Mapper
 
 [Enter.](https://signal-y-observatory.github.io/signal-y-observatory/)
 
